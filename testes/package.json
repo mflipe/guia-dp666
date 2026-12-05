@@ -11,6 +11,7 @@
     "radio": "node radio.mjs",
     "web": "node web.mjs",
     "acessibilidade": "node acessibilidade.mjs",
+    "diretrizes": "node diretrizes.mjs",
     "visual": "node regressao-visual.mjs",
     "visual:atualizar": "node regressao-visual.mjs --atualizar",
     "imagens": "node gerar-imagens.mjs"

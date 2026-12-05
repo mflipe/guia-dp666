@@ -33,6 +33,7 @@ CAMADAS = {
     "componentes": ["icones", "perfil", "tema", "radio", "botoes", "busca"],
     "ferramentas": ["visualizador-3d", "ferramentas", "simulador", "explorador", "assistente", "placa", "checklist", "codigos"],
     "layout": ["menu", "app", "titulo", "sintonia", "cartao", "mapa", "proximo", "leitura"],
+    "acesso": ["toque", "preferencias"],        # áreas de toque e preferências do sistema; vence todas as anteriores
 }
 
 

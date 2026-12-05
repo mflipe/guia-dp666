@@ -403,6 +403,12 @@ def codigos():
     return _CODIGOS[LANG]
 
 
+def marcar_links_soltos(body):
+    """Marca com .so-link os itens de lista e as células de tabela que só têm um link (as listas de fontes, por
+    exemplo). Esses links ganham área de toque de 44 px de altura no celular (ui/css/acesso/toque.css)."""
+    return re.sub(r"<(li|td)>(<a\b[^>]*>(?:(?!</a>).)*?</a>)</\1>", r'<\1 class="so-link">\2</\1>', body, flags=re.S)
+
+
 def marcar_codigos(body, cods):
     """Dá às linhas das tabelas da página de códigos os ids dos itens da busca, na mesma ordem, para a busca geral
     levar à linha certa."""
@@ -584,6 +590,7 @@ def build():
         title, body, toc = render(md_text, route)
         if route == "codigos":
             body = marcar_codigos(body, codigos())
+        body = marcar_links_soltos(body)
         n_src = n_sources if f == "fontes" else count_sources(md_text)
         rendered.append((f, route, nav_title, group, title, body, toc, n_src))
         index += search_sections(route, title, re.sub(r'<div class="tool tool-embed".*?</div>', " ", body, flags=re.S))
@@ -609,11 +616,14 @@ def build():
     catalog = i18n.js_catalog(LANG)
     app_js = i18n.tr_js((ROOT / "app.js").read_text(encoding="utf-8"), catalog)
     template = i18n.tr_js(i18n.template_for(LANG, TEMPLATE), catalog)
-    # o perfil, o idioma e o tema moram no rodapé do menu; a tela de título leva uma cópia, com os ids que o app usa,
-    # e o alto de cada página leva outra (a do Início some, porque lá a tela de título já tem a sua)
+    # o perfil, o idioma, o tema e o rádio moram no rodapé do menu. A tela de título leva uma cópia sem o tema, com os
+    # ids que o app usa (o idioma fica, porque é ali que quem chega escolhe a língua); o alto de cada página leva só o
+    # perfil e o rádio (a do Início some, porque lá a tela de título já tem a sua). Tema e idioma mudam pouco, e menos
+    # controles no alto é o que pede o HIG da Apple (designing-for-ios.md › Best practices; dark-mode.md › Best practices)
     conta = re.search(r"<!--CONTA-->(.*?)<!--/CONTA-->", template, re.S).group(1)
-    conta_pagina = f'<header class="topo-conta">{conta}</header>'   # header: a faixa do alto vira um marco (banner) para leitores de tela
-    conta_titulo = (conta.replace('class="profile-chip"', 'class="profile-chip" id="profile-btn"', 1)
+    conta_sem_tema = conta.replace("{{TEMA_BOTAO}}", "")
+    conta_pagina = '<header class="topo-conta">' + re.sub(r'<div class="lang"[^>]*>.*?</div>', "", conta_sem_tema, count=1, flags=re.S) + "</header>"   # header: a faixa do alto vira um marco (banner) para leitores de tela
+    conta_titulo = (conta_sem_tema.replace('class="profile-chip"', 'class="profile-chip" id="profile-btn"', 1)
                     .replace('class="lang-link"', 'class="lang-link" id="lang-switch"', 1))
     pages_html = "".join(sections_html).replace("{{CONTA}}", conta_titulo)
     page = template.replace("{{MENU}}", menu_html(False)) \

@@ -30,6 +30,7 @@
 .rv-intro { margin: 2px 0 0; font-size: 0.86rem; color: var(--muted); }
 .rv-campo { min-width: 0; margin: 14px 0 0; padding: 0; border: 0; }
 .rv-campo legend, .rv-campo label { padding: 0; font-weight: 600; font-size: 0.9rem; }
+.rv-brilho { height: 28px; }
 .rv-brilho-v { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .rv-opcoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .rv-opcoes button { min-height: 36px; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); font-size: 0.85rem !important; }
@@ -56,7 +57,7 @@
 .rv-doca[data-estado="aberto"] { left: 0; right: 0; bottom: 0; }
 .rv-doca[data-estado="aberto"] .rv { max-height: 88vh; max-height: 88dvh; border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; box-shadow: 0 -10px 36px rgb(0 0 0 / 0.22); padding-bottom: env(safe-area-inset-bottom); animation: rv-sobe 0.22s ease-out; }
 /* minimizado: a barra escura, acima do botão Menu */
-.rv-doca[data-estado="minimizado"] { left: 16px; right: 16px; bottom: 86px; }
+.rv-doca[data-estado="minimizado"] { left: calc(16px + env(safe-area-inset-left, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
 .rv-doca[data-estado="minimizado"] .rv { background: none; }
 .rv-doca[data-estado="minimizado"] .rv-topo, .rv-doca[data-estado="minimizado"] .rv-fixo, .rv-doca[data-estado="minimizado"] .rv-corpo { display: none; }
 .rv-mini { display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 16px; background: var(--knob, #121824); box-shadow: inset 0 0 0 1px var(--hud-edge, rgb(255 255 255 / 0.08)), var(--hud-shadow, 0 8px 24px rgb(0 0 0 / 0.4)); color: var(--hud-ink, #e6ebf3); animation: rv-sobe 0.2s ease-out; }
@@ -75,13 +76,13 @@
 /* em telas maiores, o painel flutua no canto direito, acima do botão Menu, e para 96 px abaixo do alto da janela,
    para não cobrir o idioma, o tema e o próprio botão do rádio */
 @media (min-width: 760px) {
-  .rv-doca[data-estado="aberto"] { left: auto; right: 16px; bottom: 86px; width: 384px; }
+  .rv-doca[data-estado="aberto"] { left: auto; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: 384px; }
   .rv-doca[data-estado="aberto"] .rv { max-height: calc(100vh - 182px); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow, 0 16px 40px rgb(15 20 28 / 0.16)); padding-bottom: 0; }
   .rv-doca[data-estado="minimizado"] { left: auto; width: 360px; }
 }
 /* no computador largo, o botão Menu sobe para o canto de cima, e o rádio desce até o canto de baixo */
 @media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
-  .rv-doca[data-estado="aberto"], .rv-doca[data-estado="minimizado"] { bottom: 16px; }
+  .rv-doca[data-estado="aberto"], .rv-doca[data-estado="minimizado"] { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   .rv-doca[data-estado="aberto"] .rv { max-height: calc(100vh - 112px); }
 }
 
@@ -96,4 +97,12 @@
   .rv[data-modo="pagina"] .rv-fixo { top: 16px; margin: 0; padding: 0; box-shadow: none; }
   .rv[data-modo="pagina"] .rv-visor { max-width: none; }
   .rv[data-modo="pagina"] .rv-corpo { padding-top: 0; }
+}
+
+/* no toque, cada controle do painel tem pelo menos 44 × 44 px (HIG da Apple, accessibility.md › Mobility). O painel
+   não entra nas camadas do guia, então a regra mora aqui */
+@media (pointer: coarse) {
+  .rv-opcoes button, .rv-botao, .rv-campo select { min-height: 44px; }
+  .rv-ico { width: 44px; height: 44px; }
+  .rv-brilho { height: 44px; }
 }

@@ -51,9 +51,10 @@ export async function rodar(url) {
     r.ok(`o endereço antigo #${antiga} abre ${nova}`, await visivel(nova));
   }
 
-  // a troca de idioma mantém a página
+  // a troca de idioma mantém a página; nas páginas, o idioma mora no menu
   await p.goto(url + '#codigos', { waitUntil: 'networkidle0' }); await sleep(300);
-  await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle0' }), p.click('.topo-conta .lang-link')]);
+  await p.click('#sintonia'); await sleep(450);
+  await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle0' }), p.click('.pausa-conta .lang-link')]);
   await sleep(400);
   r.ok('a troca de idioma mantém a página', p.url().includes('/en/') && await visivel('codigos') &&
     (await p.$eval('#page-codigos h1', (h) => h.textContent.trim())) === 'Screen messages and codes', p.url());

@@ -119,7 +119,7 @@ def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proxim
 <html lang="{L["html_lang"]}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {tema_cabeca}<title>{esc(titulo)} | {esc(L["app_nome"])}</title>
 <meta name="description" content="{esc(descricao)}">
 <meta name="author" content="mflipe">

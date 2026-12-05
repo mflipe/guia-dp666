@@ -8,7 +8,7 @@
 // feitas, então ela roda à parte, na máquina de quem mexe no visual.
 import { servir } from './comum.mjs';
 
-const BATERIAS = ['navegacao', 'ferramentas', 'radio', 'web', 'acessibilidade'];
+const BATERIAS = ['navegacao', 'ferramentas', 'radio', 'web', 'acessibilidade', 'diretrizes'];
 const pedidas = process.argv.slice(2).filter((x) => BATERIAS.includes(x));
 const { servidor, url } = await servir();
 const resultado = [];

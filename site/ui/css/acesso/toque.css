@@ -1,0 +1,26 @@
+/* Áreas de toque. O HIG da Apple (accessibility.md › Mobility) pede 44 × 44 pt por controle no toque, com 28 × 28
+   de mínimo; com mouse, 28 × 28 de padrão e 20 × 20 de mínimo. Esta camada vem por último, então vale sobre as
+   medidas de cada componente. O teste testes/diretrizes.mjs mede tudo isso no celular e no computador. */
+
+/* links sozinhos numa linha de lista ou de tabela (as fontes, por exemplo); o build marca a linha com .so-link.
+   Na tabela, a margem negativa aumenta a área sem mudar a altura da linha */
+li.so-link > a { display: inline-block; padding-block: 4.5px; }
+td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5px; }
+
+@media (pointer: coarse) {
+  li.so-link > a { padding-block: 12.5px; }
+  td.so-link > a { padding-block: 13.5px; margin-block: -13.5px; }
+  .refs .ref-title { padding-block: 8.5px; }
+
+  .profile-chip, .tema-btn, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
+  .aj-more, .sec-mais, .prox-volta a, .aj-chips a { min-height: 44px; }
+  .aj-chips a { align-items: center; }
+  .lang { height: auto; }
+  .lang > * { min-width: 44px; min-height: 44px; }
+  .seg button { min-width: 44px; min-height: 44px; }
+  .tool-search { height: 44px; }
+  .aj-gloss summary { padding-block: 11.5px; }
+  .copy-btn { min-width: 44px; min-height: 44px; }
+
+  .aj-pick { min-height: 44px; }
+}

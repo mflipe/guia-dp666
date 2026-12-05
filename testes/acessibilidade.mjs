@@ -1,4 +1,4 @@
-// Acessibilidade: o axe-core (as regras WCAG 2.1 A e AA e as boas práticas) confere cada página do guia interativo
+// Acessibilidade: o axe-core (as regras WCAG 2.1 A e AA, o tamanho de alvo do WCAG 2.2 e as boas práticas) confere cada página do guia interativo
 // e cada página de leitura, nos dois idiomas, no tema claro e no escuro, e também os estados abertos: o menu, o
 // rádio virtual, a busca de códigos com resultados, um ajuste aberto e uma categoria de problema aberta. Qualquer
 // violação conta como falha.
@@ -20,7 +20,7 @@ export async function rodar(url) {
   async function auditar(onde) {
     await p.evaluate(AXE);
     return p.evaluate(async () => {
-      const res = await axe.run(document, { resultTypes: ['violations'] });
+      const res = await axe.run(document, { resultTypes: ['violations'], rules: { 'target-size': { enabled: true } } });
       return res.violations.map((v) => `${v.id} [${v.impact}] ${v.nodes.length}×: ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`);
     }).then((v) => v.map((x) => onde + ': ' + x));
   }

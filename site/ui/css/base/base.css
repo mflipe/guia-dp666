@@ -1,13 +1,22 @@
 /* base: caixa, rolagem, corpo da página, links, foco, seleção e utilitários */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
-body { margin: 0; background-color: var(--bg); background-image: var(--grid-img); background-size: 24px 24px; color: var(--text); font: 400 16.5px/1.65 var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background-color: var(--bg); background-image: var(--grid-img); background-size: 24px 24px; color: var(--text); font: 400 1.03125rem/1.65 var(--font-sans); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; border-radius: 3px; }
 ::selection { background: var(--accent-soft); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nw { white-space: nowrap; }
 [hidden] { display: none !important; }
+/* tamanho do texto do sistema: o Safari sempre trata 1rem como 16 px; com -apple-system-body, a base dos rem
+   segue o ajuste de tamanho de texto do iPhone e do iPad (Dynamic Type; HIG, typography.md › Supporting Dynamic
+   Type). No tamanho padrão a base é 17 px. Só em telas de toque, porque no Mac a mesma regra baixa a base para
+   13 px. A fonte do guia continua a mesma: o body define a sua. */
+@supports (font: -apple-system-body) {
+  @media (hover: none) and (pointer: coarse) {
+    html { font: -apple-system-body; }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }

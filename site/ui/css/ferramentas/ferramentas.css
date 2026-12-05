@@ -4,7 +4,7 @@
 .tool-embed { margin: 6px 0 36px; }
 .prose .tool-lead { margin-top: -4px; color: var(--muted); }
 .tool-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; margin-bottom: 20px; border-bottom: 1px solid var(--rule); }
-.tool-search { width: 100%; height: 42px; font: inherit; padding: 0 14px; color: var(--ink); font-size: 0.95rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+.tool-search { width: 100%; height: 42px; font: inherit; padding: 0 14px; color: var(--ink); font-size: max(16px, 0.95rem); border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
 .tool-card:hover { border-color: var(--accent); transform: none; }
 .tool-card strong { font: 600 1.02rem var(--font-display); letter-spacing: 0.01em; }
 .tool-card span { font-size: 0.84rem; line-height: 1.45; color: var(--muted); }
@@ -27,7 +27,7 @@
 .tool-card, .tiles a, .hlp-cat, .hlp-sym { position: relative; }
 .tool-card::before, .tiles a::before, .hlp-cat::before, .hlp-sym::before { content: ""; position: absolute; left: -16px; top: 50%; width: 9px; height: 11px; margin-top: -5.5px; background: var(--accent-mark); clip-path: polygon(0 0, 100% 50%, 0 100%); opacity: 0; pointer-events: none; }
 @media (hover: hover) {
-  .tool-card:hover::before, .tiles a:hover::before, .hlp-cat:hover::before, .hlp-sym:hover::before { opacity: 1; animation: cursor 1.1s ease-in-out infinite; }
+  .tool-card:hover::before, .tiles a:hover::before, .hlp-cat:hover::before, .hlp-sym:hover::before { opacity: 1; animation: cursor 1.1s ease-in-out 3; }
 }
 .tool-card:focus-visible::before, .tiles a:focus-visible::before, .hlp-cat:focus-visible::before, .hlp-sym:focus-visible::before { opacity: 1; }
 .tool-card:focus-visible, .tiles a:focus-visible, .hlp-cat:focus-visible, .hlp-sym:focus-visible { outline: none; background: var(--accent-soft); }

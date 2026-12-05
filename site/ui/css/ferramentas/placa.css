@@ -2,7 +2,7 @@
 .pl-stage { position: relative; height: 480px; overflow: hidden; background: none; }
 .pl-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .pl-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.pl-label { position: absolute; left: 0; top: 0; padding: 2px 6px; background: var(--bg); font: 600 0.68rem var(--font-mono); white-space: nowrap; color: var(--ink); will-change: transform; box-shadow: none; border-radius: 3px; }
+.pl-label { position: absolute; left: 0; top: 0; padding: 2px 6px; background: var(--bg); font: 600 0.75rem var(--font-mono); white-space: nowrap; color: var(--ink); will-change: transform; box-shadow: none; border-radius: 3px; }
 .pl-label.dim { opacity: 0.35; }
 .pl-label.sel { background: var(--ink); color: var(--bg); box-shadow: none; }
 .pl-buses { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }

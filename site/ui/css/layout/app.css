@@ -7,7 +7,7 @@
 .fundo .f-dir { right: 0; }
 .fundo path { fill: none; stroke-linecap: round; }
 .fundo .tr { stroke: var(--trace); stroke-width: 1.5; }
-.fundo .pu { stroke: var(--accent-mark); stroke-width: 2; stroke-dasharray: 26 974; animation: pulso 9s linear infinite; }
+.fundo .pu { stroke: var(--accent-mark); stroke-width: 2; stroke-dasharray: 26 974; animation: pulso 9s linear 2; }
 .fundo .f-dir .pu { animation-delay: -4.5s; }
 /* moldura: uma coluna de leitura no centro e nada fixo além do botão de sintonia */
 .app { transform-origin: 50% 0; transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }

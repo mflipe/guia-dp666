@@ -16,14 +16,14 @@ Dá para instalar o guia no celular ou no computador, como um app, e ele abre se
 | `site/docs/en/` | O texto das páginas em inglês, com os mesmos nomes de arquivo |
 | `site/i18n.py` e `site/i18n/` | A tradução do resto: textos da interface, catálogos português → inglês dos dados, dos diagramas e do JavaScript, e os nomes dos menus da linha oficial em inglês (`menuspec_en.py`, `didatica_en.py`) |
 | `site/` | O gerador. O `build.py` junta o texto, as peças do layout em `ui/` (montadas pelo `layout.py`), o `app.js`, os dados dos menus (`menuspec.py`, `didatica.py`, `appdata.py`, `data.py`) e os diagramas (`diagrams.py`) num único `index.html` |
-| `site/ui/css/` | Os estilos, um arquivo por componente, em camadas na ordem `tokens`, `base`, `conteudo`, `componentes`, `ferramentas` e `layout`: uma camada posterior vence a anterior, sem depender da especificidade. As cores ficam só nos tokens (`tokens/`): `tokens.css` é o tema Claro, a base, e cada outro tema tem um arquivo só com o que muda |
+| `site/ui/css/` | Os estilos, um arquivo por componente, em camadas na ordem `tokens`, `base`, `conteudo`, `componentes`, `ferramentas`, `layout` e `acesso`: uma camada posterior vence a anterior, sem depender da especificidade. A camada `acesso` guarda as áreas de toque e as preferências do sistema (contraste aumentado, transparência reduzida). As cores ficam só nos tokens (`tokens/`): `tokens.css` é o tema Claro, a base, e cada outro tema tem um arquivo só com o que muda |
 | `site/componentes.py` e `site/ui/componentes.js` | Os componentes da interface (botão, nota, selo, seletor, opção, amostra de cor, lista recolhível, item do menu), com os mesmos nomes e o mesmo HTML nos dois lados: o `build.py` usa o de Python; o `app.js` e o `navegacao.js`, o de JavaScript. O build confere os dois com os exemplos de `componentes.py` |
 | `site/tema.py` e `site/temas_radio.py` | Os temas do guia (Automático, Claro, Escuro e os temas do firmware): a lista dos temas e tudo o que sai dela, dos blocos de CSS ao botão e à janela de escolha |
 | `site/catalogo.py` | Gera o `catalogo.html`: cada componente no lugar onde aparece no guia, nos temas claro e escuro, e as cores dos tokens |
 | `site/web.py` | O que o site entrega além das páginas: o manifesto do app, o service worker (modelo em `site/ui/sw.js`), as etiquetas de compartilhamento, as páginas de leitura e o `sitemap.xml` |
 | `site/raiz/` | Arquivos que vão como estão para a raiz do site, como o arquivo de verificação do Google Search Console (precisa continuar publicado para a verificação valer) |
 | `site/ui/letras/` e `site/ui/icones/` | As fontes de letra (Geist, Geist Mono e Tektur, do Fontsource, licença SIL OFL 1.1), servidas pelo próprio site, e os ícones do app, feitos a partir do botão de sintonia do guia |
-| `testes/` | Os testes: navegação, ferramentas, rádio virtual, app offline e páginas de leitura, acessibilidade (axe-core) e a regressão visual do catálogo. `gerar-imagens.mjs` refaz os PNGs dos ícones e das imagens de compartilhamento |
+| `testes/` | Os testes: navegação, ferramentas, rádio virtual, app offline e páginas de leitura, acessibilidade (axe-core), as diretrizes de design da Apple e a regressão visual do catálogo. `gerar-imagens.mjs` refaz os PNGs dos ícones e das imagens de compartilhamento |
 | `viewer3d/` | Os visualizadores 3D do painel, da placa, do ESP32 e do rádio montado com as fotos, feitos com three.js |
 | `scripts/` | `publicar.sh` publica à mão; `copiar-para-pages.sh` copia o site para a branch `gh-pages` sem apagar as prévias; `verificar.py` confere os links das fontes e procura firmware nova (as versões que o guia documenta ficam em `versoes.json`) |
 | `.github/workflows/` | Os testes a cada envio, a publicação a partir do `main` e a verificação mensal |
@@ -78,11 +78,13 @@ Precisa do Chrome (ou diga onde ele está na variável `CHROME`).
 ```sh
 (cd testes && npm ci)
 python3 site/build.py
-node testes/todos.mjs                         # navegação, ferramentas, rádio virtual, web e acessibilidade
+node testes/todos.mjs                         # navegação, ferramentas, rádio virtual, web, acessibilidade e diretrizes
 node testes/todos.mjs radio web               # só as baterias nomeadas
 ```
 
-Cada bateria também roda sozinha (`node testes/radio.mjs`). A de acessibilidade passa o axe-core (WCAG 2.1 A e AA e boas práticas) em todas as páginas, nos dois idiomas, no tema claro e no escuro, e nos estados abertos (menu, rádio virtual, buscas); qualquer violação conta como falha. A bateria web desliga o servidor no meio do teste para conferir o guia sem internet.
+Cada bateria também roda sozinha (`node testes/radio.mjs`). A de acessibilidade passa o axe-core (WCAG 2.1 A e AA, o tamanho de alvo do WCAG 2.2 e boas práticas) em todas as páginas, nos dois idiomas, no tema claro e no escuro, e nos estados abertos (menu, rádio virtual, buscas); qualquer violação conta como falha. A bateria web desliga o servidor no meio do teste para conferir o guia sem internet.
+
+A bateria de diretrizes mede o guia com os números das diretrizes de design da Apple (o HIG), nas partes que valem para um site: no celular, todo controle com pelo menos 44 × 44 px e texto de pelo menos 11 px; no computador, 28 × 28 px por botão (20 de mínimo) e texto de pelo menos 10 px. Ela também confere que o texto acompanha o tamanho escolhido no sistema e cabe sem cortes em 200%, que o botão de sintonia, o menu e o rádio desviam da barra de gestos e do recorte da câmera, que "Aumentar contraste" e "Reduzir transparência" mudam o que devem, que nenhuma animação se repete para sempre e que o alto das páginas tem só "Seu rádio" e o rádio virtual (tema e idioma ficam no menu). No iPhone e no iPad, a base do texto segue o tamanho escolhido no sistema (`-apple-system-body`): no tamanho padrão ela é 17 px, então o texto fica um pouco maior que no computador.
 
 O build gera também o `site/preview/catalogo.html`, com cada componente nos dois temas (publicado em https://mflipe.github.io/guia-dp666/catalogo.html). A regressão visual fotografa as seções do catálogo no celular e no computador e compara com as referências:
 

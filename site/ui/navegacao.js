@@ -137,8 +137,16 @@
     var y = window.scrollY || window.pageYOffset || 0;
     var r = pagina.getBoundingClientRect(), ini = r.top + y, alt = Math.max(1, r.height);
     mapa.appendChild(parte("mapa-escala"));
+    // cada marca tem 28 px de área (o padrão do HIG com mouse); seções muito próximas empurram a marca seguinte, para
+    // as áreas não se sobreporem. Se o trilho for curto demais para todas, o espaço entre elas vence
+    var H = Math.max(1, mapa.clientHeight), PASSO = 28, k;
+    var tops = secs.map(function (s) { return Math.min(1, Math.max(0, (s.el.getBoundingClientRect().top + y - ini) / alt)) * H; });
+    for (k = 1; k < tops.length; k++) tops[k] = Math.max(tops[k], tops[k - 1] + PASSO);
+    for (k = tops.length - 1; k >= 0; k--) tops[k] = Math.min(tops[k], k === tops.length - 1 ? H : tops[k + 1] - PASSO);
+    tops[0] = Math.max(0, tops[0]);
+    for (k = 1; k < tops.length; k++) tops[k] = Math.max(tops[k], tops[k - 1] + PASSO);
     secs.forEach(function (s, i) {
-      var pos = Math.min(100, Math.max(0, (s.el.getBoundingClientRect().top + y - ini) / alt * 100));
+      var pos = tops[i] / H * 100;
       var b = document.createElement("button");
       b.type = "button"; b.className = "mapa-marca"; b.style.top = pos.toFixed(2) + "%";
       b.setAttribute("aria-label", (i + 1) + ". " + s.t);

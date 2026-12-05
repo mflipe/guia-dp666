@@ -1,10 +1,10 @@
 /* páginas de leitura (web.py): o texto de uma página com endereço próprio, sem o botão de sintonia nem as
    ferramentas. A barra do alto leva o nome do guia, a troca de idioma e o caminho para o guia interativo */
-.le-topo { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(6px); }
+.le-topo { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(6px); }
 .le-topo-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: calc(var(--wrap) + 64px); margin: 0 auto; padding: 10px 32px; }
-.le-marca { font: 600 15px var(--font-display); letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
+.le-marca { font: 600 0.9375rem var(--font-display); letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
 .le-acoes { display: flex; align-items: center; gap: 8px; }
-.le-lingua, .le-abrir { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 8px; font: 600 14px var(--font-sans); text-decoration: none; }
+.le-lingua, .le-abrir { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 8px; font: 600 0.875rem var(--font-sans); text-decoration: none; }
 .le-lingua { min-width: 44px; border: 1px solid var(--rule); color: var(--ink); }
 .le-abrir { padding: 0 14px; background: var(--accent); color: var(--accent-ink); }
 .le-lingua:focus-visible, .le-abrir:focus-visible, .le-marca:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
@@ -31,10 +31,10 @@ body.leitura .main { padding-bottom: 64px; }
   body.leitura { --topbar-h: 0px; }
   .le-topo { position: static; }
   .le-topo-in { flex-wrap: nowrap; padding: 8px 16px; }
-  .le-marca { font-size: 14px; }
+  .le-marca { font-size: 0.875rem; }
   .le-marca-resto { display: none; }
   .le-lingua, .le-abrir { min-height: 40px; }
-  .le-abrir { padding: 0 12px; font-size: 13.5px; }
+  .le-abrir { padding: 0 12px; font-size: 0.84375rem; }
 }
 @media print {
   .le-topo, .le-aviso, .le-paginas { display: none; }

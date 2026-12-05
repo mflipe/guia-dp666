@@ -84,7 +84,7 @@ export async function rodar(url) {
   r.ok('abrir pela barra', (await doca()).estado === 'aberto');
   await p.focus('.rv-titulo'); await p.keyboard.press('Escape'); await sleep(200);
   r.ok('Esc no painel minimiza', (await doca()).estado === 'minimizado');
-  await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle0' }), clica('.topo-conta .lang-link')]);
+  await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle0' }), clica('.pausa-conta .lang-link')]);
   await esperar(p, () => window.radioVirtual && document.querySelector('.rv-mini-t span'));
   d = await doca();
   r.ok('no inglês, o rádio volta minimizado, com os ajustes guardados', !d.hidden && d.estado === 'minimizado' &&
