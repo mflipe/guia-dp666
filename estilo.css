@@ -56,8 +56,8 @@
    menu do guia inteiro, e o botão de sintonia chama o mesmo menu por cima de qualquer página.
    Âmbar de válvula sobre o papel quadriculado do esquema; o anel verde, como o olho mágico, mostra quanto já foi lido.
    Plano: uma superfície só, estrutura por linhas e espaço. Os componentes usam só estes tokens, nunca a cor direto.
-   Estes são os tokens do tema Claro, a base. Cada outro tema (tema.py) tem um arquivo nesta pasta só com o que muda;
-   --grid-img, color-scheme e a cópia do Automático saem de lá. */
+   Estes são os tokens do tema Claro, a base. O Escuro (escuro.css) tem só o que muda; o tema.py o põe dentro de
+   @media (prefers-color-scheme: dark), e --grid-img e color-scheme saem de lá. */
 :root {
   --bg: #eef1f5;
   --grid: #e0e5eb;
@@ -79,7 +79,6 @@
   --eye-border: #1e8a66;
   --eye-glow: rgb(30 138 102 / 0.25);
   --knob: #121824;
-  --scrim: rgb(238 241 245 / 0.94);
   --ok: #1f6f43;
   --warn: #a3400e;
   --maybe: #5d6b00;
@@ -98,7 +97,7 @@
   --screen-yellow: #f5c542;
   --screen-red: #ff5a52;
   /* o que fica sempre escuro por cima da página: o botão de sintonia e o nome da seção */
-  --hud-bg: rgb(11 15 23 / 0.92);
+  --hud-bg: rgb(11 15 23);
   --hud-ink: #e6ebf3;
   --hud-muted: #9aa6b8;
   --hud-edge: rgb(255 255 255 / 0.08);
@@ -127,982 +126,9 @@
   :root { --wrap: 760px; }
 }
 :root { --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23e0e5eb' stroke-width='1' fill='none'/%3E%3C/svg%3E"); }
-/* tema Escuro: ui/css/tokens/escuro.css */
-:root[data-theme="escuro"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23161e2e' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Essence: ui/css/tokens/radio-essence.css */
-:root[data-theme="radio-essence"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #00001a;
-  --surface: #000024;
-  --surface-2: #000038;
-  --rule: #24247b;
-  --tick: #3838ba;
-  --trace: #00004c;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #ffff00;
-  --accent-soft: #292900;
-  --accent-mark: #ffff00;
-  --accent-ink: #000000;
-  --brass: #808080;
-  --eye: #00ff00;
-  --eye-dark: #002e00;
-  --eye-border: #008c00;
-  --eye-glow: rgb(0 255 0 / 0.35);
-  --ok: #00ff00;
-  --danger: #ff0000;
-  --note: #84ceef;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%2300001a' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Cyan: ui/css/tokens/radio-cyan.css */
-:root[data-theme="radio-cyan"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #000607;
-  --surface: #00090a;
-  --surface-2: #000d10;
-  --rule: #1f3439;
-  --tick: #305157;
-  --trace: #001216;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #08e7ff;
-  --accent-soft: #012529;
-  --accent-mark: #08e7ff;
-  --accent-ink: #000000;
-  --brass: #0492a4;
-  --eye: #00ff00;
-  --eye-dark: #002e00;
-  --eye-border: #008c00;
-  --eye-glow: rgb(0 255 0 / 0.35);
-  --ok: #00ff00;
-  --danger: #ff0000;
-  --note: #00ffbd;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23000607' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Crimson: ui/css/tokens/radio-crimson.css */
-:root[data-theme="radio-crimson"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #060000;
-  --surface: #080000;
-  --surface-2: #0d0000;
-  --rule: #412e2e;
-  --tick: #614545;
-  --trace: #110000;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #ff1819;
-  --accent-soft: #290404;
-  --accent-mark: #ff1819;
-  --accent-ink: #000000;
-  --brass: #9c0c0c;
-  --eye: #00ff00;
-  --eye-dark: #002e00;
-  --eye-border: #008c00;
-  --eye-glow: rgb(0 255 0 / 0.35);
-  --ok: #00ff00;
-  --danger: #ff0000;
-  --note: #ff7d7b;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23060000' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Monochrome: ui/css/tokens/radio-monochrome.css */
-:root[data-theme="radio-monochrome"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #040404;
-  --surface: #060606;
-  --surface-2: #090a09;
-  --rule: #2f312f;
-  --tick: #4b4c4b;
-  --trace: #0c0e0c;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #ffffff;
-  --accent-soft: #292929;
-  --accent-mark: #ffffff;
-  --accent-ink: #000000;
-  --brass: #949694;
-  --eye: #00ff00;
-  --eye-dark: #002e00;
-  --eye-border: #008c00;
-  --eye-glow: rgb(0 255 0 / 0.35);
-  --ok: #00ff00;
-  --danger: #ff0000;
-  --note: #deffe6;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23040404' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Volcano: ui/css/tokens/radio-volcano.css */
-:root[data-theme="radio-volcano"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #080031;
-  --grid: #0b0430;
-  --surface: #0d0630;
-  --surface-2: #0f0a2f;
-  --rule: #36334b;
-  --tick: #4f4f5a;
-  --trace: #120e2f;
-  --knob: #050020;
-  --ink: #ffffff;
-  --text: #e1e0e6;
-  --muted: #9c99ad;
-  --accent: #ff8200;
-  --accent-soft: #301529;
-  --accent-mark: #ff8200;
-  --accent-ink: #000000;
-  --brass: #945814;
-  --eye: #00ff00;
-  --eye-dark: #072e28;
-  --eye-border: #048c16;
-  --eye-glow: rgb(0 255 0 / 0.35);
-  --ok: #00ff00;
-  --danger: #ff0000;
-  --note: #ff3100;
-  --scrim: rgb(8 0 49 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%230b0430' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Dendro: ui/css/tokens/radio-dendro.css */
-:root[data-theme="radio-dendro"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #000600;
-  --surface: #000900;
-  --surface-2: #000e00;
-  --rule: #213821;
-  --tick: #335533;
-  --trace: #001400;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #00ff00;
-  --accent-soft: #002900;
-  --accent-mark: #00ff00;
-  --accent-ink: #000000;
-  --brass: #00a000;
-  --eye: #00ffbd;
-  --eye-dark: #002e22;
-  --eye-border: #008c68;
-  --eye-glow: rgb(0 255 189 / 0.35);
-  --ok: #00ffbd;
-  --danger: #ff0000;
-  --note: #00db84;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23000600' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Sakura: ui/css/tokens/radio-sakura.css */
-:root[data-theme="radio-sakura"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #060104;
-  --surface: #080106;
-  --surface-2: #0d0209;
-  --rule: #3e2e39;
-  --tick: #5c4454;
-  --trace: #11020c;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #f779ad;
-  --accent-soft: #28131c;
-  --accent-mark: #f779ad;
-  --accent-ink: #000000;
-  --brass: #98406b;
-  --eye: #ffb6ff;
-  --eye-dark: #2e212e;
-  --eye-border: #8c648c;
-  --eye-glow: rgb(255 182 255 / 0.35);
-  --ok: #ffb6ff;
-  --danger: #ff0000;
-  --note: #f70052;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23060104' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Whiteout: ui/css/tokens/radio-whiteout.css */
-:root[data-theme="radio-whiteout"] {
-  --bg: #deffe6;
-  --grid: #d0eed7;
-  --surface: #f2fff5;
-  --surface-2: #d2f1d9;
-  --rule: #b9d4bf;
-  --tick: #90a495;
-  --trace: #c1dec8;
-  --ink: #000000;
-  --text: #1b1f1c;
-  --muted: #59665c;
-  --accent: #000000;
-  --accent-soft: #c8e6cf;
-  --accent-mark: #000000;
-  --accent-ink: #ffffff;
-  --brass: #080808;
-  --eye: #00a600;
-  --eye-dark: #b6efbd;
-  --eye-border: #64ce67;
-  --eye-glow: rgb(0 166 0 / 0.35);
-  --ok: #007900;
-  --danger: #d00000;
-  --note: #101010;
-  --scrim: rgb(222 255 230 / 0.94);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23d0eed7' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: light;
-}
-/* tema Tangerine: ui/css/tokens/radio-tangerine.css */
-:root[data-theme="radio-tangerine"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #060201;
-  --surface: #080301;
-  --surface-2: #0d0402;
-  --rule: #3c302b;
-  --tick: #5a4741;
-  --trace: #110602;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #ff3100;
-  --accent-soft: #290800;
-  --accent-mark: #ff3100;
-  --accent-ink: #000000;
-  --brass: #9c2204;
-  --eye: #ff8200;
-  --eye-dark: #2e1700;
-  --eye-border: #8c4800;
-  --eye-glow: rgb(255 130 0 / 0.35);
-  --ok: #ff8200;
-  --danger: #ff0000;
-  --note: #efa600;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23060201' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Ocean: ui/css/tokens/radio-ocean.css */
-:root[data-theme="radio-ocean"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #00000d;
-  --surface: #000012;
-  --surface-2: #00001d;
-  --rule: #2e2e59;
-  --tick: #454584;
-  --trace: #000028;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #4974ff;
-  --accent-soft: #091129;
-  --accent-mark: #003dff;
-  --accent-ink: #000000;
-  --brass: #243ac2;
-  --eye: #08e7ff;
-  --eye-dark: #012a2e;
-  --eye-border: #047f8c;
-  --eye-glow: rgb(8 231 255 / 0.35);
-  --ok: #08e7ff;
-  --danger: #ff0000;
-  --note: #00a2ff;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%2300000d' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Indigo: ui/css/tokens/radio-indigo.css */
-:root[data-theme="radio-indigo"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #0a0012;
-  --surface: #0e0019;
-  --surface-2: #160028;
-  --rule: #442160;
-  --tick: #663391;
-  --trace: #1e0036;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #ad4aff;
-  --accent-soft: #1b0b29;
-  --accent-mark: #8c00ff;
-  --accent-ink: #000000;
-  --brass: #8825da;
-  --eye: #ad41e6;
-  --eye-dark: #1f0c29;
-  --eye-border: #5f247f;
-  --eye-glow: rgb(173 65 230 / 0.35);
-  --ok: #b149e6;
-  --danger: #ff0000;
-  --note: #d600ff;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%230a0012' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Queer: ui/css/tokens/radio-queer.css */
-:root[data-theme="radio-queer"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #210008;
-  --grid: #280019;
-  --surface: #2a0020;
-  --surface-2: #30002e;
-  --rule: #531f62;
-  --tick: #703393;
-  --trace: #35003c;
-  --knob: #150005;
-  --ink: #ffffff;
-  --text: #e4e0e1;
-  --muted: #a6999c;
-  --accent: #f93978;
-  --accent-soft: #430517;
-  --accent-mark: #f70052;
-  --accent-ink: #000000;
-  --brass: #ae1c96;
-  --eye: #d600ff;
-  --eye-dark: #420034;
-  --eye-border: #850090;
-  --eye-glow: rgb(214 0 255 / 0.35);
-  --ok: #d708ff;
-  --danger: #ff1414;
-  --note: #ff1819;
-  --scrim: rgb(33 0 8 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23280019' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema GoldBrite: ui/css/tokens/radio-goldbrite.css */
-:root[data-theme="radio-goldbrite"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #00001a;
-  --surface: #000024;
-  --surface-2: #000038;
-  --rule: #24247b;
-  --tick: #3838ba;
-  --trace: #00004c;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #ffff00;
-  --accent-soft: #292900;
-  --accent-mark: #ffffff;
-  --accent-ink: #000000;
-  --brass: #808080;
-  --eye: #003dff;
-  --eye-dark: #000b2e;
-  --eye-border: #00228c;
-  --eye-glow: rgb(0 61 255 / 0.35);
-  --ok: #416eff;
-  --danger: #ff0000;
-  --note: #84ceef;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%2300001a' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Bubblegum: ui/css/tokens/radio-bubblegum.css */
-:root[data-theme="radio-bubblegum"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #190429;
-  --grid: #200437;
-  --surface: #23033d;
-  --surface-2: #290348;
-  --rule: #4f2074;
-  --tick: #6d349d;
-  --trace: #2f0353;
-  --knob: #10031b;
-  --ink: #ffffff;
-  --text: #e3e1e5;
-  --muted: #a39ba9;
-  --accent: #08e7ff;
-  --accent-soft: #16284b;
-  --accent-mark: #ffb6ff;
-  --accent-ink: #000000;
-  --brass: #3674da;
-  --eye: #08e7ff;
-  --eye-dark: #162d50;
-  --eye-border: #10819f;
-  --eye-glow: rgb(8 231 255 / 0.35);
-  --ok: #08e7ff;
-  --danger: #f82a6e;
-  --note: #f82a6e;
-  --scrim: rgb(25 4 41 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23200437' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Aurora: ui/css/tokens/radio-aurora.css */
-:root[data-theme="radio-aurora"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #000607;
-  --surface: #00090a;
-  --surface-2: #000d10;
-  --rule: #1f3439;
-  --tick: #305157;
-  --trace: #001216;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #00ffbd;
-  --accent-soft: #00291e;
-  --accent-mark: #00ffbd;
-  --accent-ink: #000000;
-  --brass: #009e84;
-  --eye: #00ff00;
-  --eye-dark: #002e00;
-  --eye-border: #008c00;
-  --eye-glow: rgb(0 255 0 / 0.35);
-  --ok: #00ff00;
-  --danger: #ff0000;
-  --note: #b149e6;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23000607' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Ember: ui/css/tokens/radio-ember.css */
-:root[data-theme="radio-ember"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #060201;
-  --surface: #080301;
-  --surface-2: #0d0402;
-  --rule: #3c302b;
-  --tick: #5a4741;
-  --trace: #110602;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #ff7d7b;
-  --accent-soft: #291414;
-  --accent-mark: #ff7d7b;
-  --accent-ink: #000000;
-  --brass: #9c4842;
-  --eye: #00ff00;
-  --eye-dark: #002e00;
-  --eye-border: #008c00;
-  --eye-glow: rgb(0 255 0 / 0.35);
-  --ok: #00ff00;
-  --danger: #ff0000;
-  --note: #84ceef;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23060201' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* tema Glacier: ui/css/tokens/radio-glacier.css */
-:root[data-theme="radio-glacier"] {
-  --bg: #0e131d;
-  --grid: #161e2e;
-  --surface: #151c2a;
-  --surface-2: #1d2637;
-  --ink: #e6ebf3;
-  --text: #cdd5e1;
-  --muted: #9aa6b8;
-  --rule: #2b3548;
-  --tick: #4f5b70;
-  --accent: #f2b14c;
-  --accent-mark: #f2b14c;
-  --accent-ink: #1a1209;
-  --accent-soft: #2a2112;
-  --brass: #6e5532;
-  --trace: #24324e;
-  --eye: #4fd1a0;
-  --eye-dark: #0d2e25;
-  --eye-border: #2f8f72;
-  --eye-glow: rgb(79 209 160 / 0.35);
-  --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
-  --ok: #6fcf97;
-  --warn: #ff9466;
-  --maybe: #c8d36a;
-  --danger: #ff8a80;
-  --note: #8fb4d9;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
-  --stage: #a7b0bc;
-  --bg: #000000;
-  --grid: #07060a;
-  --surface: #09090e;
-  --surface-2: #0f0e16;
-  --rule: #31313e;
-  --tick: #4b4a5d;
-  --trace: #14141e;
-  --knob: #000000;
-  --ink: #ffffff;
-  --text: #e0e0e0;
-  --muted: #999999;
-  --accent: #84ceef;
-  --accent-soft: #152126;
-  --accent-mark: #84ceef;
-  --accent-ink: #000000;
-  --brass: #6388a9;
-  --eye: #00ff00;
-  --eye-dark: #002e00;
-  --eye-border: #008c00;
-  --eye-glow: rgb(0 255 0 / 0.35);
-  --ok: #00ff00;
-  --danger: #ff0000;
-  --note: #00ffbd;
-  --scrim: rgb(0 0 0 / 0.9);
-  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%2307060a' stroke-width='1' fill='none'/%3E%3C/svg%3E");
-  color-scheme: dark;
-}
-/* Automático, sem tema escolhido: o aparelho no escuro usa o tema Escuro */
+/* aparelho no modo escuro: o tema Escuro (ui/css/tokens/escuro.css) */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root {
     --bg: #0e131d;
     --grid: #161e2e;
     --surface: #151c2a;
@@ -1123,7 +149,6 @@
     --eye-border: #2f8f72;
     --eye-glow: rgb(79 209 160 / 0.35);
     --knob: #0b0f17;
-    --scrim: rgb(6 9 14 / 0.9);
     --ok: #6fcf97;
     --warn: #ff9466;
     --maybe: #c8d36a;
@@ -1246,6 +271,10 @@ figcaption { margin-top: 10px; font-size: 0.84rem; color: var(--muted); line-hei
 @media (max-width: 900px) {
   .figure-body { padding: 14px; }
 }
+/* nos celulares mais estreitos, a moldura afina para o diagrama não encolher abaixo do tamanho mínimo de texto */
+@media (max-width: 380px) {
+  .figure-body { padding: 6px; }
+}
 .figure-3d .figure-body { padding: 0; border-radius: 0; overflow: visible; border: 0; background: none; }
 /* ---------- conteudo/tabelas.css ---------- */
 /* tabelas: só linhas horizontais */
@@ -1306,10 +335,13 @@ tbody tr:last-child td { border-bottom: 0; }
 .r-snip { font-size: 0.9rem; line-height: 1.45; color: var(--text); }
 /* ---------- conteudo/diagramas.css ---------- */
 /* diagramas em SVG: versões larga e estreita, traços, rótulos, faixas de FM e a tela do rádio */
+/* cada diagrama tem duas versões: a larga só aparece com mouse e janela de 1024 px ou mais; a estreita, no toque e
+   nas janelas menores. Com textos de pelo menos 12 unidades, o menor fica com 10 px ou mais na larga e 11 px ou mais
+   na estreita, os mínimos do HIG da Apple para o Mac e para o iPhone e o iPad */
 .figure svg.d-narrow { display: none; min-width: 0; }
-@media (max-width: 640px) {
+@media (max-width: 1023px), (pointer: coarse) {
   .figure svg.d-wide { display: none; }
-  .figure svg.d-narrow { display: block; }
+  .figure svg.d-narrow { display: block; max-width: 480px; margin-inline: auto; }
 }
 .diagram-boot { max-width: 700px; margin: 0 auto; }
 .d-box { fill: var(--bg); }
@@ -1317,10 +349,10 @@ tbody tr:last-child td { border-bottom: 0; }
 .d-key { fill: var(--accent-soft); }
 .d-acc-fill { fill: var(--accent); }
 .d-title { font: 600 13.5px var(--font-sans); fill: var(--ink); }
-.d-sub { font: 400 11.5px var(--font-sans); fill: var(--muted); }
-.d-cap { font: 600 10.5px var(--font-sans); letter-spacing: 0.08em; fill: var(--muted); }
-.d-mono { font: 500 11.5px var(--font-mono); fill: var(--ink); }
-.d-lbl { font: 500 11px var(--font-mono); fill: var(--muted); }
+.d-sub { font: 400 12px var(--font-sans); fill: var(--muted); }
+.d-cap { font: 600 12px var(--font-sans); letter-spacing: 0.08em; fill: var(--muted); }
+.d-mono { font: 500 12px var(--font-mono); fill: var(--ink); }
+.d-lbl { font: 500 12px var(--font-mono); fill: var(--muted); }
 .d-line { stroke: var(--muted); stroke-width: 1.4; }
 .d-acc { stroke: var(--accent); stroke-width: 1.8; }
 .d-dash { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 4; }
@@ -1333,11 +365,12 @@ tbody tr:last-child td { border-bottom: 0; }
 .d-band-efm { fill: var(--accent); opacity: 0.5; }
 .d-band-rc { fill: var(--muted); opacity: 0.7; }
 .d-band-lbl { font: 600 12px var(--font-sans); fill: var(--accent); }
+.d-num { font: 700 12px var(--font-sans); fill: var(--ink); }
 .d-screen { fill: var(--screen); }
 .d-scr-title { font: 600 15px var(--font-sans); fill: var(--screen-title); }
-.d-scr-text { font: 400 11px var(--font-sans); fill: var(--screen-text); }
+.d-scr-text { font: 400 12px var(--font-sans); fill: var(--screen-text); }
 .d-scr-err { font: 600 15px var(--font-sans); fill: var(--screen-red); }
-.d-scr-dim { font: 400 11px var(--font-sans); fill: var(--screen-dim); }
+.d-scr-dim { font: 400 12px var(--font-sans); fill: var(--screen-dim); }
 .d-scr-logo { fill: none; stroke: var(--screen-off); stroke-dasharray: 3 3; }
 .d-mk1 { fill: var(--screen-yellow); }
 .d-mk2 { fill: var(--screen-red); }
@@ -1392,33 +425,6 @@ tbody tr:last-child td { border-bottom: 0; }
 .lang .lang-on { background: var(--accent-soft); color: var(--accent); }
 .lang a:hover { color: var(--ink); }
 .lang a:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: -3px; }
-/* ---------- componentes/tema.css ---------- */
-/* tema do guia: o botão (no rodapé do menu e na tela de título) e as opções da janela, que tem o visual da
-   janela do perfil (perfil.css). As amostras são o componente paleta, com as cores de cada tema. */
-.tema-btn { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.85rem var(--font-sans); cursor: pointer; }
-.tema-btn .ico { width: 18px; height: 18px; }
-.tema-btn .tema-meia { fill: currentColor; stroke: none; }
-/* na tela de título e no alto das páginas, só o ícone, como a lupa da tela de título */
-.tt-topo .tema-btn, .topo-conta .tema-btn { width: 44px; height: 44px; min-height: 0; justify-content: center; padding: 0; border: 0; background: none; color: var(--text); }
-.tt-topo .tema-btn-t, .topo-conta .tema-btn-t { display: none; }
-.tema-nota { margin: -8px 0 0; font-size: 0.85rem; color: var(--muted); }
-.tema-lista { gap: 8px; }
-.opt-tema { align-items: center; }
-.opt-tema input { margin-top: 0; }
-.opt-tema .aj-sw { height: 22px; padding: 0 5px; gap: 3px; border-width: 2px; border-radius: 4px; }
-.opt-tema .aj-sw i { width: 11px; height: 6px; }
-.opt-tema .aj-sw i + i { width: 6px; }
-.tema-par { display: inline-flex; flex: none; gap: 4px; }
-/* temas do rádio: uma grade de opções curtas, com a amostra e o nome */
-.tema-radio { margin-top: 4px; }
-.tema-radio .tema-nota { margin: 0; }
-.tema-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-.opt-curta { position: relative; padding: 8px; gap: 6px; align-items: center; }
-.opt-curta strong { font-size: 0.9rem; font-weight: 600; }
-/* nas opções curtas a marca é a própria opção (borda e fundo do destaque): o círculo sai da vista, mas continua lá
-   para o teclado e para o leitor de tela */
-.opt-curta input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
-.opt-curta:has(input:focus-visible) { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
 /* ---------- componentes/radio.css ---------- */
 /* rádio virtual: o botão ao lado do tema (no rodapé do menu, na tela de título e no alto das páginas). O painel
    tem a folha dele (radio/painel.css), que só carrega junto com o rádio. */
@@ -1799,7 +805,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .hlp-more h4 { margin: 0 0 8px; font-size: 0.9rem; }
 .hlp-back { margin-bottom: 14px; padding: 4px 0; border: 0; background: none; color: var(--accent); }
 .hlp-why { margin-top: 12px; }
-.hlp-why summary { cursor: pointer; font-weight: 600; }
+.hlp-why summary { padding-block: 2px; cursor: pointer; font-weight: 600; }
 .hlp-cat.hot strong { color: var(--danger); }
 .hlp-cat.hot { border-color: var(--rule); }
 .hlp-cat:hover, .hlp-sym:hover { border-color: var(--rule); }
@@ -1942,7 +948,9 @@ html.sem-rolagem { overflow: hidden; }
 .pausa-conta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pausa-pe .side-foot { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
 @media (min-width: 760px) {
-  .pausa-fundo { background: var(--scrim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  /* fundo sólido, com o papel quadriculado: o texto do menu fica sobre ele, e o Safari não avisa quando o aparelho pede
+     "Reduzir transparência" (HIG: accessibility.md › Vision), então nada sob texto é translúcido */
+  .pausa-fundo { background-color: var(--bg); background-image: var(--grid-img); background-size: 24px 24px; }
   .pausa-folha { top: 0; border-radius: 0; background: none; box-shadow: none; transform: translateY(10px); opacity: 0; transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .pausa.aberta .pausa-folha { transform: none; opacity: 1; }
   .pausa-alca { display: none; }
@@ -2066,6 +1074,22 @@ body.no-titulo.titulo-visivel .sintonia, body.pausado .sintonia { opacity: 0; tr
 .mapa-rot { position: absolute; left: 32px; right: 0; margin-top: -11px; display: grid; gap: 2px; pointer-events: none; transition: top 0.12s linear; }
 .mapa-rot b { font: 600 0.875rem/1.25 var(--font-display); letter-spacing: 0.02em; color: var(--accent); }
 .mapa-rot span { font-size: 0.78125rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+/* ---------- layout/lado.css ---------- */
+/* a lista das seções ao lado do texto, nas janelas largas (HIG para macOS e iPadOS: sidebar). Espelha o mapa da página,
+   do outro lado da coluna, e marca a seção em leitura. Abaixo de 1360 px não sobra espaço: as seções ficam no menu,
+   que continua com a busca, o perfil e o idioma */
+.lado { display: none; }
+@media (min-width: 1360px) {
+  .lado { display: block; position: fixed; z-index: 30; top: 120px; bottom: 120px; right: calc(50% + var(--wrap) / 2 + 56px); width: min(240px, calc(50% - var(--wrap) / 2 - 80px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .lado[hidden] { display: none; }
+}
+.lado-t { margin: 0 0 6px; padding-left: 14px; font: 500 0.8rem/1.4 var(--font-sans); color: var(--muted); }
+.lado-lista { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--rule); }
+.lado-lista a { display: flex; gap: 6px; align-items: baseline; min-height: 28px; box-sizing: border-box; margin-left: -1px; padding: 5px 6px 5px 12px; border-left: 2px solid transparent; font-size: 0.8125rem; line-height: 1.35; color: var(--muted); text-decoration: none; }
+.lado-lista a:hover { color: var(--ink); }
+.lado-lista a[aria-current] { border-left-color: var(--accent-mark); color: var(--ink); font-weight: 600; }
+.lado-n { flex: none; min-width: 1.4em; font-size: 0.75rem; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
+@media print { .lado { display: none !important; } }
 /* ---------- layout/proximo.css ---------- */
 /* o fim de cada página: o próximo passo em foco, leituras relacionadas e a volta ao menu */
 .proximo { max-width: 68ch; margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--brass); }
@@ -2082,7 +1106,7 @@ body.no-titulo.titulo-visivel .sintonia, body.pausado .sintonia { opacity: 0; tr
 /* ---------- layout/leitura.css ---------- */
 /* páginas de leitura (web.py): o texto de uma página com endereço próprio, sem o botão de sintonia nem as
    ferramentas. A barra do alto leva o nome do guia, a troca de idioma e o caminho para o guia interativo */
-.le-topo { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(6px); }
+.le-topo { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); border-bottom: 1px solid var(--rule); background: var(--bg); }
 .le-topo-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: calc(var(--wrap) + 64px); margin: 0 auto; padding: 10px 32px; }
 .le-marca { font: 600 0.9375rem var(--font-display); letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
 .le-acoes { display: flex; align-items: center; gap: 8px; }
@@ -2138,7 +1162,7 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
   td.so-link > a { padding-block: 13.5px; margin-block: -13.5px; }
   .refs .ref-title { padding-block: 8.5px; }
 
-  .profile-chip, .tema-btn, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
+  .profile-chip, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
   .aj-more, .sec-mais, .prox-volta a, .aj-chips a { min-height: 44px; }
   .aj-chips a { align-items: center; }
   .lang { height: auto; }
@@ -2146,6 +1170,8 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
   .seg button { min-width: 44px; min-height: 44px; }
   .tool-search { height: 44px; }
   .aj-gloss summary { padding-block: 11.5px; }
+  .hlp-why summary { padding-block: 8.5px; }
+  .lado-lista a { min-height: 44px; align-items: center; }
   .copy-btn { min-width: 44px; min-height: 44px; }
 
   .aj-pick { min-height: 44px; }
@@ -2153,8 +1179,8 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
 /* ---------- acesso/preferencias.css ---------- */
 /* Preferências do sistema (HIG da Apple: accessibility.md › Vision e dark-mode.md › Best practices).
    Com "Aumentar contraste", os textos secundários e as linhas ficam mais fortes nos dois temas: o texto secundário
-   passa de 7:1 contra o fundo, e as linhas, de 3:1. Com "Reduzir transparência", nada fica translúcido nem
-   desfocado. O tema e o "Reduzir movimento" já seguiam o sistema. */
+   passa de 7:1 contra o fundo, e as linhas, de 3:1. "Reduzir transparência" não precisa de regra: nada sob texto é
+   translúcido nem desfocado, porque o Safari não informa essa escolha. O tema e o "Reduzir movimento" seguem o sistema. */
 @media (prefers-contrast: more) {
   :root {
     --muted: color-mix(in srgb, var(--text) 85%, var(--bg));
@@ -2162,9 +1188,5 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
     --tick: color-mix(in srgb, var(--text) 60%, var(--bg));
   }
   a { text-decoration-thickness: 2px; }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .pausa-fundo, .le-topo { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 }
