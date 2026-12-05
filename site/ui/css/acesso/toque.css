@@ -12,7 +12,7 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
   td.so-link > a { padding-block: 13.5px; margin-block: -13.5px; }
   .refs .ref-title { padding-block: 8.5px; }
 
-  .profile-chip, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
+  .profile-chip, .tema-btn, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
   .aj-more, .sec-mais, .prox-volta a, .aj-chips a { min-height: 44px; }
   .aj-chips a { align-items: center; }
   .lang { height: auto; }

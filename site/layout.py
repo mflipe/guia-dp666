@@ -12,9 +12,9 @@ Peças:
 As camadas (@layer) decidem quem vence sem depender da especificidade: uma regra de uma camada
 posterior vence qualquer regra de uma camada anterior. Dentro da camada, vale a ordem dos arquivos.
 
-Os dois temas do guia, Claro e Escuro, moram em tema.py: a camada tokens leva tokens.css (o Claro) e, depois
-dela, o Escuro dentro de @media (prefers-color-scheme: dark). O guia segue o aparelho, sem escolha própria; o <head>
-leva a cor da barra do navegador em cada modo.
+Os temas do guia (Claro, Escuro e os do rádio) moram em tema.py: a camada tokens leva tokens.css (a base) e,
+depois dela, os blocos de cada tema; o <head> leva a cor da barra do navegador e o script que aplica o tema
+escolhido antes de a página aparecer. O build põe o botão do tema ({{TEMA_BOTAO}}) e a janela ({{JANELA_TEMA}}).
 
 O build preenche os marcadores {{PAGES}}, {{MENU}}, {{APPDATA}}, {{APPJS}}, {{SEARCH}} e os demais. {{CABECA_WEB}} e
 {{REGISTRO_SW}} levam o que web.py faz: ícones, manifesto, compartilhamento e o service worker.
@@ -30,7 +30,7 @@ CAMADAS = {
     "tokens": ["tokens"],                       # cores, fontes e medidas dos dois temas
     "base": ["base"],                           # elementos do HTML, foco, seleção, utilitários
     "conteudo": ["cabecalho", "prosa", "figuras", "tabelas", "blocos", "diagramas", "inicio"],
-    "componentes": ["icones", "perfil", "radio", "botoes", "busca"],
+    "componentes": ["icones", "perfil", "tema", "radio", "botoes", "busca"],
     "ferramentas": ["visualizador-3d", "ferramentas", "simulador", "explorador", "assistente", "placa", "checklist", "codigos"],
     "layout": ["menu", "app", "titulo", "sintonia", "cartao", "mapa", "lado", "proximo", "leitura"],
     "acesso": ["toque", "preferencias"],        # áreas de toque e preferências do sistema; vence todas as anteriores
@@ -56,7 +56,7 @@ def css():
 
 
 def montar():
-    rodape = (ler("perfil.html") + "{{RADIO_DOCA}}" +
+    rodape = (ler("perfil.html") + "{{JANELA_TEMA}}" + "{{RADIO_DOCA}}" +
               '\n<script type="application/json" id="app-data">{{APPDATA}}</script>\n<script>\n' + ler("componentes.js") + '{{APPJS}}\n</script>\n'
               '<script type="application/json" id="search-data">{{SEARCH}}</script>\n<script>\n' +
               ler("navegacao.js") + "</script>\n{{REGISTRO_SW}}\n</body>\n</html>\n")

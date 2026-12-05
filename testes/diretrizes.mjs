@@ -1,6 +1,6 @@
 // Diretrizes de design da Apple (o HIG), nas partes que valem para um site: áreas de toque, tamanho mínimo de texto
 // (também nos desenhos), texto que acompanha o tamanho escolhido no sistema, área segura, contraste aumentado, nada
-// translúcido sob texto, tema que segue o aparelho, dicas (title) nos botões só de ícone, desenhos sem texto cortado
+// translúcido sob texto, tema padrão que segue o aparelho, dicas (title) nos botões só de ícone, desenhos sem texto cortado
 // ou encavalado, as seções ao lado do texto nas janelas largas, animações que terminam e poucos controles no alto das
 // páginas. Os números vêm de accessibility.md e typography.md do HIG: no toque, 44 × 44 pt por controle (28 de
 // mínimo); com mouse, 28 × 28 (20 de mínimo); texto de pelo menos 11 pt no celular e 10 no computador. No navegador,
@@ -248,25 +248,36 @@ export async function rodar(url) {
   await inset({ top: 0, bottom: 0, left: 0, right: 0 });
   await p.setViewport(CELULAR);
 
-  // contraste aumentado: texto secundário com 7:1 e linhas com 3:1 contra o fundo, nos dois temas
+  // contraste aumentado: texto secundário com 7:1 e linhas com 3:1 contra o fundo. No Automático, com o aparelho no claro
+  // e no escuro; depois, em cada tema que dá para escolher no menu (o Claro, o Escuro e os do rádio)
   const medidas = [];
+  const medir = () => p.evaluate(() => {
+    const s = document.createElement('span'); s.textContent = 'x'; document.body.append(s);
+    const pega = (v) => { s.style.color = `var(${v})`; return getComputedStyle(s).color; };
+    const fundo = pega('--bg'), mudo = pega('--muted'), linha = pega('--rule'); s.remove();
+    return { fundo, mudo, linha };
+  });
   for (const t of ['claro', 'escuro']) {
     for (const [modo, f] of [['normal', 'no-preference'], ['mais', 'more']]) {
       await midia([{ name: 'prefers-color-scheme', value: t === 'escuro' ? 'dark' : 'light' }, { name: 'prefers-contrast', value: f }]);
       await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000);
-      const c = await p.evaluate(() => {
-        const s = document.createElement('span'); s.textContent = 'x'; document.body.append(s);
-        const pega = (v) => { s.style.color = `var(${v})`; return getComputedStyle(s).color; };
-        const fundo = pega('--bg'), mudo = pega('--muted'), linha = pega('--rule'); s.remove();
-        return { fundo, mudo, linha };
-      });
-      medidas.push({ t, modo, mudo: contraste(c.mudo, c.fundo), linha: contraste(c.linha, c.fundo) });
+      const c = await medir();
+      medidas.push({ t: 'automático/' + t, modo, mudo: contraste(c.mudo, c.fundo), linha: contraste(c.linha, c.fundo) });
     }
   }
+  const escolhas = await p.$$eval('#tema-dlg input[name="tema"]', (x) => x.map((i) => i.value).filter((v) => v !== 'auto'));
+  await midia([{ name: 'prefers-contrast', value: 'more' }]);
+  for (const t of escolhas) {
+    await p.evaluate((x) => window.dp666Tema(x), t);
+    const c = await medir();
+    medidas.push({ t, modo: 'mais', mudo: contraste(c.mudo, c.fundo), linha: contraste(c.linha, c.fundo) });
+  }
+  await p.evaluate(() => window.dp666Tema(''));
   await midia([]);
   const mais = medidas.filter((m) => m.modo === 'mais');
-  r.ok('com "Aumentar contraste", texto secundário passa de 7:1 e linhas de 3:1, nos dois temas',
-    mais.every((m) => m.mudo >= 7 && m.linha >= 3), medidas.map((m) => `${m.t}/${m.modo}: texto ${m.mudo.toFixed(1)}:1, linha ${m.linha.toFixed(1)}:1`));
+  const fracos = mais.filter((m) => m.mudo < 7 || m.linha < 3);
+  r.ok(`com "Aumentar contraste", texto secundário passa de 7:1 e linhas de 3:1, em todos os temas (${mais.length} medidas)`,
+    escolhas.length >= 19 && !fracos.length, (fracos.length ? fracos : medidas.filter((m) => m.t.startsWith('automático'))).map((m) => `${m.t}/${m.modo}: texto ${m.mudo.toFixed(1)}:1, linha ${m.linha.toFixed(1)}:1`));
 
   // nada translúcido nem desfocado sob texto, mesmo sem "Reduzir transparência": o Safari não informa essa escolha
   // (prefers-reduced-transparency), então o fundo do menu, a barra das páginas de leitura e o cartão da seção já são
@@ -289,21 +300,35 @@ export async function rodar(url) {
   r.ok('sem "Reduzir transparência", o menu, a barra das páginas de leitura e o cartão da seção já são sólidos, e nada é desfocado',
     opaco(veu) && opaco(barra) && opaco(cartao) && !desfoques.length, { veu, barra, cartao, desfoques: [...new Set(desfoques)] });
 
-  // o tema segue o aparelho: não há escolha de tema no guia, e a escolha que versões antigas guardavam não vale mais
+  // sem escolha, o tema é o Automático, que segue o claro e o escuro do aparelho (HIG: dark-mode.md). O botão do tema
+  // fica só no rodapé do menu; o tema escolhido ali vale na hora, é lembrado e já vem aplicado na próxima visita
   const fundo = () => p.evaluate(() => { const s = document.createElement('span'); s.style.color = 'var(--bg)'; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; });
   await p.goto(url, { waitUntil: 'networkidle0' });
-  await p.evaluate(() => localStorage.setItem('dp666.tema', '"escuro"'));
+  await p.evaluate(() => localStorage.removeItem('dp666.tema'));
   await midia([{ name: 'prefers-color-scheme', value: 'light' }]);
-  await p.reload({ waitUntil: 'networkidle0' });   // o app apaga a escolha antiga ao carregar
+  await p.reload({ waitUntil: 'networkidle0' });
   await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000);
-  const claro = await fundo();
-  const restou = await p.evaluate(() => localStorage.getItem('dp666.tema'));
-  const controles = await p.evaluate(() => document.querySelectorAll('.tema-btn, #tema-dlg, [data-theme]').length);
+  const auto = { claro: await fundo(), atributo: await p.evaluate(() => document.documentElement.getAttribute('data-theme')) };
   await midia([{ name: 'prefers-color-scheme', value: 'dark' }]);
-  const escuro = await fundo();
+  auto.escuro = await fundo();
+  await midia([{ name: 'prefers-color-scheme', value: 'light' }]);
+  const botoes = await p.evaluate(() => [...document.querySelectorAll('.tema-btn')].map((b) => (b.closest('.pausa-conta') ? 'menu' : 'fora')));
+  await p.click('#sintonia'); await sleep(500);
+  await p.click('.pausa-conta .tema-btn'); await sleep(400);
+  const escolhido = await p.$$eval('#tema-dlg input[name="tema"]', (x) => x.map((i) => i.value).find((v) => v.startsWith('radio-')));
+  await p.click(`#tema-dlg input[value="${escolhido}"]`); await sleep(200);
+  const naHora = await p.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  await p.click('#tema-dlg .btn-solid'); await sleep(200);
+  await p.keyboard.press('Escape'); await sleep(300);
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  const lembrado = { tema: await p.evaluate(() => document.documentElement.getAttribute('data-theme')), fundo: await fundo(),
+    botao: await p.$eval('.pausa-conta .tema-btn', (b) => b.getAttribute('aria-label')) };
+  await p.evaluate(() => { localStorage.removeItem('dp666.tema'); window.dp666Tema(''); });
   await midia([]);
-  r.ok('o tema segue o claro e o escuro do aparelho, sem escolha própria nem a escolha antiga guardada',
-    claro === 'rgb(238, 241, 245)' && escuro === 'rgb(14, 19, 29)' && restou === null && controles === 0, { claro, escuro, restou, controles });
+  r.ok('sem escolha, o tema segue o claro e o escuro do aparelho; o tema escolhido no menu vale na hora e é lembrado',
+    auto.claro === 'rgb(238, 241, 245)' && auto.escuro === 'rgb(14, 19, 29)' && auto.atributo === null && botoes.join(' ') === 'menu'
+      && naHora === escolhido && lembrado.tema === escolhido && lembrado.fundo !== auto.claro && /: \S/.test(lembrado.botao),
+    { auto, botoes, escolhido, naHora, lembrado });
 
   // dicas nos botões só de ícone (HIG para macOS: help tags): cada um com title, que é também o nome, sem aria-label
   // diferente (com os dois, o VoiceOver leria o nome e repetiria a dica)
@@ -337,17 +362,17 @@ export async function rodar(url) {
   await p.keyboard.press('Escape'); await sleep(300);
   r.ok('nenhuma animação se repete para sempre', !infinitas.length, infinitas.slice(0, 6));
 
-  // poucos controles no alto: o idioma mora no menu e na tela de título
+  // poucos controles no alto: tema e idioma moram no menu; a tela de título mantém o idioma
   const alto = await p.evaluate(() => {
     const tem = (sel, c) => !!document.querySelector(sel + ' ' + c);
     return {
       pagina: [...document.querySelector('.topo-conta').children].map((x) => x.className.split(' ')[0]),
-      titulo: { idioma: tem('.tt-topo', '.lang') },
-      menu: { idioma: tem('.pausa-conta', '.lang'), radio: tem('.pausa-conta', '.radio-btn') },
+      titulo: { idioma: tem('.tt-topo', '.lang'), tema: tem('.tt-topo', '.tema-btn') },
+      menu: { idioma: tem('.pausa-conta', '.lang'), tema: tem('.pausa-conta', '.tema-btn'), radio: tem('.pausa-conta', '.radio-btn') },
     };
   });
-  r.ok('o alto das páginas tem só "Seu rádio" e o rádio virtual; o idioma está no menu e na tela de título',
-    alto.pagina.join(' ') === 'profile-chip radio-btn' && alto.titulo.idioma && alto.menu.idioma && alto.menu.radio, alto);
+  r.ok('o alto das páginas tem só "Seu rádio" e o rádio virtual; tema e idioma estão no menu',
+    alto.pagina.join(' ') === 'profile-chip radio-btn' && alto.titulo.idioma && !alto.titulo.tema && alto.menu.idioma && alto.menu.tema && alto.menu.radio, alto);
 
   // nas janelas largas, a lista das seções fica ao lado do texto (HIG para macOS e iPadOS: sidebar), com a seção em
   // leitura marcada; o toque numa seção rola até ela e leva o foco junto. Some na tela de título e nas janelas estreitas

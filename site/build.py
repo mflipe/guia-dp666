@@ -616,11 +616,13 @@ def build():
     catalog = i18n.js_catalog(LANG)
     app_js = i18n.tr_js((ROOT / "app.js").read_text(encoding="utf-8"), catalog)
     template = i18n.tr_js(i18n.template_for(LANG, TEMPLATE), catalog)
-    # o perfil, o idioma e o rádio moram no rodapé do menu. A tela de título leva uma cópia com os ids que o app usa (o
-    # idioma fica, porque é ali que quem chega escolhe a língua); o alto de cada página leva só o perfil e o rádio (a do
-    # Início some, porque lá a tela de título já tem a sua). O idioma muda pouco, e menos controles no alto é o que pede
-    # o HIG da Apple (designing-for-ios.md › Best practices). No alto, o rádio é só o ícone, e o nome vira a dica (title)
-    conta = re.search(r"<!--CONTA-->(.*?)<!--/CONTA-->", template, re.S).group(1).replace("{{RADIO_BOTAO}}", "{{RADIO_ICONE}}")
+    # o perfil, o idioma, o tema e o rádio moram no rodapé do menu. A tela de título leva uma cópia sem o tema, com os
+    # ids que o app usa (o idioma fica, porque é ali que quem chega escolhe a língua); o alto de cada página leva só o
+    # perfil e o rádio (a do Início some, porque lá a tela de título já tem a sua). Tema e idioma mudam pouco, e menos
+    # controles no alto é o que pede o HIG da Apple (designing-for-ios.md › Best practices). No alto, o rádio é só o
+    # ícone, e o nome vira a dica (title)
+    conta = (re.search(r"<!--CONTA-->(.*?)<!--/CONTA-->", template, re.S).group(1)
+             .replace("{{TEMA_BOTAO}}", "").replace("{{RADIO_BOTAO}}", "{{RADIO_ICONE}}"))
     conta_pagina = '<header class="topo-conta">' + re.sub(r'<div class="lang"[^>]*>.*?</div>', "", conta, count=1, flags=re.S) + "</header>"   # header: a faixa do alto vira um marco (banner) para leitores de tela
     conta_titulo = (conta.replace('class="profile-chip"', 'class="profile-chip" id="profile-btn"', 1)
                     .replace('class="lang-link"', 'class="lang-link" id="lang-switch"', 1))
@@ -637,6 +639,7 @@ def build():
                    .replace("{{UPDATED}}", UPDATED) \
                    .replace("{{NPAGES}}", str(len(PAGES))) \
                    .replace("{{NSOURCES}}", str(n_sources)) \
+                   .replace("{{TEMA_BOTAO}}", tema.botao(LANG, L)).replace("{{JANELA_TEMA}}", tema.janela(LANG, L)) \
                    .replace("{{RADIO_BOTAO}}", radio_guia.botao(L)).replace("{{RADIO_ICONE}}", radio_guia.botao(L, icone=True)) \
                    .replace("{{RADIO_DOCA}}", radio_guia.doca(L))
     page = page.replace("<!--CONTA-->", "").replace("<!--/CONTA-->", "")

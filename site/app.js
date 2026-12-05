@@ -101,9 +101,37 @@
   });
 
   // ---------------------------------------------------------------- tema do guia (tema.py)
-  // o guia segue o claro ou o escuro do aparelho, sem escolha própria (HIG da Apple, dark-mode.md). A escolha que
-  // as versões antigas guardavam neste navegador não vale mais e sai daqui.
-  try { window.localStorage.removeItem("dp666.tema"); } catch (e) { /* armazenamento indisponível */ }
+  // o botão fica no rodapé do menu; a escolha vale na hora. Sem escolha, o Automático segue o aparelho. O script do
+  // <head> já aplicou a escolha guardada antes de a página aparecer, e é ele que troca o tema (window.dp666Tema).
+  var TKEY = "dp666.tema", temaDlg = $("#tema-dlg"), temaBtns = $$(".tema-btn"), temaNomes = {};
+  if (temaDlg) {
+    $$('input[name="tema"]', temaDlg).forEach(function (i) { temaNomes[i.value] = $("strong", i.parentNode).textContent; });
+    var temaAtual = function () { var t = store.get(TKEY, ""); return Object.prototype.hasOwnProperty.call(temaNomes, t) && t !== "auto" ? t : "auto"; };
+    var pintarTema = function () {
+      var nome = temaNomes[temaAtual()];
+      temaBtns.forEach(function (b) { b.setAttribute("aria-label", b.dataset.rotulo + ": " + nome); $(".tema-btn-t", b).textContent = nome; });
+    };
+    var aplicarTema = function (t) {
+      store.set(TKEY, t === "auto" ? "" : t);
+      if (window.dp666Tema) window.dp666Tema(t === "auto" ? "" : t);
+      pintarTema();
+    };
+    temaBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = temaAtual();
+        $$('input[name="tema"]', temaDlg).forEach(function (i) { i.checked = i.value === t; });
+        if (temaDlg.showModal) temaDlg.showModal(); else temaDlg.setAttribute("open", "");
+      });
+    });
+    temaDlg.addEventListener("change", function (e) { if (e.target.name === "tema") aplicarTema(e.target.value); });
+    // a escolha feita em outra aba vale nesta também
+    window.addEventListener("storage", function (e) {
+      if (e.key !== TKEY) return;
+      if (window.dp666Tema) window.dp666Tema(temaAtual() === "auto" ? "" : temaAtual());
+      pintarTema();
+    });
+    pintarTema();
+  }
 
   // ---------------------------------------------------------------- rádio virtual (radio/, radio_guia.py)
   // o botão fica ao lado do tema, no alto de cada página, na tela de título e no rodapé do menu. O rádio só carrega
