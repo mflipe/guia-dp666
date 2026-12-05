@@ -101,37 +101,9 @@
   });
 
   // ---------------------------------------------------------------- tema do guia (tema.py)
-  // o botão fica no rodapé do menu e na tela de título; a escolha vale na hora. O script do <head> já aplicou a
-  // escolha guardada antes de a página aparecer, e é ele que troca o tema (window.dp666Tema).
-  var TKEY = "dp666.tema", temaDlg = $("#tema-dlg"), temaBtns = $$(".tema-btn"), temaNomes = {};
-  if (temaDlg) {
-    $$('input[name="tema"]', temaDlg).forEach(function (i) { temaNomes[i.value] = $("strong", i.parentNode).textContent; });
-    var temaAtual = function () { var t = store.get(TKEY, ""); return Object.prototype.hasOwnProperty.call(temaNomes, t) && t !== "auto" ? t : "auto"; };
-    var pintarTema = function () {
-      var nome = temaNomes[temaAtual()];
-      temaBtns.forEach(function (b) { b.setAttribute("aria-label", b.dataset.rotulo + ": " + nome); $(".tema-btn-t", b).textContent = nome; });
-    };
-    var aplicarTema = function (t) {
-      store.set(TKEY, t === "auto" ? "" : t);
-      if (window.dp666Tema) window.dp666Tema(t === "auto" ? "" : t);
-      pintarTema();
-    };
-    temaBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var t = temaAtual();
-        $$('input[name="tema"]', temaDlg).forEach(function (i) { i.checked = i.value === t; });
-        if (temaDlg.showModal) temaDlg.showModal(); else temaDlg.setAttribute("open", "");
-      });
-    });
-    temaDlg.addEventListener("change", function (e) { if (e.target.name === "tema") aplicarTema(e.target.value); });
-    // a escolha feita em outra aba vale nesta também
-    window.addEventListener("storage", function (e) {
-      if (e.key !== TKEY) return;
-      if (window.dp666Tema) window.dp666Tema(temaAtual() === "auto" ? "" : temaAtual());
-      pintarTema();
-    });
-    pintarTema();
-  }
+  // o guia segue o claro ou o escuro do aparelho, sem escolha própria (HIG da Apple, dark-mode.md). A escolha que
+  // as versões antigas guardavam neste navegador não vale mais e sai daqui.
+  try { window.localStorage.removeItem("dp666.tema"); } catch (e) { /* armazenamento indisponível */ }
 
   // ---------------------------------------------------------------- rádio virtual (radio/, radio_guia.py)
   // o botão fica ao lado do tema, no alto de cada página, na tela de título e no rodapé do menu. O rádio só carrega
@@ -254,10 +226,10 @@
         var small = cs.filter(function (c) { return c.id === "boot" || c.id === "power"; });
         panel.innerHTML =
           '<div class="sim-knob-row">' +
-          (uso ? C.botao("↺", { classe: "sim-rot", attrs: { "data-rot": "-1", "aria-label": "Girar o " + knob.rotulo + " para a esquerda" } }) : "") +
+          (uso ? C.botao('<span aria-hidden="true">↺</span>', { classe: "sim-rot", attrs: { "data-rot": "-1", title: "Girar o " + knob.rotulo + " para a esquerda" } }) : "") +
           '<div class="sim-knob' + (st.combo[knob.id] ? " on" : "") + '" role="button" tabindex="0" data-c="' + knob.id + '" style="--rot:' + st.rot + 'deg"' +
           (uso ? "" : ' aria-pressed="' + !!st.combo[knob.id] + '"') + '><span class="mark" aria-hidden="true"></span>' + esc(knob.rotulo) + "</div>" +
-          (uso ? C.botao("↻", { classe: "sim-rot", attrs: { "data-rot": "1", "aria-label": "Girar o " + knob.rotulo + " para a direita" } }) : "") +
+          (uso ? C.botao('<span aria-hidden="true">↻</span>', { classe: "sim-rot", attrs: { "data-rot": "1", title: "Girar o " + knob.rotulo + " para a direita" } }) : "") +
           "</div>" +
           '<div class="sim-keys">' + big.map(function (c) { return key(c, st.combo[c.id] ? " on" : ""); }).join("") + "</div>" +
           '<div class="sim-keys">' + small.map(function (c) { return key(c, " small" + (st.combo[c.id] ? " on" : "")); }).join("") + "</div>";

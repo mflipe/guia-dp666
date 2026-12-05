@@ -18,7 +18,7 @@
 .hlp-more h4 { margin: 0 0 8px; font-size: 0.9rem; }
 .hlp-back { margin-bottom: 14px; padding: 4px 0; border: 0; background: none; color: var(--accent); }
 .hlp-why { margin-top: 12px; }
-.hlp-why summary { cursor: pointer; font-weight: 600; }
+.hlp-why summary { padding-block: 2px; cursor: pointer; font-weight: 600; }
 .hlp-cat.hot strong { color: var(--danger); }
 .hlp-cat.hot { border-color: var(--rule); }
 .hlp-cat:hover, .hlp-sym:hover { border-color: var(--rule); }

@@ -1,4 +1,4 @@
-"""O rádio virtual no guia: o botão ao lado do tema e do idioma (no rodapé do menu, na tela de título e no alto de
+"""O rádio virtual no guia: o botão ao lado do idioma e do perfil (no rodapé do menu, na tela de título e no alto de
 cada página) e a doca onde o painel abre, por cima de qualquer página.
 
 O rádio mora em radio/ (radio.js, painel.js, painel.css e dados.json), que o build copia para preview/radio; as
@@ -18,13 +18,14 @@ ICONE = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y=
          '<path d="M8 8l9-5"></path><circle cx="15.5" cy="14" r="2.75"></circle><path d="M6.5 12.5h3M6.5 15.5h3"></path></svg>')
 
 
-def botao(L):
-    """O botão do rádio. data-fechar fecha o menu quando o toque vem do rodapé dele (nas outras cópias, não faz nada)."""
-    return _botao(ICONE + '<span class="radio-btn-t">' + esc(L["radio_rotulo"]) + "</span>", {
-        "classe": "radio-btn",
-        "attrs": {"aria-label": L["radio_rotulo"], "aria-expanded": "false", "aria-controls": "radio-doca",
-                  "data-estado": "fechado", "data-fechar": True},
-    })
+def botao(L, icone=False):
+    """O botão do rádio. data-fechar fecha o menu quando o toque vem do rodapé dele (nas outras cópias, não faz nada).
+    O nome vem do texto do botão. icone=True é a cópia do alto da página e da tela de título, onde só o ícone aparece:
+    o nome vira a dica (title), que o Safari e os leitores de tela leem como nome, sem repetir."""
+    attrs = {"aria-expanded": "false", "aria-controls": "radio-doca", "data-estado": "fechado", "data-fechar": True}
+    if icone:
+        attrs = {"title": L["radio_rotulo"], **attrs}
+    return _botao(ICONE + '<span class="radio-btn-t">' + esc(L["radio_rotulo"]) + "</span>", {"classe": "radio-btn", "attrs": attrs})
 
 
 def doca(L):

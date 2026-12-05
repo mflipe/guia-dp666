@@ -18,6 +18,7 @@
   var secMais = document.getElementById("sec-mais");
   var cartao = document.getElementById("cartao");
   var mapa = document.getElementById("mapa");
+  var lado = document.getElementById("lado"), ladoLista = document.getElementById("lado-lista");
   var ttMenu = document.querySelector(".tt-menu");
   var ttFoco = document.getElementById("tt-foco");
   var contLi = ttMenu ? ttMenu.querySelector(".mi-continuar") : null;
@@ -107,6 +108,7 @@
     for (var i = 0; i < secs.length; i++) { if (secs[i].el.getBoundingClientRect().top <= 150) at = i; else break; }
     if (at !== secAtual) { var antes = secAtual; secAtual = at; if (at >= 0 && antes !== -2) mostrarCartao(at); }
     pintarMapa((y + 150 - ini) / alt);
+    pintarLado();
     lembrar();
   }
   function lembrar() {
@@ -166,6 +168,46 @@
     rotulo.firstChild.textContent = secs[i] ? secs[i].t : "";
     rotulo.lastChild.textContent = (i + 1) + " de " + secs.length;
   }
+
+  /* a lista das seções ao lado do texto, nas janelas largas (HIG para macOS e iPadOS: sidebar): a seção em leitura fica
+     marcada (aria-current), e o toque numa seção rola até ela sem recarregar a página. O CSS decide quando ela aparece */
+  var ladoAtual = -3;
+  function montarLado() {
+    ladoAtual = -3;
+    if (!lado) return;
+    if (!pagina || secs.length < 2 || current === "inicio") { lado.hidden = true; ladoLista.innerHTML = ""; return; }
+    ladoLista.innerHTML = secs.map(function (s, k) {
+      return '<li><a href="#' + esc(s.id) + '"><span class="lado-n" aria-hidden="true">' + (k + 1) + "</span><span>" + esc(s.t) + "</span></a></li>";
+    }).join("");
+    lado.hidden = false;
+    lado.scrollTop = 0;
+  }
+  function pintarLado() {
+    if (!lado || lado.hidden || ladoAtual === secAtual) return;
+    ladoAtual = secAtual;
+    var atual = null;
+    $$("a", ladoLista).forEach(function (a, k) {
+      if (k === secAtual) { a.setAttribute("aria-current", "location"); atual = a; } else a.removeAttribute("aria-current");
+    });
+    // a seção marcada fica à vista dentro da lista, sem mexer na rolagem da página
+    if (atual && lado.scrollHeight > lado.clientHeight) {
+      var t = atual.offsetTop, h = atual.offsetHeight;
+      if (t < lado.scrollTop + 8) lado.scrollTop = Math.max(0, t - 8);
+      else if (t + h > lado.scrollTop + lado.clientHeight - 8) lado.scrollTop = t + h - lado.clientHeight + 8;
+    }
+  }
+  if (lado) lado.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1), alvo = document.getElementById(id);
+    if (!alvo || !pagina || !pagina.contains(alvo)) return;
+    e.preventDefault();
+    try { history.replaceState(null, "", "#" + id); } catch (er) {}
+    scrollToId(id);
+    // o foco vai junto, como num link comum: o Tab seguinte continua dali
+    if (!alvo.hasAttribute("tabindex")) alvo.setAttribute("tabindex", "-1");
+    focar(alvo);
+  });
 
   /* o menu sobre a página: abre pelo botão de sintonia, pela busca ou pela tecla /, fecha pelo Esc */
   function prepararMenu() {
@@ -369,6 +411,7 @@
       if (h) focar(h);
     }
     montarMapa();
+    montarLado();
     atualizar();
     syncLang(route);
   }

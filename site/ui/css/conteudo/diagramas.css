@@ -1,8 +1,11 @@
 /* diagramas em SVG: versões larga e estreita, traços, rótulos, faixas de FM e a tela do rádio */
+/* cada diagrama tem duas versões: a larga só aparece com mouse e janela de 1024 px ou mais; a estreita, no toque e
+   nas janelas menores. Com textos de pelo menos 12 unidades, o menor fica com 10 px ou mais na larga e 11 px ou mais
+   na estreita, os mínimos do HIG da Apple para o Mac e para o iPhone e o iPad */
 .figure svg.d-narrow { display: none; min-width: 0; }
-@media (max-width: 640px) {
+@media (max-width: 1023px), (pointer: coarse) {
   .figure svg.d-wide { display: none; }
-  .figure svg.d-narrow { display: block; }
+  .figure svg.d-narrow { display: block; max-width: 480px; margin-inline: auto; }
 }
 .diagram-boot { max-width: 700px; margin: 0 auto; }
 .d-box { fill: var(--bg); }
@@ -10,10 +13,10 @@
 .d-key { fill: var(--accent-soft); }
 .d-acc-fill { fill: var(--accent); }
 .d-title { font: 600 13.5px var(--font-sans); fill: var(--ink); }
-.d-sub { font: 400 11.5px var(--font-sans); fill: var(--muted); }
-.d-cap { font: 600 10.5px var(--font-sans); letter-spacing: 0.08em; fill: var(--muted); }
-.d-mono { font: 500 11.5px var(--font-mono); fill: var(--ink); }
-.d-lbl { font: 500 11px var(--font-mono); fill: var(--muted); }
+.d-sub { font: 400 12px var(--font-sans); fill: var(--muted); }
+.d-cap { font: 600 12px var(--font-sans); letter-spacing: 0.08em; fill: var(--muted); }
+.d-mono { font: 500 12px var(--font-mono); fill: var(--ink); }
+.d-lbl { font: 500 12px var(--font-mono); fill: var(--muted); }
 .d-line { stroke: var(--muted); stroke-width: 1.4; }
 .d-acc { stroke: var(--accent); stroke-width: 1.8; }
 .d-dash { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 4; }
@@ -26,11 +29,12 @@
 .d-band-efm { fill: var(--accent); opacity: 0.5; }
 .d-band-rc { fill: var(--muted); opacity: 0.7; }
 .d-band-lbl { font: 600 12px var(--font-sans); fill: var(--accent); }
+.d-num { font: 700 12px var(--font-sans); fill: var(--ink); }
 .d-screen { fill: var(--screen); }
 .d-scr-title { font: 600 15px var(--font-sans); fill: var(--screen-title); }
-.d-scr-text { font: 400 11px var(--font-sans); fill: var(--screen-text); }
+.d-scr-text { font: 400 12px var(--font-sans); fill: var(--screen-text); }
 .d-scr-err { font: 600 15px var(--font-sans); fill: var(--screen-red); }
-.d-scr-dim { font: 400 11px var(--font-sans); fill: var(--screen-dim); }
+.d-scr-dim { font: 400 12px var(--font-sans); fill: var(--screen-dim); }
 .d-scr-logo { fill: none; stroke: var(--screen-off); stroke-dasharray: 3 3; }
 .d-mk1 { fill: var(--screen-yellow); }
 .d-mk2 { fill: var(--screen-red); }

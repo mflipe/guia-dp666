@@ -2,8 +2,8 @@
    menu do guia inteiro, e o botão de sintonia chama o mesmo menu por cima de qualquer página.
    Âmbar de válvula sobre o papel quadriculado do esquema; o anel verde, como o olho mágico, mostra quanto já foi lido.
    Plano: uma superfície só, estrutura por linhas e espaço. Os componentes usam só estes tokens, nunca a cor direto.
-   Estes são os tokens do tema Claro, a base. Cada outro tema (tema.py) tem um arquivo nesta pasta só com o que muda;
-   --grid-img, color-scheme e a cópia do Automático saem de lá. */
+   Estes são os tokens do tema Claro, a base. O Escuro (escuro.css) tem só o que muda; o tema.py o põe dentro de
+   @media (prefers-color-scheme: dark), e --grid-img e color-scheme saem de lá. */
 :root {
   --bg: #eef1f5;
   --grid: #e0e5eb;
@@ -25,7 +25,6 @@
   --eye-border: #1e8a66;
   --eye-glow: rgb(30 138 102 / 0.25);
   --knob: #121824;
-  --scrim: rgb(238 241 245 / 0.94);
   --ok: #1f6f43;
   --warn: #a3400e;
   --maybe: #5d6b00;
@@ -44,7 +43,7 @@
   --screen-yellow: #f5c542;
   --screen-red: #ff5a52;
   /* o que fica sempre escuro por cima da página: o botão de sintonia e o nome da seção */
-  --hud-bg: rgb(11 15 23 / 0.92);
+  --hud-bg: rgb(11 15 23);
   --hud-ink: #e6ebf3;
   --hud-muted: #9aa6b8;
   --hud-edge: rgb(255 255 255 / 0.08);

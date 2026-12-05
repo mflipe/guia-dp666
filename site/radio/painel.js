@@ -153,12 +153,12 @@
     caixa.innerHTML =
       '<div class="rv" data-modo="' + (ehPainel ? "painel" : "pagina") + '">' +
       (ehPainel ? '<div class="rv-topo"><h2 class="rv-titulo" tabindex="-1">' + esc(T.titulo) + "</h2>" +
-        '<button type="button" class="rv-ico" data-acao="minimizar" aria-label="' + esc(T.minimizar) + '">' + ICONES.min + "</button>" +
-        '<button type="button" class="rv-ico" data-acao="fechar" aria-label="' + esc(T.fechar) + '">' + ICONES.fechar + "</button></div>" : "") +
+        '<button type="button" class="rv-ico" data-acao="minimizar" title="' + esc(T.minimizar) + '">' + ICONES.min + "</button>" +
+        '<button type="button" class="rv-ico" data-acao="fechar" title="' + esc(T.fechar) + '">' + ICONES.fechar + "</button></div>" : "") +
       '<div class="rv-fixo"><div class="rv-visor"><canvas class="rv-tela" width="320" height="240" role="img" aria-label="' + esc(T.telas.principal) + '"></canvas></div>' +
-      '<div class="rv-troca"><button type="button" class="rv-seta" data-acao="anterior" aria-label="' + esc(T.anterior) + '">' + SETA_E + "</button>" +
+      '<div class="rv-troca"><button type="button" class="rv-seta" data-acao="anterior" title="' + esc(T.anterior) + '">' + SETA_E + "</button>" +
       '<p class="rv-emissora" aria-live="polite"><strong></strong><span></span></p>' +
-      '<button type="button" class="rv-seta" data-acao="proxima" aria-label="' + esc(T.proxima) + '">' + SETA_D + "</button></div></div>" +
+      '<button type="button" class="rv-seta" data-acao="proxima" title="' + esc(T.proxima) + '">' + SETA_D + "</button></div></div>" +
       '<div class="rv-corpo">' +
       '<div class="rv-som"><button type="button" class="rv-botao" data-acao="som" aria-pressed="false">' + esc(T.somLigar) + '</button><p class="rv-som-info" aria-live="polite">' + esc(T.somDesligado) + "</p></div>" +
       '<p class="rv-nota">' + dicaToque + "</p>" +
@@ -178,9 +178,9 @@
       // que esconda o texto visível
       (ehPainel ? '<div class="rv-mini" hidden><button type="button" class="rv-mini-abrir" data-acao="abrir"><span class="sr-only">' + esc(T.abrir) + ': </span><span class="rv-mini-tela"></span>' +
         '<span class="rv-mini-t"><strong></strong><span></span></span></button>' +
-        '<button type="button" class="rv-ico rv-mini-som" data-acao="som" aria-pressed="false" aria-label="' + esc(T.somLigar) + '">' + ICONES.som + "</button>" +
-        '<button type="button" class="rv-ico" data-acao="proxima" aria-label="' + esc(T.proxima) + '">' + SETA_D + "</button>" +
-        '<button type="button" class="rv-ico" data-acao="fechar" aria-label="' + esc(T.fechar) + '">' + ICONES.fechar + "</button></div>" : "") +
+        '<button type="button" class="rv-ico rv-mini-som" data-acao="som" aria-pressed="false" title="' + esc(T.somLigar) + '">' + ICONES.som + "</button>" +
+        '<button type="button" class="rv-ico" data-acao="proxima" title="' + esc(T.proxima) + '">' + SETA_D + "</button>" +
+        '<button type="button" class="rv-ico" data-acao="fechar" title="' + esc(T.fechar) + '">' + ICONES.fechar + "</button></div>" : "") +
       "</div>";
     var rv = caixa.querySelector(".rv");
     function q(s) { return rv.querySelector(s); }
@@ -267,7 +267,7 @@
         }
         qq('[data-acao="som"]').forEach(function (b) {
           b.setAttribute("aria-pressed", String(liga));
-          if (b.classList.contains("rv-ico")) b.setAttribute("aria-label", liga ? T.somDesligar : T.somLigar); else b.textContent = liga ? T.somDesligar : T.somLigar;
+          if (b.classList.contains("rv-ico")) b.setAttribute("title", liga ? T.somDesligar : T.somLigar); else b.textContent = liga ? T.somDesligar : T.somLigar;
         });
       }
       return { ligar: ligar, trocar: trocar, ligado: function () { return ligado; } };

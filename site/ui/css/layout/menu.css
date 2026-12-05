@@ -49,7 +49,9 @@ html.sem-rolagem { overflow: hidden; }
 .pausa-conta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pausa-pe .side-foot { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
 @media (min-width: 760px) {
-  .pausa-fundo { background: var(--scrim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  /* fundo sólido, com o papel quadriculado: o texto do menu fica sobre ele, e o Safari não avisa quando o aparelho pede
+     "Reduzir transparência" (HIG: accessibility.md › Vision), então nada sob texto é translúcido */
+  .pausa-fundo { background-color: var(--bg); background-image: var(--grid-img); background-size: 24px 24px; }
   .pausa-folha { top: 0; border-radius: 0; background: none; box-shadow: none; transform: translateY(10px); opacity: 0; transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .pausa.aberta .pausa-folha { transform: none; opacity: 1; }
   .pausa-alca { display: none; }

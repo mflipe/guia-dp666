@@ -1,0 +1,15 @@
+/* a lista das seções ao lado do texto, nas janelas largas (HIG para macOS e iPadOS: sidebar). Espelha o mapa da página,
+   do outro lado da coluna, e marca a seção em leitura. Abaixo de 1360 px não sobra espaço: as seções ficam no menu,
+   que continua com a busca, o perfil e o idioma */
+.lado { display: none; }
+@media (min-width: 1360px) {
+  .lado { display: block; position: fixed; z-index: 30; top: 120px; bottom: 120px; right: calc(50% + var(--wrap) / 2 + 56px); width: min(240px, calc(50% - var(--wrap) / 2 - 80px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .lado[hidden] { display: none; }
+}
+.lado-t { margin: 0 0 6px; padding-left: 14px; font: 500 0.8rem/1.4 var(--font-sans); color: var(--muted); }
+.lado-lista { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--rule); }
+.lado-lista a { display: flex; gap: 6px; align-items: baseline; min-height: 28px; box-sizing: border-box; margin-left: -1px; padding: 5px 6px 5px 12px; border-left: 2px solid transparent; font-size: 0.8125rem; line-height: 1.35; color: var(--muted); text-decoration: none; }
+.lado-lista a:hover { color: var(--ink); }
+.lado-lista a[aria-current] { border-left-color: var(--accent-mark); color: var(--ink); font-weight: 600; }
+.lado-n { flex: none; min-width: 1.4em; font-size: 0.75rem; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
+@media print { .lado { display: none !important; } }

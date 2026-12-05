@@ -1,8 +1,10 @@
-// Diretrizes de design da Apple (o HIG), nas partes que valem para um site: áreas de toque, tamanho mínimo de texto,
-// texto que acompanha o tamanho escolhido no sistema, área segura, contraste aumentado, transparência reduzida,
-// animações que terminam e poucos controles no alto das páginas. Os números vêm de accessibility.md e typography.md
-// do HIG: no toque, 44 × 44 pt por controle (28 de mínimo); com mouse, 28 × 28 (20 de mínimo); texto de pelo menos
-// 11 pt no celular e 10 no computador. No navegador, 1 pt do iOS e do macOS vale 1 px.
+// Diretrizes de design da Apple (o HIG), nas partes que valem para um site: áreas de toque, tamanho mínimo de texto
+// (também nos desenhos), texto que acompanha o tamanho escolhido no sistema, área segura, contraste aumentado, nada
+// translúcido sob texto, tema que segue o aparelho, dicas (title) nos botões só de ícone, desenhos sem texto cortado
+// ou encavalado, as seções ao lado do texto nas janelas largas, animações que terminam e poucos controles no alto das
+// páginas. Os números vêm de accessibility.md e typography.md do HIG: no toque, 44 × 44 pt por controle (28 de
+// mínimo); com mouse, 28 × 28 (20 de mínimo); texto de pelo menos 11 pt no celular e 10 no computador. No navegador,
+// 1 pt do iOS e do macOS vale 1 px.
 import { navegador, isolar, relatorio, sleep, sozinho, esperar, CELULAR, COMPUTADOR } from './comum.mjs';
 
 const aberta = (x) => { const a = document.getElementById('page-' + x); return a && !a.hidden; };
@@ -23,7 +25,7 @@ function alvos(dentro) {
     }
     const r = el.getBoundingClientRect();
     const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '';
-    const nome = (el.getAttribute('aria-label') || el.textContent || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+    const nome = (el.getAttribute('aria-label') || el.textContent.trim() || el.getAttribute('title') || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 24);
     out.push({ w: Math.round(r.width), h: Math.round(r.height), botao: el.tagName !== 'A', quem: `${el.tagName.toLowerCase()}${cls} "${nome}" ${Math.round(r.width)}x${Math.round(r.height)}` });
   }
   return out;
@@ -44,8 +46,75 @@ function textos(dentro) {
   return [...out].map(([el, f], i) => { el.dataset.medida = i; return { i, f, quem: `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : ''} "${el.textContent.trim().slice(0, 20)}"` }; });
 }
 
+// o tamanho, na tela, do texto dos desenhos visíveis: o corpo da letra vezes a escala do desenho
+function desenhos() {
+  const out = [];
+  for (const s of document.querySelectorAll('svg.diagram')) {
+    if (!s.getClientRects().length || s.closest('[hidden]') || getComputedStyle(s).visibility === 'hidden') continue;
+    const esc = s.getBoundingClientRect().width / s.viewBox.baseVal.width;
+    const id = s.querySelector('title') ? s.querySelector('title').id : '?';
+    for (const t of s.querySelectorAll('text')) out.push({ f: parseFloat(getComputedStyle(t).fontSize) * esc, quem: `${id} "${t.textContent.trim().slice(0, 20)}"` });
+  }
+  return out;
+}
+
+// a geometria de cada desenho, nas duas versões (a larga e a estreita, mostradas à força): texto que sai do desenho,
+// que passa da caixa onde está, que invade outra caixa ou que cobre outro texto
+function geometria() {
+  const out = [];
+  for (const s of document.querySelectorAll('svg.diagram')) {
+    const antes = s.style.display; s.style.display = 'block';
+    const vb = s.viewBox.baseVal; const nome = s.querySelector('title') ? s.querySelector('title').id : '?';
+    const textos = [...s.querySelectorAll('text')].map((t) => ({ t, b: t.getBBox(), s: t.textContent }));
+    const caixas = [...s.querySelectorAll('rect.d-box, rect.d-key, rect.d-box2, rect.d-screen')].map((x) => x.getBBox());
+    if (!textos.length || textos.every((x) => x.b.width === 0)) { s.style.display = antes; continue; }
+    for (const x of textos) {
+      const { b } = x;
+      if (b.x < -0.5 || b.y < -0.5 || b.x + b.width > vb.width + 0.5 || b.y + b.height > vb.height + 0.5) out.push(`${nome}: "${x.s}" sai do desenho`);
+      const ax = +x.t.getAttribute('x'), ay = +x.t.getAttribute('y');
+      for (const c of caixas) {
+        const dentro = ax > c.x && ax < c.x + c.width && ay > c.y && ay < c.y + c.height;
+        const cruza = Math.min(b.x + b.width, c.x + c.width) - Math.max(b.x, c.x) > 0.5 && Math.min(b.y + b.height, c.y + c.height) - Math.max(b.y, c.y) > 2;
+        if (dentro && (b.x < c.x - 0.5 || b.x + b.width > c.x + c.width + 0.5)) out.push(`${nome}: "${x.s}" passa da caixa`);
+        else if (!dentro && cruza) out.push(`${nome}: "${x.s}" invade uma caixa`);
+      }
+    }
+    for (let i = 0; i < textos.length; i++) for (let j = i + 1; j < textos.length; j++) {
+      const a = textos[i].b, c = textos[j].b;
+      if (Math.min(a.x + a.width, c.x + c.width) - Math.max(a.x, c.x) > 0.5 && Math.min(a.y + a.height, c.y + c.height) - Math.max(a.y, c.y) > 2) out.push(`${nome}: "${textos[i].s}" cobre "${textos[j].s}"`);
+    }
+    s.style.display = antes;
+  }
+  return out;
+}
+
+// os botões e links só de ícone (sem texto na tela, ou só um símbolo): cada um com a dica (title), que é também o nome
+function soIcone(dentro) {
+  const raiz = dentro ? document.querySelector(dentro) : document;
+  const out = [];
+  for (const e of raiz.querySelectorAll('button, a[href], [role=button]')) {
+    const r = e.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2 || e.closest('[hidden]') || getComputedStyle(e).visibility === 'hidden') continue;
+    if ((e.innerText || '').replace(/\s+/g, ' ').trim().length > 1) continue;
+    const cls = typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : '';
+    out.push({ quem: e.tagName.toLowerCase() + cls, title: e.getAttribute('title') || '', rotulo: e.getAttribute('aria-label') });
+  }
+  return out;
+}
+
+// abre a categoria "Tuner: !None!" do assistente de problemas, com o "Por que acontece" aberto: é ali que fica o
+// desenho da tela de abertura
+async function abrirBoot(p) {
+  await p.evaluate(() => { const c = [...document.querySelectorAll('.hlp-cat')].find((x) => /Tuner/.test(x.textContent)); if (c) c.click(); });
+  await sleep(300);
+  await p.evaluate(() => { const d = document.querySelector('.hlp-view details.hlp-why'); if (d) d.open = true; });
+  await sleep(200);
+}
+
+// a cor vem como rgb() (0 a 255) ou, quando sai de color-mix(), como color(srgb …) (0 a 1)
 function contraste(a, b) {
-  const lum = (c) => { const [r, g, bb] = c.match(/[\d.]+/g).slice(0, 3).map((x) => +x / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * bb; };
+  const canais = (c) => { const n = c.match(/[\d.]+/g).slice(0, 3).map(Number); return /^color\(srgb/.test(c) ? n : n.map((x) => x / 255); };
+  const lum = (c) => { const [r, g, bb] = canais(c).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * bb; };
   const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
   return (x + 0.05) / (y + 0.05);
 }
@@ -68,7 +137,8 @@ export async function rodar(url) {
   for (const [nome, vp, padrao, minimo, texto] of [['celular', CELULAR, 44, 28, 11], ['computador', COMPUTADOR, 28, 20, 10]]) {
     await p.setViewport(vp);
     await p.goto(url, { waitUntil: 'networkidle0' });
-    const pequenos = [], abaixo = [], miudos = [];
+    const pequenos = [], abaixo = [], miudos = [], miudosDesenho = [];
+    let nDesenho = 0;
     let total = 0;
     const medir = async (onde, dentro) => {
       const a = await p.evaluate(alvos, dentro);
@@ -78,11 +148,15 @@ export async function rodar(url) {
         else if (Math.min(x.w, x.h) < padrao && (x.botao || nome === 'celular')) abaixo.push(`${onde}: ${x.quem}`);
       }
       for (const t of await p.evaluate(textos, dentro)) if (t.f < texto) miudos.push(`${onde}: ${t.quem} ${t.f}px`);
+      const d = await p.evaluate(desenhos);
+      nDesenho += d.length;
+      for (const t of d) if (t.f < texto - 0.05) miudosDesenho.push(`${onde}: ${t.quem} ${t.f.toFixed(1)}px`);
     };
     for (const rota of rotas) {
       await p.goto(url + '#' + rota, { waitUntil: 'domcontentloaded' });
       await esperar(p, aberta, rota, 20000); await sleep(300);
       await medir(rota);
+      if (rota === 'problemas') { await abrirBoot(p); await medir('problemas, Tuner: !None!'); }
     }
     await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000);
     await p.click('#sintonia'); await sleep(500);
@@ -101,7 +175,24 @@ export async function rodar(url) {
     r.ok(`${nome}: ${nome === 'celular' ? 'todos os alvos' : 'todos os botões'} com pelo menos ${padrao} × ${padrao} px (o padrão do HIG)`, !comuns.length, comuns.slice(0, 8));
     const m = [...new Set(miudos)];
     r.ok(`${nome}: nenhum texto abaixo de ${texto} px`, !m.length, m.slice(0, 8));
+    const md = [...new Set(miudosDesenho)];
+    r.ok(`${nome}: o texto dos desenhos também com pelo menos ${texto} px (${nDesenho} textos)`, nDesenho > 0 && !md.length, md.slice(0, 8));
   }
+
+  // os desenhos, nas versões larga e estreita, em português e em inglês: nenhum texto sai do desenho, passa da caixa
+  // ou cobre outro
+  await p.setViewport(COMPUTADOR);
+  const tortos = [];
+  let nDesenhos = 0;
+  for (const lingua of ['', 'en/']) {
+    for (const rota of ['hardware', 'backup', 'brasil', 'computador', 'problemas']) {
+      await p.goto(url + lingua + '#' + rota, { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, rota, 20000); await sleep(200);
+      if (rota === 'problemas') await abrirBoot(p);
+      nDesenhos += await p.$$eval('article.page:not([hidden]) svg.diagram, .hlp-view svg.diagram', (x) => x.length);
+      tortos.push(...(await p.evaluate(geometria)).map((x) => (lingua || 'pt/') + x));
+    }
+  }
+  r.ok(`desenhos sem texto cortado, fora da caixa ou encavalado, nos dois idiomas (${nDesenhos} desenhos)`, nDesenhos >= 28 && !tortos.length, [...new Set(tortos)].slice(0, 8));
 
   // o texto acompanha o tamanho escolhido no sistema (os rem crescem; nada fica preso em px) e cabe sem cortes
   await p.setViewport(CELULAR);
@@ -160,10 +251,8 @@ export async function rodar(url) {
   // contraste aumentado: texto secundário com 7:1 e linhas com 3:1 contra o fundo, nos dois temas
   const medidas = [];
   for (const t of ['claro', 'escuro']) {
-    await p.goto(url, { waitUntil: 'networkidle0' });
-    await p.evaluate((x) => localStorage.setItem('dp666.tema', x), t);
     for (const [modo, f] of [['normal', 'no-preference'], ['mais', 'more']]) {
-      await midia([{ name: 'prefers-contrast', value: f }]);
+      await midia([{ name: 'prefers-color-scheme', value: t === 'escuro' ? 'dark' : 'light' }, { name: 'prefers-contrast', value: f }]);
       await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000);
       const c = await p.evaluate(() => {
         const s = document.createElement('span'); s.textContent = 'x'; document.body.append(s);
@@ -179,18 +268,62 @@ export async function rodar(url) {
   r.ok('com "Aumentar contraste", texto secundário passa de 7:1 e linhas de 3:1, nos dois temas',
     mais.every((m) => m.mudo >= 7 && m.linha >= 3), medidas.map((m) => `${m.t}/${m.modo}: texto ${m.mudo.toFixed(1)}:1, linha ${m.linha.toFixed(1)}:1`));
 
-  // transparência reduzida: o fundo do menu e a barra das páginas de leitura ficam opacos e sem desfoque
+  // nada translúcido nem desfocado sob texto, mesmo sem "Reduzir transparência": o Safari não informa essa escolha
+  // (prefers-reduced-transparency), então o fundo do menu, a barra das páginas de leitura e o cartão da seção já são
+  // sólidos para todo mundo
   await p.setViewport(COMPUTADOR);
-  await midia([{ name: 'prefers-reduced-transparency', value: 'reduce' }]);
+  const opaco = (c) => !/rgba|\/ 0?\.\d/.test(c.fundo) && c.desfoque === 'none';
+  const sup = (sel) => p.$eval(sel, (f) => ({ fundo: getComputedStyle(f).backgroundColor, desfoque: getComputedStyle(f).backdropFilter }));
+  const borrados = async () => p.evaluate(() => [...document.querySelectorAll('*')].filter((e) => { const v = getComputedStyle(e).backdropFilter; return v && v !== 'none'; })
+    .map((e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '')));
   await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000);
+  const desfoques = await borrados();
+  const cartao = await sup('.cartao');
   await p.click('#sintonia'); await sleep(500);
-  const veu = await p.$eval('.pausa-fundo', (f) => ({ fundo: getComputedStyle(f).backgroundColor, desfoque: getComputedStyle(f).backdropFilter }));
+  const veu = await sup('.pausa-fundo');
+  desfoques.push(...await borrados());
   await p.keyboard.press('Escape'); await sleep(300);
   await p.goto(url + 'uso/', { waitUntil: 'networkidle0' });
-  const barra = await p.$eval('.le-topo', (f) => ({ fundo: getComputedStyle(f).backgroundColor, desfoque: getComputedStyle(f).backdropFilter }));
+  const barra = await sup('.le-topo');
+  desfoques.push(...await borrados());
+  r.ok('sem "Reduzir transparência", o menu, a barra das páginas de leitura e o cartão da seção já são sólidos, e nada é desfocado',
+    opaco(veu) && opaco(barra) && opaco(cartao) && !desfoques.length, { veu, barra, cartao, desfoques: [...new Set(desfoques)] });
+
+  // o tema segue o aparelho: não há escolha de tema no guia, e a escolha que versões antigas guardavam não vale mais
+  const fundo = () => p.evaluate(() => { const s = document.createElement('span'); s.style.color = 'var(--bg)'; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; });
+  await p.goto(url, { waitUntil: 'networkidle0' });
+  await p.evaluate(() => localStorage.setItem('dp666.tema', '"escuro"'));
+  await midia([{ name: 'prefers-color-scheme', value: 'light' }]);
+  await p.reload({ waitUntil: 'networkidle0' });   // o app apaga a escolha antiga ao carregar
+  await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000);
+  const claro = await fundo();
+  const restou = await p.evaluate(() => localStorage.getItem('dp666.tema'));
+  const controles = await p.evaluate(() => document.querySelectorAll('.tema-btn, #tema-dlg, [data-theme]').length);
+  await midia([{ name: 'prefers-color-scheme', value: 'dark' }]);
+  const escuro = await fundo();
   await midia([]);
-  const opaco = (c) => !/rgba|\/ 0?\.\d/.test(c.fundo) && c.desfoque === 'none';
-  r.ok('com "Reduzir transparência", o menu e a barra das páginas de leitura ficam opacos', opaco(veu) && opaco(barra), { veu, barra });
+  r.ok('o tema segue o claro e o escuro do aparelho, sem escolha própria nem a escolha antiga guardada',
+    claro === 'rgb(238, 241, 245)' && escuro === 'rgb(14, 19, 29)' && restou === null && controles === 0, { claro, escuro, restou, controles });
+
+  // dicas nos botões só de ícone (HIG para macOS: help tags): cada um com title, que é também o nome, sem aria-label
+  // diferente (com os dois, o VoiceOver leria o nome e repetiria a dica)
+  const icones = [];
+  await p.goto(url, { waitUntil: 'networkidle0' });
+  icones.push(...(await p.evaluate(soIcone)).map((x) => ({ ...x, onde: 'título' })));
+  await p.goto(url + '#hardware', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'hardware', 20000); await sleep(300);
+  icones.push(...(await p.evaluate(soIcone)).map((x) => ({ ...x, onde: 'página' })));
+  await p.click('#sintonia'); await sleep(500);
+  icones.push(...(await p.evaluate(soIcone, '.pausa')).map((x) => ({ ...x, onde: 'menu' })));
+  await p.keyboard.press('Escape'); await sleep(300);
+  await p.$eval('.topo-conta .radio-btn', (x) => x.click());
+  await esperar(p, () => window.radioVirtual && document.querySelector('#radio-doca').getAttribute('data-estado') === 'aberto');
+  await sleep(500);
+  icones.push(...(await p.evaluate(soIcone, '#radio-doca')).map((x) => ({ ...x, onde: 'rádio aberto' })));
+  await p.$eval('.rv-topo [data-acao="minimizar"]', (x) => x.click()); await sleep(500);
+  icones.push(...(await p.evaluate(soIcone, '#radio-doca')).map((x) => ({ ...x, onde: 'rádio minimizado' })));
+  await p.evaluate(() => { const d = document.querySelector('#radio-doca [data-acao="fechar"]'); if (d) d.click(); });
+  const semDica = icones.filter((x) => !x.title || (x.rotulo !== null && x.rotulo !== x.title)).map((x) => `${x.onde}: ${x.quem} title="${x.title}" aria-label="${x.rotulo}"`);
+  r.ok(`botões só de ícone com a dica (title) como nome (${icones.length} conferidos)`, icones.length >= 8 && !semDica.length, semDica.slice(0, 8));
 
   // as animações terminam: nada se repete para sempre (o HIG pede movimento breve e com propósito)
   await p.setViewport(CELULAR);
@@ -204,17 +337,54 @@ export async function rodar(url) {
   await p.keyboard.press('Escape'); await sleep(300);
   r.ok('nenhuma animação se repete para sempre', !infinitas.length, infinitas.slice(0, 6));
 
-  // poucos controles no alto: tema e idioma moram no menu; a tela de título mantém o idioma
+  // poucos controles no alto: o idioma mora no menu e na tela de título
   const alto = await p.evaluate(() => {
     const tem = (sel, c) => !!document.querySelector(sel + ' ' + c);
     return {
       pagina: [...document.querySelector('.topo-conta').children].map((x) => x.className.split(' ')[0]),
-      titulo: { idioma: tem('.tt-topo', '.lang'), tema: tem('.tt-topo', '.tema-btn') },
-      menu: { idioma: tem('.pausa-conta', '.lang'), tema: tem('.pausa-conta', '.tema-btn'), radio: tem('.pausa-conta', '.radio-btn') },
+      titulo: { idioma: tem('.tt-topo', '.lang') },
+      menu: { idioma: tem('.pausa-conta', '.lang'), radio: tem('.pausa-conta', '.radio-btn') },
     };
   });
-  r.ok('o alto das páginas tem só "Seu rádio" e o rádio virtual; tema e idioma estão no menu',
-    alto.pagina.join(' ') === 'profile-chip radio-btn' && alto.titulo.idioma && !alto.titulo.tema && alto.menu.idioma && alto.menu.tema && alto.menu.radio, alto);
+  r.ok('o alto das páginas tem só "Seu rádio" e o rádio virtual; o idioma está no menu e na tela de título',
+    alto.pagina.join(' ') === 'profile-chip radio-btn' && alto.titulo.idioma && alto.menu.idioma && alto.menu.radio, alto);
+
+  // nas janelas largas, a lista das seções fica ao lado do texto (HIG para macOS e iPadOS: sidebar), com a seção em
+  // leitura marcada; o toque numa seção rola até ela e leva o foco junto. Some na tela de título e nas janelas estreitas
+  await p.setViewport(COMPUTADOR);
+  await p.goto(url + '#hardware', { waitUntil: 'networkidle0' }); await esperar(p, aberta, 'hardware', 20000); await sleep(800);
+  const ladoInfo = async () => p.evaluate(() => {
+    const l = document.getElementById('lado');
+    const links = [...l.querySelectorAll('a')];
+    return { visivel: !l.hidden && l.getClientRects().length > 0, n: links.length, atual: links.findIndex((a) => a.getAttribute('aria-current') === 'location'),
+      secoes: JSON.parse(document.querySelector('article.page:not([hidden])').dataset.toc || '[]').length };
+  });
+  const lado0 = await ladoInfo();
+  // vai à quarta seção pelo endereço, como um link de fora: o guia rola até ela e a segura no lugar enquanto a página
+  // termina de montar (a placa em 3D, no alto, ainda pode mudar de altura)
+  await p.evaluate(() => { location.hash = JSON.parse(document.querySelector('article.page:not([hidden])').dataset.toc)[3][0]; });
+  await sleep(1500);
+  const lado1 = await ladoInfo();
+  await p.evaluate(() => document.querySelectorAll('#lado a')[5].click());
+  await sleep(1500);
+  const clique = await p.evaluate(() => {
+    const id = JSON.parse(document.querySelector('article.page:not([hidden])').dataset.toc)[5][0], h = document.getElementById(id);
+    return { topo: Math.round(h.getBoundingClientRect().top), foco: document.activeElement === h, hash: decodeURIComponent(location.hash.slice(1)) === id };
+  });
+  await p.goto(url, { waitUntil: 'networkidle0' }); await sleep(300);
+  const noTitulo = await p.evaluate(() => { const l = document.getElementById('lado'); return !l.hidden && l.getClientRects().length > 0; });
+  await p.setViewport({ width: 1280, height: 800, deviceScaleFactor: 1 });
+  await p.goto(url + '#hardware', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'hardware', 20000); await sleep(300);
+  const estreita = await p.evaluate(() => document.getElementById('lado').getClientRects().length > 0);
+  // num iPad deitado (toque, 1366 px), cada seção com 44 px de altura
+  await p.setViewport({ width: 1366, height: 1024, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  await p.goto(url + '#hardware', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'hardware', 20000); await sleep(300);
+  const toque = await p.evaluate(() => [...document.querySelectorAll('#lado a')].map((a) => Math.round(a.getBoundingClientRect().height)));
+  await p.setViewport(COMPUTADOR);
+  r.ok('na janela larga, as seções ficam ao lado do texto, com a seção em leitura marcada; o toque rola até ela e leva o foco',
+    lado0.visivel && lado0.n === lado0.secoes && lado0.n >= 2 && lado1.atual === 3 && clique.topo >= -2 && clique.topo < 200 && clique.foco && clique.hash
+      && !noTitulo && !estreita && toque.length > 0 && Math.min(...toque) >= 44,
+    { lado0, lado1, clique, noTitulo, estreita, toque: Math.min(...toque) });
 
   r.ok('sem erros no console', !erros.length, erros.slice(0, 5));
   await b.close();

@@ -1,7 +1,7 @@
 /* Preferências do sistema (HIG da Apple: accessibility.md › Vision e dark-mode.md › Best practices).
    Com "Aumentar contraste", os textos secundários e as linhas ficam mais fortes nos dois temas: o texto secundário
-   passa de 7:1 contra o fundo, e as linhas, de 3:1. Com "Reduzir transparência", nada fica translúcido nem
-   desfocado. O tema e o "Reduzir movimento" já seguiam o sistema. */
+   passa de 7:1 contra o fundo, e as linhas, de 3:1. "Reduzir transparência" não precisa de regra: nada sob texto é
+   translúcido nem desfocado, porque o Safari não informa essa escolha. O tema e o "Reduzir movimento" seguem o sistema. */
 @media (prefers-contrast: more) {
   :root {
     --muted: color-mix(in srgb, var(--text) 85%, var(--bg));
@@ -9,8 +9,4 @@
     --tick: color-mix(in srgb, var(--text) 60%, var(--bg));
   }
   a { text-decoration-thickness: 2px; }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .pausa-fundo, .le-topo { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

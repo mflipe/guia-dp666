@@ -1,5 +1,5 @@
-/* tema Escuro: só os tokens que mudam em relação ao Claro (tokens.css). O tema.py põe este bloco em
-   :root[data-theme="escuro"] e, para quem não escolheu tema, no aparelho em modo escuro. */
+/* tema Escuro: só os tokens que mudam em relação ao Claro (tokens.css). O tema.py põe este bloco dentro de
+   @media (prefers-color-scheme: dark): vale quando o aparelho está no modo escuro. */
 :root {
   --bg: #0e131d;
   --grid: #161e2e;
@@ -21,7 +21,6 @@
   --eye-border: #2f8f72;
   --eye-glow: rgb(79 209 160 / 0.35);
   --knob: #0b0f17;
-  --scrim: rgb(6 9 14 / 0.9);
   --ok: #6fcf97;
   --warn: #ff9466;
   --maybe: #c8d36a;

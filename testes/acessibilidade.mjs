@@ -24,13 +24,14 @@ export async function rodar(url) {
       return res.violations.map((v) => `${v.id} [${v.impact}] ${v.nodes.length}×: ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`);
     }).then((v) => v.map((x) => onde + ': ' + x));
   }
-  const tema = (t) => p.evaluate((x) => localStorage.setItem('dp666.tema', x), t);
+  // o guia segue o claro ou o escuro do aparelho: o tema vem da preferência do sistema, emulada aqui
+  const cdp = await p.createCDPSession();
+  const tema = (t) => cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: t === 'escuro' ? 'dark' : 'light' }] });
 
   await p.goto(url, { waitUntil: 'networkidle0' });
   const rotas = await p.$$eval('article.page', (a) => a.map((x) => x.dataset.route));
   for (const [lingua, temas] of [['', ['claro', 'escuro']], ['en/', ['claro']]]) {
     for (const t of temas) {
-      await p.goto(url + lingua, { waitUntil: 'networkidle0' });
       await tema(t);
       const achados = [];
       for (const rota of rotas) {
@@ -50,7 +51,6 @@ export async function rodar(url) {
 
   // estados abertos, no celular
   await p.setViewport(CELULAR);
-  await p.goto(url, { waitUntil: 'networkidle0' });
   await tema('claro');
   const estados = [];
   await p.goto(url + '#uso', { waitUntil: 'networkidle0' });

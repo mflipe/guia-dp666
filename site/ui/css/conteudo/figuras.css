@@ -21,4 +21,8 @@ figcaption { margin-top: 10px; font-size: 0.84rem; color: var(--muted); line-hei
 @media (max-width: 900px) {
   .figure-body { padding: 14px; }
 }
+/* nos celulares mais estreitos, a moldura afina para o diagrama não encolher abaixo do tamanho mínimo de texto */
+@media (max-width: 380px) {
+  .figure-body { padding: 6px; }
+}
 .figure-3d .figure-body { padding: 0; border-radius: 0; overflow: visible; border: 0; background: none; }

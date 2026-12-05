@@ -1,6 +1,6 @@
 /* páginas de leitura (web.py): o texto de uma página com endereço próprio, sem o botão de sintonia nem as
    ferramentas. A barra do alto leva o nome do guia, a troca de idioma e o caminho para o guia interativo */
-.le-topo { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(6px); }
+.le-topo { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); border-bottom: 1px solid var(--rule); background: var(--bg); }
 .le-topo-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: calc(var(--wrap) + 64px); margin: 0 auto; padding: 10px 32px; }
 .le-marca { font: 600 0.9375rem var(--font-display); letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
 .le-acoes { display: flex; align-items: center; gap: 8px; }

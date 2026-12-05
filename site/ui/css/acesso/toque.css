@@ -12,7 +12,7 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
   td.so-link > a { padding-block: 13.5px; margin-block: -13.5px; }
   .refs .ref-title { padding-block: 8.5px; }
 
-  .profile-chip, .tema-btn, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
+  .profile-chip, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
   .aj-more, .sec-mais, .prox-volta a, .aj-chips a { min-height: 44px; }
   .aj-chips a { align-items: center; }
   .lang { height: auto; }
@@ -20,6 +20,8 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
   .seg button { min-width: 44px; min-height: 44px; }
   .tool-search { height: 44px; }
   .aj-gloss summary { padding-block: 11.5px; }
+  .hlp-why summary { padding-block: 8.5px; }
+  .lado-lista a { min-height: 44px; align-items: center; }
   .copy-btn { min-width: 44px; min-height: 44px; }
 
   .aj-pick { min-height: 44px; }
