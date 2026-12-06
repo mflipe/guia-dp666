@@ -1,0 +1,145 @@
+/* PROTÓTIPO · Liquid Glass e detalhes do iOS 26 no guia do DP-666
+   O vidro fica só na camada dos controles que flutuam sobre o conteúdo (HIG: materials.md › Liquid Glass): o botão
+   Menu, o cartão da seção, o rádio minimizado e a barra das páginas de leitura. Texto, tabelas e desenhos continuam
+   sólidos. O vidro tem 80% de tinta: o texto por cima passa de 7:1, e o secundário de 4,5:1, mesmo com branco ou preto
+   puro atrás, porque o Safari não avisa quando o aparelho pede "Reduzir transparência". Estes estilos ficam fora das
+   camadas do guia, então valem por cima delas. */
+
+:root {
+  --vd-base: var(--surface);
+  --vd-fundo: color-mix(in srgb, var(--vd-base) 80%, transparent);
+  --vd-texto: var(--ink);
+  --vd-texto-2: color-mix(in srgb, var(--ink) 78%, var(--surface));
+  --vd-luz: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.30));
+  --vd-luz-fraca: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.07));
+  --vd-fio: light-dark(rgb(15 20 28 / 0.10), rgb(255 255 255 / 0.10));
+  --vd-sombra: 0 10px 30px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.12);
+  --vd-desfoque: blur(14px) saturate(180%);
+  --vd-brilho: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));
+  /* mola: passa um pouco do ponto e volta, como o vidro que "flexiona" ao toque */
+  --vd-mola: linear(0, 0.22 7%, 0.62 17%, 0.98 29%, 1.07 37%, 1.06 45%, 1.01 58%, 0.99 72%, 1);
+}
+/* fumê: o vidro escuro dos controles do jogo, em qualquer tema */
+html.vd-fume {
+  --vd-base: rgb(12 16 24);
+  --vd-texto: rgb(238 242 248);
+  --vd-texto-2: rgb(169 180 196);
+  --vd-luz: rgb(255 255 255 / 0.38);
+  --vd-luz-fraca: rgb(255 255 255 / 0.06);
+  --vd-fio: rgb(255 255 255 / 0.10);
+  --vd-brilho: rgb(255 255 255 / 0.22);
+}
+
+/* ---------------------------------------------------------------- o vidro */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-fundo);
+  -webkit-backdrop-filter: var(--vd-desfoque);
+  backdrop-filter: var(--vd-desfoque);
+  color: var(--vd-texto);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--vd-fio), var(--vd-sombra);
+}
+/* o fio de luz da borda, mais forte no alto à esquerda, de onde vem a luz */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, var(--vd-luz), transparent 34%, transparent 66%, var(--vd-luz-fraca));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+html.vd-on .rv-mini { position: relative; }
+/* minimizado, o rádio é só o mini player: sem o corte do painel, o vidro (e a lente do Chrome) vê o que está atrás */
+html.vd-on .rv-doca[data-estado="minimizado"] .rv { overflow: visible; }
+html.vd-on .cartao-n, html.vd-on .rv-mini-t span { color: var(--vd-texto-2); }
+html.vd-on .rv-mini { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico:hover { background: color-mix(in srgb, var(--vd-texto) 9%, transparent); }
+html.vd-on:not(.vd-fume) .rv-mini-som[aria-pressed="true"] { color: var(--accent); }
+
+/* a lente: no Chrome e no Edge, o fundo se curva nas bordas do vidro (filtro SVG no backdrop-filter). O Safari ainda não
+   aplica filtro SVG no backdrop-filter; lá fica o vidro fosco */
+html.vd-on.vd-lente :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip) {
+  -webkit-backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+  backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+}
+
+/* ---------------------------------------------------------------- formas: cápsulas e cantos concêntricos */
+/* o canto de dentro acompanha o de fora: raio de dentro = raio de fora − a margem entre os dois */
+html.vd-on .rv-mini { border-radius: 24px; padding: 6px; }
+html.vd-on .rv-mini-abrir, html.vd-on .rv-mini .rv-ico { border-radius: 18px; }
+html.vd-on .rv-mini-tela { border-radius: 14px; padding: 4px; }
+html.vd-on .rv-mini-tela .rv-tela { border-radius: 10px; }
+/* as janelas (perfil e tema): 30 px por fora = 22 de margem + 8 das opções por dentro */
+html.vd-on .profile-dlg { border-radius: 30px; }
+html.vd-on .profile-dlg .opt { border-radius: 8px; }
+html.vd-on .profile-dlg :is(.btn-solid, .btn-ghost) { border-radius: 999px; }
+
+/* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
+html.vd-on .le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
+html.vd-on .le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
+html.vd-on :is(.le-lingua, .le-abrir) { border-radius: 20px; }
+
+/* ---------------------------------------------------------------- o toque: luz e um leve pulo, com mola */
+html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: padding 0.25s ease, gap 0.25s ease, opacity 0.25s ease, transform 0.5s var(--vd-mola), background-color 0.25s ease; }
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .rv-mini, .vd-chip)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--vd-x, 50%) var(--vd-y, 50%), var(--vd-brilho), transparent 65%);
+  opacity: 0; transition: opacity 0.6s ease;
+}
+html.vd-on .vd-toque::after { opacity: 1; transition-duration: 0.06s; }
+html.vd-on .vd-toque { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  html.vd-on .vd-toque { transform: none; }
+  html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: none; }
+}
+
+/* ---------------------------------------------------------------- o botão Menu encolhe ao rolar para baixo e volta ao subir */
+html.vd-on .sintonia.compacto.vd-solta { gap: 12px; padding-left: 18px; border-radius: 28px; }
+html.vd-on .sintonia.compacto.vd-solta .sin-rot { max-width: 170px; opacity: 1; }
+
+/* ---------------------------------------------------------------- a borda de rolagem: o texto esmaece ao passar por baixo dos controles */
+.vd-borda { display: none; }
+@media (max-width: 1279px), (pointer: coarse) {
+  html.vd-on .vd-borda {
+    display: block; position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; height: calc(84px + env(safe-area-inset-bottom, 0px)); pointer-events: none;
+    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 72%, transparent), transparent);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask: linear-gradient(to top, #000 30%, transparent); mask: linear-gradient(to top, #000 30%, transparent);
+  }
+  body.no-titulo .vd-borda, body.pausado .vd-borda { display: none !important; }
+}
+
+/* ---------------------------------------------------------------- reduzir transparência: no aparelho (Chrome) ou no menu */
+html.vd-sem :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.vd-sem .vd-borda { display: none !important; }
+@media (prefers-reduced-transparency: reduce) {
+  html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+    background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.vd-on .vd-borda { display: none !important; }
+}
+
+/* o botão "Reduzir transparência" no rodapé do menu, no mesmo desenho do botão de tema */
+.vd-reduzir { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.875rem var(--font-sans); cursor: pointer; }
+.vd-reduzir svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.vd-reduzir[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.vd-reduzir:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+@media (pointer: coarse) { .vd-reduzir { min-height: 44px; } }
+
+/* ---------------------------------------------------------------- o painel do protótipo (só nesta prévia) */
+.vd-proto { position: fixed; z-index: 66; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; font: 400 0.875rem/1.4 var(--font-sans); }
+body.pausado .vd-proto, body:has(#radio-doca[data-estado="aberto"]) .vd-proto { display: none; }
+.vd-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); font: 600 0.8125rem var(--font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vd-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-mark); }
+.vd-painel { position: relative; width: min(300px, calc(100vw - 32px)); padding: 14px 16px 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); }
+.vd-painel[hidden] { display: none; }
+.vd-painel p { margin: 0; }
+.vd-tit { font: 600 0.9375rem var(--font-display); }
+.vd-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.vd-seg { display: inline-flex; padding: 3px; border-radius: 14px; background: color-mix(in srgb, var(--vd-texto) 8%, transparent); }
+.vd-seg button { min-height: 38px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: none; color: inherit; font: 500 0.8125rem var(--font-sans); cursor: pointer; }
+.vd-seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); font-weight: 600; }
+.vd-nota { margin-top: 12px !important; font-size: 0.8125rem; color: var(--vd-texto-2); }
+@media (pointer: coarse) { .vd-seg button { min-height: 44px; } }
+.vd-chip:focus-visible, .vd-seg button:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
