@@ -1,0 +1,64 @@
+# Updates
+
+What changed in the guide and when each page was checked against the sources it cites. The full history, with every change, is in the [guide's repository](https://github.com/mflipe/guia-dp666/commits/main).
+
+## Firmware versions covered
+
+| Line | Version | Release date |
+| --- | --- | --- |
+| Megatron | 2.00.15 Mod17 | April 5, 2025 |
+| Official, DEEPELEC package | v2.20.8 | February 21, 2026 |
+| Official, code on GitHub | v2.20.12 | November 13, 2026 |
+
+## Page checks
+
+On December 6, 2026, each page was checked, claim by claim, against the sources it cites: DEEPELEC's manuals and pages, the PE5PVB code, the schematics, Anatel's rules and each page's other sources. Anything wrong or imprecise was corrected, always with the source.
+
+| Page | Checked | What changed |
+| --- | --- | --- |
+| [Home](index.md) | December 6, 2026 | The battery life now says it is DEEPELEC's figure. |
+| [Setup for Brazil](brasil.md) | December 6, 2026 | Resolution 721 moved to the past tense: since 2023, the bands are set in the Plan for Allocation, Assignment and Distribution of Bands (PDFF). The Anatel type approval search now has a date. Two links were replaced or marked as offline. |
+| [Hardware](hardware.md) | December 6, 2026 | Clones described the way DEEPELEC describes them. Battery marked as the maker's figure. |
+| [Using the radio](uso.md) | December 6, 2026 | Nothing. |
+| [Radio settings](ajustes.md) | December 6, 2026 | Converter offset: 0 (no converter) or 200 to 2400 MHz on the official line; on Mod17, the same range as the base code, with the wiki’s difference noted. |
+| [Computer and connectivity](computador.md) | December 6, 2026 | FM-DX Webserver also runs on macOS. |
+| [Common problems](problemas.md) | December 6, 2026 | Clones: the 1:1 copy and the SPARKELEC DP-666 told apart, with only what DEEPELEC states. |
+| [Screen messages and codes](codigos.md) | December 6, 2026 | "Release button when ready" left the official line in 2025 and is still in Mod17. |
+| [Megatron vs. official](firmwares.md) | December 6, 2026 | Nothing. |
+| [Using the official firmware](oficial.md) | December 6, 2026 | Converter range corrected. FM starts at 64 MHz when the tuner is version 205. |
+| [Hidden features of Mod17](mod17.md) | December 6, 2026 | Nothing. |
+| [Backup and flashing](backup.md) | December 6, 2026 | Full list of the libraries needed to build the official line. |
+| [Comparison with other radios](comparacao.md) | December 6, 2026 | Headless TEF Lite: version 205 TEF668X tuner, with the TEF6687 recommended. One offline source was replaced. |
+| [Lab](laboratorio.md) | December 6, 2026 | Web Serial also works in recent Firefox and Chrome for Android. |
+| [Sources](fontes.md) | December 6, 2026 | Broken links replaced or marked as offline. |
+
+### What could not be checked again
+
+These points stay in the guide with their origin marked, but were not reopened in this check:
+
+- The internal strings, commands and changelog of the Mod17 package: the package file does not open here.
+- The teardown photos on wijnants.info and the Raddy manual cited in Common problems.
+- The DX-286 antenna switch and how sensitive it is to indoor interference.
+- Anatel type approval: the last search was up to November 16, 2026.
+
+## Source links
+
+On December 6, 2026, the checker opened the 130 links the pages had. Eight were broken:
+
+- **Replaced:** MC Ordinance 290/2010 (now on Anatel's portal), the FMDX.org note on FMSI (now the PE5PVB code) and both NXP pages (TEF668X and PCA9555), which moved.
+- **Marked as offline:** the 2024 Ministry of Communications answer and the RDS Forum glossary. The source stays listed, with the notice.
+- **No answer in time:** both Analog Devices links (MAX97220). The addresses exist; the site was just slow to answer the checker.
+
+Every month, an automatic check opens the links again and flags any new firmware version.
+
+## History
+
+- **December 6, 2026:** pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.
+- **December 4 and 5, 2026:** Apple's design guidelines (touch targets, text, safe area), adjustments for Mac and iPad and the radio's themes in the guide.
+- **November 28, 2026:** monthly automatic check of links and firmware versions.
+- **November 21, 2026:** screen codes page; installable guide that works offline; reading pages with their own address; automated tests and publishing.
+- **November 20, 2026:** virtual radio.
+- **November 19, 2026:** light and dark themes and component catalog.
+- **November 18, 2026:** hardware checked against the V2.5.3 schematic; menu navigation; menu explorer.
+- **November 17, 2026:** radio photos and 3D view.
+- **November 16, 2026:** first release, with the CC BY 4.0 license and the English version.

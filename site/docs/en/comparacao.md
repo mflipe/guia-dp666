@@ -10,7 +10,7 @@ The DP-666 is not the best at everything. For FM and RDS, it is among the best p
 | ATS125 | TEF6686 with ESP32 in an aluminum case, keypad and two-way Bluetooth (phone speaker and sending audio to headphones) | 2500 mAh battery |
 | HamGeek NXP-NANO | TEF6686 with ESP32 in a pocket format, with an IPS touchscreen | little independent information available |
 | TEF6686 in a metal case (several sellers) | sturdy | users report that the "with LNA" version isn’t worth the extra cost |
-| Headless TEF Lite (FMDX.org) | STM32 with a TEF6687 on a 55×25 mm board, for FM DX from a computer or with fm-dx-webserver; the TEF6687 has FMSI and a better RDS decoder | not portable, needs a computer |
+| Headless TEF Lite (FMDX.org) | STM32 with a version 205 TEF668X tuner on a 55×25 mm board, for FM DX from a computer or with fm-dx-webserver; the project recommends the TEF6687, which has FMSI and full RDS scan | not portable, needs a computer |
 
 ## Summary by use
 
@@ -29,6 +29,8 @@ The DP-666 is not the best at everything. For FM and RDS, it is among the best p
 - [ATS125](https://www.fruugo.ie/upgrade-ats125-esp32-65-108mhz-portable-radio-receiver-fmswmwlw-with-nxp-tef6686-chip-dual-mode/p-417769892-881101664)
 - [HamGeek NXP-NANO](https://www.passion-radio.com/emergency-radio/97430-3115.html)
 - [MediaSpy — The TEF Gang](https://forums.mediaspy.org/t/the-tef-gang/24674?page=13)
+- [MediaSpy — The TEF Gang, on the LNA version](https://forums.mediaspy.org/t/the-tef-gang/24674?page=8)
 - [FMDX.org — Headless TEF Lite](https://fmdx.org/articles/headless-tef-lite-release.php)
-- [FMDX — TEF6687](https://pl.fmdx.org/?p=13425)
+- [FMDX.org — Headless TEF Lite on GitHub (STM32F072, version 205 TEF668X)](https://github.com/FMDX-org/headless-tef-lite)
+- [PE5PVB — FMSI and full RDS search only on the TEF6687 and TEF6689 (language.h)](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/language.h)
 - [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)

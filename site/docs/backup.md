@@ -62,7 +62,7 @@ O GitHub do PE5PVB tem uma página de Releases, com as versões mais estáveis, 
 
 1. Baixe o código com `git clone https://github.com/PE5PVB/TEF6686_ESP32` ou pelo ZIP do repositório.
 2. No Arduino IDE, em Preferences, acrescente o endereço de placas `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`. Depois instale o pacote esp32 da Espressif, na versão 3.x, pelo Boards Manager e escolha a placa ESP32 Dev Module.
-3. Instale as bibliotecas TFT_eSPI, ESP32Time e Hash em Sketch → Include Library → Add .ZIP Library, sem descompactar os ZIPs. Os links estão no começo do arquivo TEF6686_ESP32.ino.
+3. Instale as bibliotecas listadas no começo do arquivo TEF6686_ESP32.ino, cada uma pelo link que está lá: ESP32Time, Time (TimeLib), TFT_eSPI na versão do PE5PVB (TFT_eSPI_DynamicSpeed), Hash e RX8010SJ. Use Sketch → Include Library → Add .ZIP Library, sem descompactar os ZIPs.
 4. Em Partition scheme, escolha Custom.
 
 No arquivo `User_Setup.h` da biblioteca TFT_eSPI (em Documents/Arduino/libraries/TFT_eSPI), deixe ativas só as linhas abaixo e comente todo o resto. A primeira linha ativa os padrões do DP-666.

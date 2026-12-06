@@ -40,7 +40,6 @@ ROOT = pathlib.Path(__file__).resolve().parent
 LANG, L = "pt", i18n.UI["pt"]
 DOCS = ROOT / "docs"
 OUT = ROOT / "preview" / "index.html"
-UPDATED = L["updated"]
 data = data_pt
 DATAS = {}   # (idioma, rota) → dia da última mudança no texto, para o sitemap
 DIAGRAM_TR = {}
@@ -390,7 +389,7 @@ def escrever_leitura(rendered, page, app):
         descricao = L["seo"].get(route) or L["desc"].get(route, "")
         dados = web.json_ld(web.site_web(L, LANG), web.artigo(L, LANG, route, title, descricao, DATAS.get((LANG, route))))
         texto = web.pagina_leitura(L, LANG, route, title, group, descricao,
-                                   L["meta"].format(d=UPDATED, s=src_txt), corpo, links(proximo_html(i, rendered)),
+                                   links(linha_meta(route, n_src)), corpo, links(proximo_html(i, rendered)),
                                    paginas, rodape, tema.cabeca() + vidro.cabeca(), dados)
         destino = OUT.parent / route / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
@@ -597,8 +596,27 @@ def count_sources(md_text):
     return sum(1 for line in part[1].splitlines() if LINK_RE.match(line.strip()))
 
 
+def linha_meta(route, n_src):
+    """A linha abaixo do título: quando a página foi conferida contra as fontes (com link para Atualizações, onde está
+    o que foi conferido) e quantas fontes ela cita. Página ainda não conferida mostra a data da última mudança no texto,
+    com "a verificar"; sem histórico do git (clone raso), só "a verificar". Nenhuma data é inventada."""
+    v, rev = datas.verificada(route), DATAS.get((LANG, route))
+    if datas.historica(route):
+        quando = L["meta_hist"].format(d=datas.escrever(rev, LANG)) if rev else ""
+    elif v:
+        quando = f'<a href="#atualizacoes">{L["meta_ok"].format(d=datas.escrever(v, LANG))}</a>'
+    else:
+        quando = L["meta_rev"].format(d=datas.escrever(rev, LANG)) if rev else L["meta_sem"]
+    fontes = (L["src_n"].format(n=n_src) if n_src != 1 else L["src_1"]) if n_src else ""
+    return " · ".join(x for x in (quando, fontes) if x)
+
+
 def build():
     n_sources = collect_sources()
+    for f, route, *_ in PAGES:   # as datas vêm antes: a linha abaixo de cada título usa
+        DATAS[(LANG, route)] = datas.revisao(f, route, LANG)
+    revs = [d for (lg, _), d in DATAS.items() if lg == LANG and d]
+    DATAS[(LANG, "inicio")] = max(revs) if revs else None   # o guia interativo tem todas as páginas
     sections_html, index, rendered = [], [], []
     for f, route, nav_title, group in PAGES:
         md_text = compor(f, route)
@@ -620,15 +638,11 @@ def build():
             + (tela_titulo(title) if route == "inicio" else
                f'<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="#inicio">DP-666</a>'
                f'<span aria-hidden="true"> › </span>{html.escape(group)}</p><h1 tabindex="-1">{h1_text(title)}</h1>'
-               f'<p class="meta">{L["meta"].format(d=UPDATED, s=src_txt)}</p></header>')
+               f'<p class="meta">{linha_meta(route, n_src)}</p></header>')
             + f'<div class="prose">{body}</div>{proximo_html(i, rendered)}</article>')
 
     app, extra_index = app_data()
     index += extra_index
-    for f, route, *_ in rendered:
-        DATAS[(LANG, route)] = datas.revisao(f, route, LANG)
-    revs = [d for (lg, _), d in DATAS.items() if lg == LANG and d]
-    DATAS[(LANG, "inicio")] = max(revs) if revs else None   # o guia interativo tem todas as páginas
 
     search_json = json.dumps(index, ensure_ascii=False).replace("</", "<\\/")
     app_json = json.dumps(app, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -652,7 +666,7 @@ def build():
                    .replace("{{ICON_INICIO}}", icon("inicio")).replace("{{ICON_BOTOES}}", icon("botoes")) \
                    .replace("{{ICON_AJUSTES}}", icon("ajustes")).replace("{{ICON_AJUDA}}", icon("ajuda")) \
                    .replace("{{ICON_MAIS}}", icon("mais")) \
-                   .replace("{{UPDATED}}", UPDATED) \
+                   .replace("{{VERIFICADO}}", datas.escrever(datas.ultima_verificacao(), LANG)) \
                    .replace("{{NPAGES}}", str(len(PAGES))) \
                    .replace("{{NSOURCES}}", str(n_sources)) \
                    .replace("{{TEMA_BOTAO}}", tema.botao(LANG, L)).replace("{{JANELA_TEMA}}", tema.janela(LANG, L)) \
@@ -700,12 +714,11 @@ def diagram(name):
 
 def use_lang(lang):
     """Troca os textos, as pastas e os dados do módulo para o idioma pedido."""
-    global LANG, L, DOCS, OUT, UPDATED, NAV, PAGES, TOOLS, TOOL_BY, FILE_TO_ROUTE, HOME_LEAD, HOME_CARDS, data, DIAGRAM_TR
+    global LANG, L, DOCS, OUT, NAV, PAGES, TOOLS, TOOL_BY, FILE_TO_ROUTE, HOME_LEAD, HOME_CARDS, data, DIAGRAM_TR
     LANG, L = lang, i18n.UI[lang]
     sub = L["dir"]
     DOCS = ROOT / "docs" / sub if sub else ROOT / "docs"
     OUT = ROOT / "preview" / sub / "index.html" if sub else ROOT / "preview" / "index.html"
-    UPDATED = L["updated"]
     NAV = L["nav"]
     PAGES = [(f, r, t, g) for g, items in NAV for (f, r, t) in items]
     TOOLS = L["tools"]

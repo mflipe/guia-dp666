@@ -1,6 +1,6 @@
 # Fontes
 
-Todas as fontes citadas no guia, sem repetição (124 no total). Cada página também lista as suas no fim.
+Todas as fontes citadas no guia, sem repetição (129 no total). Cada página também lista as suas no fim.
 
 ## Datasheets dos componentes
 
@@ -20,13 +20,13 @@ Todas as fontes citadas no guia, sem repetição (124 no total). Cada página ta
 - [RT9193-33 ×3: Datasheet (PDF, DS9193-16, espelho Farnell)](https://www.farnell.com/datasheets/1782159.pdf)
 - [RT9193-33 ×3: Página do produto (Richtek)](https://www.richtek.com/Products/Linear%20Regulator/Single%20Output%20Linear%20Regulator/RT9193?sc_lang=en)
 - [TEF6686HN/V102: Folheto TEF668x (PDF, NXP)](https://cache.nxp.com/docs/en/brochure/75017468.pdf)
-- [TEF6686HN/V102: Página do produto](https://www.nxp.com/products/radio/low-if-tuner-high-performance-one-chip:TEF668X)
+- [TEF6686HN/V102: Página do produto](https://www.nxp.com/products/audio-and-radio/hybrid-radio-and-audio/low-if-tuner-high-performance-one-chip:TEF668X)
 - [TEF6686HN/V102: Short data sheet (PDF, Rev. 1, 30/07/2013, espelho Farnell)](https://www.farnell.com/datasheets/2615702.pdf)
 - [TP4056: Datasheet (PDF, REV 2.3)](https://www.toppwr.com/uploadfile/file/20240130/65b892bb04a3c.pdf)
 - [TPA6211A1: Datasheet (PDF, SLOS367E)](https://www.ti.com/lit/ds/symlink/tpa6211a1.pdf)
 - [TPA6211A1: Página do produto](https://www.ti.com/product/TPA6211A1)
 - [XL9555: Datasheet XL9535/XL9555 (PDF, espelho LCSC)](https://atta.szlcsc.com/upload/public/pdf/source/20240911/FFF826D97BDA33B4BE55BC4C2C305DC8.pdf)
-- [XL9555: PCA9555, referência NXP (PDF, Rev. 10)](https://www.nxp.com/docs/en/data-sheet/PCA9555.pdf)
+- [XL9555: PCA9555, página da NXP, com o datasheet](https://www.nxp.com/products/PCA9555)
 - [XL9555: Página do XL9555 na LCSC](https://www.lcsc.com/product-detail/C609791.html)
 - [XPT2046: Datasheet em inglês (PDF, espelho Waveshare)](https://files.waveshare.com/wiki/common/XPT2046_Datasheet.pdf)
 
@@ -39,6 +39,7 @@ Todas as fontes citadas no guia, sem repetição (124 no total). Cada página ta
 - [DEEPELEC — clones](https://www.deepelec.com/2025/10/10/stay_away_from_cloned_products)
 - [DEEPELEC — driver CH340 para Windows](https://www.deepelec.com/files/dp-666/CH341SER.zip)
 - [DEEPELEC — esquema elétrico V2.5.4](https://www.deepelec.com/files/dp-666/Schematic_DP-666_V2.5.4.pdf)
+- [DEEPELEC — lançamento do DP-666, com as especificações (07/09/2024)](https://deepelec.com/2024/09/07/dp-666-tef6686-radio-release/)
 - [DEEPELEC — reparo do conector de antena](https://www.deepelec.com/how-to-repair-the-antenna-connector/)
 - [DEEPELEC — RTC no DP-666](https://www.deepelec.com/en/2025/04/09/dp-666-add-rtc/)
 - [Manual DP-666 Megatron Mod17](https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf)
@@ -75,7 +76,6 @@ Todas as fontes citadas no guia, sem repetição (124 no total). Cada página ta
 
 - [FM-DX Webserver no GitHub](https://github.com/NoobishSVK/fm-dx-webserver)
 - [fm-dx-console](https://github.com/bkram/fm-dx-console)
-- [FMDX — TEF6687](https://pl.fmdx.org/?p=13425)
 - [FMDX.org — FM-DX Webserver](https://fmdx.org/projects/webserver.php)
 - [FMDX.org — Headless TEF Lite](https://fmdx.org/articles/headless-tef-lite-release.php)
 - [FMDX.org — XDR-GTK](https://fmdx.org/projects/xdr-gtk.php)
@@ -94,6 +94,7 @@ Todas as fontes citadas no guia, sem repetição (124 no total). Cada página ta
 - [Blog or Die — DX-286 × DP-666](https://www.blogordie.com/?p=7848)
 - [HamGeek NXP-NANO](https://www.passion-radio.com/emergency-radio/97430-3115.html)
 - [MediaSpy — The TEF Gang](https://forums.mediaspy.org/t/the-tef-gang/24674?page=13)
+- [MediaSpy — The TEF Gang, sobre a versão com LNA](https://forums.mediaspy.org/t/the-tef-gang/24674?page=8)
 - [Qodosen DX-286](https://thewearify.com/?p=166272)
 - [Radiomuseum — DEEPELEC DP-666](https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html)
 - [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
@@ -110,7 +111,7 @@ Todas as fontes citadas no guia, sem repetição (124 no total). Cada página ta
 - [Lei nº 9.472/1997 — Lei Geral de Telecomunicações](https://www.planalto.gov.br/ccivil_03/leis/l9472.htm)
 - [NTP.br](https://ntp.br/)
 - [Planalto — Lei nº 9.610/1998, direitos autorais](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm)
-- [RDS Forum — glossário do RDS](https://rds.org.uk/2010/Glossary-Of-Terms.htm)
+- [RDS Forum — glossário do RDS (fora do ar desde 2026)](https://rds.org.uk/2010/Glossary-Of-Terms.htm)
 - [UIT — Recomendação BS.450-3](https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf)
 - [Wikipedia — DXing](https://en.wikipedia.org/wiki/DXing)
 - [Wikipedia — Radio Data System](https://en.wikipedia.org/wiki/Radio_Data_System)
@@ -139,9 +140,11 @@ Todas as fontes citadas no guia, sem repetição (124 no total). Cada página ta
 
 - [Anatel — Ato nº 8.104/2022, requisitos técnicos do FM](https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2022/1687-ato-8104)
 - [Resolução Anatel nº 721/2020 — notícia da AASP sobre a entrada em vigor](https://www.aasp.org.br/?p=35231)
+- [Anatel — Resolução nº 721/2020, texto com os artigos revogados em 2023](https://informacoes.anatel.gov.br/legislacao/resolucoes/2020/1383-resolucao-721)
+- [Labre — Anatel publica o PDFF de 2023](https://www.labre.org.br/anatel-publica-novo-pdff-de-2023/)
 - [Anatel — Ato nº 3.116/2020, ondas médias](https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2020/1492-ato-3116)
-- [Portaria MC nº 290/2010 — Sistema Brasileiro de Rádio Digital](https://repositorio.mctic.gov.br/bitstream/mctic/1931/1/2010_port_290_03_30.pdf)
-- [Resposta do Ministério das Comunicações sobre rádio digital, 2024](http://orelha2.radiolivre.org/radio_digital/Resposta_MC_Radio_Digital_March_2024.pdf)
+- [Portaria MC nº 290/2010 — Sistema Brasileiro de Rádio Digital (portal da Anatel)](https://informacoes.anatel.gov.br/legislacao/normas-do-mc/1407-portaria-290)
+- [Resposta do Ministério das Comunicações sobre rádio digital, 2024 (fora do ar desde 2026)](http://orelha2.radiolivre.org/radio_digital/Resposta_MC_Radio_Digital_March_2024.pdf)
 - [Anatel — Resolução nº 680/2017, radiação restrita](https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680)
 - [Anatel — Ato nº 14.448/2017, requisitos de radiação restrita](https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448)
 - [DEEPELEC — esquema elétrico V2.5.3 (cópia no device.report)](https://device.report/m/c8b05dfa698c6509bcbf880e0996877211eb1dd541aa5d5131874db1b65809c9)
@@ -149,6 +152,8 @@ Todas as fontes citadas no guia, sem repetição (124 no total). Cada página ta
 - [Espressif — checklist do esquema do ESP32 (atraso no CHIP_PU)](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html)
 - [Hirose U.FL — 30 ciclos de encaixe (DigiKey)](https://www.digikey.co.nz/en/ptm/h/hirose-electric/u_fl-and-w_fl-series-connectors/tutorial?slide=8)
 - [SBrT 2017 — Radio Data System em Rádio Definido por Software, com a especificação de RDS da Anatel](https://biblioteca.sbrt.org.br/articlefile/573.pdf)
+- [FMDX.org — Headless TEF Lite no GitHub (STM32F072, TEF668X versão 205)](https://github.com/FMDX-org/headless-tef-lite)
+- [Can I use — Web Serial (consulta de 06/12/2026)](https://caniuse.com/web-serial)
 
 ## Como citar este guia
 

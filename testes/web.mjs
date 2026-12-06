@@ -91,7 +91,7 @@ export async function rodar(url) {
       if (info.ferramentas) falta.push('ferramenta sem trocar');
       if (falta.length) problemas.push(rota + ': ' + falta.join(', '));
     }
-    r.ok(`páginas de leitura ${lingua || 'pt'}: as 14 abrem, com título, endereço canônico, hreflang e âncoras certas`, !problemas.length, problemas);
+    r.ok(`páginas de leitura ${lingua || 'pt'}: as ${rotas.length} abrem, com título, endereço canônico, hreflang e âncoras certas`, !problemas.length, problemas);
   }
   // os links entre páginas de leitura levam a páginas que existem
   const links = new Set();
@@ -102,15 +102,51 @@ export async function rodar(url) {
   const mortos = [...links].filter((u) => { const f = path.join(SITE, decodeURIComponent(u)); return !fs.existsSync(f.endsWith('/') ? path.join(f, 'index.html') : f); });
   r.ok('os links das páginas de leitura levam a arquivos que existem', !mortos.length, mortos.slice(0, 5));
 
+  // ---------------------------------------------------------------- datas: verificação e revisão
+  // cada página mostra, abaixo do título, o dia em que foi conferida contra as fontes (site/verificacao.json), com
+  // link para Atualizações; a que não foi conferida mostra a última revisão com "a verificar". O rodapé não fala mais
+  // em prévia e leva a Atualizações, que lista cada página conferida
+  const verif = JSON.parse(fs.readFileSync(path.join(SITE, '..', 'verificacao.json'), 'utf8'));
+  const escrever = (iso, en) => {
+    const [a, m, d] = iso.split('-');
+    const meses = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return en ? `${meses[+m - 1]} ${+d}, ${a}` : `${d}/${m}/${a}`;
+  };
+  const datasRuins = [];
+  for (const lingua of ['', 'en/']) {
+    const en = !!lingua;
+    const spa = fs.readFileSync(path.join(SITE, lingua, 'index.html'), 'utf8');
+    const rodape = (spa.match(/<footer class="site-foot">([\s\S]*?)<\/footer>/) || [])[1] || '';
+    const ultima = escrever(Object.values(verif.paginas).sort().pop(), en);
+    if (/Prévia|Preview/.test(rodape) || !rodape.includes(ultima) || !rodape.includes('href="#atualizacoes"')) datasRuins.push(`${lingua || 'pt'} rodapé`);
+    for (const rota of rotas) {
+      const h = fs.readFileSync(path.join(SITE, lingua, rota, 'index.html'), 'utf8');
+      const linha = (h.match(/<p class="meta">([\s\S]*?)<\/p>/) || [])[1] || '';
+      const dia = verif.paginas[rota];
+      if (verif.historico.includes(rota)) {
+        if (!new RegExp(en ? '^Updated ' : '^Atualizado em ').test(linha)) datasRuins.push(`${lingua}${rota}: ${linha}`);
+      } else if (dia) {
+        const esperado = `<a href="../atualizacoes/">${en ? 'Checked ' : 'Verificado em '}${escrever(dia, en)}</a>`;
+        if (!linha.startsWith(esperado)) datasRuins.push(`${lingua}${rota}: ${linha}`);
+      } else if (!(en ? /\(to be checked\)|^To be checked/ : /\(a verificar\)|^A verificar/).test(linha)) datasRuins.push(`${lingua}${rota}: ${linha}`);
+    }
+    const atual = fs.readFileSync(path.join(SITE, lingua, 'atualizacoes', 'index.html'), 'utf8');
+    for (const rota of Object.keys(verif.paginas)) {
+      const alvo = rota === 'inicio' ? 'href="../"' : `href="../${rota}/"`;
+      if (!atual.includes(alvo)) datasRuins.push(`${lingua || 'pt'} Atualizações sem ${rota}`);
+    }
+  }
+  r.ok('datas: cada página com o dia em que foi conferida (ou "a verificar"), rodapé sem prévia, Atualizações com todas as páginas conferidas', !datasRuins.length, datasRuins.slice(0, 6));
+
   // ---------------------------------------------------------------- mapa do site
   const mapa = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
   const locs = [...mapa.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  r.ok('sitemap: os dois inícios e as 28 páginas de leitura', locs.length === 30 && locs.every((u) => {
+  r.ok(`sitemap: os dois inícios e as ${2 * rotas.length} páginas de leitura`, locs.length === 2 + 2 * rotas.length && locs.every((u) => {
     const f = path.join(SITE, u.replace(PUBLICO, ''), 'index.html');
     return fs.existsSync(f);
   }), locs.length);
 
-  // as 30 páginas como um buscador as lê (sem JavaScript): título, descrição, canônico, Open Graph, Twitter Card e
+  // as páginas como um buscador as lê (sem JavaScript): título, descrição, canônico, Open Graph, Twitter Card e
   // dados estruturados próprios de cada uma
   const texto = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
@@ -144,7 +180,7 @@ export async function rodar(url) {
     }
     if (falta.length) ruins.push(loc.replace(PUBLICO, '/') + ': ' + falta.join(', '));
   }
-  r.ok('as 30 páginas, como um buscador lê: título, descrição de 120 a 155 caracteres, canônico, Open Graph, Twitter Card e dados estruturados', !ruins.length, ruins.slice(0, 5));
+  r.ok(`as ${locs.length} páginas, como um buscador lê: título, descrição de 120 a 155 caracteres, canônico, Open Graph, Twitter Card e dados estruturados`, !ruins.length, ruins.slice(0, 5));
 
   // ---------------------------------------------------------------- offline: um servidor só para esta parte, que depois é
   // desligado (o modo offline do navegador não vale para o service worker, que tem a própria rede)

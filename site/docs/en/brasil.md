@@ -57,7 +57,7 @@ The Brazilian rules that affect how you use the radio, with the official documen
 
 ### FM: band, channels and pre-emphasis
 
-- **Band.** Anatel Resolution No. 721/2020, in force since November 3, 2020, allocates 76 to 108 MHz to FM and keeps 87.4 to 88 MHz for community broadcasting (RadCom).
+- **Band.** Anatel Resolution No. 721/2020, in force since November 3, 2020, allocated 76 to 108 MHz to FM and kept 87.4 to 88 MHz for community broadcasting (RadCom). Since 2023, band allocations live in Anatel’s Plan for the Attribution, Allocation and Distribution of Frequency Bands (PDFF), which revoked those articles of Resolution 721; its channelling regulation is still in force.
 - **Channels.** Anatel Act No. 8,104/2022 numbers the 200 kHz channels: 76.1 MHz is channel 141, 87.3 MHz is 197 and 107.9 MHz is 300. That is why frequencies end in an odd decimal.
 - **50 µs pre-emphasis.** The same Act, in force since August 1, 2022, says 50 µs pre-emphasis should be used "preferably". The text of the Act writes "ms", a typo inherited from earlier versions. The rule comes from Resolution No. 67/1998, now repealed. "Preferably" leaves room for a station at 75 µs, which would sound a bit brighter on the radio.
 - **The ITU confirms it.** Recommendation ITU-R BS.450-3 lists Brazil with 200 kHz channels, 50 µs pre-emphasis and a maximum deviation of ±75 kHz. The 75 µs that appears in other Anatel rules applies to analog TV audio, not to FM.
@@ -71,7 +71,7 @@ The Brazilian rules that affect how you use the radio, with the official documen
 
 ### Medium wave, tropical and shortwave
 
-- Resolution No. 721/2020 keeps medium wave from 525 to 1705 kHz and the 120 m tropical band from 2300 to 2495 kHz.
+- Resolution No. 721/2020 kept medium wave from 525 to 1705 kHz and the 120 m tropical band from 2300 to 2495 kHz, allocations that since 2023 also live in the PDFF.
 - Act No. 8,104/2022 uses 10 kHz spacing on medium wave, and Act No. 3,116/2020 defines classes A, B and C of MW stations.
 - With the migration, many local AM stations went off the air. There is no official count of how many still broadcast.
 
@@ -83,7 +83,7 @@ The Brazilian rules that affect how you use the radio, with the official documen
 
 ### Digital radio
 
-- MC Ordinance No. 290/2010 created the Brazilian Digital Radio System without choosing a standard. In 2024, the Ministry of Communications answered an information request saying there are no plans to digitize radio in the country (the answer was published by the Rádio Livre site, not by the government).
+- MC Ordinance No. 290/2010 created the Brazilian Digital Radio System without choosing a standard. In 2024, the Ministry of Communications answered an information request saying there are no plans to digitize radio in the country (the answer, to request NUP 53125.000306/2024-00, was published by the Rádio Livre site, not by the government, and went offline in 2026).
 - The DP-666 tuner doesn’t decode HD Radio or DRM.
 
 ### Time
@@ -95,12 +95,14 @@ The Brazilian rules that affect how you use the radio, with the official documen
 ### Type approval
 
 - Anatel Resolution No. 680/2017 requires certification of restricted radiation equipment, such as the Wi-Fi and Bluetooth of the DP-666’s ESP32. The technical requirements are in Act No. 14,448/2017, with later amendments.
-- No Anatel type approval was found for the DP-666.
+- No Anatel type approval was found for the DP-666 (search done by November 16, 2026 and not repeated since; to be checked).
 
 ## Sources
 
 - [Anatel — Act No. 8,104/2022, FM technical requirements](https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2022/1687-ato-8104)
 - [Anatel Resolution No. 721/2020 — AASP news on its entry into force](https://www.aasp.org.br/?p=35231)
+- [Anatel — Resolution No. 721/2020, text with the articles revoked in 2023](https://informacoes.anatel.gov.br/legislacao/resolucoes/2020/1383-resolucao-721)
+- [Labre — Anatel publishes the 2023 PDFF](https://www.labre.org.br/anatel-publica-novo-pdff-de-2023/)
 - [Anatel — Act No. 3,116/2020, medium wave](https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2020/1492-ato-3116)
 - [Anatel — Resolution No. 67/1998, repealed](http://arctel-cplp.org/wp-content/uploads/2022/09/Resolucao-n.o-67-de-12-de-novembro-de-1998.pdf)
 - [ITU — Recommendation BS.450-3](https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf)
@@ -108,8 +110,8 @@ The Brazilian rules that affect how you use the radio, with the official documen
 - [Law No. 4,117/1962 — Brazilian Telecommunications Code](https://www.planalto.gov.br/ccivil_03/LEIS/L4117.htm)
 - [Penal Code — Decree-Law No. 2,848/1940](https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm)
 - [Law No. 9,472/1997 — General Telecommunications Law](https://www.planalto.gov.br/ccivil_03/leis/l9472.htm)
-- [MC Ordinance No. 290/2010 — Brazilian Digital Radio System](https://repositorio.mctic.gov.br/bitstream/mctic/1931/1/2010_port_290_03_30.pdf)
-- [Ministry of Communications answer on digital radio, 2024](http://orelha2.radiolivre.org/radio_digital/Resposta_MC_Radio_Digital_March_2024.pdf)
+- [MC Ordinance No. 290/2010 — Brazilian Digital Radio System (Anatel portal)](https://informacoes.anatel.gov.br/legislacao/normas-do-mc/1407-portaria-290)
+- [Ministry of Communications answer on digital radio, 2024 (offline since 2026)](http://orelha2.radiolivre.org/radio_digital/Resposta_MC_Radio_Digital_March_2024.pdf)
 - [Decree No. 9,772/2019 — end of daylight saving time](https://planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d9772.htm)
 - [Law No. 12,876/2013 — time zones](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm)
 - [NTP.br](https://ntp.br/)

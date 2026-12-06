@@ -9,7 +9,7 @@ An independent guide that brings together what is scattered across the manufactu
 <div><dt>Processor</dt><dd>ESP32-WROOM-32U</dd></div>
 <div><dt>Screen</dt><dd>2.8" IPS · 320×240 · touch</dd></div>
 <div><dt>Bands</dt><dd>FM 65–108 MHz · LW · MW · SW</dd></div>
-<div><dt>Battery</dt><dd>5000 mAh · about 15 h</dd></div>
+<div><dt>Battery</dt><dd>5000 mAh · about 15 h, according to DEEPELEC</dd></div>
 <div><dt>Connections</dt><dd>USB-C · SMA · Wi-Fi</dd></div>
 </dl>
 
@@ -45,5 +45,6 @@ For undocumented features, the degree of certainty shows up like this: ✅, 🟡
 ## Sources
 
 - [DEEPELEC DP-666](https://www.deepelec.com/en/dp-666/)
+- [DEEPELEC — DP-666 release, with the specifications (September 7, 2024)](https://deepelec.com/2024/09/07/dp-666-tef6686-radio-release/)
 - [DP-666 Megatron Mod17 manual](https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf)
 - [PE5PVB/TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)

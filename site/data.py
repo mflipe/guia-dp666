@@ -10,7 +10,7 @@ COMPONENTS = [
         "links": [
             ("Folheto TEF668x (PDF, NXP)", "https://cache.nxp.com/docs/en/brochure/75017468.pdf"),
             ("Short data sheet (PDF, Rev. 1, 30/07/2013, espelho Farnell)", "https://www.farnell.com/datasheets/2615702.pdf"),
-            ("Página do produto", "https://www.nxp.com/products/radio/low-if-tuner-high-performance-one-chip:TEF668X"),
+            ("Página do produto", "https://www.nxp.com/products/audio-and-radio/hybrid-radio-and-audio/low-if-tuner-high-performance-one-chip:TEF668X"),
         ],
     },
     {
@@ -50,7 +50,7 @@ COMPONENTS = [
         "links": [
             ("Datasheet XL9535/XL9555 (PDF, espelho LCSC)", "https://atta.szlcsc.com/upload/public/pdf/source/20240911/FFF826D97BDA33B4BE55BC4C2C305DC8.pdf"),
             ("Página do XL9555 na LCSC", "https://www.lcsc.com/product-detail/C609791.html"),
-            ("PCA9555, referência NXP (PDF, Rev. 10)", "https://www.nxp.com/docs/en/data-sheet/PCA9555.pdf"),
+            ("PCA9555, página da NXP, com o datasheet", "https://www.nxp.com/products/PCA9555"),
         ],
     },
     {

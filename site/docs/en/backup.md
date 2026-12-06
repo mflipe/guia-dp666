@@ -62,7 +62,7 @@ This is the way to get the fixes released after the last package, such as the ke
 
 1. Download the code with `git clone https://github.com/PE5PVB/TEF6686_ESP32` or as the repository ZIP.
 2. In the Arduino IDE, under Preferences, add the boards URL `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`. Then install Espressif’s esp32 package, version 3.x, from the Boards Manager and choose the ESP32 Dev Module board.
-3. Install the TFT_eSPI, ESP32Time and Hash libraries in Sketch → Include Library → Add .ZIP Library, without unzipping the ZIPs. The links are at the top of the TEF6686_ESP32.ino file.
+3. Install the libraries listed at the top of the TEF6686_ESP32.ino file, each from the link there: ESP32Time, Time (TimeLib), PE5PVB’s version of TFT_eSPI (TFT_eSPI_DynamicSpeed), Hash and RX8010SJ. Use Sketch → Include Library → Add .ZIP Library, without unzipping the ZIPs.
 4. Under Partition scheme, choose Custom.
 
 In the TFT_eSPI library’s `User_Setup.h` file (in Documents/Arduino/libraries/TFT_eSPI), keep only the lines below active and comment out everything else. The first line turns on the DP-666 defaults.

@@ -78,7 +78,7 @@ Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi des
 
 ## Clones
 
-Segundo a DEEPELEC, clones como o SPARKELEC usam placa antiga (V2.5, contra V2.5.3 do original), têm toque que não funciona, não têm antena de Wi-Fi nem RTC e não recebem atualizações nem suporte. A DEEPELEC também diz que a SPARKELEC usa capturas de tela copiadas do DP-666 original. O logo na abertura não prova originalidade, porque é desenhado pelo firmware.
+Segundo a DEEPELEC, a cópia 1:1 do DP-666 usa a placa antiga (V2.5, contra V2.5.3 do original), costuma ser mal-acabada, tem toque que não funciona e chega sem antena de Wi-Fi. O SPARKELEC DP-666 copia o desenho e o nome, não tem RTC, parece usar hardware antigo e é anunciado com capturas de tela copiadas do DP-666 original. Clones não têm garantia de pós-venda. O logo na abertura não prova originalidade, porque é desenhado pelo firmware.
 
 O manual V2.0 distribuído pela Raddy é o mesmo do repositório da SPARKELEC no GitHub, então trate esse material como sendo de um clone.
 

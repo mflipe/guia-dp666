@@ -7,7 +7,7 @@ Buttons, power-on combinations, memory channels, the DX scanner and the logbook 
 
 ## What the official firmware does
 
-- **Bands:** FM from 65 to 108 MHz and AM from 144 kHz to 27 MHz.
+- **Bands:** FM from 65 to 108 MHz (from 64 MHz when the tuner is version 205) and AM from 144 kHz to 27 MHz.
 - **Connections:** RDS Spy, XDR-GTK, fm-dx-webserver and StationList over Wi-Fi (see [Computer and connectivity](computador.md)).
 - **Features:** almost all of RDS, with an advanced RDS screen; automatic and manual search; squelch; battery, S-meter and modulation meter on the screen; themes; 23 languages; automatic switching to the alternative frequency (AF); 99 memory channels; and a station log (logbook).
 - **Only on the TEF6687 and TEF6689 chips:** the full RDS search (FullSearch RDS) and the FMSI stereo improvement. The DP-666 uses the TEF6686, so these two functions don’t exist on it.
@@ -142,7 +142,7 @@ Each option appears with its English menu name, the same one the wiki uses. The 
 
 | Option | Values | What it does |
 | --- | --- | --- |
-| Converter offset | 0 to 2400 MHz | Only for those using an external RF converter. |
+| Converter offset | 0 (no converter) or 200 to 2400 MHz | Only for those using an external RF converter. |
 | Low and High band edge | 65 to 107.9 MHz; 66 to 108 MHz | Limits of the FM band. |
 | Level offset | −25 to +15 dB | Compensates for signal loss or gain before the radio. |
 | Low level threshold | −15 to +30 dBµV | Not in the wiki. |

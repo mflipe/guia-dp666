@@ -151,7 +151,7 @@ The radio also sends the signal, stereo, multipath, C/N and all the RDS in real 
 
 **Works with:** the official firmware, which the project declares compatible. On Mod17, compatibility is likely but not confirmed.
 
-**What you need:** a computer with Windows or Linux, the systems the project lists, that stays on while the server is up (a mini PC will do), the USB cable and the audio cable.
+**What you need:** a computer with Windows, Linux or macOS, the systems the project lists, that stays on while the server is up (a mini PC will do), the USB cable and the audio cable.
 
 1. On the radio, set the USB port mode to XDRGTK and close the menu.
 2. Plug in the USB cable and the audio cable, from the radio’s headphone output to the computer’s sound input. Start with the radio’s volume at half.
@@ -211,7 +211,7 @@ We didn’t find an official StationList page. The data above comes from the fir
 - [PIRA.cz — RDS Spy and other programs](https://pira.cz/)
 - [Wikipedia — DXing](https://en.wikipedia.org/wiki/DXing)
 - [Wikipedia — Radio Data System](https://en.wikipedia.org/wiki/Radio_Data_System)
-- [RDS Forum — RDS glossary](https://rds.org.uk/2010/Glossary-Of-Terms.htm)
+- [RDS Forum — RDS glossary (offline since 2026)](https://rds.org.uk/2010/Glossary-Of-Terms.htm)
 - [XDR-GTK — downloads](https://github.com/kkonradpl/xdr-gtk/releases)
 - [FMDX.pl — XDR-GTK and RDS Spy Link](https://pl.fmdx.org/?p=100)
 - [FMDX.org — FM-DX Webserver](https://fmdx.org/projects/webserver.php)
