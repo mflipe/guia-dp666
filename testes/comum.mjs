@@ -20,8 +20,8 @@ export function chrome() {
   return achado;
 }
 
-export function navegador() {
-  return puppeteer.launch({ executablePath: chrome(), headless: true, args: ['--no-sandbox'] });
+export function navegador(extra = []) {   // extra: mais opções do Chrome, como --disable-3d-apis (sem WebGL)
+  return puppeteer.launch({ executablePath: chrome(), headless: true, args: ['--no-sandbox', ...extra] });
 }
 
 // um servidor só para a pasta do site gerado, com os tipos que o GitHub Pages manda

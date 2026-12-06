@@ -136,6 +136,24 @@ export async function rodar(url) {
       if (!atual.includes(alvo)) datasRuins.push(`${lingua || 'pt'} Atualizações sem ${rota}`);
     }
   }
+  // ---------------------------------------------------------------- primeiros passos e glossário
+  // o Início leva aos primeiros passos logo abaixo do título; o glossário tem uns 30 termos, e a primeira vez de um
+  // termo nas outras páginas leva a ele, uma vez só por página e sempre para um termo que existe
+  const glRuins = [];
+  for (const lingua of ['', 'en/']) {
+    const spa = fs.readFileSync(path.join(SITE, lingua, 'index.html'), 'utf8');
+    if (!/<p class="tt-comecar"><a class="btn-solid" href="#primeiros-passos">/.test(spa)) glRuins.push(`${lingua || 'pt'}: Início sem o atalho`);
+    const termos = new Set([...spa.matchAll(/<dt id="glossario--([^"]+)">/g)].map((m) => m[1]));
+    if (termos.size < 30) glRuins.push(`${lingua || 'pt'}: ${termos.size} termos`);
+    for (const m of spa.matchAll(/<article class="page" id="page-([^"]+)"([\s\S]*?)<\/article>/g)) {
+      const ligados = [...m[2].matchAll(/<a class="gl" href="#glossario--([^"]+)"/g)].map((x) => x[1]);
+      const repetidos = ligados.filter((x, i) => ligados.indexOf(x) !== i), soltos = ligados.filter((x) => !termos.has(x));
+      if (repetidos.length || soltos.length) glRuins.push(`${lingua}${m[1]}: ${repetidos.concat(soltos).join(' ')}`);
+      if (!['glossario', 'fontes', 'ajustes', 'problemas'].includes(m[1]) && !ligados.length) glRuins.push(`${lingua}${m[1]}: nenhum termo ligado`);
+    }
+  }
+  r.ok('primeiros passos no alto do Início; glossário com 30 termos ou mais; a primeira vez de cada termo leva a ele', !glRuins.length, glRuins.slice(0, 6));
+
   r.ok('datas: cada página com o dia em que foi conferida (ou "a verificar"), rodapé sem prévia, Atualizações com todas as páginas conferidas', !datasRuins.length, datasRuins.slice(0, 6));
 
   // ---------------------------------------------------------------- mapa do site

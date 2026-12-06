@@ -308,5 +308,11 @@
  ". Digite mais para filtrar.": ". Type more to narrow it down.",
  " resultados": " results",
  " parece um código PI: a identificação da emissora no RDS, e não um erro.": " looks like a PI code: the station’s identification over RDS, not an error.",
- "<p class=\"no-res\" role=\"option\" aria-disabled=\"true\" aria-selected=\"false\">Nada encontrado. Tente outra palavra, como \"squelch\", \"datasheet\" ou \"fuso\".</p>": "<p class=\"no-res\" role=\"option\" aria-disabled=\"true\" aria-selected=\"false\">Nothing found. Try another word, such as \"squelch\", \"datasheet\" or \"time zone\".</p>"
+ "<p class=\"no-res\" role=\"option\" aria-disabled=\"true\" aria-selected=\"false\">Nada encontrado. Tente outra palavra, como \"squelch\", \"datasheet\" ou \"fuso\".</p>": "<p class=\"no-res\" role=\"option\" aria-disabled=\"true\" aria-selected=\"false\">Nothing found. Try another word, such as \"squelch\", \"datasheet\" or \"time zone\".</p>",
+ "Os blocos da placa do DP-666 e as ligações entre eles: antena, TEF6686, amplificadores do alto-falante e do fone, ESP32, tela, teclado, CH340N, USB-C, carregador, chave geral e bateria.": "The DP-666 board's blocks and the links between them: antenna, TEF6686, speaker and headphone amplifiers, ESP32, screen, keypad, CH340N, USB-C, charger, main switch and battery.",
+ "Este navegador não abre a visão 3D. Esta é uma imagem fixa da mesma placa.": "This browser can’t open the 3D view. This is a still image of the same board.",
+ "O rádio DP-666 visto de frente e um pouco de lado, montado com as fotos de cada lado.": "The DP-666 radio seen from the front and slightly to the side, assembled from photos of each side.",
+ "Este navegador não abre a visão 3D. As fotos de cada lado estão em <a href=\"#uso--onde-fica-cada-coisa\">Onde fica cada coisa</a>.": "This browser can’t open the 3D view. The photos of each side are in <a href=\"#uso--where-everything-is\">Where everything is</a>.",
+ "O módulo ESP32-WROOM-32U em escala, com os pinos coloridos pela função no DP-666.": "The ESP32-WROOM-32U module to scale, with the pins coloured by their role on the DP-666.",
+ "Este navegador não abre a visão 3D. Esta é uma imagem fixa do módulo atual; a tabela abaixo tem os mesmos dados.": "This browser can’t open the 3D view. This is a still image of the current module; the table below has the same data."
 }

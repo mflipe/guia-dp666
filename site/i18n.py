@@ -40,14 +40,15 @@ UI = {
         # da conferência, de verificacao.json
         "updated": "21/11/2026",
         "nav": [
-            ("Começar", [("index", "inicio", "Início"), ("brasil", "brasil", "Configuração para o Brasil")]),
+            ("Começar", [("index", "inicio", "Início"), ("primeiros-passos", "primeiros-passos", "Primeiros passos"),
+                         ("brasil", "brasil", "Configuração para o Brasil")]),
             ("O rádio", [("hardware", "hardware", "Hardware"), ("uso", "uso", "Uso do rádio"), ("ajustes", "ajustes", "Ajustes do rádio"),
                          ("computador", "computador", "Computador e conectividade"), ("problemas", "problemas", "Problemas comuns"),
                          ("codigos", "codigos", "Mensagens e códigos da tela")]),
             ("Firmware", [("firmwares", "firmwares", "Megatron × oficial"), ("oficial", "oficial", "Uso da linha oficial"),
                           ("mod17", "mod17", "Recursos ocultos do Mod17"), ("backup", "backup", "Backup e gravação")]),
             ("Mais", [("comparacao", "comparacao", "Comparação com outros rádios"), ("laboratorio", "laboratorio", "Laboratório"),
-                      ("fontes", "fontes", "Fontes"), ("atualizacoes", "atualizacoes", "Atualizações")]),
+                      ("glossario", "glossario", "Glossário"), ("fontes", "fontes", "Fontes"), ("atualizacoes", "atualizacoes", "Atualizações")]),
         ],
         "tools": [
             ("inicio", "Início", "", ""),
@@ -80,6 +81,7 @@ UI = {
             ("placa", "#placa", "Ver a placa em 3D", "Os chips e o caminho do som."),
         ],
         "home_q": "O que você quer fazer?",
+        "tt_comecar": "Primeiros passos em 5 minutos",
         "home_nav": "Ferramentas",
         "tool_loading": "Carregando a ferramenta… Se ela não abrir, recarregue a página.",
         "status": {"✅": "confirmado", "🟡": "provável", "❓": "incerto"},
@@ -134,6 +136,8 @@ UI = {
         # resolve. A "desc", logo abaixo, é a frase curta que aparece no menu e no fim da página anterior
         "seo": {
             "brasil": "Os ajustes do DP-666 que fazem diferença no Brasil: áudio e faixa de FM, AM e ondas médias, RDS, relógio e fuso, com as normas que justificam cada um.",
+            "primeiros-passos": "Primeiros passos com o rádio DP-666: carregar, colocar a antena, ligar, sintonizar, ajustar para o Brasil e guardar a primeira emissora.",
+            "glossario": "Glossário do guia do DP-666: RDS, PI, PS, AF, FM estendido, squelch, AGC, ondas curtas, firmware, XDR-GTK e outros termos, em poucas palavras.",
             "hardware": "Por dentro do DP-666: arquitetura, faixas, alimentação, caminho do som, antena, pinos, revisões da placa e o datasheet de cada componente.",
             "uso": "Como usar o DP-666 com o Megatron Mod17: onde fica cada controle, teclado, tela de toque, sintonia, memórias, busca automática e DX scan.",
             "ajustes": "Cada opção do menu dos dois firmwares do DP-666, com os valores possíveis, o padrão de fábrica, o recomendado para o Brasil e a fonte.",
@@ -152,6 +156,8 @@ UI = {
         "desc": {
             "inicio": "A tela de título, com todas as páginas do guia.",
             "brasil": "Ajustes que fazem diferença para quem usa o DP-666 no Brasil, com as normas que justificam cada um.",
+            "primeiros-passos": "Do carregador à primeira emissora guardada, em sete passos.",
+            "glossario": "Os termos de rádio e de informática do guia, em poucas palavras.",
             "hardware": "Como as peças se ligam, por onde passam a energia e o som, e o datasheet de cada uma.",
             "uso": "Controles, sintonia, memórias e buscas no Megatron Mod17.",
             "ajustes": "Cada opção do menu dos dois firmwares, com os valores possíveis, o padrão de fábrica e o recomendado para o Brasil.",
@@ -171,6 +177,8 @@ UI = {
         "rel": {
             "inicio": [("brasil", None, "Por onde começar"), ("hardware", None, "As peças por dentro")],
             "brasil": [("ajustes", None, "Todas as opções, com o valor recomendado"), ("oficial", None, "Os nomes dos ajustes na linha oficial")],
+            "primeiros-passos": [("brasil", None, "Todos os ajustes para o Brasil"), ("uso", None, "Cada controle do rádio")],
+            "glossario": [("primeiros-passos", None, "Começar a usar o rádio"), ("codigos", None, "O que aparece na tela")],
             "hardware": [("problemas", "ajuda--audio-alto-falante-mudo-depois-de-usar-fone", "Alto-falante mudo depois de usar fone"),
                          ("backup", None, "Antes de gravar outro firmware")],
             "uso": [("oficial", None, "Os mesmos controles na linha oficial"), ("problemas", None, "Quando algo não responde como deveria")],
@@ -200,14 +208,15 @@ UI = {
         "dir": "en",
         "updated": "Nov 21, 2026",
         "nav": [
-            ("Get started", [("index", "inicio", "Home"), ("brasil", "brasil", "Setup for Brazil")]),
+            ("Get started", [("index", "inicio", "Home"), ("primeiros-passos", "primeiros-passos", "First steps"),
+                             ("brasil", "brasil", "Setup for Brazil")]),
             ("The radio", [("hardware", "hardware", "Hardware"), ("uso", "uso", "Using the radio"), ("ajustes", "ajustes", "Radio settings"),
                            ("computador", "computador", "Computer and connectivity"), ("problemas", "problemas", "Common problems"),
                            ("codigos", "codigos", "Screen messages and codes")]),
             ("Firmware", [("firmwares", "firmwares", "Megatron vs. official"), ("oficial", "oficial", "Using the official firmware"),
                           ("mod17", "mod17", "Hidden features of Mod17"), ("backup", "backup", "Backup and flashing")]),
             ("More", [("comparacao", "comparacao", "Comparison with other radios"), ("laboratorio", "laboratorio", "Lab"),
-                      ("fontes", "fontes", "Sources"), ("atualizacoes", "atualizacoes", "Updates")]),
+                      ("glossario", "glossario", "Glossary"), ("fontes", "fontes", "Sources"), ("atualizacoes", "atualizacoes", "Updates")]),
         ],
         "tools": [
             ("inicio", "Home", "", ""),
@@ -239,6 +248,7 @@ UI = {
             ("placa", "#placa", "See the board in 3D", "The chips and the audio path."),
         ],
         "home_q": "What do you want to do?",
+        "tt_comecar": "First steps in 5 minutes",
         "home_nav": "Tools",
         "tool_loading": "Loading the tool… If it doesn’t open, reload the page.",
         "status": {"✅": "confirmed", "🟡": "likely", "❓": "uncertain"},
@@ -297,6 +307,8 @@ UI = {
         # resolve. A "desc", logo abaixo, é a frase curta que aparece no menu e no fim da página anterior
         "seo": {
             "brasil": "DP-666 settings that make a difference in Brazil: FM audio and band, AM and medium wave, RDS, clock and time zone, with the standards behind each one.",
+            "primeiros-passos": "First steps with the DP-666 radio: charge it, fit the antenna, turn it on, tune, set it up for Brazil and save your first station in minutes.",
+            "glossario": "Glossary of the DP-666 guide: RDS, PI, PS, AF, extended FM, squelch, AGC, shortwave, firmware, XDR-GTK and other terms, in a few words each.",
             "hardware": "Inside the DP-666: architecture, bands, power, audio path, antenna, pins, board revisions and the datasheet for each component.",
             "uso": "How to use the DP-666 with the Megatron Mod17: where each control is, keypad, touch screen, tuning, memory channels, auto search and DX scan.",
             "ajustes": "Every menu option on both DP-666 firmwares, with its possible values, the factory default, the value recommended for Brazil and its source.",
@@ -315,6 +327,8 @@ UI = {
         "desc": {
             "inicio": "The title screen, with every page of the guide.",
             "brasil": "Settings that make a difference for DP-666 users in Brazil, with the standards behind each one.",
+            "primeiros-passos": "From the charger to your first saved station, in seven steps.",
+            "glossario": "The guide's radio and computing terms, in a few words.",
             "hardware": "How the parts connect, where power and sound flow, and the datasheet for each one.",
             "uso": "Controls, tuning, memory channels and scans on the Megatron Mod17.",
             "ajustes": "Every menu option on both firmwares, with its possible values, the factory default and the value recommended for Brazil.",
@@ -333,6 +347,8 @@ UI = {
         "rel": {
             "inicio": [("brasil", None, "Where to start"), ("hardware", None, "The parts inside")],
             "brasil": [("ajustes", None, "Every option, with the recommended value"), ("oficial", None, "The setting names on the official firmware")],
+            "primeiros-passos": [("brasil", None, "Every setting for Brazil"), ("uso", None, "Every control on the radio")],
+            "glossario": [("primeiros-passos", None, "Start using the radio"), ("codigos", None, "What the screen shows")],
             "hardware": [("problemas", "ajuda--audio-speaker-silent-after-using-headphones", "Speaker silent after using headphones"),
                          ("backup", None, "Before flashing another firmware")],
             "uso": [("oficial", None, "The same controls on the official firmware"), ("problemas", None, "When something doesn’t respond as it should")],

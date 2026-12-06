@@ -46,3 +46,11 @@
 .tiles a:hover strong { text-decoration: underline; }
 .r-path { font: 500 0.78rem var(--font-sans); color: var(--muted); }
 .r-snip { font-size: 0.9rem; line-height: 1.45; color: var(--text); }
+
+/* glossário: o termo e, logo abaixo, a definição, separados por uma linha fina, como as listas do resto do guia */
+.glossario { margin: 22px 0 0; }
+.glossario dt { padding-top: 14px; border-top: 1px solid var(--rule); font-weight: 600; color: var(--ink); scroll-margin-top: calc(var(--topbar-h, var(--top-h)) + 24px); }
+.glossario dt:target { color: var(--accent); }
+.glossario dd { margin: 4px 0 14px; max-width: 70ch; }
+/* a primeira vez de um termo, no texto das páginas: link comum, com o sublinhado pontilhado de "definição" */
+a.gl { text-decoration-style: dotted; }

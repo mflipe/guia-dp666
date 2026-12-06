@@ -1,5 +1,5 @@
 // As ferramentas do guia interativo: a busca de códigos da tela, o explorador de ajustes, o assistente de problemas
-// e as vistas em 3D, que só baixam quando a pessoa pede.
+// e as vistas em 3D, que só baixam quando a pessoa pede. Sem WebGL, cada vista 3D vira uma imagem fixa.
 import { navegador, isolar, relatorio, sleep, sozinho, esperar, CELULAR, COMPUTADOR } from './comum.mjs';
 
 export async function rodar(url) {
@@ -96,6 +96,32 @@ export async function rodar(url) {
   r.ok('3D: nada baixado antes do toque', !pedidos.length);
   await p.$eval('#page-laboratorio .v3-open', (y) => y.click());
   r.ok('3D: o toque baixa o visualizador e desenha', await esperar(p, () => !!document.querySelector('#page-laboratorio .viewer3d canvas'), null, 30000), pedidos);
+
+  // ---------------------------------------------------------------- sem WebGL: imagens fixas no lugar do 3D
+  const b2 = await navegador(['--disable-3d-apis']);
+  const q = await b2.newPage();
+  await isolar(q, erros);
+  await q.setViewport(CELULAR);
+  const semTres = [], baixou = [];
+  q.on('request', (x) => { if (/viewer3d/.test(x.url())) baixou.push(x.url()); });
+  for (const lingua of ['', 'en/']) {
+    const ok = async (rota, seletor) => {
+      await q.goto(url + lingua + '#' + rota, { waitUntil: 'load' }); await sleep(800);
+      await q.$eval(seletor, (i) => i.scrollIntoView()).catch(() => null); await sleep(600);   // as imagens carregam quando aparecem
+      const img = await q.$eval(seletor, (i) => ({ ok: i.complete && i.naturalWidth > 0, w: i.getAttribute('width'), alt: i.alt })).catch(() => null);
+      if (!img || !img.ok || !+img.w || !img.alt) semTres.push(`${lingua}${rota}: ${JSON.stringify(img)}`);
+    };
+    await ok('hardware', '#tool-placa .sem3d img');
+    await ok('laboratorio', '#page-laboratorio .sem3d img');
+    await ok('uso', '#page-uso .figure-3d .sem3d img');
+    await q.goto(url + lingua + '#uso', { waitUntil: 'load' }); await sleep(800);
+    const sim = await q.evaluate(() => ({ seg: [...document.querySelectorAll('#tool-botoes .seg')].filter((s) => !s.hidden).length,
+      p3: !!document.querySelector('#tool-botoes .p3-stage canvas'), girar: !!document.querySelector('.f3-girar:not([hidden])') }));
+    if (sim.p3 || sim.girar) semTres.push(`${lingua}controles/início: ${JSON.stringify(sim)}`);
+  }
+  if (baixou.length) semTres.push(`baixou o 3D: ${baixou[0]}`);
+  r.ok('sem WebGL: imagem fixa da placa, do ESP32 e do rádio, controles na visualização simples e nada de 3D baixado', !semTres.length, semTres);
+  await b2.close();
 
   r.ok('sem erros no console', !erros.length, erros.slice(0, 5));
   await b.close();

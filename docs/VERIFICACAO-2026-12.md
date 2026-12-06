@@ -149,3 +149,14 @@ Fontes reabertas: datasheets da Espressif (WROOM-32D/32U, WROOM-32E/32UE, WROVER
 Fontes: as mesmas de firmwares e hardware.
 - OK: TEF6686, ESP32-WROOM-32U, tela IPS de 2,8" e 320 × 240 com toque, faixas, 5000 mAh e cerca de 15 h (dado da DEEPELEC), USB-C, SMA e Wi-Fi; versões cobertas (2.00.15 Mod17 de 05/04/2025, v2.20.8 de 21/02/2026, v2.20.12 de 13/11/2026).
 Correções: nenhuma.
+
+## primeiros-passos (Primeiros passos, página nova da Fase 3)
+Fonte: manual Megatron Mod17 V1.1 (o PDF é uma imagem; o texto foi lido por OCR das páginas 4, 5 e 15).
+- OK: carga pela USB-C com 5 V e 1 A ou mais, no máximo 5 W, sem carga rápida, de preferência desligado; LED vermelho carregando e verde carregado (página 15).
+- OK: chave geral (Main Switch) desliga a bateria em OFF, para longos períodos sem uso; POWER com toque curto liga e desliga (página 5).
+- OK: BAND troca LW/MW/SW/FML (OIRT)/FM; TUNING gira a frequência, toque curto troca o passo, toque longo trava; teclado com Enter para confirmar; MODE longo abre o menu; guardar memória com MODE até MEM, knob, posição (vermelho ocupado, verde livre) e knob de novo (página 5).
+- OK: antena telescópica com SMA (páginas 4 e 15). Sem antena interna para LW e MW: Blog or Die, já conferido em Comparação.
+- Os três ajustes para o Brasil repetem Configuração para o Brasil, já conferida.
+
+## glossario (Glossário, página nova da Fase 3)
+- Cada definição repete o que outra página do guia já diz, com as mesmas fontes (já conferidas acima): RDS, PI, PS, RT e PTY (Ato 8.104 e Códigos da tela), faixas (manual Mod17), desênfase (BS.450-3), U.FL (Hardware), LNA (MediaSpy), Megatron e linha oficial (Megatron × oficial), XDR-GTK e FM-DX Webserver (Computador), RTC (DEEPELEC), NTP (NTP.br).

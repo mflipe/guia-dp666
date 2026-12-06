@@ -2,6 +2,7 @@
   "_sobre": "Dia em que cada página foi conferida, afirmação por afirmação, contra as fontes que ela cita. Só entra aqui uma conferência que de fato aconteceu; o registro do que foi visto e do que mudou fica em docs/VERIFICACAO-2026-12.md e na página Atualizações. Página fora desta lista aparece como 'Última revisão: … (a verificar)', com a data do histórico do git.",
   "paginas": {
     "inicio": "2026-12-06",
+    "primeiros-passos": "2026-12-06",
     "brasil": "2026-12-06",
     "hardware": "2026-12-06",
     "uso": "2026-12-06",
@@ -15,7 +16,10 @@
     "backup": "2026-12-06",
     "comparacao": "2026-12-06",
     "laboratorio": "2026-12-06",
+    "glossario": "2026-12-06",
     "fontes": "2026-12-06"
   },
-  "historico": ["atualizacoes"]
+  "historico": [
+    "atualizacoes"
+  ]
 }
