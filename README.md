@@ -25,10 +25,11 @@ Dá para instalar o guia no celular ou no computador, como um app, e ele abre se
 | `site/web.py` | O que o site entrega além das páginas: o manifesto do app, o service worker (modelo em `site/ui/sw.js`), as etiquetas de compartilhamento, as páginas de leitura e o `sitemap.xml` |
 | `site/raiz/` | Arquivos que vão como estão para a raiz do site, como o arquivo de verificação do Google Search Console (precisa continuar publicado para a verificação valer) |
 | `site/ui/letras/` e `site/ui/icones/` | As fontes de letra (Geist, Geist Mono e Tektur, do Fontsource, licença SIL OFL 1.1), servidas pelo próprio site, e os ícones do app, feitos a partir do botão de sintonia do guia |
-| `testes/` | Os testes: navegação, ferramentas, rádio virtual, app offline e páginas de leitura, acessibilidade (axe-core), as diretrizes de design da Apple e a regressão visual do catálogo. `gerar-imagens.mjs` refaz os PNGs dos ícones e das imagens de compartilhamento |
+| `testes/` | Os testes: navegação, ferramentas, rádio virtual, app offline e páginas de leitura, acessibilidade (axe-core), as diretrizes de design da Apple e a regressão visual do catálogo. `medir.mjs` mede o peso e o tempo de carregamento das páginas; `gerar-imagens.mjs` refaz os PNGs dos ícones e das imagens de compartilhamento |
 | `viewer3d/` | Os visualizadores 3D do painel, da placa, do ESP32 e do rádio montado com as fotos, feitos com three.js |
 | `scripts/` | `publicar.sh` publica à mão; `copiar-para-pages.sh` copia o site para a branch `gh-pages` sem apagar as prévias; `verificar.py` confere os links das fontes e procura firmware nova (as versões que o guia documenta ficam em `versoes.json`) |
-| `.github/workflows/` | Os testes a cada envio, a publicação a partir do `main` e a verificação mensal |
+| `.github/workflows/` | Os testes a cada envio, a conferência dos links em cada PR, a publicação a partir do `main` e a verificação mensal |
+| `docs/INVENTARIO.md` | Como o guia é feito: estrutura, geração das páginas, onde ficam o conteúdo e as traduções, publicação, testes, medições de peso e carregamento e links externos |
 
 ## Gerar o site
 
@@ -117,7 +118,7 @@ A publicação é automática: a cada envio, o GitHub Actions gera o guia e roda
 
 ## Verificação mensal
 
-No dia 3 de cada mês, o GitHub Actions roda `scripts/verificar.py`: abre cada link das fontes e procura versão nova da linha oficial (no GitHub do PE5PVB) e do Megatron (na página do DP-666 da DEEPELEC). Se achar link quebrado ou firmware nova, abre um aviso (issue) no repositório, ou comenta no que já estiver aberto. Para rodar à mão: `python3 scripts/verificar.py`. Quando o guia passar a documentar uma versão nova, atualize `scripts/versoes.json`.
+No dia 3 de cada mês, o GitHub Actions roda `scripts/verificar.py`: abre cada link das fontes e procura versão nova da linha oficial (no GitHub do PE5PVB) e do Megatron (na página do DP-666 da DEEPELEC). Se achar link quebrado ou firmware nova, abre um aviso (issue) no repositório, ou comenta no que já estiver aberto. A mesma conferência roda em cada PR, com o relatório no resumo da execução, sem impedir a publicação. Para rodar à mão: `python3 scripts/verificar.py`. Quando o guia passar a documentar uma versão nova, atualize `scripts/versoes.json`.
 
 ## Tradução
 
