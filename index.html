@@ -46,7 +46,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"DP-666: o guia definitivo","about":"Rádio DEEPELEC DP-666 (NXP TEF6686 + ESP32)","url":"https://mflipe.github.io/guia-dp666/","inLanguage":"pt-BR","isAccessibleForFree":true,"author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/","creditText":"DP-666: o guia definitivo, por mflipe. Disponível em https://mflipe.github.io/guia-dp666/. Licença CC BY 4.0."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mflipe.github.io/guia-dp666/#site","name":"DP-666: o guia definitivo","url":"https://mflipe.github.io/guia-dp666/","inLanguage":"pt-BR","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"TechArticle","headline":"DP-666: o guia definitivo do rádio DEEPELEC","name":"DP-666: o guia definitivo do rádio DEEPELEC","description":"O guia definitivo e independente do rádio DEEPELEC DP-666, com chip NXP TEF6686: botões, menus, ajustes para o Brasil e solução de problemas.","url":"https://mflipe.github.io/guia-dp666/","mainEntityOfPage":"https://mflipe.github.io/guia-dp666/","inLanguage":"pt-BR","image":"https://mflipe.github.io/guia-dp666/img/compartilhar-pt.png","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/","creditText":"DP-666: o guia definitivo, por mflipe. Disponível em https://mflipe.github.io/guia-dp666/. Licença CC BY 4.0.","isAccessibleForFree":true,"isPartOf":{"@id":"https://mflipe.github.io/guia-dp666/#site"},"about":{"@type":"Thing","name":"Rádio DEEPELEC DP-666 (NXP TEF6686 + ESP32)"},"dateModified":"2026-11-21"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual firmware está no meu rádio?","acceptedAnswer":{"@type":"Answer","text":"Na abertura: o Megatron mostra o logo da DEEPELEC e a linha \"Software Ver2.00.15-Mod17 by Megatron\" (o número do mod muda conforme a versão). A linha oficial mostra a própria versão, como v2.20. No menu: Other settings → System information mostra versão, data de compilação, sintonizador e patch. Pelos recursos: se o rádio aceita toque na tela e só tem chinês e inglês, é o Megatron. Se o menu tem português, é a linha oficial."}}]}]}</script>
 <link rel="preload" href="letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* As fontes vêm do próprio site, e não do Google: o guia funciona offline e quem lê não manda o IP a terceiros.
@@ -6232,6 +6232,9 @@ var Componentes = (function () {
   var PREFIXO = { menus: "ajustes--mod17-", conectividade: "computador--" };
   var SECOES = { "menu-oficial": "ajustes--oficial", "uso--botões": "botoes", "uso--ao-ligar-segurando": "botoes",
     "uso--buttons": "botoes", "uso--powering-on-while-holding": "botoes" };
+  // o título da aba acompanha a página ("Problemas comuns — DP-666: o guia definitivo"); no Início, o do guia
+  var TITULO0 = document.title, siteNome = document.querySelector('meta[property="og:site_name"]');
+  var NOME = siteNome ? siteNome.content : TITULO0;
   function show(route) {
     try { route = decodeURIComponent(route); } catch (e) {}
     if (SECOES[route]) route = SECOES[route];
@@ -6255,6 +6258,8 @@ var Componentes = (function () {
     coletar(page);
     secAtual = -2;
     current = route;
+    var h1 = page.querySelector("h1");
+    document.title = route === "inicio" || !h1 ? TITULO0 : h1.textContent.replace(/\s+/g, " ").trim() + " — " + NOME;
     document.body.classList.toggle("no-titulo", route === "inicio");
     try { document.dispatchEvent(new CustomEvent("app:show", { detail: route })); } catch (e) {}
     if (route === "inicio") pintarTitulo(veioDe);

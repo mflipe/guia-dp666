@@ -23,8 +23,8 @@
   var m = navigator.userAgentData && navigator.userAgentData.brands;
   if (m && m.some(function (x) { return /Chromium/.test(x.brand); })) r.classList.add("lente");
 })();</script>
-<title>Configuração para o Brasil | DP-666: o guia definitivo</title>
-<meta name="description" content="Ajustes que fazem diferença para quem usa o DP-666 no Brasil, com as normas que justificam cada um.">
+<title>Configuração para o Brasil — DP-666: o guia definitivo</title>
+<meta name="description" content="Os ajustes do DP-666 que fazem diferença no Brasil: áudio e faixa de FM, AM e ondas médias, RDS, relógio e fuso, com as normas que justificam cada um.">
 <meta name="author" content="mflipe">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <link rel="alternate" hreflang="pt-BR" href="https://mflipe.github.io/guia-dp666/brasil/">
@@ -37,7 +37,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DP-666: o guia definitivo">
 <meta property="og:title" content="Configuração para o Brasil">
-<meta property="og:description" content="Ajustes que fazem diferença para quem usa o DP-666 no Brasil, com as normas que justificam cada um.">
+<meta property="og:description" content="Os ajustes do DP-666 que fazem diferença no Brasil: áudio e faixa de FM, AM e ondas médias, RDS, relógio e fuso, com as normas que justificam cada um.">
 <meta property="og:url" content="https://mflipe.github.io/guia-dp666/brasil/">
 <meta property="og:image" content="https://mflipe.github.io/guia-dp666/img/compartilhar-pt.png">
 <meta property="og:image:width" content="1200">
@@ -48,6 +48,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mflipe.github.io/guia-dp666/#site","name":"DP-666: o guia definitivo","url":"https://mflipe.github.io/guia-dp666/","inLanguage":"pt-BR","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"TechArticle","headline":"Configuração para o Brasil","name":"Configuração para o Brasil","description":"Os ajustes do DP-666 que fazem diferença no Brasil: áudio e faixa de FM, AM e ondas médias, RDS, relógio e fuso, com as normas que justificam cada um.","url":"https://mflipe.github.io/guia-dp666/brasil/","mainEntityOfPage":"https://mflipe.github.io/guia-dp666/brasil/","inLanguage":"pt-BR","image":"https://mflipe.github.io/guia-dp666/img/compartilhar-pt.png","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/","creditText":"DP-666: o guia definitivo, por mflipe. Disponível em https://mflipe.github.io/guia-dp666/. Licença CC BY 4.0.","isAccessibleForFree":true,"isPartOf":{"@id":"https://mflipe.github.io/guia-dp666/#site"},"about":{"@type":"Thing","name":"Rádio DEEPELEC DP-666 (NXP TEF6686 + ESP32)"},"dateModified":"2026-11-17"}]}</script>
 </head>
 <body class="leitura">
 <svg class="vidro-filtros" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="lente" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28255%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="h"/><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%280%2C255%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="v"/><feComposite in="h" in2="v" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mapa"/><feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
