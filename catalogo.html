@@ -1114,7 +1114,7 @@
 /* base: caixa, rolagem, corpo da página, links, foco, seleção e utilitários */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
-body { margin: 0; background-color: var(--bg); background-image: var(--grid-img); background-size: 24px 24px; color: var(--text); font: 400 1.03125rem/1.65 var(--font-sans); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background-color: var(--bg); background-image: var(--grid-img); background-size: 24px 24px; color: var(--text); font: 400 1.03125rem/1.65 var(--font-sans); padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; border-radius: 3px; }
 ::selection { background: var(--accent-soft); }
@@ -1134,6 +1134,11 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* toque: no lugar do retângulo cinza que o iOS desenha por cima, cada controle mostra que foi tocado do seu jeito
+   (HIG, feedback): botões e links ficam um pouco mais claros enquanto o dedo está neles */
+html { -webkit-tap-highlight-color: transparent; }
+:is(a[href], button, summary, [role="button"]):active { opacity: 0.72; }
 }
 @layer conteudo {
 /* ---------- conteudo/cabecalho.css ---------- */
@@ -1587,13 +1592,13 @@ a.gl { text-decoration-style: dotted; }
 .sim-wrap { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: start; gap: 32px; }
 .sim-panel { display: grid; justify-items: center; gap: 20px; padding: 24px 18px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
 .sim-knob-row { display: flex; align-items: center; gap: 14px; }
-.sim-rot { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font-size: 1.15rem; cursor: pointer; }
+.sim-rot { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font-size: 1.15rem; cursor: pointer; }
 .sim-knob { --p: 0; --rot: 0deg; position: relative; isolation: isolate; width: 116px; height: 116px; border-radius: 50%; border: 1px solid var(--rule); background: radial-gradient(circle at 35% 30%, var(--bg), var(--surface) 70%); box-shadow: inset 0 -8px 16px var(--knob-shade); display: grid; place-items: center; font: 600 0.8rem var(--font-mono); color: var(--ink); cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 .sim-knob::before { content: ""; position: absolute; inset: -6px; z-index: -1; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--p) * 1turn), transparent 0); }
 .sim-knob .mark { position: absolute; top: 9px; left: 50%; width: 4px; height: 15px; margin-left: -2px; border-radius: 2px; background: var(--accent); transform-origin: 50% 49px; transform: rotate(var(--rot)); transition: transform 0.25s; }
 .sim-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.sim-key { --p: 0; position: relative; min-width: 78px; padding: 14px 12px 16px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font: 600 0.92rem var(--font-mono); cursor: pointer; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; border-radius: 6px; }
-.sim-key.small { min-width: 0; padding: 9px 12px 11px; font-size: 0.76rem; color: var(--muted); }
+.sim-key { --p: 0; position: relative; min-width: 78px; min-height: 44px; padding: 14px 12px 16px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font: 600 0.92rem var(--font-mono); cursor: pointer; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; border-radius: 6px; }
+.sim-key.small { min-width: 44px; padding: 9px 12px 11px; font-size: 0.8rem; color: var(--muted); }   /* HIG: 44 × 44 e texto legível */
 .sim-key .bar { position: absolute; left: 10px; right: 10px; bottom: 6px; height: 3px; border-radius: 2px; background: var(--rule); overflow: hidden; }
 .sim-key .bar i { display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--accent); }
 .sim-key.on, .sim-knob.on { border-color: var(--accent); background: var(--accent-soft); }
@@ -1618,7 +1623,6 @@ a.gl { text-decoration-style: dotted; }
   .sim-knob { width: 92px; height: 92px; }
   .sim-knob .mark { transform-origin: 50% 37px; }
   .sim-key { min-width: 70px; padding: 11px 10px 14px; }
-  .sim-rot { width: 38px; height: 38px; }
   .sim-out { scroll-margin-bottom: 86px; }
 }
 .sim-acts li.hit .k { color: var(--accent); }
@@ -1661,7 +1665,7 @@ a.gl { text-decoration-style: dotted; }
 .aj-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease; }
 .aj-item.open .aj-detail { grid-template-rows: 1fr; }
 .aj-in { min-height: 0; overflow: hidden; }
-.aj-pad { padding: 0 2px 16px; font-size: 0.92rem; line-height: 1.6; }
+.aj-pad { padding: 0 2px 16px; font-size: 0.92rem; line-height: 1.6; overflow-wrap: anywhere; }   /* caminhos e nomes longos quebram com o texto bem grande */
 .aj-pad p { margin: 0 0 8px; max-width: 68ch; }
 .aj-fora { font-size: 0.84rem; color: var(--muted); }
 .aj-empty { padding: 24px 0; color: var(--muted); }
@@ -1697,7 +1701,7 @@ a.gl { text-decoration-style: dotted; }
 .aj-kv.is-br strong { color: var(--accent); }
 .aj-muted { color: var(--muted); }
 .aj-opts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.aj-opt { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px; border: 1px solid var(--rule); font-size: 0.84rem; line-height: 1.45; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.aj-opt { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; box-sizing: border-box; padding: 3px 10px; border: 1px solid var(--rule); font-size: 0.84rem; line-height: 1.45; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }   /* com o texto bem grande, a opção quebra em vez de sair da caixa */
 .aj-opt small { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
 .aj-opt.is-def { border-color: var(--muted); }
 .aj-opt.is-br { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
@@ -1774,7 +1778,7 @@ a.gl { text-decoration-style: dotted; }
 .aj-cores { max-width: 460px; margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .aj-cores.is-many:not(.open) > li:nth-child(n/**/+7) { display: none; }
 .aj-cor { padding: 8px 0 9px; border-bottom: 1px solid var(--rule); }
-.aj-cor-b { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; row-gap: 1px; align-items: center; width: calc(100% + 12px); margin: 0 -6px; padding: 3px 6px; border-radius: 6px; text-align: left; }
+.aj-cor-b { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; row-gap: 1px; align-items: center; width: 100%; margin: 0; box-sizing: border-box; padding: 3px 6px; border-radius: 6px; text-align: left; }
 .aj-cor-b:is(button):hover, .aj-cor.is-on .aj-cor-b { background: var(--accent-soft); }
 .aj-cor.is-on .aj-cor-b { box-shadow: inset 0 0 0 1px var(--accent); }
 .aj-cor-sw { display: block; grid-row: 1 / span 2; width: 22px; height: 22px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--rule); forced-color-adjust: none; }
@@ -2116,6 +2120,8 @@ body.no-titulo.titulo-visivel .sintonia, body.pausado .sintonia { opacity: 0; tr
   .le-abrir:hover { filter: brightness(1.08); }
 }
 body.leitura { --topbar-h: 64px; }   /* os títulos levados por um link param abaixo da barra fixa */
+body.leitura { padding-top: 0; }   /* a área segura de cima fica na barra (.le-topo), que já desvia dela */
+body.guia-completo { padding-top: env(safe-area-inset-top, 0px); }   /* o guia completo não tem a barra */
 body.leitura .main { padding-bottom: 64px; }
 .le-aviso { max-width: 68ch; margin: 0 0 28px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent-mark); color: var(--muted); }
 .le-ferramenta { max-width: 68ch; margin: 16px 0 28px; }
@@ -2206,6 +2212,7 @@ body.leitura .main { padding-bottom: 64px; }
 /* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
 .le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
 .le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
+@media (max-width: 640px) { .le-topo { top: auto; } }   /* no celular a barra rola com a página: o top só deslocaria */
 .le-topo :is(.lang, .le-abrir) { border-radius: 20px; }
 
 /* ---------------------------------------------------------------- o toque: luz onde o dedo encosta e um leve pulo, com mola */
