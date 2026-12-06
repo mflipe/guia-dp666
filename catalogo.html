@@ -2003,7 +2003,8 @@ body.no-titulo .topo-conta { display: none; }
   .tt-foco { grid-area: foco; display: block; padding-top: 8px; }
 }
 /* ---------- layout/sintonia.css ---------- */
-/* o botão de sintonia: o único controle fixo. Abre o menu; o anel verde mostra quanto da página foi lido */
+/* o botão de sintonia: o único controle fixo. Abre o menu; o anel verde mostra quanto da página foi lido, a partir do
+   alto e em sentido horário, e o ponteiro do botão aponta sempre para a ponta do anel (os dois usam --p, sem atraso) */
 /* a área segura (barra de gestos do iPhone, recorte da câmera) fica livre: viewport-fit=cover no cabeçalho e env() aqui */
 .sintonia { position: fixed; z-index: 60; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 0 0 18px; border: 0; border-radius: 28px; background: var(--knob); box-shadow: inset 0 0 0 1px var(--hud-edge), var(--hud-shadow); color: var(--hud-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: padding 0.25s ease, gap 0.25s ease, background-color 0.25s ease, opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -2011,7 +2012,7 @@ body.no-titulo .topo-conta { display: none; }
 .sin-anel { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--eye) calc(var(--p, 0) * 1turn), var(--eye-dark) 0); box-shadow: 0 0 0 1px var(--eye-border), 0 0 14px var(--eye-glow); }
 .sin-knob { display: block; width: 46px; height: 46px; }
 .sk-disco { fill: var(--knob); stroke: var(--brass); }
-.sk-ponteiro { fill: none; stroke: var(--hud-pointer); stroke-width: 2.2; stroke-linecap: round; transform-origin: 23px 23px; transform: rotate(calc(-135deg + var(--p, 0) * 270deg)); transition: transform 0.2s ease; }
+.sk-ponteiro { fill: none; stroke: var(--hud-pointer); stroke-width: 2.2; stroke-linecap: round; transform-origin: 23px 23px; transform: rotate(calc(var(--p, 0) * 360deg)); }
 .sk-eixo { fill: var(--hud-axis); }
 .sintonia.compacto { gap: 0; padding-left: 0; border-radius: 50%; background: transparent; box-shadow: var(--hud-shadow); }
 .sintonia.compacto .sin-rot { max-width: 0; opacity: 0; }
