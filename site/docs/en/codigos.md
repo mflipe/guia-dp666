@@ -104,6 +104,8 @@ They open from the advanced RDS screen: tapping the bottom half switches pages.
 
 ## Messages only on the Mod17
 
+<!--SO:mod17-->
+
 | Message | What it means |
 | --- | --- |
 | Touch corners as indicated<br>Touch calibration completed! | Touch calibration, in Operation settings → Touch calibration: tap the corners shown until completed appears. |
@@ -136,6 +138,8 @@ They open from the advanced RDS screen: tapping the bottom half switches pages.
 | Easter egg has been opened<br>Easter egg has been closed | A hidden feature was turned on or off ❓. |
 
 ## Messages only on the official firmware
+
+<!--SO:oficial-->
 
 | Message | What it means |
 | --- | --- |

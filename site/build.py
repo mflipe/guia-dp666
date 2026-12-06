@@ -12,7 +12,7 @@ import json
 import pathlib
 import re
 import shutil
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 import sys
 import types
@@ -313,6 +313,12 @@ def proximo_html(i, rendered):
                 f'<span class="mi-sub">{esc(m)}</span></span></a></li>' for r, a, m in rel]
         out.append('</ul>')
     out.append('<p class="prox-volta">')
+    if route != "inicio":   # a versão para imprimir é a página de leitura, que já abre o diálogo de impressão
+        out.append(f'<a class="prox-imprimir" href="{route}/?imprimir">{esc(L["imprimir_link"])}</a>')
+    if route != "inicio":   # um erro vira uma issue no GitHub, com o nome e o endereço da página já escritos
+        assunto = quote(L["erro_titulo"].format(t=nav_title)), quote(L["erro_corpo"].format(u=web.endereco(LANG, route)))
+        out.append(f'<a class="prox-erro" href="https://github.com/mflipe/guia-dp666/issues/new?title={assunto[0]}&amp;body={assunto[1]}" '
+                   f'target="_blank" rel="noopener noreferrer">{esc(L["erro_link"])}</a>')
     if prev_:
         out.append(f'<a href="#{prev_[1]}">{esc(L["prev_page"].format(t=prev_[2]))}</a>')
     if route != "inicio":
@@ -372,8 +378,25 @@ def escrever_leitura(rendered, page, app):
             return f'href="../#{alvo}"'
         return re.sub(r'href="#([^"]*)"', troca, h)
 
+    def links_completo(h):
+        """No guia completo, os links entre páginas ficam no mesmo documento; o Início e o que não está nele vão para o
+        guia interativo."""
+        def troca(m):
+            alvo = m.group(1)
+            base = alvo.split("--", 1)[0]
+            if alvo in ajuda:
+                return f'href="#{ajuda[alvo]}"'
+            if base == "ajuda":
+                return 'href="#problemas"'
+            if base in rotas and base != "inicio":
+                return m.group(0)
+            return f'href="../#{alvo}"'
+        return re.sub(r'href="#([^"]*)"', troca, h)
+
     rodape = links(re.search(r'<footer class="site-foot">.*?</footer>', page, re.S).group(0))
+    rodape = rodape.replace('href="guia-completo/"', 'href="../guia-completo/"')
     paginas = [(r, t) for _, r, t, *_ in rendered if r != "inicio"]
+    secoes = []   # o texto de cada página, para o guia completo (web.guia_completo)
     for i, (f, route, nav_title, group, title, body, toc, n_src) in enumerate(rendered):
         if route == "inicio":
             continue
@@ -388,16 +411,25 @@ def escrever_leitura(rendered, page, app):
                        ferramenta, corpo, flags=re.S)
         corpo = re.sub(r'<button type="button" class="v3-open" data-viewer3d-open[^>]*>(.*?)</button>',
                        rf'<a class="v3-open" href="../#{route}">\1</a>', corpo, flags=re.S)
-        corpo = links(corpo).replace('src="img/', f'src="{raiz}img/')
+        secoes.append((route, title, group, links_completo(corpo).replace('src="img/', f'src="{raiz}img/')
+                       .replace('href="guia-completo/"', 'href="./"')))
+        corpo = links(corpo).replace('src="img/', f'src="{raiz}img/').replace('href="guia-completo/"', 'href="../guia-completo/"')
         src_txt = L["src_n"].format(n=n_src) if n_src != 1 else L["src_1"]
         descricao = L["seo"].get(route) or L["desc"].get(route, "")
         dados = web.json_ld(web.site_web(L, LANG), web.artigo(L, LANG, route, title, descricao, DATAS.get((LANG, route))))
         texto = web.pagina_leitura(L, LANG, route, title, group, descricao,
-                                   links(linha_meta(route, n_src)), corpo, links(proximo_html(i, rendered)),
+                                   links(linha_meta(route, n_src)), corpo,
+                                   re.sub(r'<a class="prox-imprimir"[^>]*>.*?</a>', "", links(proximo_html(i, rendered))),
                                    paginas, rodape, tema.cabeca() + vidro.cabeca(), dados)
         destino = OUT.parent / route / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(texto.replace("{{RAIZ}}", raiz), encoding="utf-8")
+
+    # o guia completo: os links entre páginas ficam dentro dele (#rota e #rota--seção existem no mesmo documento)
+    completo = web.guia_completo(L, LANG, secoes, rodape, tema.cabeca(), "../guia-dp666.pdf")
+    destino = OUT.parent / "guia-completo" / "index.html"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(completo.replace("{{RAIZ}}", raiz), encoding="utf-8")
 
 
 _CODIGOS = {}
@@ -532,6 +564,8 @@ def render(md_text, route):
     body = re.sub(r"<!--FOTOS3D-->", lambda m: numbered(fotos3d_html()), body)
     body = body.replace("<!--HOME-->", home_html())
     body = body.replace("<!--GLOSSARIO-->", glossario.html_glossario(LANG, lambda h: h))
+    # seções testadas num rádio de verdade (backup e gravação): o selo logo abaixo do título da seção
+    body = body.replace("<!--TESTADO-->", f'<p class="testado">{selo(esc(L["testado"]), {"tom": "ok"})}</p>')
     body = body.replace("<!--COMPONENTS-->", components_html())
     body = re.sub(r"<!--REFS:(\w+)-->", lambda m: refs_html(m.group(1)), body)
     body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
@@ -555,8 +589,19 @@ def render(md_text, route):
     # ids únicos no documento inteiro: "Fontes", "Prós" etc. se repetem entre páginas
     body = re.sub(r'<(h[2-6]) id="', rf'<\1 id="{route}--', body)
     body = juntar(body)
+    body = marcar_firmware(body)
     toc = [(i, re.sub(r"<[^>]+>", "", t)) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body, re.S)]
     return title, body, toc
+
+
+def marcar_firmware(body):
+    """O que só vale para um firmware, marcado no Markdown com <!--SO:mod17--> ou <!--SO:oficial-->: logo depois de um
+    título h2, a seção inteira (até o próximo h2); no começo de um item de lista, o item. Vira data-fw, que o filtro
+    "Seu rádio" do app.js usa para mostrar só o que vale para o rádio da pessoa."""
+    body = re.sub(r"<li><!--SO:(\w+)-->", r'<li data-fw="\1">', body)
+    def secao(m):
+        return f'<div class="so-fw" data-fw="{m.group(3)}">{m.group(1)}{m.group(4)}</div>'
+    return re.sub(r'(<h2 id="[^"]+">(?:(?!</h2>).)*</h2>)(\s*)<!--SO:(\w+)-->(.*?)(?=<h2 |\Z)', secao, body, flags=re.S)
 
 
 def plain(fragment):

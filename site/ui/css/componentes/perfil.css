@@ -24,3 +24,8 @@
 .lang .lang-on { background: var(--accent-soft); color: var(--accent); }
 .lang a:hover { color: var(--ink); }
 .lang a:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: -3px; }
+
+/* filtro "Seu rádio" (app.js): o selo no alto da página diz o que se vê; o que some fica em acesso/preferencias.css */
+.seu-filtro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 20px; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.seu-filtro:empty { display: none; }
+.sf-txt { margin: 0; flex: 1 1 18ch; color: var(--text); }

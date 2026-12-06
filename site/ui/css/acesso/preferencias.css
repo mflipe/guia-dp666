@@ -22,3 +22,7 @@
   }
   :root .borda-rolagem { display: none; }
 }
+
+/* filtro "Seu rádio" (app.js): o que só vale para o outro firmware some. Fica nesta camada, a última, para vencer o
+   display de qualquer componente */
+html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"] [data-fw="mod17"] { display: none; }

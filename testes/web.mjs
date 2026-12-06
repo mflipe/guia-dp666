@@ -154,6 +154,39 @@ export async function rodar(url) {
   }
   r.ok('primeiros passos no alto do Início; glossário com 30 termos ou mais; a primeira vez de cada termo leva a ele', !glRuins.length, glRuins.slice(0, 6));
 
+  // ---------------------------------------------------------------- imprimir e PDF
+  // cada página de leitura tem o botão de imprimir; o guia interativo leva à versão para imprimir; o guia completo
+  // tem todas as páginas, na ordem do menu, e o PDF (testes/gerar-pdf.mjs) existe e é um PDF de verdade
+  const impRuins = [];
+  for (const lingua of ['', 'en/']) {
+    const spa = fs.readFileSync(path.join(SITE, lingua, 'index.html'), 'utf8');
+    for (const rota of rotas) {
+      const h = fs.readFileSync(path.join(SITE, lingua, rota, 'index.html'), 'utf8');
+      if (!h.includes('class="btn-ghost le-imprimir"')) impRuins.push(`${lingua}${rota}: sem botão`);
+      if (!spa.includes(`class="prox-imprimir" href="${rota}/?imprimir"`)) impRuins.push(`${lingua}${rota}: sem link no guia interativo`);
+    }
+    const gc = fs.readFileSync(path.join(SITE, lingua, 'guia-completo', 'index.html'), 'utf8');
+    const ordem = [...gc.matchAll(/<section class="gc-secao" id="([^"]+)"/g)].map((m) => m[1]);
+    if (ordem.join() !== rotas.join()) impRuins.push(`${lingua}guia completo: ${ordem.join(' ')}`);
+    if (!/<meta name="robots" content="noindex">/.test(gc)) impRuins.push(`${lingua}guia completo indexável`);
+    const pdf = path.join(SITE, lingua, 'guia-dp666.pdf');
+    if (!fs.existsSync(pdf)) impRuins.push(`${lingua}guia-dp666.pdf não existe (rode node testes/gerar-pdf.mjs)`);
+    else if (fs.readFileSync(pdf).subarray(0, 5).toString() !== '%PDF-' || fs.statSync(pdf).size < 200000) impRuins.push(`${lingua}guia-dp666.pdf inválido`);
+  }
+  // "Encontrou um erro?": em cada página, uma issue nova no GitHub com o nome e o endereço da página; o selo de
+  // testado nas três seções de backup e gravação
+  const avisoRuins = [];
+  for (const lingua of ['', 'en/']) for (const rota of rotas) {
+    const h = fs.readFileSync(path.join(SITE, lingua, rota, 'index.html'), 'utf8');
+    const m = h.match(/<a class="prox-erro" href="https:\/\/github\.com\/mflipe\/guia-dp666\/issues\/new\?title=([^&"]+)&amp;body=([^"]+)"/);
+    if (!m || !decodeURIComponent(m[2]).includes(PUBLICO + lingua + rota + '/')) avisoRuins.push(`${lingua}${rota}`);
+    const selos = (h.match(/<p class="testado">/g) || []).length;
+    if (selos !== (rota === 'backup' ? 3 : 0)) avisoRuins.push(`${lingua}${rota}: ${selos} selos de testado`);
+  }
+  r.ok('"Encontrou um erro?" em cada página, com a página preenchida; selo de testado só nas três seções de backup e gravação', !avisoRuins.length, avisoRuins.slice(0, 6));
+
+  r.ok('imprimir: botão em cada página de leitura, versão para imprimir no guia interativo, guia completo na ordem do menu e o PDF', !impRuins.length, impRuins.slice(0, 6));
+
   r.ok('datas: cada página com o dia em que foi conferida (ou "a verificar"), rodapé sem prévia, Atualizações com todas as páginas conferidas', !datasRuins.length, datasRuins.slice(0, 6));
 
   // ---------------------------------------------------------------- mapa do site

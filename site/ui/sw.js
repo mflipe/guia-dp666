@@ -28,7 +28,7 @@ self.addEventListener("activate", (e) => {
 function doGuia(url) {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return false;
   const resto = url.pathname.slice(BASE.length);
-  return !resto.startsWith("prototipo-") && resto !== "sw.js";
+  return !resto.startsWith("prototipo-") && resto !== "sw.js" && !resto.endsWith(".pdf");   // o PDF do guia é grande
 }
 
 self.addEventListener("fetch", (e) => {

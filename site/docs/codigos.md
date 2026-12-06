@@ -104,6 +104,8 @@ Abrem a partir da tela de RDS avançado: tocar na metade de baixo troca de pági
 
 ## Mensagens só do Mod17
 
+<!--SO:mod17-->
+
 | Mensagem | O que quer dizer |
 | --- | --- |
 | Touch corners as indicated<br>Touch calibration completed! | Calibração do toque, em Operation settings → Touch calibration: toque nos cantos indicados até aparecer completed. |
@@ -136,6 +138,8 @@ Abrem a partir da tela de RDS avançado: tocar na metade de baixo troca de pági
 | Easter egg has been opened<br>Easter egg has been closed | Um recurso escondido foi ligado ou desligado ❓. |
 
 ## Mensagens só da linha oficial
+
+<!--SO:oficial-->
 
 | Mensagem | O que quer dizer |
 | --- | --- |

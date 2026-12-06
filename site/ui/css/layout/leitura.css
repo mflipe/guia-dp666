@@ -34,6 +34,15 @@ body.leitura .main { padding-bottom: 64px; }
   .le-abrir { min-height: 40px; }
   .le-abrir { padding: 0 12px; font-size: 0.84375rem; }
 }
+/* imprimir: o botão das páginas de leitura e o guia completo, todas as páginas numa só (web.guia_completo) */
+.le-imprimir-p { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.gc-indice { margin: 8px 0 0; }
+.gc-indice h2 { font-size: 1.05rem; }
+.gc-indice ol { columns: 2 18ch; column-gap: 32px; margin: 8px 0 0; padding-left: 1.4em; }
+.gc-secao { margin-top: 64px; }
+.gc-secao > h1 { font: 700 1.9rem/1.15 var(--font-display); margin: 4px 0 18px; }
 @media print {
-  .le-topo, .le-aviso, .le-paginas { display: none; }
+  .le-topo, .le-aviso, .le-paginas, .le-imprimir-p, .proximo { display: none; }
+  .gc-secao { break-before: page; margin-top: 0; }
+  .prose a { color: inherit; }
 }

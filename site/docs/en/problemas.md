@@ -26,7 +26,7 @@ To prevent it, set Wi-Fi auto disconnect to After time sync or leave Wi-Fi off w
 
 - **The update won’t flash over USB:** enter flashing mode by holding BOOT while powering on and install the CH340 driver on Windows. There is an unconfirmed report that the USB port of early units can’t be used for updates.
 - **Settings disappeared after an update:** that is expected. Updates reset the settings, require a new touch calibration and, in some versions, a new Wi-Fi setup.
-- **Radio in Chinese or without the advanced options:** change the language in 显示设置 → 语言 → English. For advanced mode, with the language set to Chinese, turn on 高级模式 in 主要设置 → 系统使用模式 and switch back to English.
+- <!--SO:mod17-->**Radio in Chinese or without the advanced options:** change the language in 显示设置 → 语言 → English. For advanced mode, with the language set to Chinese, turn on 高级模式 in 主要设置 → 系统使用模式 and switch back to English.
 - **Occasional encoder error at startup:** in one reported case, the encoder’s solder joints were touching the contacts on the back of the screen. The owner fixed it with a small piece of insulating plastic between them ([report with photos](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)); opening the case takes a 0.7 mm hex key. Under warranty, talk to the seller or DEEPELEC first.
 
 ## Audio
@@ -50,13 +50,13 @@ To prevent it, set Wi-Fi auto disconnect to After time sync or leave Wi-Fi off w
 
 ## Screen and touch
 
-- **Touch misaligned or failing:** redo the calibration in Operation settings → Touch calibration, which is required after installing the touch firmware. If it continues, try another Touch Type (Int33, Int27 or Polling).
+- <!--SO:mod17-->**Touch misaligned or failing:** redo the calibration in Operation settings → Touch calibration, which is required after installing the touch firmware. If it continues, try another Touch Type (Int33, Int27 or Polling).
 - **Screen upside down or with inverted colors:** powering on while holding MODE rotates the screen; Invert screen color inverts the colors.
-- **On the official firmware:** calibrate touch by powering on the radio with BW + MODE or in Screen settings. Powering on with BW + BAND inverts the colors, and MODE + encoder changes the panel type when the menu becomes unreadable (see [Using the official firmware](oficial.md)).
+- <!--SO:oficial-->**On the official firmware:** calibrate touch by powering on the radio with BW + MODE or in Screen settings. Powering on with BW + BAND inverts the colors, and MODE + encoder changes the panel type when the menu becomes unreadable (see [Using the official firmware](oficial.md)).
 
 ## Clock, Wi-Fi and battery
 
-- **Time 8 hours ahead:** it is the default Chinese time zone. Change Set local time zone to your time zone (Brasília: GMT−03:00) and, with NTP working, leave RDS time sync at Off.
+- <!--SO:mod17-->**Time 8 hours ahead:** it is the default Chinese time zone. Change Set local time zone to your time zone (Brasília: GMT−03:00) and, with NTP working, leave RDS time sync at Off.
 - **The battery indicator disappears:** a limitation of the ESP32 with Wi-Fi on. Set Wi-Fi auto disconnect to After time sync.
 - **The time is lost with the main switch off:** it means the unit has no RTC. Sleep clock correction partly makes up for it.
 - **Charging:** a 5 V charger of 1 A or more, 5 W at most, without fast charging, preferably with the radio off. Red LED while charging; at the end it changes color (blue in schematic V2.5.3). Charging takes more than 5 hours and works with the main switch at OFF.
@@ -65,9 +65,9 @@ To prevent it, set Wi-Fi auto disconnect to After time sync or leave Wi-Fi off w
 
 - **Settings don’t stay saved:** leave the menu with MODE ("PRESS MODE TO EXIT AND STORE") and, if Save/Discard appears, choose Save.
 - **Memory channels erased all at once:** Delete stations empties the whole band and Auto search in Overwrite overwrites it. Only restoring a backup gets them back.
-- **Factory reset on the official firmware:** powering on the radio with BW + encoder restores the settings and also empties the 99 memory channels and the logbook.
+- <!--SO:oficial-->**Factory reset on the official firmware:** powering on the radio with BW + encoder restores the settings and also empties the 99 memory channels and the logbook.
 - **The radio turns off on its own:** check Power Off timer, Low battery protect, an active receive plan or BAND held for 3 s with the Power off action.
-- **The radio turns on on its own:** check Power on timer and Using receive plan. mod14 fixed an automatic power-on that happened with no plan set up.
+- <!--SO:mod17-->**The radio turns on on its own:** check Power on timer and Using receive plan. mod14 fixed an automatic power-on that happened with no plan set up.
 
 ## Connecting to a computer
 

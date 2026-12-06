@@ -295,12 +295,12 @@ def ligar(html_pagina, rota, idioma):
             if not m:
                 continue
             fecha, tag, attrs = m.group(1) == "/", m.group(2).lower(), m.group(3)
-            if tag == "span":   # as etiquetas de origem e de certeza (span.src, span.st) não se ligam
+            if tag == "span":   # as etiquetas de origem e de certeza (span.src, span.st) e os selos (span.tag) não se ligam
                 if fecha:
                     if pilha_rotulo and pilha_rotulo.pop():
                         rotulo -= 1
                 elif not attrs.rstrip().endswith("/"):
-                    e = bool(re.search(r'class="(?:src|st)\b', attrs))
+                    e = bool(re.search(r'class="(?:src|st|tag)\b', attrs))
                     pilha_rotulo.append(e)
                     rotulo += e
                 continue

@@ -89,6 +89,37 @@ export async function rodar(url) {
   await p.$eval('#page-uso .prox-next', (a) => a.click()); await sleep(500);
   r.ok('o link de próxima página abre a próxima', await visivel(prox.slice(1)), prox);
 
+  // celulares estreitos e largos (360 e 430 px), nos dois idiomas: nenhuma página rola de lado, nem o guia interativo
+  // nem a página de leitura, e nada sai da tela; os controles da barra do alto não se encavalam
+  for (const largura of [360, 430]) {
+    const ruins = [];
+    for (const lingua of ['', 'en/']) {
+      await p.setViewport({ width: largura, height: 800, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+      await p.goto(url + lingua, { waitUntil: 'networkidle0' });
+      const rotas = await p.$$eval('article.page', (a) => a.map((x) => x.dataset.route));
+      for (const rota of rotas) {
+        await p.evaluate((x) => { location.hash = x; }, rota);
+        await esperar(p, (x) => { const a = document.getElementById('page-' + x); return a && !a.hidden; }, rota, 20000); await sleep(250);
+        const m = await p.evaluate(() => {
+          const larg = document.documentElement.clientWidth, sai = [];
+          for (const el of document.querySelectorAll('article.page:not([hidden]) *')) {
+            const r = el.getBoundingClientRect();
+            if (r.width && r.right > larg + 1 && !el.closest('.table-wrap, pre, .aj-chips, svg, canvas, .v3-tabs') && getComputedStyle(el).position !== 'fixed') sai.push(el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]);
+          }
+          const barra = [...document.querySelectorAll('.topo-conta > *')].filter((x) => x.getBoundingClientRect().width).map((x) => x.getBoundingClientRect());
+          const encavala = barra.some((a, i) => barra.some((b, j) => j > i && a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1));
+          return { rola: document.documentElement.scrollWidth > larg + 1, sai: sai.slice(0, 3), encavala };
+        });
+        if (m.rola || m.sai.length || m.encavala) ruins.push(`${lingua}${rota}: ${JSON.stringify(m)}`);
+      }
+      for (const rota of rotas.filter((x) => x !== 'inicio')) {
+        await p.goto(url + lingua + rota + '/', { waitUntil: 'domcontentloaded' });
+        if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)) ruins.push(`${lingua}${rota}/ rola de lado`);
+      }
+    }
+    r.ok(`celular de ${largura} px, nos dois idiomas: nenhuma página rola de lado nem tem algo fora da tela, e a barra do alto não se encavala`, !ruins.length, ruins.slice(0, 6));
+  }
+
   r.ok('sem erros no console', !erros.length, erros.slice(0, 5));
   await b.close();
   return r.fim();

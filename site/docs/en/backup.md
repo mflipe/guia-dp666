@@ -18,11 +18,15 @@ The analyzed Mod17 and v2.20 packages use the same map.
 
 ## Flashing mode
 
+<!--TESTADO-->
+
 With the main switch ON, hold BOOT and press POWER. On Windows, first install the [CH340 driver DEEPELEC provides](https://www.deepelec.com/files/dp-666/CH341SER.zip). The radio shows up as a COM port on Windows, /dev/ttyUSB0 on Linux or /dev/cu.wchusbserial… on macOS.
 
 esptool is Espressif’s command-line tool. Install it with `pip install esptool`.
 
 ## Making the full backup
+
+<!--TESTADO-->
 
 ```
 esptool --chip esp32 --port COM3 --baud 921600 read_flash 0 0x400000 dp666_backup.bin
@@ -31,6 +35,8 @@ esptool --chip esp32 --port COM3 --baud 921600 read_flash 0 0x400000 dp666_backu
 Replace COM3 with your port. If you get an error, repeat with `--baud 460800`. Keep the 4 MB file in more than one place.
 
 ## Restoring the backup
+
+<!--TESTADO-->
 
 ```
 esptool --chip esp32 --port COM3 --baud 921600 write_flash 0 dp666_backup.bin

@@ -115,6 +115,43 @@ def perguntas_frequentes(pares):
                                                for q, r in pares]}
 
 
+def guia_completo(L, lang, secoes, rodape, tema_cabeca, pdf_nome):
+    """Todas as páginas de leitura numa só, na ordem do menu, para imprimir ou salvar em PDF (testes/gerar-pdf.mjs faz o
+    PDF a partir dela). secoes: (rota, título, grupo, html do texto). Fica fora dos buscadores: o texto já está nas
+    páginas de leitura."""
+    raiz = "../../" if lang == "en" else "../"
+    indice = "".join(f'<li><a href="#{r}">{esc(t)}</a></li>' for r, t, _, _ in secoes)
+    corpo = "".join(f'<section class="gc-secao" id="{r}" aria-labelledby="{r}-t"><p class="kicker">{esc(g)}</p>'
+                    f'<h1 id="{r}-t">{esc(t)}</h1><div class="prose">{h}</div></section>' for r, t, g, h in secoes)
+    return f"""<!DOCTYPE html>
+<html lang="{L["html_lang"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+{tema_cabeca}<title>{esc(L["gc_titulo"])} — {esc(L["app_nome"])}</title>
+<link rel="stylesheet" href="{raiz}estilo.css">
+</head>
+<body class="leitura guia-completo">
+<div class="app"><div class="main">
+<main id="main">
+<article class="page" id="page-guia-completo">
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a></p><h1>{esc(L["app_nome"])}</h1>
+<p class="lead">{esc(L["gc_intro"])}</p></header>
+<p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">{esc(L["imprimir"])}</button>
+<a class="btn-ghost gc-pdf" href="{pdf_nome}" download>{esc(L["gc_pdf"])}</a></p>
+<nav class="gc-indice" aria-labelledby="gc-indice-t"><h2 id="gc-indice-t">{esc(L["le_paginas"])}</h2><ol>{indice}</ol></nav>
+{corpo}
+</article>
+</main>
+{rodape}
+</div></div>
+{IMPRIMIR_JS}
+</body>
+</html>
+"""
+
+
 def registro(raiz):
     """Registra o service worker depois que a página carrega, para não disputar a rede com ela."""
     return ('<script>if ("serviceWorker" in navigator) addEventListener("load", function () { '
@@ -184,6 +221,7 @@ def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proxim
 <article class="page" id="page-{route}">
 <header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>{esc(grupo)}</p><h1>{esc(titulo)}</h1><p class="meta">{meta}</p></header>
 <p class="le-aviso">{esc(L["le_aviso"])}</p>
+{botao_imprimir(L)}
 <div class="prose">{corpo}</div>
 {proximo}
 </article>
@@ -192,6 +230,18 @@ def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proxim
 {rodape}
 </div></div>
 {registro(raiz)}
+{IMPRIMIR_JS}
 </body>
 </html>
 """
+
+
+# o botão de imprimir (ou salvar em PDF, pelo diálogo de impressão do navegador) das páginas de leitura e do guia
+# completo; o endereço com ?imprimir, que o guia interativo usa, já abre o diálogo
+IMPRIMIR_JS = ('<script>(function () { var b = document.querySelector(".le-imprimir"); '
+               'if (b) b.addEventListener("click", function () { print(); }); '
+               'if (/[?&]imprimir/.test(location.search)) addEventListener("load", function () { setTimeout(print, 300); }); })();</script>')
+
+
+def botao_imprimir(L):
+    return f'<p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">{esc(L["imprimir"])}</button></p>'

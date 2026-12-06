@@ -250,10 +250,10 @@ v2.20.12); Megatron 2.0.15mod17 (o guia documenta 2.0.15mod17).
 | 3 | Fotos reais | Há fotos do rádio de fora, com crédito (Uso do rádio). Fotos das telas, dos menus e das portas dependem de fotos tiradas pelo Marcos, sem dados pessoais: a verificar. |
 | 3 | Primeiros passos, glossário | Feito (Fase 3): Primeiros passos em PT e EN, no grupo Começar e num atalho logo abaixo do título do Início; glossário com 32 termos, ligado à primeira vez de cada termo nas outras páginas. |
 | 3 | Imagem quando não há WebGL | Feito (Fase 3): sem WebGL, a placa e o ESP32 viram imagens fixas (`site/img/sem3d-*`), o rádio vira a foto montada e os controles abrem na visualização simples; nada do 3D é baixado. |
-| 4 | Testes a 360 e 430 px | Os testes usam 390 px (celular) e 1366 px (computador). |
-| 4 | Filtro do "Seu rádio" nas tabelas | Só no simulador e no explorador de ajustes. |
-| 4 | "Encontrou um erro?", selo "Testado na versão" | Faltam. |
-| 4 | Imprimir e PDF | Há regras de impressão nas páginas de leitura; falta botão e PDF único. |
+| 4 | Testes a 360 e 430 px | Feito (Fase 4): em cada página, nos dois idiomas, nada rola de lado nem sai da tela, e a barra do alto não se encavala (`navegacao.mjs`). |
+| 4 | Filtro do "Seu rádio" nas tabelas | Feito (Fase 4): Códigos da tela, Problemas comuns e Ajustes mostram só o que vale para o firmware escolhido (marcado no Markdown com `<!--SO:…-->`), com o selo "Você está vendo…" e o botão "Ver tudo"; a escolha fica guardada. |
+| 4 | "Encontrou um erro?", selo "Testado na versão" | Feito (Fase 4): no fim de cada página, uma issue nova no GitHub com a página preenchida; selo "Testado num DP-666 com o Megatron Mod17 de 05/04/2025" nas seções Modo de gravação, Fazer o backup completo e Restaurar o backup. |
+| 4 | Imprimir e PDF | Feito (Fase 4): botão nas páginas de leitura, "Versão para imprimir" no guia interativo, o guia completo (`guia-completo/`) e o PDF único, gerado no CI. |
 | 4b | Teclas do simulador ≥ 44 px | `.sim-rot` 42 px (38 px abaixo de 760 px); `.sim-key.small` com padding 9/11 px e 0,76 rem. |
 | 4b | Safe-area superior | Só na barra das páginas de leitura; falta no guia interativo. |
 | 5 | Preços datados, tabela lado a lado, vídeos | Faltam. |

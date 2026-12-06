@@ -202,6 +202,15 @@ UI = {
         "tema_radio": "Do rádio", "tema_radio_nota": "As cores dos temas do firmware, com o contraste ajustado para a leitura.",
         "after": "Depois desta página", "end_of": "Fim de {t}", "next_page": "Próxima página", "related": "Também tem a ver",
         "prev_page": "Página anterior: {t}", "back_menu": "Voltar ao menu", "crumb": "Você está em",
+        # no fim de cada página: um aviso de erro vira uma issue no GitHub, com a página já preenchida
+        "erro_link": "Encontrou um erro? Avise aqui", "erro_titulo": "Erro em: {t}",
+        "erro_corpo": "Página: {u}\n\nO que está errado:\n\n\nOnde está a informação certa (link ou fonte):\n",
+        # selo das seções de backup e gravação testadas num rádio de verdade
+        "testado": "Testado num DP-666 com o Megatron Mod17 de 05/04/2025",
+        # imprimir: o botão das páginas de leitura, o link do guia interativo e o guia completo (web.guia_completo)
+        "imprimir": "Imprimir ou salvar em PDF", "imprimir_link": "Versão para imprimir",
+        "gc_titulo": "O guia completo", "gc_intro": "Todas as páginas do guia numa só, na ordem do menu, para imprimir ou salvar em PDF.",
+        "gc_pdf": "Baixar em PDF",
         "search_btn": "Buscar no guia", "focus_panel": "Sobre o item em foco", "sections_n": "{n} seções",
     },
     "en": {
@@ -372,6 +381,12 @@ UI = {
         "tema_radio": "From the radio", "tema_radio_nota": "The firmware’s theme colors, with the contrast adjusted for reading.",
         "after": "After this page", "end_of": "End of {t}", "next_page": "Next page", "related": "Related reading",
         "prev_page": "Previous page: {t}", "back_menu": "Back to the menu", "crumb": "You are in",
+        "erro_link": "Found a mistake? Tell us here", "erro_titulo": "Mistake in: {t}",
+        "erro_corpo": "Page: {u}\n\nWhat is wrong:\n\n\nWhere the right information is (link or source):\n",
+        "testado": "Tested on a DP-666 with Megatron Mod17 of April 5, 2025",
+        "imprimir": "Print or save as PDF", "imprimir_link": "Printable version",
+        "gc_titulo": "The complete guide", "gc_intro": "Every page of the guide in one, in menu order, to print or save as PDF.",
+        "gc_pdf": "Download as PDF",
         "search_btn": "Search the guide", "focus_panel": "About the highlighted item", "sections_n": "{n} sections",
     },
 }
@@ -389,8 +404,8 @@ TEMPLATE_EN = [
      '<p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>'),
     ('<p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>',
      '<p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>'),
-    ('<p>{{NPAGES}} páginas · {{NSOURCES}} fontes citadas · última verificação em {{VERIFICADO}} · <a href="#atualizacoes">Atualizações</a></p>',
-     '<p>{{NPAGES}} pages · {{NSOURCES}} sources cited · last checked {{VERIFICADO}} · <a href="#atualizacoes">Updates</a></p>'),
+    ('<p>{{NPAGES}} páginas · {{NSOURCES}} fontes citadas · última verificação em {{VERIFICADO}} · <a href="#atualizacoes">Atualizações</a> · <a href="guia-completo/">O guia completo, para imprimir</a></p>',
+     '<p>{{NPAGES}} pages · {{NSOURCES}} sources cited · last checked {{VERIFICADO}} · <a href="#atualizacoes">Updates</a> · <a href="guia-completo/">The complete guide, to print</a></p>'),
     ('aria-label="Mapa da página"', 'aria-label="Page map"'),
     ('<h2 class="lado-t" id="lado-t">Nesta página</h2>', '<h2 class="lado-t" id="lado-t">On this page</h2>'),
     ('aria-label="Abrir o menu" data-abrir="Abrir o menu" data-rotulo="Menu" data-fechar="Voltar à leitura"',
