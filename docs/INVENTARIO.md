@@ -125,6 +125,9 @@ O sistema está explicado no Início ("Como ler este guia", em `site/docs/index.
   internos ou changelog do Mod17; "(código-base)" = comportamento do PE5PVB v2.00, de onde o Megatron deriva.
 - **Certeza** nos recursos sem documentação: ✅, 🟡 (nome claro, funcionamento deduzido) e ❓ (só o nome, função
   incerta).
+- No Markdown, basta escrever as marcas: `build.py` troca "(manual)", "(firmware)" e "(código-base)" por etiquetas
+  (`PROVENANCE`, a partir de `L["prov"]`) e ✅ 🟡 ❓ por etiquetas com o nome do grau (`STATUS`, a partir de
+  `L["status"]`: confirmado, provável, incerto). Conteúdo novo usa as mesmas marcas.
 
 Além disso:
 
