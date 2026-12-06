@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1f5" data-auto="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e131d" data-auto="#0e131d" media="(prefers-color-scheme: dark)">
+<script>
+// tema do guia (tema.py): aplica a escolha guardada antes de a página aparecer; sem escolha, segue o aparelho
+(function () {
+  var T = {"claro": "#eef1f5", "escuro": "#0e131d", "radio-essence": "#000000", "radio-cyan": "#000000", "radio-crimson": "#000000", "radio-monochrome": "#000000", "radio-volcano": "#080031", "radio-dendro": "#000000", "radio-sakura": "#000000", "radio-whiteout": "#deffe6", "radio-tangerine": "#000000", "radio-ocean": "#000000", "radio-indigo": "#000000", "radio-queer": "#210008", "radio-goldbrite": "#000000", "radio-bubblegum": "#190429", "radio-aurora": "#000000", "radio-ember": "#000000", "radio-glacier": "#000000"};
+  window.dp666Tema = function (t) {
+    var ok = Object.prototype.hasOwnProperty.call(T, t), r = document.documentElement;
+    if (ok) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < m.length; i++) m[i].setAttribute("content", ok ? T[t] : m[i].getAttribute("data-auto"));
+  };
+  try { window.dp666Tema(JSON.parse(window.localStorage.getItem("dp666.tema"))); } catch (e) { /* sem armazenamento: segue o aparelho */ }
+})();
+</script>
+<script>(function () { var r = document.documentElement;
+  try { if (window.localStorage.getItem("dp666.semVidro") === "true") r.classList.add("sem-vidro"); } catch (e) { /* sem armazenamento */ }
+  var m = navigator.userAgentData && navigator.userAgentData.brands;
+  if (m && m.some(function (x) { return /Chromium/.test(x.brand); })) r.classList.add("lente");
+})();</script>
+<title>Primeiros passos em 5 minutos — DP-666: o guia definitivo</title>
+<meta name="description" content="Primeiros passos com o rádio DP-666: carregar, colocar a antena, ligar, sintonizar, ajustar para o Brasil e guardar a primeira emissora.">
+<meta name="author" content="mflipe">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" hreflang="pt-BR" href="https://mflipe.github.io/guia-dp666/primeiros-passos/">
+<link rel="alternate" hreflang="en" href="https://mflipe.github.io/guia-dp666/en/primeiros-passos/">
+<link rel="canonical" href="https://mflipe.github.io/guia-dp666/primeiros-passos/">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DP-666: o guia definitivo">
+<meta property="og:title" content="Primeiros passos em 5 minutos">
+<meta property="og:description" content="Primeiros passos com o rádio DP-666: carregar, colocar a antena, ligar, sintonizar, ajustar para o Brasil e guardar a primeira emissora.">
+<meta property="og:url" content="https://mflipe.github.io/guia-dp666/primeiros-passos/">
+<meta property="og:image" content="https://mflipe.github.io/guia-dp666/img/compartilhar-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O título do guia, o que ele cobre e o endereço, ao lado do botão de sintonia do menu do guia.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mflipe.github.io/guia-dp666/#site","name":"DP-666: o guia definitivo","url":"https://mflipe.github.io/guia-dp666/","inLanguage":"pt-BR","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"TechArticle","headline":"Primeiros passos em 5 minutos","name":"Primeiros passos em 5 minutos","description":"Primeiros passos com o rádio DP-666: carregar, colocar a antena, ligar, sintonizar, ajustar para o Brasil e guardar a primeira emissora.","url":"https://mflipe.github.io/guia-dp666/primeiros-passos/","mainEntityOfPage":"https://mflipe.github.io/guia-dp666/primeiros-passos/","inLanguage":"pt-BR","image":"https://mflipe.github.io/guia-dp666/img/compartilhar-pt.png","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/","creditText":"DP-666: o guia definitivo, por mflipe. Disponível em https://mflipe.github.io/guia-dp666/. Licença CC BY 4.0.","isAccessibleForFree":true,"isPartOf":{"@id":"https://mflipe.github.io/guia-dp666/#site"},"about":{"@type":"Thing","name":"Rádio DEEPELEC DP-666 (NXP TEF6686 + ESP32)"},"dateModified":"2026-12-06"}]}</script>
+</head>
+<body class="leitura">
+<svg class="vidro-filtros" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="lente" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28255%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="h"/><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%280%2C255%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="v"/><feComposite in="h" in2="v" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mapa"/><feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="le-topo"><div class="le-topo-in">
+  <a class="le-marca" href="../">DP-666<span class="le-marca-resto">: o guia definitivo</span></a>
+  <nav class="le-acoes" aria-label="Idioma e guia interativo">
+    <div class="lang" role="group" aria-label="Idioma"><span class="lang-on" aria-current="true" lang="pt-BR">PT</span><a class="lang-link" href="../en/primeiros-passos/" hreflang="en" lang="en" title="Read this guide in English">EN</a></div>
+    <a class="le-abrir" href="../#primeiros-passos">Abrir no guia interativo</a>
+  </nav>
+</div></header>
+<div class="app"><div class="main">
+<main id="main">
+<article class="page" id="page-primeiros-passos">
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Começar</p><h1>Primeiros passos em 5 minutos</h1><p class="meta"><a href="../atualizacoes/">Verificado em 06/12/2026</a> · 1 fonte</p></header>
+<p class="le-aviso">Versão para leitura desta página. A busca, as ferramentas e o rádio virtual ficam no guia interativo.</p>
+<div class="prose"><p>Do carregador à primeira emissora guardada. Os botões e os menus são os do <a class="gl" href="../glossario/#glossario--megatron">Megatron</a> Mod17, o <a class="gl" href="../glossario/#glossario--firmware">firmware</a> descrito no manual da DEEPELEC. Na <a class="gl" href="../glossario/#glossario--linha-oficial">linha oficial</a>, alguns botões mudam: veja <a href="../oficial/">Uso da linha oficial</a>. Para saber qual firmware está no seu rádio, veja <a href="../#inicio--qual-firmware-está-no-meu-rádio">Qual firmware está no meu rádio?</a></p>
+<h2 id="primeiros-passos--os-sete-passos">Os sete passos</h2>
+<ol>
+<li><strong>Carregue a bateria.</strong> Use a porta USB-C com um carregador de 5 V e pelo menos 1 A. O rádio carrega com no máximo 5 W, sem carga rápida, e o manual recomenda carregar com ele desligado. O LED acima da porta fica vermelho enquanto carrega e verde quando termina. <span class="src">manual</span></li>
+<li><strong>Coloque a antena.</strong> Rosqueie a antena telescópica no conector <a class="gl" href="../glossario/#glossario--sma">SMA</a>, no topo do rádio. Para ondas longas e médias, uma antena externa faz mais diferença, porque o rádio não tem antena interna para essas faixas (veja <a href="../comparacao/">Comparação com outros rádios</a>). <span class="src">manual</span></li>
+<li><strong>Ligue.</strong> Passe a chave geral, no fundo do rádio, para ON: em OFF, ela desliga a bateria, e o manual pede para deixá-la assim quando o rádio for ficar parado por muito tempo. Depois, um toque curto no POWER liga e desliga o rádio. <span class="src">manual</span></li>
+<li><strong>Escolha a faixa e sintonize.</strong> BAND, com toque curto, troca entre <a class="gl" href="../glossario/#glossario--lw">LW</a>, <a class="gl" href="../glossario/#glossario--mw">MW</a>, <a class="gl" href="../glossario/#glossario--sw">SW</a>, FML (<a class="gl" href="../glossario/#glossario--oirt">OIRT</a>) e FM. Gire o knob TUNING para mudar a frequência: um toque curto no knob troca o passo, e um toque longo trava ou destrava. Também dá para digitar a frequência no teclado e confirmar com Enter. <span class="src">manual</span></li>
+<li><strong>Ajuste para o Brasil.</strong> MODE, com toque longo, abre o menu. Os três ajustes que mais fazem diferença são FM deemphasis em 50 µs, Set low band edge em 76,1 MHz, para pegar o <a class="gl" href="../glossario/#glossario--fm-estendido">FM estendido</a>, e MW default stepsize em 10 kHz. A lista completa, com as normas que justificam cada um, está em <a href="../brasil/">Configuração para o Brasil</a>.</li>
+<li><strong>Guarde uma emissora.</strong> Com a emissora sintonizada, toque em MODE até MEM ficar em destaque e aperte o knob TUNING: MEM fica vermelho. Escolha a posição (os números em vermelho já têm emissora; em verde, estão livres) e aperte o knob de novo. <span class="src">manual</span></li>
+<li><strong>Antes de trocar o firmware, faça o backup.</strong> Gravar outro firmware pode apagar memórias e ajustes. O passo a passo está em <a href="../backup/">Backup e gravação</a>.</li>
+</ol>
+<h2 id="primeiros-passos--se-algo-não-funcionar">Se algo não funcionar</h2>
+<ul>
+<li><strong>Rádio que não liga, alto-falante mudo, antena solta:</strong> veja <a href="../problemas/">Problemas comuns</a>, com o assistente que segue os passos.</li>
+<li><strong>Uma mensagem na tela:</strong> digite o que aparece em <a href="../codigos/">Mensagens e códigos da tela</a>.</li>
+<li><strong>Um termo desconhecido:</strong> veja o <a href="../glossario/">Glossário</a>.</li>
+</ul>
+<h2 id="primeiros-passos--fontes">Fontes</h2>
+<ul>
+<li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">Manual DP-666 Megatron Mod17</a></li>
+</ul></div>
+<nav class="proximo" aria-label="Depois desta página"><p class="prox-fim">Fim de Primeiros passos</p><a class="prox-next" href="../brasil/"><span class="prox-txt"><span class="prox-rot">Próxima página</span><span class="prox-nome">Configuração para o Brasil</span><span class="prox-desc">Ajustes que fazem diferença para quem usa o DP-666 no Brasil, com as normas que justificam cada um.</span></span></a><h2 class="mi-grupo">Também tem a ver</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../brasil/"><span class="mi-nome">Configuração para o Brasil<span class="mi-sub">Todos os ajustes para o Brasil</span></span></a></li><li class="mi-item"><a class="mi" href="../uso/"><span class="mi-nome">Uso do rádio<span class="mi-sub">Cada controle do rádio</span></span></a></li></ul><p class="prox-volta"><a href="../">Página anterior: Início</a><a href="../">Voltar ao menu</a></p></nav>
+</article>
+<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Páginas do guia</h2><ul><li><a href="../primeiros-passos/" aria-current="page">Primeiros passos</a></li><li><a href="../brasil/">Configuração para o Brasil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Uso do rádio</a></li><li><a href="../ajustes/">Ajustes do rádio</a></li><li><a href="../computador/">Computador e conectividade</a></li><li><a href="../problemas/">Problemas comuns</a></li><li><a href="../codigos/">Mensagens e códigos da tela</a></li><li><a href="../firmwares/">Megatron × oficial</a></li><li><a href="../oficial/">Uso da linha oficial</a></li><li><a href="../mod17/">Recursos ocultos do Mod17</a></li><li><a href="../backup/">Backup e gravação</a></li><li><a href="../comparacao/">Comparação com outros rádios</a></li><li><a href="../laboratorio/">Laboratório</a></li><li><a href="../glossario/">Glossário</a></li><li><a href="../fontes/">Fontes</a></li><li><a href="../atualizacoes/">Atualizações</a></li></ul></nav>
+</main>
+<footer class="site-foot">
+      <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
+      <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
+      <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
+      <p>18 páginas · 129 fontes citadas · última verificação em 06/12/2026 · <a href="../atualizacoes/">Atualizações</a></p>
+    </footer>
+</div></div>
+<script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>
+</body>
+</html>

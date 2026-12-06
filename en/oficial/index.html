@@ -64,17 +64,17 @@
 <article class="page" id="page-oficial">
 <header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Using the official firmware</h1><p class="meta"><a href="../atualizacoes/">Checked December 6, 2026</a> · 10 sources</p></header>
 <p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
-<div class="prose"><p>Buttons, power-on combinations, memory channels, the DX scanner and the logbook of PE5PVB’s official firmware. The full menu is in <a href="../ajustes/#ajustes--oficial">Radio settings</a>. It is based on the <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>, checked against the code of v2.20.12, from Nov 13, 2026. Where the two differ, the guide follows the code and says so. For Megatron, see <a href="../uso/">Using the radio</a>.</p>
+<div class="prose"><p>Buttons, power-on combinations, memory channels, the <a class="gl" href="../glossario/#glossario--dx">DX</a> scanner and the logbook of PE5PVB’s <a class="gl" href="../glossario/#glossario--linha-oficial">official firmware</a>. The full menu is in <a href="../ajustes/#ajustes--oficial">Radio settings</a>. It is based on the <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>, checked against the code of v2.20.12, from Nov 13, 2026. Where the two differ, the guide follows the code and says so. For <a class="gl" href="../glossario/#glossario--megatron">Megatron</a>, see <a href="../uso/">Using the radio</a>.</p>
 <div class="admonition note">
-<p class="admonition-title">Incomplete wiki, firmware without warranty</p>
+<p class="admonition-title">Incomplete wiki, <a class="gl" href="../glossario/#glossario--firmware">firmware</a> without warranty</p>
 <p>The author himself warns that the wiki is still under construction and may not cover everything. The firmware is distributed without any warranty, and whoever flashes it takes the risk.</p>
 </div>
 <h2 id="oficial--what-the-official-firmware-does">What the official firmware does</h2>
 <ul>
 <li><strong>Bands:</strong> FM from 65 to 108 MHz (from 64 MHz when the tuner is version 205) and AM from 144 kHz to 27 MHz.</li>
-<li><strong>Connections:</strong> RDS Spy, XDR-GTK, fm-dx-webserver and StationList over Wi-Fi (see <a href="../computador/">Computer and connectivity</a>).</li>
-<li><strong>Features:</strong> almost all of RDS, with an advanced RDS screen; automatic and manual search; squelch; battery, S-meter and modulation meter on the screen; themes; 23 languages; automatic switching to the alternative frequency (AF); 99 memory channels; and a station log (logbook).</li>
-<li><strong>Only on the TEF6687 and TEF6689 chips:</strong> the full RDS search (FullSearch RDS) and the FMSI stereo improvement. The DP-666 uses the TEF6686, so these two functions don’t exist on it.</li>
+<li><strong>Connections:</strong> RDS Spy, <a class="gl" href="../glossario/#glossario--xdr-gtk">XDR-GTK</a>, <a class="gl" href="../glossario/#glossario--fm-dx-webserver">fm-dx-webserver</a> and StationList over Wi-Fi (see <a href="../computador/">Computer and connectivity</a>).</li>
+<li><strong>Features:</strong> almost all of <a class="gl" href="../glossario/#glossario--rds">RDS</a>, with an advanced RDS screen; automatic and manual search; <a class="gl" href="../glossario/#glossario--squelch">squelch</a>; battery, S-meter and modulation meter on the screen; themes; 23 languages; automatic switching to the alternative frequency (<a class="gl" href="../glossario/#glossario--af">AF</a>); 99 memory channels; and a station log (logbook).</li>
+<li><strong>Only on the TEF6687 and TEF6689 chips:</strong> the full RDS search (FullSearch RDS) and the FMSI stereo improvement. The DP-666 uses the <a class="gl" href="../glossario/#glossario--tef6686">TEF6686</a>, so these two functions don’t exist on it.</li>
 </ul>
 <h2 id="oficial--buttons">Buttons</h2>
 <p>In v2.20.12, a long press means holding for 1 second. The encoder is the TUNING knob.</p>
@@ -99,13 +99,13 @@
 </tr>
 <tr>
 <td>BW</td>
-<td>Opens the bandwidth selector.</td>
+<td>Opens the <a class="gl" href="../glossario/#glossario--largura-de-banda">bandwidth</a> selector.</td>
 <td>In FM, toggles between forced mono and automatic stereo. In AM, opens the bandwidth selector.</td>
 </tr>
 <tr>
 <td>Encoder</td>
 <td>In MAN, changes the step. In MEM, enters memory-saving mode.</td>
-<td>In FM, saves the station to the logbook. In SW, turns the search by meter bands on and off.</td>
+<td>In FM, saves the station to the logbook. In <a class="gl" href="../glossario/#glossario--sw">SW</a>, turns the search by meter bands on and off.</td>
 </tr>
 </tbody>
 </table></div>
@@ -172,7 +172,7 @@
 </ul>
 <h2 id="oficial--memory-channels">Memory channels</h2>
 <ul>
-<li><strong>Capacity:</strong> 99 positions, each one on any band: FM, OIRT, LW, MW or SW.</li>
+<li><strong>Capacity:</strong> 99 positions, each one on any band: FM, <a class="gl" href="../glossario/#glossario--oirt">OIRT</a>, <a class="gl" href="../glossario/#glossario--lw">LW</a>, <a class="gl" href="../glossario/#glossario--mw">MW</a> or SW.</li>
 <li><strong>Save:</strong> tune in the station, press MODE until MEM appears and press the encoder (MEM turns red). Turn to the position: a red number means the position is taken, green means free. Press the encoder again to save.</li>
 <li><strong>Skip a position:</strong> with MEM red, pick the position and press BAND. The code saves frequency 0 there, the value the firmware uses for positions that should be skipped.</li>
 <li><strong>Auto memory:</strong> fills the memory channels on its own, across a frequency range and a range of positions. You can save only stations with RDS, avoid repeated PIs (Off, Range or Full), adjust the sensitivity and clear the memory channels. The wiki only mentions the function; the options come from the code.</li>
@@ -184,7 +184,7 @@
 <li><strong>Start and Stop memory channel:</strong> first and last memory channel of the range. Only FM and OIRT channels are included.</li>
 <li><strong>Wait time:</strong> how long the radio stays on each frequency before moving on, starting at 0.5 s.</li>
 <li><strong>Memory channels:</strong> with Only, it goes only through the channels of the range. With Exclude, it scans the band and skips the frequencies saved in the range. The band scanned is that of the first channel of the range: if it is OIRT, the scan is on OIRT.</li>
-<li><strong>Auto cancel scan:</strong> Off never stops; Correct PI stops when it decodes a correct PI; Signal stops when it finds a signal, using the threshold from FM settings → Scan sensitivity.</li>
+<li><strong>Auto cancel scan:</strong> Off never stops; Correct <a class="gl" href="../glossario/#glossario--pi">PI</a> stops when it decodes a correct PI; Signal stops when it finds a signal, using the threshold from FM settings → Scan sensitivity.</li>
 <li><strong>Mute audio while scanning:</strong> mutes the audio during the scan.</li>
 <li><strong>Not in the wiki:</strong> Autologger, which automatically saves to the logbook the stations where the radio decoded a correct PI during the scan; Wait time only on signal; and Clear logbook.</li>
 </ul>
@@ -218,13 +218,13 @@
 </ul></div>
 <nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Using the official firmware</p><a class="prox-next" href="../mod17/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Hidden features of Mod17</span><span class="prox-desc">What exists in the Megatron Mod17 that the manual leaves out.</span></span></a><h2 class="mi-grupo">Related reading</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../uso/"><span class="mi-nome">Using the radio<span class="mi-sub">The controls on the Megatron</span></span></a></li><li class="mi-item"><a class="mi" href="../ajustes/#ajustes--oficial"><span class="mi-nome">Radio settings<span class="mi-sub">The official firmware’s full menu</span></span></a></li></ul><p class="prox-volta"><a href="../firmwares/">Previous page: Megatron vs. official</a><a href="../">Back to the menu</a></p></nav>
 </article>
-<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/">Common problems</a></li><li><a href="../codigos/">Screen messages and codes</a></li><li><a href="../firmwares/">Megatron vs. official</a></li><li><a href="../oficial/" aria-current="page">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/">Lab</a></li><li><a href="../fontes/">Sources</a></li><li><a href="../atualizacoes/">Updates</a></li></ul></nav>
+<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../primeiros-passos/">First steps</a></li><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/">Common problems</a></li><li><a href="../codigos/">Screen messages and codes</a></li><li><a href="../firmwares/">Megatron vs. official</a></li><li><a href="../oficial/" aria-current="page">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/">Lab</a></li><li><a href="../glossario/">Glossary</a></li><li><a href="../fontes/">Sources</a></li><li><a href="../atualizacoes/">Updates</a></li></ul></nav>
 </main>
 <footer class="site-foot">
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>16 pages · 129 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a></p>
+      <p>18 pages · 129 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>

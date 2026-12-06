@@ -64,7 +64,7 @@
 <article class="page" id="page-oficial">
 <header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Uso da linha oficial</h1><p class="meta"><a href="../atualizacoes/">Verificado em 06/12/2026</a> · 10 fontes</p></header>
 <p class="le-aviso">Versão para leitura desta página. A busca, as ferramentas e o rádio virtual ficam no guia interativo.</p>
-<div class="prose"><p>Botões, combinações ao ligar, memórias, scanner de DX e logbook do firmware oficial do PE5PVB. O menu completo está em <a href="../ajustes/#ajustes--oficial">Ajustes do rádio</a>. A base é a <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">wiki do projeto</a>, conferida no código da v2.20.12, de 13/11/2026. Onde as duas diferem, o guia segue o código e avisa. Para o Megatron, veja <a href="../uso/">Uso do rádio</a>.</p>
+<div class="prose"><p>Botões, combinações ao ligar, memórias, scanner de <a class="gl" href="../glossario/#glossario--dx">DX</a> e logbook do <a class="gl" href="../glossario/#glossario--firmware">firmware</a> oficial do PE5PVB. O menu completo está em <a href="../ajustes/#ajustes--oficial">Ajustes do rádio</a>. A base é a <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">wiki do projeto</a>, conferida no código da v2.20.12, de 13/11/2026. Onde as duas diferem, o guia segue o código e avisa. Para o <a class="gl" href="../glossario/#glossario--megatron">Megatron</a>, veja <a href="../uso/">Uso do rádio</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Wiki incompleta, firmware sem garantia</p>
 <p>O próprio autor avisa que a wiki ainda está em construção e pode não cobrir tudo. O firmware é distribuído sem garantia de nenhum tipo, e quem grava assume o risco.</p>
@@ -72,9 +72,9 @@
 <h2 id="oficial--o-que-a-linha-oficial-faz">O que a linha oficial faz</h2>
 <ul>
 <li><strong>Faixas:</strong> FM de 65 a 108 MHz (a partir de 64 MHz quando o sintonizador é da versão 205) e AM de 144 kHz a 27 MHz.</li>
-<li><strong>Conexões:</strong> RDS Spy, XDR-GTK, fm-dx-webserver e StationList pelo Wi-Fi (veja <a href="../computador/">Computador e conectividade</a>).</li>
-<li><strong>Recursos:</strong> quase todo o RDS, com uma tela de RDS avançado; busca automática e manual; squelch; bateria, S-meter e medidor de modulação na tela; temas; vários idiomas, entre eles o português; troca automática para a frequência alternativa (AF); 99 memórias; e registro de estações (logbook).</li>
-<li><strong>Só nos chips TEF6687 e TEF6689:</strong> a busca completa de RDS (FullSearch RDS) e a melhoria de estéreo FMSI. O DP-666 usa o TEF6686, então essas duas funções não existem nele.</li>
+<li><strong>Conexões:</strong> RDS Spy, <a class="gl" href="../glossario/#glossario--xdr-gtk">XDR-GTK</a>, <a class="gl" href="../glossario/#glossario--fm-dx-webserver">fm-dx-webserver</a> e StationList pelo Wi-Fi (veja <a href="../computador/">Computador e conectividade</a>).</li>
+<li><strong>Recursos:</strong> quase todo o <a class="gl" href="../glossario/#glossario--rds">RDS</a>, com uma tela de RDS avançado; busca automática e manual; <a class="gl" href="../glossario/#glossario--squelch">squelch</a>; bateria, S-meter e medidor de modulação na tela; temas; vários idiomas, entre eles o português; troca automática para a frequência alternativa (<a class="gl" href="../glossario/#glossario--af">AF</a>); 99 memórias; e registro de estações (logbook).</li>
+<li><strong>Só nos chips TEF6687 e TEF6689:</strong> a busca completa de RDS (FullSearch RDS) e a melhoria de estéreo FMSI. O DP-666 usa o <a class="gl" href="../glossario/#glossario--tef6686">TEF6686</a>, então essas duas funções não existem nele.</li>
 </ul>
 <h2 id="oficial--botões">Botões</h2>
 <p>Na v2.20.12, toque longo é segurar por 1 segundo. O encoder é o knob TUNING.</p>
@@ -99,13 +99,13 @@
 </tr>
 <tr>
 <td>BW</td>
-<td>Abre o seletor de largura de banda.</td>
+<td>Abre o seletor de <a class="gl" href="../glossario/#glossario--largura-de-banda">largura de banda</a>.</td>
 <td>No FM, alterna entre mono forçado e estéreo automático. No AM, abre o seletor de largura.</td>
 </tr>
 <tr>
 <td>Encoder</td>
 <td>Em MAN, troca o passo. Em MEM, entra no modo de gravação.</td>
-<td>No FM, grava a estação no logbook. No SW, liga e desliga a busca por bandas métricas.</td>
+<td>No FM, grava a estação no logbook. No <a class="gl" href="../glossario/#glossario--sw">SW</a>, liga e desliga a busca por bandas métricas.</td>
 </tr>
 </tbody>
 </table></div>
@@ -172,10 +172,10 @@
 </ul>
 <h2 id="oficial--memórias">Memórias</h2>
 <ul>
-<li><strong>Capacidade:</strong> 99 posições, cada uma em qualquer faixa: FM, OIRT, LW, MW ou SW.</li>
+<li><strong>Capacidade:</strong> 99 posições, cada uma em qualquer faixa: FM, <a class="gl" href="../glossario/#glossario--oirt">OIRT</a>, <a class="gl" href="../glossario/#glossario--lw">LW</a>, <a class="gl" href="../glossario/#glossario--mw">MW</a> ou SW.</li>
 <li><strong>Gravar:</strong> sintonize a estação, aperte MODE até aparecer MEM e aperte o encoder (MEM fica vermelho). Gire até a posição: número vermelho indica posição ocupada, verde indica livre. Aperte o encoder de novo para gravar.</li>
 <li><strong>Pular uma posição:</strong> com MEM vermelho, escolha a posição e aperte BAND. O código grava nela a frequência 0, o valor que o firmware usa para posições que devem ser puladas.</li>
-<li><strong>Memória automática:</strong> preenche as memórias sozinha, numa faixa de frequências e num intervalo de posições. Dá para gravar só estações com RDS, evitar PI repetido (Off, Range ou Full), ajustar a sensibilidade e limpar as memórias. A wiki só cita a função; as opções vêm do código.</li>
+<li><strong>Memória automática:</strong> preenche as memórias sozinha, numa faixa de frequências e num intervalo de posições. Dá para gravar só estações com RDS, evitar <a class="gl" href="../glossario/#glossario--pi">PI</a> repetido (Off, Range ou Full), ajustar a sensibilidade e limpar as memórias. A wiki só cita a função; as opções vêm do código.</li>
 </ul>
 <h2 id="oficial--scanner-de-dx">Scanner de DX</h2>
 <p>Existe desde a v2.10 e fica em Opções FM DX. Ele procura DX em frequências vazias, varrendo a faixa ou passando pelas memórias.</p>
@@ -196,7 +196,7 @@
 <li><strong>Apagar:</strong> Opções FM DX → Limpar livro de registro.</li>
 </ul>
 <h2 id="oficial--menu-completo">Menu completo</h2>
-<p>O menu completo da linha oficial, com cada opção, os valores, o padrão de fábrica, o que ela faz e o valor para o Brasil, fica em <a href="../ajustes/#ajustes--oficial">Ajustes do rádio</a>.</p>
+<p>O menu completo da <a class="gl" href="../glossario/#glossario--linha-oficial">linha oficial</a>, com cada opção, os valores, o padrão de fábrica, o que ela faz e o valor para o Brasil, fica em <a href="../ajustes/#ajustes--oficial">Ajustes do rádio</a>.</p>
 <h2 id="oficial--montagens-caseiras">Montagens caseiras</h2>
 <p>Não se aplica ao DP-666, mas está na wiki para quem monta o próprio receptor:</p>
 <ul>
@@ -218,13 +218,13 @@
 </ul></div>
 <nav class="proximo" aria-label="Depois desta página"><p class="prox-fim">Fim de Uso da linha oficial</p><a class="prox-next" href="../mod17/"><span class="prox-txt"><span class="prox-rot">Próxima página</span><span class="prox-nome">Recursos ocultos do Mod17</span><span class="prox-desc">O que existe no Megatron Mod17 e não aparece no manual.</span></span></a><h2 class="mi-grupo">Também tem a ver</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../uso/"><span class="mi-nome">Uso do rádio<span class="mi-sub">Os controles no Megatron</span></span></a></li><li class="mi-item"><a class="mi" href="../ajustes/#ajustes--oficial"><span class="mi-nome">Ajustes do rádio<span class="mi-sub">O menu completo da linha oficial</span></span></a></li></ul><p class="prox-volta"><a href="../firmwares/">Página anterior: Megatron × oficial</a><a href="../">Voltar ao menu</a></p></nav>
 </article>
-<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Páginas do guia</h2><ul><li><a href="../brasil/">Configuração para o Brasil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Uso do rádio</a></li><li><a href="../ajustes/">Ajustes do rádio</a></li><li><a href="../computador/">Computador e conectividade</a></li><li><a href="../problemas/">Problemas comuns</a></li><li><a href="../codigos/">Mensagens e códigos da tela</a></li><li><a href="../firmwares/">Megatron × oficial</a></li><li><a href="../oficial/" aria-current="page">Uso da linha oficial</a></li><li><a href="../mod17/">Recursos ocultos do Mod17</a></li><li><a href="../backup/">Backup e gravação</a></li><li><a href="../comparacao/">Comparação com outros rádios</a></li><li><a href="../laboratorio/">Laboratório</a></li><li><a href="../fontes/">Fontes</a></li><li><a href="../atualizacoes/">Atualizações</a></li></ul></nav>
+<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Páginas do guia</h2><ul><li><a href="../primeiros-passos/">Primeiros passos</a></li><li><a href="../brasil/">Configuração para o Brasil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Uso do rádio</a></li><li><a href="../ajustes/">Ajustes do rádio</a></li><li><a href="../computador/">Computador e conectividade</a></li><li><a href="../problemas/">Problemas comuns</a></li><li><a href="../codigos/">Mensagens e códigos da tela</a></li><li><a href="../firmwares/">Megatron × oficial</a></li><li><a href="../oficial/" aria-current="page">Uso da linha oficial</a></li><li><a href="../mod17/">Recursos ocultos do Mod17</a></li><li><a href="../backup/">Backup e gravação</a></li><li><a href="../comparacao/">Comparação com outros rádios</a></li><li><a href="../laboratorio/">Laboratório</a></li><li><a href="../glossario/">Glossário</a></li><li><a href="../fontes/">Fontes</a></li><li><a href="../atualizacoes/">Atualizações</a></li></ul></nav>
 </main>
 <footer class="site-foot">
       <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
       <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
       <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
-      <p>16 páginas · 129 fontes citadas · última verificação em 06/12/2026 · <a href="../atualizacoes/">Atualizações</a></p>
+      <p>18 páginas · 129 fontes citadas · última verificação em 06/12/2026 · <a href="../atualizacoes/">Atualizações</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>

@@ -67,7 +67,7 @@
 <div class="prose"><p>Type what shows on the radio’s screen, such as TMC, PTYN N/A or Tuner: !None!, to see what it means.</p>
 </div><div class="le-ferramenta"><p>This tool works in the interactive guide: <a href="../#codigos">open the tool</a>.</p></div><div class="prose">
 
-<p>The tables below have everything, sorted by screen. The RDS screens come from the base code and apply to both the Mod17 and the official firmware. The messages are sorted by firmware, and the official firmware's Portuguese text comes under the original, in italics.</p>
+<p>The tables below have everything, sorted by screen. The <a class="gl" href="../glossario/#glossario--rds">RDS</a> screens come from the base code and apply to both the Mod17 and the <a class="gl" href="../glossario/#glossario--linha-oficial">official firmware</a>. The messages are sorted by <a class="gl" href="../glossario/#glossario--firmware">firmware</a>, and the official firmware's Portuguese text comes under the original, in italics.</p>
 <h2 id="codigos--main-screen">Main screen</h2>
 <p>As it appears on the Mod17. The official firmware has the same base, but positions and colors may differ.</p>
 <div class="table-wrap cod-tabela"><table>
@@ -88,7 +88,7 @@
 </tr>
 <tr id="codigos--main-screen-speaker">
 <td>Speaker</td>
-<td>Lit: the sound is cut, by the squelch or by mute. Tapping it turns mute on and off.</td>
+<td>Lit: the sound is cut, by the <a class="gl" href="../glossario/#glossario--squelch">squelch</a> or by mute. Tapping it turns mute on and off.</td>
 </tr>
 <tr id="codigos--main-screen-rds">
 <td>RDS</td>
@@ -96,7 +96,7 @@
 </tr>
 <tr id="codigos--main-screen-number-with-khz-at-the-top">
 <td>Number with kHz, at the top</td>
-<td>Filter bandwidth. It changes color when it is automatic.</td>
+<td>Filter <a class="gl" href="../glossario/#glossario--largura-de-banda">bandwidth</a>. It changes color when it is automatic.</td>
 </tr>
 <tr id="codigos--main-screen-wi-fi">
 <td>Wi-Fi</td>
@@ -116,7 +116,7 @@
 </tr>
 <tr id="codigos--main-screen-fm-fml-oirt-lw-mw-sw-and-air">
 <td>FM, FML, OIRT, LW, MW, SW and AIR</td>
-<td>Current band. FML (Mod17) and OIRT (official firmware) are the Eastern European low FM band, 65.8 to 74 MHz. AIR, on the Mod17, is the airband.</td>
+<td>Current band. FML (Mod17) and <a class="gl" href="../glossario/#glossario--oirt">OIRT</a> (official firmware) are the Eastern European low FM band, 65.8 to 74 MHz. AIR, on the Mod17, is the airband.</td>
 </tr>
 <tr id="codigos--main-screen-bars-above-the-frequency">
 <td>Bars above the frequency</td>
@@ -176,7 +176,7 @@
 </tr>
 <tr id="codigos--main-screen-pi">
 <td>PI</td>
-<td>Code that identifies the station over RDS, 4 characters from 0 to 9 and A to F. It isn't an error: each station has its own, and it changes when you switch stations. In Anatel's RDS specification, the first character of a Brazilian PI is B, C, D or 3, the second gives the coverage area and the last two identify the station, but some stations use another code. It sits in the clock corner when the clock is off.</td>
+<td>Code that identifies the station over RDS, 4 characters from 0 to 9 and A to F. It isn't an error: each station has its own, and it changes when you switch stations. In Anatel's RDS specification, the first character of a Brazilian <a class="gl" href="../glossario/#glossario--pi">PI</a> is B, C, D or 3, the second gives the coverage area and the last two identify the station, but some stations use another code. It sits in the clock corner when the clock is off.</td>
 </tr>
 <tr id="codigos--main-screen-pi-with-at-the-end">
 <td>PI with ? at the end</td>
@@ -188,7 +188,7 @@
 </tr>
 <tr id="codigos--main-screen-rt">
 <td>RT</td>
-<td>RadioText, the station's free text, up to 64 characters. It scrolls when it doesn't fit.</td>
+<td><a class="gl" href="../glossario/#glossario--rt">RadioText</a>, the station's free text, up to 64 characters. It scrolls when it doesn't fit.</td>
 </tr>
 <tr id="codigos--main-screen-two-dots-at-the-end-of-the-rt">
 <td>Two dots at the end of the RT</td>
@@ -228,7 +228,7 @@
 </tr>
 <tr id="codigos--advanced-rds-screen-b">
 <td>-B</td>
-<td>The AF list uses method B, in frequency pairs, common in large networks or ones with regional versions.</td>
+<td>The <a class="gl" href="../glossario/#glossario--af">AF</a> list uses method B, in frequency pairs, common in large networks or ones with regional versions.</td>
 </tr>
 <tr id="codigos--advanced-rds-screen-tmc">
 <td>TMC</td>
@@ -320,7 +320,7 @@
 </tr>
 <tr id="codigos--af-and-eon-lists-pi-ta-tp-and-pty">
 <td>PI, TA, TP and PTY</td>
-<td>Columns of the EON list: each row is a station of the network, with its PI, its name, whether it has TA and TP, and its PTY.</td>
+<td>Columns of the EON list: each row is a station of the network, with its PI, its name, whether it has TA and TP, and its <a class="gl" href="../glossario/#glossario--pty">PTY</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -335,7 +335,7 @@
 <tbody>
 <tr id="codigos--messages-on-both-firmwares-tuner-none">
 <td>Tuner: !None!<br><em>Sintonizador: !Nenhum!</em></td>
-<td>The ESP32 didn't find the tuner chip at power-on. See <a href="../problemas/#problemas--screen-stuck-on-tuner-none">Screen stuck on "Tuner: !None!"</a>.</td>
+<td>The <a class="gl" href="../glossario/#glossario--esp32">ESP32</a> didn't find the tuner chip at power-on. See <a href="../problemas/#problemas--screen-stuck-on-tuner-none">Screen stuck on "Tuner: !None!"</a>.</td>
 </tr>
 <tr id="codigos--messages-on-both-firmwares-tuner-not-detected">
 <td>Tuner not detected<br><em>Sintonizador não detectado</em></td>
@@ -343,7 +343,7 @@
 </tr>
 <tr id="codigos--messages-on-both-firmwares-function-only-available-on-tef6687-6689">
 <td>Function only available on TEF6687/6689!<br><em>Função disponível apenas no TEF6687/6689!</em></td>
-<td>The chosen feature needs another chip. The DP-666 uses the TEF6686, so it doesn't work here.</td>
+<td>The chosen feature needs another chip. The DP-666 uses the <a class="gl" href="../glossario/#glossario--tef6686">TEF6686</a>, so it doesn't work here.</td>
 </tr>
 <tr id="codigos--messages-on-both-firmwares-no-af-available">
 <td>No AF available<br><em>AF não disponível</em></td>
@@ -371,7 +371,7 @@
 </tr>
 <tr id="codigos--messages-on-both-firmwares-alarm">
 <td>Alarm!!!<br>EMERGENCY!<br><em>Alarme – Alarme !</em></td>
-<td>Programme type 31: the station signals an alert. EMERGENCY! is the same type in the American standard (RBDS), where Emergency Test is type 30, for tests.</td>
+<td>Programme type 31: the station signals an alert. EMERGENCY! is the same type in the American standard (<a class="gl" href="../glossario/#glossario--rbds">RBDS</a>), where Emergency Test is type 30, for tests.</td>
 </tr>
 <tr id="codigos--messages-on-both-firmwares-rotary-direction-changed">
 <td>Rotary direction changed<br><em>Direção rotativa alterada</em></td>
@@ -430,7 +430,7 @@
 </tr>
 <tr id="codigos--messages-only-on-the-mod17-time-has-been-synchronized">
 <td>Time has been synchronized<br>Time synchronized</td>
-<td>The time was set, over the internet (NTP) or from RDS.</td>
+<td>The time was set, over the internet (<a class="gl" href="../glossario/#glossario--ntp">NTP</a>) or from RDS.</td>
 </tr>
 <tr id="codigos--messages-only-on-the-mod17-ntp-time-sync-retry">
 <td>NTP time sync retry...</td>
@@ -541,7 +541,7 @@
 </tr>
 <tr id="codigos--messages-only-on-the-official-firmware-hold-bw-button-to-stop-dx-scanner">
 <td>Hold BW button to stop DX scanner<br><em>Segure BW para parar</em></td>
-<td>The DX scanner is running. Hold BW to stop it.</td>
+<td>The <a class="gl" href="../glossario/#glossario--dx">DX</a> scanner is running. Hold BW to stop it.</td>
 </tr>
 <tr id="codigos--messages-only-on-the-official-firmware-abort-the-start-channel-is-marked-as-skipped">
 <td>Abort! The start channel is marked as skipped.<br><em>Abortar! O canal inicial é ignorado.</em></td>
@@ -593,13 +593,13 @@
 </ul></div>
 <nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Screen messages and codes</p><a class="prox-next" href="../firmwares/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Megatron vs. official</span><span class="prox-desc">The two firmware lines the DP-666 accepts. Switching from one to the other changes menus and features and resets the settings.</span></span></a><p class="prox-volta"><a href="../problemas/">Previous page: Common problems</a><a href="../">Back to the menu</a></p></nav>
 </article>
-<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/">Common problems</a></li><li><a href="../codigos/" aria-current="page">Screen messages and codes</a></li><li><a href="../firmwares/">Megatron vs. official</a></li><li><a href="../oficial/">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/">Lab</a></li><li><a href="../fontes/">Sources</a></li><li><a href="../atualizacoes/">Updates</a></li></ul></nav>
+<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../primeiros-passos/">First steps</a></li><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/">Common problems</a></li><li><a href="../codigos/" aria-current="page">Screen messages and codes</a></li><li><a href="../firmwares/">Megatron vs. official</a></li><li><a href="../oficial/">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/">Lab</a></li><li><a href="../glossario/">Glossary</a></li><li><a href="../fontes/">Sources</a></li><li><a href="../atualizacoes/">Updates</a></li></ul></nav>
 </main>
 <footer class="site-foot">
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>16 pages · 129 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a></p>
+      <p>18 pages · 129 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>
