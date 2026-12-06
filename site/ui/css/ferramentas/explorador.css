@@ -32,7 +32,7 @@
 .aj-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease; }
 .aj-item.open .aj-detail { grid-template-rows: 1fr; }
 .aj-in { min-height: 0; overflow: hidden; }
-.aj-pad { padding: 0 2px 16px; font-size: 0.92rem; line-height: 1.6; }
+.aj-pad { padding: 0 2px 16px; font-size: 0.92rem; line-height: 1.6; overflow-wrap: anywhere; }   /* caminhos e nomes longos quebram com o texto bem grande */
 .aj-pad p { margin: 0 0 8px; max-width: 68ch; }
 .aj-fora { font-size: 0.84rem; color: var(--muted); }
 .aj-empty { padding: 24px 0; color: var(--muted); }
@@ -68,7 +68,7 @@
 .aj-kv.is-br strong { color: var(--accent); }
 .aj-muted { color: var(--muted); }
 .aj-opts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.aj-opt { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px; border: 1px solid var(--rule); font-size: 0.84rem; line-height: 1.45; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.aj-opt { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; box-sizing: border-box; padding: 3px 10px; border: 1px solid var(--rule); font-size: 0.84rem; line-height: 1.45; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }   /* com o texto bem grande, a opção quebra em vez de sair da caixa */
 .aj-opt small { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
 .aj-opt.is-def { border-color: var(--muted); }
 .aj-opt.is-br { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
@@ -145,7 +145,7 @@
 .aj-cores { max-width: 460px; margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .aj-cores.is-many:not(.open) > li:nth-child(n/**/+7) { display: none; }
 .aj-cor { padding: 8px 0 9px; border-bottom: 1px solid var(--rule); }
-.aj-cor-b { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; row-gap: 1px; align-items: center; width: calc(100% + 12px); margin: 0 -6px; padding: 3px 6px; border-radius: 6px; text-align: left; }
+.aj-cor-b { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; row-gap: 1px; align-items: center; width: 100%; margin: 0; box-sizing: border-box; padding: 3px 6px; border-radius: 6px; text-align: left; }
 .aj-cor-b:is(button):hover, .aj-cor.is-on .aj-cor-b { background: var(--accent-soft); }
 .aj-cor.is-on .aj-cor-b { box-shadow: inset 0 0 0 1px var(--accent); }
 .aj-cor-sw { display: block; grid-row: 1 / span 2; width: 22px; height: 22px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--rule); forced-color-adjust: none; }

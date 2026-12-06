@@ -89,9 +89,9 @@ export async function rodar(url) {
   await p.$eval('#page-uso .prox-next', (a) => a.click()); await sleep(500);
   r.ok('o link de próxima página abre a próxima', await visivel(prox.slice(1)), prox);
 
-  // celulares estreitos e largos (360 e 430 px), nos dois idiomas: nenhuma página rola de lado, nem o guia interativo
+  // celulares estreitos, comuns e largos (360, 390 e 430 px), nos dois idiomas: nenhuma página rola de lado, nem o guia interativo
   // nem a página de leitura, e nada sai da tela; os controles da barra do alto não se encavalam
-  for (const largura of [360, 430]) {
+  for (const largura of [360, 390, 430]) {
     const ruins = [];
     for (const lingua of ['', 'en/']) {
       await p.setViewport({ width: largura, height: 800, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
