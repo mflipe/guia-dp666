@@ -26,7 +26,7 @@ O brief partiu de uma leitura do site que não bate com o código em alguns pont
 | Título da aba fixo; sem description nem Open Graph por seção | As páginas de leitura têm `<title>`, `description`, `canonical`, `hreflang`, Open Graph e Twitter Card próprios. **Dentro do guia interativo**, o título da aba não muda ao trocar de seção. |
 | Criar `sitemap.xml` e `robots.txt` | O `sitemap.xml` já lista as 30 URLs e foi enviado ao Search Console. Um `robots.txt` em `/guia-dp666/robots.txt` não seria lido: os robôs só leem `/robots.txt` na raiz do domínio (`mflipe.github.io`), que pertence a outro repositório. |
 | Identidade com verde | O destaque é o âmbar de válvula (`--accent` `#8a5a00` no claro, `#f2b14c` no escuro), escolhido em nov/2026. |
-| Etiquetas de origem "manual / firmware / código-base" e certeza "confirmado / provável / incerto" | Existem, mas em formas diferentes por seção (ver [Origem e certeza](#origem-e-certeza)). |
+| Etiquetas de origem "manual / firmware / código-base" e certeza "confirmado / provável / incerto" | Existem: "(manual)", "(firmware)", "(código-base)" e ✅ 🟡 ❓, explicadas no Início, e outras marcas por seção (ver [Origem e certeza](#origem-e-certeza)). |
 | `.topo`, a barra superior fixa | A barra do alto é `header.topo-conta` (`site/barra.py`), a mesma em todas as páginas, e rola com a página. |
 
 ## Estrutura do repositório
@@ -118,6 +118,15 @@ Não há data por seção. A última mudança de cada texto, pelo histórico do 
 - **Sitemap:** `sitemap.xml`, 30 URLs.
 
 ## Origem e certeza
+
+O sistema está explicado no Início ("Como ler este guia", em `site/docs/index.md`):
+
+- **Origem**, entre parênteses, quando importa: "(manual)" = manual oficial do Mod17; "(firmware)" = pacote, textos
+  internos ou changelog do Mod17; "(código-base)" = comportamento do PE5PVB v2.00, de onde o Megatron deriva.
+- **Certeza** nos recursos sem documentação: ✅, 🟡 (nome claro, funcionamento deduzido) e ❓ (só o nome, função
+  incerta).
+
+Além disso:
 
 - **Ajustes:** cada opção leva os códigos das fontes (`FONTES` em `menuspec.py`): M = manual oficial, C = changelog
   da DEEPELEC, F = strings do firmware (não oficial), W = wiki da linha oficial, O = visto num aparelho.
