@@ -28,6 +28,7 @@ import catalogo  # noqa: E402
 import tema  # noqa: E402
 import vidro  # noqa: E402
 import barra  # noqa: E402
+import datas  # noqa: E402
 import radio_guia  # noqa: E402
 import web  # noqa: E402
 from componentes import botao, item_menu, nota, selo  # noqa: E402
@@ -41,6 +42,7 @@ DOCS = ROOT / "docs"
 OUT = ROOT / "preview" / "index.html"
 UPDATED = L["updated"]
 data = data_pt
+DATAS = {}   # (idioma, rota) → dia da última mudança no texto, para o sitemap
 DIAGRAM_TR = {}
 
 NAV = L["nav"]
@@ -385,9 +387,11 @@ def escrever_leitura(rendered, page, app):
                        rf'<a class="v3-open" href="../#{route}">\1</a>', corpo, flags=re.S)
         corpo = links(corpo).replace('src="img/', f'src="{raiz}img/')
         src_txt = L["src_n"].format(n=n_src) if n_src != 1 else L["src_1"]
-        texto = web.pagina_leitura(L, LANG, route, title, group, L["desc"].get(route, ""),
+        descricao = L["seo"].get(route) or L["desc"].get(route, "")
+        dados = web.json_ld(web.site_web(L, LANG), web.artigo(L, LANG, route, title, descricao, DATAS.get((LANG, route))))
+        texto = web.pagina_leitura(L, LANG, route, title, group, descricao,
                                    L["meta"].format(d=UPDATED, s=src_txt), corpo, links(proximo_html(i, rendered)),
-                                   paginas, rodape, tema.cabeca() + vidro.cabeca())
+                                   paginas, rodape, tema.cabeca() + vidro.cabeca(), dados)
         destino = OUT.parent / route / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(texto.replace("{{RAIZ}}", raiz), encoding="utf-8")
@@ -556,6 +560,17 @@ def plain(fragment):
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
 
+def perguntas(body):
+    """As perguntas escritas no texto da página (títulos h2 do Markdown, que têm id, terminados em "?") e o texto logo
+    abaixo de cada uma, até o próximo título: o que vai para o FAQPage dos dados estruturados."""
+    pares = []
+    for m in re.finditer(r'<h2 id="[^"]+"[^>]*>(.*?)</h2>(.*?)(?=<h2|\Z)', body, re.S):
+        q, r = plain(m.group(1)), plain(m.group(2))
+        if q.endswith("?") and r:
+            pares.append((q, r))
+    return pares
+
+
 def search_sections(route, title, body):
     secs = []
     pieces = re.split(r'(<h[23] id="[^"]+">.*?</h[23]>)', body, flags=re.S)
@@ -610,6 +625,10 @@ def build():
 
     app, extra_index = app_data()
     index += extra_index
+    for f, route, *_ in rendered:
+        DATAS[(LANG, route)] = datas.revisao(f, route, LANG)
+    revs = [d for (lg, _), d in DATAS.items() if lg == LANG and d]
+    DATAS[(LANG, "inicio")] = max(revs) if revs else None   # o guia interativo tem todas as páginas
 
     search_json = json.dumps(index, ensure_ascii=False).replace("</", "<\\/")
     app_json = json.dumps(app, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -645,7 +664,10 @@ def build():
     raiz = "../" if L["dir"] else ""
     titulo_spa = html.unescape(re.search(r"<title>(.*?)</title>", page).group(1))
     desc_spa = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', page).group(1))
-    page = page.replace("{{CABECA_WEB}}", web.cabeca(L, LANG, raiz, web.endereco(LANG), titulo_spa, desc_spa)) \
+    inicio = next(r for r in rendered if r[1] == "inicio")
+    dados = web.json_ld(web.site_web(L, LANG), web.artigo(L, LANG, None, titulo_spa, desc_spa, DATAS.get((LANG, "inicio"))),
+                        web.perguntas_frequentes(perguntas(inicio[5])))
+    page = page.replace("{{CABECA_WEB}}", web.cabeca(L, LANG, raiz, web.endereco(LANG), titulo_spa, desc_spa) + "\n" + dados) \
                .replace("{{REGISTRO_SW}}", web.registro(raiz))
     page = page.replace("{{RAIZ}}", raiz)   # fontes de letra, ícones e o que mais fica na raiz do site
     if L["dir"]:
@@ -724,7 +746,9 @@ if __name__ == "__main__":
     shutil.copytree(ROOT / "ui" / "icones", pasta / "icones", dirs_exist_ok=True)
     shutil.copytree(ROOT / "raiz", pasta, dirs_exist_ok=True)   # vão como estão para a raiz, como a verificação do Search Console
     d, m, a = i18n.UI["pt"]["updated"].split("/")
+    # cada endereço com a data mais recente dos dois idiomas (o inglês acompanha o português)
+    dia = {r: max([x for x in (DATAS.get(("pt", r)), DATAS.get(("en", r))) if x] or [None]) for (_, r) in DATAS}
     (pasta / "sitemap.xml").write_text(web.sitemap([r for g, items in i18n.UI["pt"]["nav"] for (_, r, _) in items if r != "inicio"],
-                                                   f"{a}-{m}-{d}"), encoding="utf-8")
+                                                   f"{a}-{m}-{d}", {(lg, r): dia[r] for (lg, r) in DATAS}), encoding="utf-8")
     web.service_worker(pasta)
     print(f"ok: páginas de leitura, manifestos, sitemap.xml e sw.js em {pasta}")

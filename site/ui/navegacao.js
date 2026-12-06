@@ -400,6 +400,9 @@
   var PREFIXO = { menus: "ajustes--mod17-", conectividade: "computador--" };
   var SECOES = { "menu-oficial": "ajustes--oficial", "uso--botões": "botoes", "uso--ao-ligar-segurando": "botoes",
     "uso--buttons": "botoes", "uso--powering-on-while-holding": "botoes" };
+  // o título da aba acompanha a página ("Problemas comuns — DP-666: o guia definitivo"); no Início, o do guia
+  var TITULO0 = document.title, siteNome = document.querySelector('meta[property="og:site_name"]');
+  var NOME = siteNome ? siteNome.content : TITULO0;
   function show(route) {
     try { route = decodeURIComponent(route); } catch (e) {}
     if (SECOES[route]) route = SECOES[route];
@@ -423,6 +426,8 @@
     coletar(page);
     secAtual = -2;
     current = route;
+    var h1 = page.querySelector("h1");
+    document.title = route === "inicio" || !h1 ? TITULO0 : h1.textContent.replace(/\s+/g, " ").trim() + " — " + NOME;
     document.body.classList.toggle("no-titulo", route === "inicio");
     try { document.dispatchEvent(new CustomEvent("app:show", { detail: route })); } catch (e) {}
     if (route === "inicio") pintarTitulo(veioDe);

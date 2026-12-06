@@ -80,6 +80,41 @@ def cabeca(L, lang, raiz, url, titulo, descricao):
     ])
 
 
+AUTOR = {"@type": "Person", "name": "mflipe", "url": "https://github.com/mflipe"}
+LICENCA = "https://creativecommons.org/licenses/by/4.0/"
+
+
+def json_ld(*objs):
+    """Dados estruturados (schema.org) para buscadores, num só <script>."""
+    dados = {"@context": "https://schema.org", "@graph": list(objs)} if len(objs) > 1 else {"@context": "https://schema.org", **objs[0]}
+    texto = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{texto}</script>'
+
+
+def site_web(L, lang):
+    return {"@type": "WebSite", "@id": endereco(lang) + "#site", "name": L["app_nome"], "url": endereco(lang),
+            "inLanguage": L["html_lang"], "author": AUTOR, "license": LICENCA}
+
+
+def artigo(L, lang, route, titulo, descricao, revisao=None):
+    """Uma página do guia como artigo técnico: título, descrição, idioma, autor, licença e, quando o histórico do git
+    estiver à mão, o dia da última mudança no texto."""
+    url = endereco(lang, route)
+    a = {"@type": "TechArticle", "headline": titulo, "name": titulo, "description": descricao, "url": url,
+         "mainEntityOfPage": url, "inLanguage": L["html_lang"], "image": URL + f"img/compartilhar-{lang}.png",
+         "author": AUTOR, "license": LICENCA, "creditText": L["credito"], "isAccessibleForFree": True,
+         "isPartOf": {"@id": endereco(lang) + "#site"}, "about": {"@type": "Thing", "name": L["sobre"]}}
+    if revisao:
+        a["dateModified"] = revisao
+    return a
+
+
+def perguntas_frequentes(pares):
+    """FAQPage a partir de pares (pergunta, resposta) que estão escritos na própria página."""
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}}
+                                               for q, r in pares]}
+
+
 def registro(raiz):
     """Registra o service worker depois que a página carrega, para não disputar a rede com ela."""
     return ('<script>if ("serviceWorker" in navigator) addEventListener("load", function () { '
@@ -98,20 +133,22 @@ def service_worker(pasta):
     (pasta / "sw.js").write_text(texto, encoding="utf-8")
 
 
-def sitemap(rotas, data_iso):
-    """Os inícios e as páginas de leitura nos dois idiomas, cada um com o par no outro idioma."""
+def sitemap(rotas, data_iso, datas=None):
+    """Os inícios e as páginas de leitura nos dois idiomas, cada um com o par no outro idioma. datas: {(idioma, rota):
+    AAAA-MM-DD}, o dia da última mudança de cada página; sem ela, vale data_iso."""
     linhas = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for rota in [None] + list(rotas):
         for lang in ("pt", "en"):
-            linhas.append(f"  <url><loc>{endereco(lang, rota)}</loc><lastmod>{data_iso}</lastmod>"
+            dia = (datas or {}).get((lang, rota or "inicio")) or data_iso
+            linhas.append(f"  <url><loc>{endereco(lang, rota)}</loc><lastmod>{dia}</lastmod>"
                           f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{endereco("pt", rota)}"/>'
                           f'<xhtml:link rel="alternate" hreflang="en" href="{endereco("en", rota)}"/></url>')
     linhas.append("</urlset>")
     return "\n".join(linhas) + "\n"
 
 
-def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proximo, paginas, rodape, tema_cabeca):
+def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proximo, paginas, rodape, tema_cabeca, dados=""):
     """Uma página de leitura: o texto da página, sem o menu nem as ferramentas, com o link para o guia interativo."""
     raiz = "../../" if lang == "en" else "../"
     outra = "pt" if lang == "en" else "en"
@@ -123,7 +160,7 @@ def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proxim
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{tema_cabeca}<title>{esc(titulo)} | {esc(L["app_nome"])}</title>
+{tema_cabeca}<title>{esc(titulo)} — {esc(L["app_nome"])}</title>
 <meta name="description" content="{esc(descricao)}">
 <meta name="author" content="mflipe">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
@@ -132,6 +169,7 @@ def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proxim
 {cabeca(L, lang, raiz, url, titulo, descricao)}
 <link rel="preload" href="{raiz}letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{raiz}estilo.css">
+{dados}
 </head>
 <body class="leitura">
 {vidro.filtro()}<header class="le-topo"><div class="le-topo-in">
