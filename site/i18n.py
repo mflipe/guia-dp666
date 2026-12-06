@@ -338,8 +338,6 @@ TEMPLATE_EN = [
     ('<span class="mi-nome">Continuar lendo</span>', '<span class="mi-nome">Continue reading</span>'),
     ('id="secoes-titulo">Nesta página</h2>', 'id="secoes-titulo">On this page</h2>'),
     ('<i aria-hidden="true"></i><span>Seu rádio</span>', '<i aria-hidden="true"></i><span>Your radio</span>'),
-    ('<div class="lang" role="group" aria-label="Idioma"><span class="lang-on" aria-current="true" lang="pt-BR">PT</span><a class="lang-link" href="en/" data-base="en/" hreflang="en" lang="en" title="Read this guide in English">EN</a></div>',
-     '<div class="lang" role="group" aria-label="Language"><a class="lang-link" href="../" data-base="../" hreflang="pt-BR" lang="pt-BR" title="Ler este guia em português">PT</a><span class="lang-on" aria-current="true" lang="en">EN</span></div>'),
     ('<h2 id="profile-title">Seu rádio</h2>', '<h2 id="profile-title">Your radio</h2>'),
     ('<legend>Firmware instalado</legend>', '<legend>Installed firmware</legend>'),
     ('<small>A abertura mostra o logo da DEEPELEC e “Mod17”.</small>', '<small>The startup screen shows the DEEPELEC logo and “Mod17”.</small>'),

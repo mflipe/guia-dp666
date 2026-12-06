@@ -16,6 +16,7 @@ import html
 import json
 import pathlib
 
+import barra
 import vidro
 
 URL = "https://mflipe.github.io/guia-dp666/"
@@ -136,7 +137,7 @@ def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proxim
 {vidro.filtro()}<header class="le-topo"><div class="le-topo-in">
   <a class="le-marca" href="../">{esc(L["app_nome"]).replace("DP-666", "DP-666<span class=\"le-marca-resto\">", 1)}</span></a>
   <nav class="le-acoes" aria-label="{esc(L["le_acoes"])}">
-    <a class="le-lingua" href="{raiz}{"en/" if outra == "en" else ""}{route}/" hreflang="{"en" if outra == "en" else "pt-BR"}" lang="{"en" if outra == "en" else "pt-BR"}">{outra.upper()}</a>
+    {barra.idioma(lang, f"{raiz}{'en/' if outra == 'en' else ''}{route}/")}
     <a class="le-abrir" href="../#{route}">{esc(L["le_abrir"])}</a>
   </nav>
 </div></header>

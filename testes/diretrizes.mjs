@@ -1,8 +1,8 @@
 // Diretrizes de design da Apple (o HIG), nas partes que valem para um site: áreas de toque, tamanho mínimo de texto
 // (também nos desenhos), texto que acompanha o tamanho escolhido no sistema, área segura, contraste aumentado, vidro
 // legível só nos controles que flutuam, tema padrão que segue o aparelho, dicas (title) nos botões só de ícone,
-// desenhos sem texto cortado ou encavalado, as seções ao lado do texto nas janelas largas, animações que terminam e
-// poucos controles no alto das páginas. Os números vêm de accessibility.md e typography.md do HIG: no toque, 44 × 44 pt
+// desenhos sem texto cortado ou encavalado, as seções ao lado do texto nas janelas largas, animações que terminam e a
+// mesma barra no alto de todas as páginas. Os números vêm de accessibility.md e typography.md do HIG: no toque, 44 × 44 pt
 // por controle (28 de mínimo); com mouse, 28 × 28 (20 de mínimo); texto de pelo menos 11 pt no celular e 10 no
 // computador. No navegador, 1 pt do iOS e do macOS vale 1 px.
 import { navegador, isolar, relatorio, sleep, sozinho, esperar, CELULAR, COMPUTADOR } from './comum.mjs';
@@ -285,7 +285,7 @@ export async function rodar(url) {
   await p.setViewport(COMPUTADOR);
   const VIDRO = ['.sintonia', '.cartao', '.rv-mini', '.le-topo', '.f3-girar', '.p3-hold', '.borda-rolagem'];
   const TEXTOS = { '.sintonia': ['.sin-rot'], '.cartao': ['.cartao-t', '.cartao-n'], '.rv-mini': ['.rv-mini-t strong', '.rv-mini-t span', '.rv-ico'],
-    '.f3-girar': [''], '.p3-hold': ['.p3-hold > span'], '.le-topo': ['.le-marca', '.le-lingua'] };
+    '.f3-girar': [''], '.p3-hold': ['.p3-hold > span'], '.le-topo': ['.le-marca'] };
   const borrados = async () => p.evaluate((ok) => [...document.querySelectorAll('*')]
     .filter((e) => { const v = getComputedStyle(e).backdropFilter; return v && v !== 'none' && !ok.some((x) => e.matches(x)); })
     .map((e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '')), VIDRO);
@@ -423,17 +423,28 @@ export async function rodar(url) {
   await p.keyboard.press('Escape'); await sleep(300);
   r.ok('nenhuma animação se repete para sempre', !infinitas.length, infinitas.slice(0, 6));
 
-  // poucos controles no alto: tema e idioma moram no menu; a tela de título mantém o idioma
-  const alto = await p.evaluate(() => {
-    const tem = (sel, c) => !!document.querySelector(sel + ' ' + c);
-    return {
-      pagina: [...document.querySelector('.topo-conta').children].map((x) => x.className.split(' ')[0]),
-      titulo: { idioma: tem('.tt-topo', '.lang'), tema: tem('.tt-topo', '.tema-btn') },
-      menu: { idioma: tem('.pausa-conta', '.lang'), tema: tem('.pausa-conta', '.tema-btn'), radio: tem('.pausa-conta', '.radio-btn') },
-    };
-  });
-  r.ok('o alto das páginas tem só "Seu rádio" e o rádio virtual; tema e idioma estão no menu',
-    alto.pagina.join(' ') === 'profile-chip radio-btn' && alto.titulo.idioma && !alto.titulo.tema && alto.menu.idioma && alto.menu.tema && alto.menu.radio, alto);
+  // a mesma barra no alto de todas as páginas, também no Início, nos dois idiomas e em qualquer tela: o idioma, o rádio
+  // virtual, a busca e "Seu rádio", nessa ordem. O tema fica no menu. As páginas de leitura usam o mesmo seletor de idioma
+  const barras = [];
+  for (const [lingua, tela] of [['', COMPUTADOR], ['en/', CELULAR]]) {
+    await p.setViewport(tela);
+    for (const rota of ['inicio', 'uso', 'hardware', 'problemas']) {
+      await p.goto(url + lingua + (rota === 'inicio' ? '' : '#' + rota), { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, rota, 20000); await sleep(150);
+      barras.push(await p.evaluate((x) => {
+        const visiveis = [...document.querySelectorAll('.topo-conta')].filter((b) => b.getClientRects().length);
+        const b = visiveis[0];
+        return { rota: x, quantas: visiveis.length, itens: b ? [...b.children].map((c) => c.className.split(' ')[0]).join(' ') : '',
+          seletor: b && b.querySelector('.lang') ? b.querySelector('.lang').textContent : '' };
+      }, lingua + rota));
+    }
+  }
+  await p.setViewport(COMPUTADOR);
+  const rodape = await p.evaluate(() => ({ idioma: !!document.querySelector('.pausa-conta .lang'), tema: !!document.querySelector('.pausa-conta .tema-btn'), radio: !!document.querySelector('.pausa-conta .radio-btn') }));
+  await p.goto(url + 'uso/', { waitUntil: 'domcontentloaded' });
+  const leitura = await p.evaluate(() => { const l = document.querySelector('.le-topo .lang'); return l ? { texto: l.textContent, atual: l.querySelector('[aria-current]').textContent } : null; });
+  const fora = barras.filter((x) => x.quantas !== 1 || x.itens !== 'lang radio-btn topo-busca profile-chip' || x.seletor !== 'PTEN');
+  r.ok('a mesma barra no alto de todas as páginas, também no Início: idioma, rádio virtual, busca e "Seu rádio"; o tema fica no menu',
+    !fora.length && rodape.idioma && rodape.tema && rodape.radio && leitura && leitura.texto === 'PTEN' && leitura.atual === 'PT', { fora, rodape, leitura });
 
   // nas janelas largas, a lista das seções fica ao lado do texto (HIG para macOS e iPadOS: sidebar), com a seção em
   // leitura marcada; o toque numa seção rola até ela e leva o foco junto. Some na tela de título e nas janelas estreitas

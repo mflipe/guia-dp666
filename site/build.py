@@ -27,6 +27,7 @@ import componentes  # noqa: E402
 import catalogo  # noqa: E402
 import tema  # noqa: E402
 import vidro  # noqa: E402
+import barra  # noqa: E402
 import radio_guia  # noqa: E402
 import web  # noqa: E402
 from componentes import botao, item_menu, nota, selo  # noqa: E402
@@ -248,7 +249,6 @@ def home_radio():
 
 
 # ---------------------------------------------------------------- menu de jogo
-LUPA = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>'
 
 
 def menu_html(titulo):
@@ -278,10 +278,9 @@ def titulo_inicio(title):
 
 
 def tela_titulo(title):
-    """Cabeçalho do Início: o perfil, o idioma e a busca, o rádio, o título e o menu do guia inteiro."""
+    """Cabeçalho do Início: o rádio, o título e o menu do guia inteiro. A barra do alto é a mesma das outras páginas
+    (barra.py) e fica fora dele."""
     return ('<header class="page-head tela-titulo">'
-            '<div class="tt-topo">{{CONTA}}'
-            f'<button class="tt-busca" type="button" data-buscar title="{esc(L["search_btn"])}" aria-keyshortcuts="/">{LUPA}</button></div>'
             '<div class="tt-grade">'
             f'<div class="tt-render">{home_radio()}</div>'
             f'<div class="tt-nome"><h1 tabindex="-1" class="tt-h1">{titulo_inicio(title)}</h1>'
@@ -617,17 +616,14 @@ def build():
     catalog = i18n.js_catalog(LANG)
     app_js = i18n.tr_js((ROOT / "app.js").read_text(encoding="utf-8"), catalog)
     template = i18n.tr_js(i18n.template_for(LANG, TEMPLATE), catalog)
-    # o perfil, o idioma, o tema e o rádio moram no rodapé do menu. A tela de título leva uma cópia sem o tema, com os
-    # ids que o app usa (o idioma fica, porque é ali que quem chega escolhe a língua); o alto de cada página leva só o
-    # perfil e o rádio (a do Início some, porque lá a tela de título já tem a sua). Tema e idioma mudam pouco, e menos
-    # controles no alto é o que pede o HIG da Apple (designing-for-ios.md › Best practices). No alto, o rádio é só o
-    # ícone, e o nome vira a dica (title)
-    conta = (re.search(r"<!--CONTA-->(.*?)<!--/CONTA-->", template, re.S).group(1)
-             .replace("{{TEMA_BOTAO}}", "").replace("{{VIDRO_BOTAO}}", "").replace("{{RADIO_BOTAO}}", "{{RADIO_ICONE}}"))
-    conta_pagina = '<header class="topo-conta">' + re.sub(r'<div class="lang"[^>]*>.*?</div>', "", conta, count=1, flags=re.S) + "</header>"   # header: a faixa do alto vira um marco (banner) para leitores de tela
-    conta_titulo = (conta.replace('class="profile-chip"', 'class="profile-chip" id="profile-btn"', 1)
-                    .replace('class="lang-link"', 'class="lang-link" id="lang-switch"', 1))
-    pages_html = "".join(sections_html).replace("{{CONTA}}", conta_titulo)
+    # a barra do alto é uma só, a mesma em todas as páginas, também no Início (barra.py): o idioma, o rádio virtual, a
+    # busca e "Seu rádio". O rodapé do menu tem os mesmos controles e mais o tema e "Reduzir transparência". Na barra, o
+    # rádio é só o ícone, e o nome vira a dica (title)
+    conta = re.search(r"<!--CONTA-->(.*?)<!--/CONTA-->", template, re.S).group(1)
+    perfil = re.search(r'<button class="profile-chip".*?</button>', conta, re.S).group(0)
+    conta_pagina = barra.topo(L, "{{IDIOMA}}", "{{RADIO_ICONE}}", perfil)
+    outro = "../" if L["dir"] else "en/"   # o endereço do outro idioma
+    pages_html = "".join(sections_html)
     page = template.replace("{{MENU}}", menu_html(False)) \
                    .replace("{{CONTA_PAGINA}}", conta_pagina) \
                    .replace("{{PAGES}}", pages_html) \
@@ -642,6 +638,7 @@ def build():
                    .replace("{{NSOURCES}}", str(n_sources)) \
                    .replace("{{TEMA_BOTAO}}", tema.botao(LANG, L)).replace("{{JANELA_TEMA}}", tema.janela(LANG, L)) \
                    .replace("{{VIDRO_BOTAO}}", vidro.botao(L)).replace("{{VIDRO_FILTRO}}", vidro.filtro()) \
+                   .replace("{{IDIOMA}}", barra.idioma(LANG, outro, base=outro)) \
                    .replace("{{RADIO_BOTAO}}", radio_guia.botao(L)).replace("{{RADIO_ICONE}}", radio_guia.botao(L, icone=True)) \
                    .replace("{{RADIO_DOCA}}", radio_guia.doca(L))
     page = page.replace("<!--CONTA-->", "").replace("<!--/CONTA-->", "")

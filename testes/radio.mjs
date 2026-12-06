@@ -52,7 +52,7 @@ export async function rodar(url) {
   await p.goto(url + '#ajustes', { waitUntil: 'networkidle0' });
   await p.evaluate(() => { localStorage.removeItem('dp666.radio'); sessionStorage.removeItem('dp666.radio.painel'); });
   await p.reload({ waitUntil: 'networkidle0' }); await sleep(400);
-  r.ok('três botões do rádio: rodapé do menu, título e alto da página', (await p.$$('.radio-btn')).length === 3);
+  r.ok('dois botões do rádio: rodapé do menu e a barra do alto, a mesma no título e nas páginas', (await p.$$('.radio-btn')).length === 2);
   r.ok('nada do rádio carregado antes do toque', await p.evaluate(() => !window.RadioVirtual && !document.querySelector('link[href$="painel.css"]')));
   await clica('.topo-conta .radio-btn');
   await esperar(p, () => window.radioVirtual && document.querySelector('#radio-doca').getAttribute('data-estado') === 'aberto');

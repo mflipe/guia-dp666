@@ -52,7 +52,7 @@
 /* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
 .le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
 .le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
-.le-topo :is(.le-lingua, .le-abrir) { border-radius: 20px; }
+.le-topo :is(.lang, .le-abrir) { border-radius: 20px; }
 
 /* ---------------------------------------------------------------- o toque: luz onde o dedo encosta e um leve pulo, com mola */
 :root :is(.sintonia, .f3-girar) { transition: padding 0.25s ease, gap 0.25s ease, opacity 0.25s ease, transform 0.5s var(--vidro-mola), background-color 0.25s ease; }
