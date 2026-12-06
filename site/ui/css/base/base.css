@@ -1,7 +1,7 @@
 /* base: caixa, rolagem, corpo da página, links, foco, seleção e utilitários */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
-body { margin: 0; background-color: var(--bg); background-image: var(--grid-img); background-size: 24px 24px; color: var(--text); font: 400 1.03125rem/1.65 var(--font-sans); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background-color: var(--bg); background-image: var(--grid-img); background-size: 24px 24px; color: var(--text); font: 400 1.03125rem/1.65 var(--font-sans); padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; border-radius: 3px; }
 ::selection { background: var(--accent-soft); }
@@ -21,3 +21,8 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* toque: no lugar do retângulo cinza que o iOS desenha por cima, cada controle mostra que foi tocado do seu jeito
+   (HIG, feedback): botões e links ficam um pouco mais claros enquanto o dedo está neles */
+html { -webkit-tap-highlight-color: transparent; }
+:is(a[href], button, summary, [role="button"]):active { opacity: 0.72; }

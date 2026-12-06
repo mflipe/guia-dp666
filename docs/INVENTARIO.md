@@ -254,8 +254,10 @@ v2.20.12); Megatron 2.0.15mod17 (o guia documenta 2.0.15mod17).
 | 4 | Filtro do "Seu rádio" nas tabelas | Feito (Fase 4): Códigos da tela, Problemas comuns e Ajustes mostram só o que vale para o firmware escolhido (marcado no Markdown com `<!--SO:…-->`), com o selo "Você está vendo…" e o botão "Ver tudo"; a escolha fica guardada. |
 | 4 | "Encontrou um erro?", selo "Testado na versão" | Feito (Fase 4): no fim de cada página, uma issue nova no GitHub com a página preenchida; selo "Testado num DP-666 com o Megatron Mod17 de 05/04/2025" nas seções Modo de gravação, Fazer o backup completo e Restaurar o backup. |
 | 4 | Imprimir e PDF | Feito (Fase 4): botão nas páginas de leitura, "Versão para imprimir" no guia interativo, o guia completo (`guia-completo/`) e o PDF único, gerado no CI. |
-| 4b | Teclas do simulador ≥ 44 px | `.sim-rot` 42 px (38 px abaixo de 760 px); `.sim-key.small` com padding 9/11 px e 0,76 rem. |
-| 4b | Safe-area superior | Só na barra das páginas de leitura; falta no guia interativo. |
+| 4b | Teclas do simulador ≥ 44 px | Feito (Fase 4b): `.sim-rot` e `.sim-key` com 44 × 44 em qualquer largura; `.sim-key.small` com 0,8 rem. |
+| 4b | Safe-area superior | Feito (Fase 4b): o corpo do guia interativo desvia da ilha da câmera; nas páginas de leitura, a barra já desviava, e o deslocamento dobrado no celular foi corrigido. |
+| 4b | Texto no maior tamanho (Dynamic Type) | Feito (Fase 4b): 200% e 310% em todas as páginas, sem cortes nem rolagem lateral (opções e detalhes dos ajustes quebram a linha). |
+| 4b | Realce de toque | Decidido (Fase 4b): sem o retângulo cinza do iOS; links e botões ficam mais claros enquanto o dedo está neles. |
 | 5 | Preços datados, tabela lado a lado, vídeos | Faltam. |
 | 5 | CI com links e teste de fumaça em cada PR | Testes em cada envio e PR; links em cada PR desde esta fase. |
 

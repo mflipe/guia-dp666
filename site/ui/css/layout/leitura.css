@@ -11,6 +11,8 @@
   .le-abrir:hover { filter: brightness(1.08); }
 }
 body.leitura { --topbar-h: 64px; }   /* os títulos levados por um link param abaixo da barra fixa */
+body.leitura { padding-top: 0; }   /* a área segura de cima fica na barra (.le-topo), que já desvia dela */
+body.guia-completo { padding-top: env(safe-area-inset-top, 0px); }   /* o guia completo não tem a barra */
 body.leitura .main { padding-bottom: 64px; }
 .le-aviso { max-width: 68ch; margin: 0 0 28px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent-mark); color: var(--muted); }
 .le-ferramenta { max-width: 68ch; margin: 16px 0 28px; }

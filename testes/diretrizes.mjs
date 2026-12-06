@@ -194,31 +194,40 @@ export async function rodar(url) {
   }
   r.ok(`desenhos sem texto cortado, fora da caixa ou encavalado, nos dois idiomas (${nDesenhos} desenhos)`, nDesenhos >= 28 && !tortos.length, [...new Set(tortos)].slice(0, 8));
 
-  // o texto acompanha o tamanho escolhido no sistema (os rem crescem; nada fica preso em px) e cabe sem cortes
+  // o texto acompanha o tamanho escolhido no sistema (os rem crescem; nada fica preso em px) e cabe sem cortes, em 200%
+  // e em 310%, perto do maior tamanho de acessibilidade do iPhone (53 pt sobre os 17 pt do padrão), em todas as páginas
   await p.setViewport(CELULAR);
   await p.goto(url, { waitUntil: 'networkidle0' });
-  const presos = [], cortados = [];
-  for (const rota of ['inicio', 'uso', 'ajustes', 'codigos', 'problemas', 'computador']) {
+  const presos = [], cortados = { '200%': [], '310%': [] };
+  const todasRotas = await p.$$eval('article.page', (a) => a.map((x) => x.dataset.route));
+  for (const rota of todasRotas) {
     await p.goto(url + '#' + rota, { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, rota, 20000); await sleep(300);
     const antes = await p.evaluate(textos);
-    const depois = await p.evaluate(() => {
-      document.documentElement.style.fontSize = '200%';
-      const tam = [...document.querySelectorAll('[data-medida]')].map((el) => [+el.dataset.medida, parseFloat(getComputedStyle(el).fontSize)]);
-      const corte = [...document.querySelectorAll('body *')].filter((el) => !el.closest('[hidden], .sr-only, svg') && el.clientWidth > 1 && getComputedStyle(el).clipPath === 'none' &&
-        el.scrollWidth > el.clientWidth + 2 && /hidden|clip/.test(getComputedStyle(el).overflowX) && el.textContent.trim() && !el.querySelector('canvas, svg, table, pre'))
-        .map((el) => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : ''));
-      const larga = document.documentElement.scrollWidth > innerWidth + 1;
-      document.documentElement.style.fontSize = '';
-      document.querySelectorAll('[data-medida]').forEach((el) => delete el.dataset.medida);
-      return { tam, corte, larga };
-    });
-    const mapa = new Map(depois.tam);
-    for (const t of antes) if (mapa.has(t.i) && mapa.get(t.i) < t.f * 1.9) presos.push(`${rota}: ${t.quem} ${t.f}px → ${mapa.get(t.i)}px`);
-    cortados.push(...depois.corte.map((x) => `${rota}: ${x}`));
-    if (depois.larga) cortados.push(`${rota}: rolagem lateral`);
+    for (const tamanho of ['200%', '310%']) {
+      const depois = await p.evaluate((tamanho) => {
+        document.documentElement.style.fontSize = tamanho;
+        const tam = [...document.querySelectorAll('[data-medida]')].map((el) => [+el.dataset.medida, parseFloat(getComputedStyle(el).fontSize)]);
+        // os rótulos da placa em 3D acompanham o desenho e ficam presos a ele, de propósito
+        const corte = [...document.querySelectorAll('body *')].filter((el) => !el.closest('[hidden], .sr-only, svg, .pl-labels') && el.clientWidth > 1 && getComputedStyle(el).clipPath === 'none' &&
+          el.scrollWidth > el.clientWidth + 2 && /hidden|clip/.test(getComputedStyle(el).overflowX) && el.textContent.trim() && !el.querySelector('canvas, svg, table, pre'))
+          .map((el) => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : ''));
+        const larga = document.documentElement.scrollWidth > innerWidth + 1;
+        document.documentElement.style.fontSize = '';
+        return { tam, corte, larga };
+      }, tamanho);
+      if (tamanho === '200%') {
+        const mapa = new Map(depois.tam);
+        for (const t of antes) if (mapa.has(t.i) && mapa.get(t.i) < t.f * 1.9) presos.push(`${rota}: ${t.quem} ${t.f}px → ${mapa.get(t.i)}px`);
+      }
+      cortados[tamanho].push(...depois.corte.map((x) => `${rota}: ${x}`));
+      if (depois.larga) cortados[tamanho].push(`${rota}: rolagem lateral`);
+    }
+    await p.evaluate(() => document.querySelectorAll('[data-medida]').forEach((el) => delete el.dataset.medida));
   }
   r.ok('o texto acompanha o tamanho escolhido no sistema (nada fica preso em px)', !presos.length, [...new Set(presos)].slice(0, 8));
-  r.ok('com o texto em 200%, nada é cortado e não aparece rolagem lateral', !cortados.length, [...new Set(cortados)].slice(0, 8));
+  for (const tamanho of ['200%', '310%']) {
+    r.ok(`com o texto em ${tamanho}, nada é cortado e não aparece rolagem lateral, em todas as páginas`, !cortados[tamanho].length, [...new Set(cortados[tamanho])].slice(0, 8));
+  }
 
   // área segura: o botão de sintonia, o menu e o rádio ficam livres da barra de gestos e do recorte da câmera
   const vps = await p.evaluate(async (u) => {
@@ -245,8 +254,47 @@ export async function rodar(url) {
   await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000); await sleep(300);
   const deitado = await p.evaluate(() => ({ corpo: getComputedStyle(document.body).paddingLeft, sin: innerWidth - document.getElementById('sintonia').getBoundingClientRect().right }));
   r.ok('deitado, o texto e o botão desviam do recorte da câmera', deitado.corpo === '47px' && deitado.sin >= 47 + 16 - 1, deitado);
+  // em pé, com a ilha da câmera (47 px no alto): a barra do alto do guia e a das páginas de leitura ficam abaixo dela,
+  // sem somar a área segura duas vezes
+  await inset({ top: 47, bottom: 34, left: 0, right: 0 });
+  await p.setViewport(CELULAR);
+  await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000); await sleep(300);
+  const topoGuia = await p.$eval('.topo-conta', (t) => t.getBoundingClientRect().top);
+  await p.goto(url + 'uso/', { waitUntil: 'domcontentloaded' }); await sleep(300);
+  const topoLeitura = await p.evaluate(() => ({ barra: document.querySelector('.le-topo-in').getBoundingClientRect().top,
+    corpo: getComputedStyle(document.body).paddingTop }));
+  r.ok('com a ilha da câmera (47 px), a barra do alto do guia e a das páginas de leitura ficam abaixo dela, sem somar duas vezes',
+    topoGuia >= 47 && topoLeitura.barra >= 47 && topoLeitura.barra <= 47 + 24 && topoLeitura.corpo === '0px', { topoGuia, ...topoLeitura });
   await inset({ top: 0, bottom: 0, left: 0, right: 0 });
   await p.setViewport(CELULAR);
+
+  // os controles do rádio, na visualização simples e no 3D, a 390 px: cada tecla e o botão de girar com 44 × 44, e
+  // as teclas pequenas com texto de pelo menos 0,8 rem
+  await p.goto(url + '#uso', { waitUntil: 'networkidle0' }); await esperar(p, aberta, 'uso', 20000); await sleep(400);
+  await p.evaluate(() => { const b = [...document.querySelectorAll('#tool-botoes .seg button')].find((x) => x.dataset.v === '2d'); if (b) b.click(); });
+  await sleep(400);
+  const simples = await p.evaluate(() => {
+    const raiz = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    return [...document.querySelectorAll('#tool-botoes .sim-key, #tool-botoes .sim-rot')].filter((k) => k.getClientRects().length).map((k) => {
+      const r = k.getBoundingClientRect();
+      return { quem: k.className + ' "' + k.textContent.trim().slice(0, 12) + '"', w: r.width, h: r.height, rem: parseFloat(getComputedStyle(k).fontSize) / raiz };
+    });
+  });
+  const teclasRuins = simples.filter((k) => k.w < 44 - 0.5 || k.h < 44 - 0.5 || (/small/.test(k.quem) && k.rem < 0.8 - 0.001));
+  r.ok(`controles do rádio, visualização simples a 390 px: as ${simples.length} teclas com 44 × 44 e as pequenas com 0,8 rem ou mais`, simples.length >= 6 && !teclasRuins.length, teclasRuins.slice(0, 6));
+  await p.evaluate(() => { const b = [...document.querySelectorAll('#tool-botoes .seg button')].find((x) => x.dataset.v === '3d'); if (b) b.click(); });
+  await p.evaluate(() => localStorage.removeItem('dp666.botoes.vista'));
+
+  // toque: nada do retângulo cinza do iOS; o controle tocado fica mais claro enquanto o dedo está nele
+  await p.goto(url + '#codigos', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'codigos', 20000); await sleep(300);
+  const alvo = await p.$('#page-codigos .prox-volta a');
+  await alvo.scrollIntoView();
+  const caixa = await alvo.boundingBox();
+  await p.mouse.move(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2); await p.mouse.down();
+  const tocar = await p.evaluate(() => ({ realce: getComputedStyle(document.documentElement).webkitTapHighlightColor,
+    tocado: getComputedStyle(document.querySelector('#page-codigos .prox-volta a')).opacity }));
+  await p.mouse.up();
+  r.ok('toque: sem o realce cinza do iOS, e o controle tocado mostra que foi tocado', /rgba\(0, 0, 0, 0\)|transparent/.test(tocar.realce) && +tocar.tocado < 1, tocar);
 
   // contraste aumentado: texto secundário com 7:1 e linhas com 3:1 contra o fundo. No Automático, com o aparelho no claro
   // e no escuro; depois, em cada tema que dá para escolher no menu (o Claro, o Escuro e os do rádio)
