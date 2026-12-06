@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1f5" data-auto="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e131d" data-auto="#0e131d" media="(prefers-color-scheme: dark)">
+<script>
+// tema do guia (tema.py): aplica a escolha guardada antes de a página aparecer; sem escolha, segue o aparelho
+(function () {
+  var T = {"claro": "#eef1f5", "escuro": "#0e131d", "radio-essence": "#000000", "radio-cyan": "#000000", "radio-crimson": "#000000", "radio-monochrome": "#000000", "radio-volcano": "#080031", "radio-dendro": "#000000", "radio-sakura": "#000000", "radio-whiteout": "#deffe6", "radio-tangerine": "#000000", "radio-ocean": "#000000", "radio-indigo": "#000000", "radio-queer": "#210008", "radio-goldbrite": "#000000", "radio-bubblegum": "#190429", "radio-aurora": "#000000", "radio-ember": "#000000", "radio-glacier": "#000000"};
+  window.dp666Tema = function (t) {
+    var ok = Object.prototype.hasOwnProperty.call(T, t), r = document.documentElement;
+    if (ok) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < m.length; i++) m[i].setAttribute("content", ok ? T[t] : m[i].getAttribute("data-auto"));
+  };
+  try { window.dp666Tema(JSON.parse(window.localStorage.getItem("dp666.tema"))); } catch (e) { /* sem armazenamento: segue o aparelho */ }
+})();
+</script>
+<title>Protótipo do vidro · Recursos ocultos do Mod17 | DP-666: o guia definitivo</title>
+<meta name="description" content="O que existe no Megatron Mod17 e não aparece no manual.">
+<meta name="author" content="mflipe">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" hreflang="pt-BR" href="https://mflipe.github.io/guia-dp666/mod17/">
+<link rel="alternate" hreflang="en" href="https://mflipe.github.io/guia-dp666/en/mod17/">
+<link rel="canonical" href="https://mflipe.github.io/guia-dp666/mod17/">
+<link rel="icon" href="../icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DP-666: o guia definitivo">
+<meta property="og:title" content="Recursos ocultos do Mod17">
+<meta property="og:description" content="O que existe no Megatron Mod17 e não aparece no manual.">
+<meta property="og:url" content="https://mflipe.github.io/guia-dp666/mod17/">
+<meta property="og:image" content="https://mflipe.github.io/guia-dp666/img/compartilhar-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O título do guia, o que ele cobre e o endereço, ao lado do botão de sintonia do menu do guia.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<style id="vidro-css">
+/* PROTÓTIPO · Liquid Glass e detalhes do iOS 26 no guia do DP-666
+   O vidro fica só na camada dos controles que flutuam sobre o conteúdo (HIG: materials.md › Liquid Glass): o botão
+   Menu, o cartão da seção, o rádio minimizado e a barra das páginas de leitura. Texto, tabelas e desenhos continuam
+   sólidos. O vidro tem 80% de tinta: o texto por cima passa de 7:1, e o secundário de 4,5:1, mesmo com branco ou preto
+   puro atrás, porque o Safari não avisa quando o aparelho pede "Reduzir transparência". Estes estilos ficam fora das
+   camadas do guia, então valem por cima delas. */
+
+:root {
+  --vd-base: var(--surface);
+  --vd-fundo: color-mix(in srgb, var(--vd-base) 80%, transparent);
+  --vd-texto: var(--ink);
+  --vd-texto-2: color-mix(in srgb, var(--ink) 78%, var(--surface));
+  --vd-luz: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.30));
+  --vd-luz-fraca: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.07));
+  --vd-fio: light-dark(rgb(15 20 28 / 0.10), rgb(255 255 255 / 0.10));
+  --vd-sombra: 0 10px 30px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.12);
+  --vd-desfoque: blur(14px) saturate(180%);
+  --vd-brilho: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));
+  /* mola: passa um pouco do ponto e volta, como o vidro que "flexiona" ao toque */
+  --vd-mola: linear(0, 0.22 7%, 0.62 17%, 0.98 29%, 1.07 37%, 1.06 45%, 1.01 58%, 0.99 72%, 1);
+}
+/* fumê: o vidro escuro dos controles do jogo, em qualquer tema */
+html.vd-fume {
+  --vd-base: rgb(12 16 24);
+  --vd-texto: rgb(238 242 248);
+  --vd-texto-2: rgb(169 180 196);
+  --vd-luz: rgb(255 255 255 / 0.38);
+  --vd-luz-fraca: rgb(255 255 255 / 0.06);
+  --vd-fio: rgb(255 255 255 / 0.10);
+  --vd-brilho: rgb(255 255 255 / 0.22);
+}
+
+/* ---------------------------------------------------------------- o vidro */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-fundo);
+  -webkit-backdrop-filter: var(--vd-desfoque);
+  backdrop-filter: var(--vd-desfoque);
+  color: var(--vd-texto);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--vd-fio), var(--vd-sombra);
+}
+/* o fio de luz da borda, mais forte no alto à esquerda, de onde vem a luz */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, var(--vd-luz), transparent 34%, transparent 66%, var(--vd-luz-fraca));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+html.vd-on .rv-mini { position: relative; }
+/* minimizado, o rádio é só o mini player: sem o corte do painel, o vidro (e a lente do Chrome) vê o que está atrás */
+html.vd-on .rv-doca[data-estado="minimizado"] .rv { overflow: visible; }
+html.vd-on .cartao-n, html.vd-on .rv-mini-t span { color: var(--vd-texto-2); }
+html.vd-on .rv-mini { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico:hover { background: color-mix(in srgb, var(--vd-texto) 9%, transparent); }
+html.vd-on:not(.vd-fume) .rv-mini-som[aria-pressed="true"] { color: var(--accent); }
+
+/* a lente: no Chrome e no Edge, o fundo se curva nas bordas do vidro (filtro SVG no backdrop-filter). O Safari ainda não
+   aplica filtro SVG no backdrop-filter; lá fica o vidro fosco */
+html.vd-on.vd-lente :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip) {
+  -webkit-backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+  backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+}
+
+/* ---------------------------------------------------------------- formas: cápsulas e cantos concêntricos */
+/* o canto de dentro acompanha o de fora: raio de dentro = raio de fora − a margem entre os dois */
+html.vd-on .rv-mini { border-radius: 24px; padding: 6px; }
+html.vd-on .rv-mini-abrir, html.vd-on .rv-mini .rv-ico { border-radius: 18px; }
+html.vd-on .rv-mini-tela { border-radius: 14px; padding: 4px; }
+html.vd-on .rv-mini-tela .rv-tela { border-radius: 10px; }
+/* as janelas (perfil e tema): 30 px por fora = 22 de margem + 8 das opções por dentro */
+html.vd-on .profile-dlg { border-radius: 30px; }
+html.vd-on .profile-dlg .opt { border-radius: 8px; }
+html.vd-on .profile-dlg :is(.btn-solid, .btn-ghost) { border-radius: 999px; }
+
+/* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
+html.vd-on .le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
+html.vd-on .le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
+html.vd-on :is(.le-lingua, .le-abrir) { border-radius: 20px; }
+
+/* ---------------------------------------------------------------- o toque: luz e um leve pulo, com mola */
+html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: padding 0.25s ease, gap 0.25s ease, opacity 0.25s ease, transform 0.5s var(--vd-mola), background-color 0.25s ease; }
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .rv-mini, .vd-chip)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--vd-x, 50%) var(--vd-y, 50%), var(--vd-brilho), transparent 65%);
+  opacity: 0; transition: opacity 0.6s ease;
+}
+html.vd-on .vd-toque::after { opacity: 1; transition-duration: 0.06s; }
+html.vd-on .vd-toque { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  html.vd-on .vd-toque { transform: none; }
+  html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: none; }
+}
+
+/* ---------------------------------------------------------------- o botão Menu encolhe ao rolar para baixo e volta ao subir */
+html.vd-on .sintonia.compacto.vd-solta { gap: 12px; padding-left: 18px; border-radius: 28px; }
+html.vd-on .sintonia.compacto.vd-solta .sin-rot { max-width: 170px; opacity: 1; }
+
+/* ---------------------------------------------------------------- a borda de rolagem: o texto esmaece ao passar por baixo dos controles */
+.vd-borda { display: none; }
+@media (max-width: 1279px), (pointer: coarse) {
+  html.vd-on .vd-borda {
+    display: block; position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; height: calc(84px + env(safe-area-inset-bottom, 0px)); pointer-events: none;
+    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 72%, transparent), transparent);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask: linear-gradient(to top, #000 30%, transparent); mask: linear-gradient(to top, #000 30%, transparent);
+  }
+  body.no-titulo .vd-borda, body.pausado .vd-borda { display: none !important; }
+}
+
+/* ---------------------------------------------------------------- reduzir transparência: no aparelho (Chrome) ou no menu */
+html.vd-sem :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.vd-sem .vd-borda { display: none !important; }
+@media (prefers-reduced-transparency: reduce) {
+  html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+    background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.vd-on .vd-borda { display: none !important; }
+}
+
+/* o botão "Reduzir transparência" no rodapé do menu, no mesmo desenho do botão de tema */
+.vd-reduzir { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.875rem var(--font-sans); cursor: pointer; }
+.vd-reduzir svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.vd-reduzir[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.vd-reduzir:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+@media (pointer: coarse) { .vd-reduzir { min-height: 44px; } }
+
+/* ---------------------------------------------------------------- o painel do protótipo (só nesta prévia) */
+.vd-proto { position: fixed; z-index: 66; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; font: 400 0.875rem/1.4 var(--font-sans); }
+body.pausado .vd-proto, body:has(#radio-doca[data-estado="aberto"]) .vd-proto { display: none; }
+.vd-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); font: 600 0.8125rem var(--font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vd-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-mark); }
+.vd-painel { position: relative; width: min(300px, calc(100vw - 32px)); padding: 14px 16px 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); }
+.vd-painel[hidden] { display: none; }
+.vd-painel p { margin: 0; }
+.vd-tit { font: 600 0.9375rem var(--font-display); }
+.vd-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.vd-seg { display: inline-flex; padding: 3px; border-radius: 14px; background: color-mix(in srgb, var(--vd-texto) 8%, transparent); }
+.vd-seg button { min-height: 38px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: none; color: inherit; font: 500 0.8125rem var(--font-sans); cursor: pointer; }
+.vd-seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); font-weight: 600; }
+.vd-nota { margin-top: 12px !important; font-size: 0.8125rem; color: var(--vd-texto-2); }
+@media (pointer: coarse) { .vd-seg button { min-height: 44px; } }
+.vd-chip:focus-visible, .vd-seg button:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+</style>
+<script>
+// protótipo do vidro: aplica as escolhas guardadas antes de a página aparecer
+(function () {
+  var r = document.documentElement;
+  var pega = function (k, d) { try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  r.classList.toggle("vd-on", pega("dp666.proto.vidro", "on") === "on");
+  r.classList.toggle("vd-fume", pega("dp666.proto.tom", "tema") === "fume");
+  r.classList.toggle("vd-sem", pega("dp666.vidro", "") === "reduzir");
+})();
+</script>
+</head>
+<body class="leitura"><svg class="vd-filtros" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="vd-lente" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28255%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="h"/><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%280%2C255%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="v"/><feComposite in="h" in2="v" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mapa"/><feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="le-topo"><div class="le-topo-in">
+  <a class="le-marca" href="../">DP-666<span class="le-marca-resto">: o guia definitivo</span></a>
+  <nav class="le-acoes" aria-label="Idioma e guia interativo">
+    <a class="le-lingua" href="../en/mod17/" hreflang="en" lang="en">EN</a>
+    <a class="le-abrir" href="../#mod17">Abrir no guia interativo</a>
+  </nav>
+</div></header>
+<div class="app"><div class="main">
+<main id="main">
+<article class="page" id="page-mod17">
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Recursos ocultos do Mod17</h1><p class="meta">Atualizado em 21/11/2026 · 4 fontes</p></header>
+<p class="le-aviso">Versão para leitura desta página. A busca, as ferramentas e o rádio virtual ficam no guia interativo.</p>
+<div class="prose"><p>Levantamento do que existe no firmware Megatron Mod17 e não aparece no manual. A base foram cerca de 500 textos de interface reconstruídos do firmware (inglês e chinês, alinhados um a um), 56 mensagens e a lista de modelos, cruzados com os manuais em inglês e em chinês e com o changelog do autor (mod11 a mod17).</p>
+<p>O firmware não diz em qual submenu cada item fica. Os itens estão agrupados por assunto e podem ser encontrados pelo nome em inglês, com o modo avançado ligado.</p>
+<h2 id="mod17--opções-escondidas-em-itens-que-o-manual-já-cita">Opções escondidas em itens que o manual já cita</h2>
+<ul>
+<li><strong>Search &amp; save mode:</strong> além de Overwrite e Append, existe Continuously append <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Wi-Fi auto disconnect:</strong> além de 1 a 1440 min, há After time sync, que desliga o Wi-Fi depois de acertar a hora <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>RDS Show underscore:</strong> Off, PS only e On. O manual em inglês só cita Off e On <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Keep BAND key 3 sec.:</strong> Power off, Mute screen (apaga a tela) ou Disable. O manual em inglês só cita Power off <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Long press Band key:</strong> existe; o manual em inglês repete "Long press Rotary key" no lugar dele <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Toques longos (knob, BW, MODE e BAND):</strong> além das opções do manual, há Frequency list e Band keypad. Nome <span class="nw"><span class="st st-ok">confirmado</span>,</span> função <span class="nw"><span class="st st-maybe">provável</span>.</span></li>
+<li><strong>Set first page:</strong> opção Main page + Keypad <span class="nw"><span class="st st-maybe">provável</span>.</span> Com Open menu, aparece Select menu group, para escolher o grupo que abre <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Set UI round:</strong> escolhe o que fica arredondado: Menu, Button, Icon ou Border <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Region USA (DB):</strong> depende de um banco de emissoras dos EUA que não está no armazenamento do Mod17. Não importa no Brasil <span class="nw"><span class="st st-maybe">provável</span>.</span></li>
+</ul>
+<h2 id="mod17--itens-de-menu-ausentes-do-manual">Itens de menu ausentes do manual</h2>
+<h3 id="mod17--tela-e-aparência">Tela e aparência</h3>
+<ul>
+<li><strong>Meter display style</strong> (Classic ou New) <span class="nw"><span class="st st-ok">confirmado</span>.</span> É o item que o manual chama de "Color bar display mode", nome que não existe no firmware.</li>
+<li><strong>Show radio name</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> mostra o nome definido pelo comando <code>$name</code> na abertura e no rodapé, quando não há RadioText.</li>
+<li><strong>Clock color, Debug info color e Debug refresh interval</strong> <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Notificações:</strong> Show notification, Notification mode (Auto, Message bar ou Message box), Notification hold e Notification color <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Nomes por frequência:</strong> My frequency name, Show frequency name, Reset frequency name e Frequency name color <span class="nw"><span class="st st-ok">confirmado</span>.</span> Ficam em arquivos internos separados para FM e AM; como editar os nomes ainda não está claro <span class="nw"><span class="st st-unk">incerto</span>.</span></li>
+<li><strong>Show frequency tips</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> etiqueta de força do sinal, de RDX (remoto) e WEK (fraco) a MED (médio), STR (forte) e SPR (super).</li>
+<li><strong>Logo de abertura:</strong> My logo image usa uma imagem da pasta interna de logos <span class="nw"><span class="st st-ok">confirmado</span>,</span> e My logo border aplica molduras como retângulo, elipse, círculo, hexágono ou coração <span class="nw"><span class="st st-ok">confirmado</span>.</span> Como enviar a imagem não está documentado.</li>
+<li><strong>Troca automática de tema:</strong> Auto switch Interval, Theme switch range e Theme switch method (Sequential ou Random) <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Show communication</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> mostra na tela os comandos recebidos numa sessão remota.</li>
+<li><strong>Power saving mode:</strong> nome <span class="nw"><span class="st st-ok">confirmado</span>,</span> efeito desconhecido <span class="nw"><span class="st st-unk">incerto</span>.</span></li>
+<li><strong>Developer mode</strong> <span class="nw"><span class="st st-unk">incerto</span>:</span> melhor não mexer.</li>
+</ul>
+<h3 id="mod17--operação">Operação</h3>
+<ul>
+<li><strong>Beep at operation</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> bipe a cada operação.</li>
+<li><strong>Auto save change e handle data change</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> com o salvamento automático desligado, ao sair do menu o rádio mostra "Change pending" e pergunta Save ou Discard.</li>
+<li><strong>Off screen tuning</strong> <span class="nw"><span class="st st-unk">incerto</span>:</span> o rótulo chinês significa "operação às cegas"; parece ligado a operar com a tela apagada.</li>
+</ul>
+<h3 id="mod17--busca-scan-e-memórias">Busca, scan e memórias</h3>
+<ul>
+<li><strong>Band save mode</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> Mixed Save, Save by band ou Save by time segment.</li>
+<li><strong>TTM</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> conjuntos de memórias por horário, com troca automática ou manual.</li>
+<li><strong>SW seek by range</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> limita a busca manual em SW à faixa de SW search start/stop.</li>
+<li><strong>Wait on signal only</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> no DX scan, só espera nas frequências com sinal.</li>
+<li><strong>Hold time</strong> <span class="nw"><span class="st st-unk">incerto</span>:</span> provavelmente o tempo de parada no modo Stay.</li>
+<li><strong>Resets:</strong> Reset ATS Scheme, Reset Scan Scheme, Reset Receive Plan e Reset All bands <span class="nw"><span class="st st-ok">confirmado</span>.</span></li>
+<li><strong>Delete my settings</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> apaga o "My settings" salvo.</li>
+</ul>
+<h3 id="mod17--energia-e-relógio">Energia e relógio</h3>
+<ul>
+<li><strong>Power on timer</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> liga o rádio por horário.</li>
+<li><strong>Sleep clock correction</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> corrige o relógio, em segundos por 24 h, enquanto o rádio está desligado. Útil em aparelhos sem RTC.</li>
+<li><strong>Low battery protect e Low battery threshold</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> provavelmente desligam o rádio abaixo de um limite de tensão <span class="nw"><span class="st st-maybe">provável</span>.</span></li>
+<li><strong>Set NTP server</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> troca o servidor de hora. O padrão é cn.pool.ntp.org.</li>
+</ul>
+<h2 id="mod17--páginas-e-telas-sem-documentação">Páginas e telas sem documentação</h2>
+<ul>
+<li><strong>Frequency list</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> lista de frequências, provavelmente as memórias.</li>
+<li><strong>Band keypad</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> teclado para escolher a faixa diretamente.</li>
+<li><strong>Select FM/AM bandwidth filter</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> seletor de largura de banda em lista.</li>
+<li><strong>Select SW meter band</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> seletor de banda métrica do SW.</li>
+<li><strong>Assistente de configuração</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> roda depois do reset de fábrica. Etapas: idioma, modelo do rádio, girar a tela, se a tela tem toque, tipo de toque, sentido do encoder, inverter cores, calibração e modo de uso. Modelos listados: Unknown, Original DIY, Hong6686 V1, V2 Basic, V2 Touch, V3 Mini, TabbyCat6686 Basic e Touch, e DEEP DP-666.</li>
+<li><strong>RDS avançada</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> PI, PS e Long PS, PTY, RT e eRT, RT+, AF, EON, ECC, LIC, PIN, flags DI, TP, TMC, referência DAB, aplicações ODA e erros por bloco.</li>
+<li><strong>Créditos</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> "Main code: PE5PVB" e lista de colaboradores.</li>
+</ul>
+<h2 id="mod17--arquivos-internos-de-dados">Arquivos internos de dados</h2>
+<p>O Mod17 guarda parte dos dados em arquivos no armazenamento interno (SPIFFS), e não na área de configurações:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Conteúdo provável</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/datas/scan.sch</td>
+<td>esquemas de scan e de busca</td>
+</tr>
+<tr>
+<td>/datas/plan.dat</td>
+<td>planos de recepção</td>
+</tr>
+<tr>
+<td>/datas/fmname.idx e .dat</td>
+<td>nomes por frequência em FM</td>
+</tr>
+<tr>
+<td>/datas/amname.idx e .dat</td>
+<td>nomes por frequência em AM</td>
+</tr>
+<tr>
+<td>/datas/settings.dat</td>
+<td>cópia dos ajustes feita por Save my settings</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regravar o firmware reescreve essa área inteira, por isso esses dados se perdem numa atualização sem backup.</p>
+<h2 id="mod17--conectividade-e-protocolos">Conectividade e protocolos</h2>
+<ul>
+<li><strong>Wi-Fi</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> guarda até 3 redes. Configure Wi-Fi aceita teclado na tela ou navegador, pelo portal em http://192.168.4.1 ao entrar na rede do rádio. O manual descreve o Wi-Fi como "em desenvolvimento".</li>
+<li><strong>XDR-GTK pelo Wi-Fi</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> porta TCP 7373, com senha de até 8 caracteres. Inclui comandos que entraram na linha oficial depois da v2.00, como squelch automático, estéreo/mono e iniciar ou parar o DX scan <span class="nw"><span class="st st-maybe">provável</span>.</span></li>
+<li><strong>RDS Spy por TCP e Stationlist (UDP 9030/9031)</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> herdados do código-base.</li>
+<li><strong>Leitura das memórias pelo USB</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> o firmware contém as respostas do comando <code>s</code> do protocolo oficial de memórias. Não há sinal do comando de gravação <code>S</code>.</li>
+<li><strong>Manage my data</strong> <span class="nw"><span class="st st-ok">confirmado</span>:</span> modo em que o rádio fica esperando comandos do PC ("Waiting for manage command..."). No mod16, servia para transferir esquemas, nomes, planos e esquemas de scan. Não há ferramenta pública.</li>
+<li><strong>Bluetooth "slave host"</strong> <span class="nw"><span class="st st-maybe">provável</span>:</span> Config slave host, lista de hosts, Connect, Online control mode (Action ou Result) e Pause/Recovery control. Parece servir para o rádio controlar outro aparelho, não para áudio. O aviso "Please close Wi-Fi first" indica que Wi-Fi e Bluetooth não funcionam juntos.</li>
+</ul>
+<h2 id="mod17--comandos-seriais">Comandos seriais</h2>
+<ul>
+<li><strong>Documentados no pacote:</strong> <code>$time: HH:MM:SS</code>, <code>$name: NOME</code> e <code>$reboot</code> <span class="nw"><span class="st st-ok">confirmado</span>,</span> a 115200 baud.</li>
+<li><strong>Internos, sem documentação:</strong> <code>manager</code>, <code>test_rds</code>, <code>set_sn</code>, <code>clear_nvs</code>, <code>still_auto</code>, <code>unstill</code> e <code>touch_main</code> <span class="nw"><span class="st st-ok">confirmado</span>.</span> Pelos nomes: gerenciamento de dados, teste de RDS, número de série, apagar a memória de configuração, ligar e desligar a tela estática e algo ligado ao toque.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Não teste os comandos internos</p>
+<p>Pelo nome, <code>clear_nvs</code> deve apagar todas as configurações e memórias. Os outros comandos internos também não têm documentação. Se for experimentar, faça o <a href="../backup/">backup completo</a> antes.</p>
+</div>
+<h2 id="mod17--número-de-série-de-apoiador">Número de série de apoiador <span class="st st-unk">incerto</span></h2>
+<p>O firmware verifica um número de série (comando <code>set_sn</code>), com as mensagens "Serial number passed — Thank you support!", "Serial number error" e "Too many attempts", e tem os rótulos "Enhanced version" e "Customized version". Parece um esquema para apoiadores, já que o pacote traz um QR code de doação. Nada do manual depende disso.</p>
+<h2 id="mod17--comportamentos-que-só-o-changelog-explica">Comportamentos que só o changelog explica</h2>
+<ul>
+<li><strong>Teclado na tela:</strong> toque longo em FM vai para OIRT e em SW vai para AIR; frequências AIR aceitam 3 dígitos; há um modo de digitação "loose".</li>
+<li><strong>Página de atalhos:</strong> volume e brilho se ajustam arrastando o dedo; MODE longo alterna para o modo sem toque; desligar exige toque longo.</li>
+<li><strong>Diálogos de várias páginas:</strong> toque longo no OK encerra antes.</li>
+<li><strong>Manutenção:</strong> existem os avisos "Reset system files", "Format internal storage" e "System deep sleep"; o que os aciona não está documentado.</li>
+</ul>
+<h2 id="mod17--fontes">Fontes</h2>
+<ul>
+<li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">Manual DP-666 Megatron Mod17</a></li>
+<li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_CN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">Manual em chinês do Mod17</a></li>
+<li class="so-link"><a href="https://www.deepelec.com/en/2025/03/09/dp-666-megatron-2-0-15mod16/" target="_blank" rel="noopener noreferrer">DEEPELEC — anúncio do Mod16</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/docs/Memory%20channel%20protocol.pdf" target="_blank" rel="noopener noreferrer">PE5PVB — protocolo de canais de memória</a></li>
+</ul></div>
+<nav class="proximo" aria-label="Depois desta página"><p class="prox-fim">Fim de Recursos ocultos do Mod17</p><a class="prox-next" href="../backup/"><span class="prox-txt"><span class="prox-rot">Próxima página</span><span class="prox-nome">Backup e gravação</span><span class="prox-desc">Um backup completo do flash guarda firmware, configurações, memórias e arquivos internos. Com ele, qualquer experimento pode ser desfeito.</span></span></a><h2 class="mi-grupo">Também tem a ver</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../ajustes/"><span class="mi-nome">Ajustes do rádio<span class="mi-sub">Cada opção do menu</span></span></a></li><li class="mi-item"><a class="mi" href="../firmwares/"><span class="mi-nome">Megatron × oficial<span class="mi-sub">Megatron e linha oficial lado a lado</span></span></a></li></ul><p class="prox-volta"><a href="../oficial/">Página anterior: Uso da linha oficial</a><a href="../">Voltar ao menu</a></p></nav>
+</article>
+<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Páginas do guia</h2><ul><li><a href="../brasil/">Configuração para o Brasil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Uso do rádio</a></li><li><a href="../ajustes/">Ajustes do rádio</a></li><li><a href="../computador/">Computador e conectividade</a></li><li><a href="../problemas/">Problemas comuns</a></li><li><a href="../codigos/">Mensagens e códigos da tela</a></li><li><a href="../firmwares/">Megatron × oficial</a></li><li><a href="../oficial/">Uso da linha oficial</a></li><li><a href="../mod17/" aria-current="page">Recursos ocultos do Mod17</a></li><li><a href="../backup/">Backup e gravação</a></li><li><a href="../comparacao/">Comparação com outros rádios</a></li><li><a href="../laboratorio/">Laboratório</a></li><li><a href="../fontes/">Fontes</a></li></ul></nav>
+</main>
+<footer class="site-foot">
+      <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
+      <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
+      <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
+      <p>Prévia de 21/11/2026 · 15 páginas · 124 fontes citadas.</p>
+    </footer>
+</div></div>
+<script>if (false) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>
+<script>
+// PROTÓTIPO · Liquid Glass e detalhes do iOS 26: o painel da prévia, o botão "Reduzir transparência" no menu, a luz do
+// toque, o botão Menu que volta ao subir a página e a lente (só nos navegadores Chromium)
+(function () {
+  var r = document.documentElement, en = /^en/.test(r.lang);
+  var T = en ? {
+    chip: "Prototype: glass", titulo: "Liquid Glass prototype", vidro: "Glass", on: "On", off: "Off", tom: "Tone",
+    tema: "Theme", fume: "Smoked", reduzir: "Reduce transparency",
+    lente: "Lens: active in this browser (Chrome or Edge).",
+    semLente: "Lens: Chrome and Edge only. Safari shows frosted glass, without the edge bending.",
+    nota: "Glass only on the floating controls: Menu, section card, minimized radio and reading bar."
+  } : {
+    chip: "Protótipo: vidro", titulo: "Protótipo do Liquid Glass", vidro: "Vidro", on: "Ligado", off: "Desligado", tom: "Tom",
+    tema: "Do tema", fume: "Fumê", reduzir: "Reduzir transparência",
+    lente: "Lente: ativa neste navegador (Chrome ou Edge).",
+    semLente: "Lente: só no Chrome e no Edge. No Safari, fica o vidro fosco, sem a curva nas bordas.",
+    nota: "Vidro só nos controles que flutuam: Menu, cartão da seção, rádio minimizado e barra de leitura."
+  };
+  var pega = function (k, d) { try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  var guarda = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } };
+  var el = function (tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+    if (html) e.innerHTML = html;
+    return e;
+  };
+
+  // a lente: só onde o backdrop-filter aceita filtro SVG (Chromium). O filtro já está no começo do <body>
+  var marcas = navigator.userAgentData && navigator.userAgentData.brands;
+  var chromium = !!(marcas && marcas.some(function (x) { return /Chromium/.test(x.brand); }));
+  if (chromium && document.getElementById("vd-lente")) r.classList.add("vd-lente");
+
+  function pintar() {
+    r.classList.toggle("vd-on", pega("dp666.proto.vidro", "on") === "on");
+    r.classList.toggle("vd-fume", pega("dp666.proto.tom", "tema") === "fume");
+    r.classList.toggle("vd-sem", pega("dp666.vidro", "") === "reduzir");
+    document.querySelectorAll("[data-vd-vidro]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vd-vidro") === pega("dp666.proto.vidro", "on"))); });
+    document.querySelectorAll("[data-vd-tom]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vd-tom") === pega("dp666.proto.tom", "tema"))); });
+    document.querySelectorAll(".vd-reduzir").forEach(function (b) { b.setAttribute("aria-pressed", String(pega("dp666.vidro", "") === "reduzir")); });
+  }
+
+  // a borda de rolagem, embaixo, onde ficam o botão Menu e o rádio minimizado (só no guia interativo)
+  var knob = document.getElementById("sintonia");
+  if (knob) document.body.appendChild(el("div", { "class": "vd-borda", "aria-hidden": "true" }));
+
+  // o painel do protótipo
+  var proto = el("div", { "class": "vd-proto" });
+  var chip = el("button", { "class": "vd-chip", type: "button", "aria-expanded": "false", "aria-controls": "vd-painel" }, '<i aria-hidden="true"></i>' + T.chip);
+  var painel = el("div", { "class": "vd-painel", id: "vd-painel", role: "group", "aria-label": T.titulo, hidden: "" },
+    '<p class="vd-tit">' + T.titulo + "</p>" +
+    '<div class="vd-linha"><span id="vd-l1">' + T.vidro + '</span><div class="vd-seg" role="group" aria-labelledby="vd-l1">' +
+    '<button type="button" data-vd-vidro="on">' + T.on + '</button><button type="button" data-vd-vidro="off">' + T.off + "</button></div></div>" +
+    '<div class="vd-linha"><span id="vd-l2">' + T.tom + '</span><div class="vd-seg" role="group" aria-labelledby="vd-l2">' +
+    '<button type="button" data-vd-tom="tema">' + T.tema + '</button><button type="button" data-vd-tom="fume">' + T.fume + "</button></div></div>" +
+    (knob ? "" : '<div class="vd-linha"><button type="button" class="vd-reduzir" aria-pressed="false">' + T.reduzir + "</button></div>") +
+    '<p class="vd-nota">' + (r.classList.contains("vd-lente") ? T.lente : T.semLente) + "</p>" +
+    '<p class="vd-nota">' + T.nota + "</p>");
+  proto.appendChild(chip);
+  proto.appendChild(painel);
+  document.body.appendChild(proto);
+  chip.addEventListener("click", function () {
+    var abrir = painel.hidden;
+    painel.hidden = !abrir;
+    chip.setAttribute("aria-expanded", String(abrir));
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !painel.hidden) { painel.hidden = true; chip.setAttribute("aria-expanded", "false"); chip.focus(); } });
+  painel.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.hasAttribute("data-vd-vidro")) guarda("dp666.proto.vidro", b.getAttribute("data-vd-vidro"));
+    if (b.hasAttribute("data-vd-tom")) guarda("dp666.proto.tom", b.getAttribute("data-vd-tom"));
+    pintar();
+  });
+
+  // "Reduzir transparência" no rodapé do menu, ao lado do tema: o Safari não informa essa escolha do aparelho ao site
+  var conta = document.querySelector(".pausa-conta");
+  if (conta) {
+    var red = el("button", { "class": "vd-reduzir", type: "button", "aria-pressed": "false" },
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M4 14 L14 4 M9 20 L20 9"></path></svg><span>' + T.reduzir + "</span>");
+    var temaBtn = conta.querySelector(".tema-btn");
+    if (temaBtn && temaBtn.nextSibling) conta.insertBefore(red, temaBtn.nextSibling); else conta.appendChild(red);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".vd-reduzir");
+    if (!b) return;
+    guarda("dp666.vidro", pega("dp666.vidro", "") === "reduzir" ? "" : "reduzir");
+    pintar();
+  });
+
+  // a luz do toque: nasce onde o dedo (ou o ponteiro) encosta e se apaga devagar
+  var vidros = ".sintonia, .rv-mini, .vd-chip";
+  document.addEventListener("pointerdown", function (e) {
+    var v = e.target.closest(vidros);
+    if (!v || !r.classList.contains("vd-on")) return;
+    var q = v.getBoundingClientRect();
+    v.style.setProperty("--vd-x", (e.clientX - q.left) + "px");
+    v.style.setProperty("--vd-y", (e.clientY - q.top) + "px");
+    v.classList.add("vd-toque");
+  }, { passive: true });
+  var soltar = function () { document.querySelectorAll(".vd-toque").forEach(function (v) { v.classList.remove("vd-toque"); }); };
+  ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(function (t) { window.addEventListener(t, soltar, { passive: true }); });
+
+  // o botão Menu encolhe ao descer a página (o guia já faz) e volta inteiro ao subir, como a barra de abas do iOS 26
+  if (knob) {
+    var ultimo = window.scrollY, conta2 = 0;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, d = y - ultimo;
+      ultimo = y;
+      conta2 = (d > 0) === (conta2 > 0) ? conta2 + d : d;
+      if (conta2 < -24) knob.classList.add("vd-solta");
+      else if (conta2 > 12 || y <= 48) knob.classList.remove("vd-solta");
+    }, { passive: true });
+  }
+
+  pintar();
+})();
+</script>
+</body>
+</html>

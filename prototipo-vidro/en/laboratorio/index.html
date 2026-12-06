@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1f5" data-auto="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e131d" data-auto="#0e131d" media="(prefers-color-scheme: dark)">
+<script>
+// tema do guia (tema.py): aplica a escolha guardada antes de a página aparecer; sem escolha, segue o aparelho
+(function () {
+  var T = {"claro": "#eef1f5", "escuro": "#0e131d", "radio-essence": "#000000", "radio-cyan": "#000000", "radio-crimson": "#000000", "radio-monochrome": "#000000", "radio-volcano": "#080031", "radio-dendro": "#000000", "radio-sakura": "#000000", "radio-whiteout": "#deffe6", "radio-tangerine": "#000000", "radio-ocean": "#000000", "radio-indigo": "#000000", "radio-queer": "#210008", "radio-goldbrite": "#000000", "radio-bubblegum": "#190429", "radio-aurora": "#000000", "radio-ember": "#000000", "radio-glacier": "#000000"};
+  window.dp666Tema = function (t) {
+    var ok = Object.prototype.hasOwnProperty.call(T, t), r = document.documentElement;
+    if (ok) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < m.length; i++) m[i].setAttribute("content", ok ? T[t] : m[i].getAttribute("data-auto"));
+  };
+  try { window.dp666Tema(JSON.parse(window.localStorage.getItem("dp666.tema"))); } catch (e) { /* sem armazenamento: segue o aparelho */ }
+})();
+</script>
+<title>Glass prototype · Lab | DP-666: the definitive guide</title>
+<meta name="description" content="Project ideas around the DP-666, with what is already known about each one.">
+<meta name="author" content="mflipe">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" hreflang="pt-BR" href="https://mflipe.github.io/guia-dp666/laboratorio/">
+<link rel="alternate" hreflang="en" href="https://mflipe.github.io/guia-dp666/en/laboratorio/">
+<link rel="canonical" href="https://mflipe.github.io/guia-dp666/en/laboratorio/">
+<link rel="icon" href="../../icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../icones/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../icones/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DP-666: the definitive guide">
+<meta property="og:title" content="Lab">
+<meta property="og:description" content="Project ideas around the DP-666, with what is already known about each one.">
+<meta property="og:url" content="https://mflipe.github.io/guia-dp666/en/laboratorio/">
+<meta property="og:image" content="https://mflipe.github.io/guia-dp666/img/compartilhar-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The guide’s title, what it covers and its address, next to the tuning knob from the guide’s menu.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../estilo.css">
+<style id="vidro-css">
+/* PROTÓTIPO · Liquid Glass e detalhes do iOS 26 no guia do DP-666
+   O vidro fica só na camada dos controles que flutuam sobre o conteúdo (HIG: materials.md › Liquid Glass): o botão
+   Menu, o cartão da seção, o rádio minimizado e a barra das páginas de leitura. Texto, tabelas e desenhos continuam
+   sólidos. O vidro tem 80% de tinta: o texto por cima passa de 7:1, e o secundário de 4,5:1, mesmo com branco ou preto
+   puro atrás, porque o Safari não avisa quando o aparelho pede "Reduzir transparência". Estes estilos ficam fora das
+   camadas do guia, então valem por cima delas. */
+
+:root {
+  --vd-base: var(--surface);
+  --vd-fundo: color-mix(in srgb, var(--vd-base) 80%, transparent);
+  --vd-texto: var(--ink);
+  --vd-texto-2: color-mix(in srgb, var(--ink) 78%, var(--surface));
+  --vd-luz: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.30));
+  --vd-luz-fraca: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.07));
+  --vd-fio: light-dark(rgb(15 20 28 / 0.10), rgb(255 255 255 / 0.10));
+  --vd-sombra: 0 10px 30px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.12);
+  --vd-desfoque: blur(14px) saturate(180%);
+  --vd-brilho: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));
+  /* mola: passa um pouco do ponto e volta, como o vidro que "flexiona" ao toque */
+  --vd-mola: linear(0, 0.22 7%, 0.62 17%, 0.98 29%, 1.07 37%, 1.06 45%, 1.01 58%, 0.99 72%, 1);
+}
+/* fumê: o vidro escuro dos controles do jogo, em qualquer tema */
+html.vd-fume {
+  --vd-base: rgb(12 16 24);
+  --vd-texto: rgb(238 242 248);
+  --vd-texto-2: rgb(169 180 196);
+  --vd-luz: rgb(255 255 255 / 0.38);
+  --vd-luz-fraca: rgb(255 255 255 / 0.06);
+  --vd-fio: rgb(255 255 255 / 0.10);
+  --vd-brilho: rgb(255 255 255 / 0.22);
+}
+
+/* ---------------------------------------------------------------- o vidro */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-fundo);
+  -webkit-backdrop-filter: var(--vd-desfoque);
+  backdrop-filter: var(--vd-desfoque);
+  color: var(--vd-texto);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--vd-fio), var(--vd-sombra);
+}
+/* o fio de luz da borda, mais forte no alto à esquerda, de onde vem a luz */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, var(--vd-luz), transparent 34%, transparent 66%, var(--vd-luz-fraca));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+html.vd-on .rv-mini { position: relative; }
+/* minimizado, o rádio é só o mini player: sem o corte do painel, o vidro (e a lente do Chrome) vê o que está atrás */
+html.vd-on .rv-doca[data-estado="minimizado"] .rv { overflow: visible; }
+html.vd-on .cartao-n, html.vd-on .rv-mini-t span { color: var(--vd-texto-2); }
+html.vd-on .rv-mini { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico:hover { background: color-mix(in srgb, var(--vd-texto) 9%, transparent); }
+html.vd-on:not(.vd-fume) .rv-mini-som[aria-pressed="true"] { color: var(--accent); }
+
+/* a lente: no Chrome e no Edge, o fundo se curva nas bordas do vidro (filtro SVG no backdrop-filter). O Safari ainda não
+   aplica filtro SVG no backdrop-filter; lá fica o vidro fosco */
+html.vd-on.vd-lente :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip) {
+  -webkit-backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+  backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+}
+
+/* ---------------------------------------------------------------- formas: cápsulas e cantos concêntricos */
+/* o canto de dentro acompanha o de fora: raio de dentro = raio de fora − a margem entre os dois */
+html.vd-on .rv-mini { border-radius: 24px; padding: 6px; }
+html.vd-on .rv-mini-abrir, html.vd-on .rv-mini .rv-ico { border-radius: 18px; }
+html.vd-on .rv-mini-tela { border-radius: 14px; padding: 4px; }
+html.vd-on .rv-mini-tela .rv-tela { border-radius: 10px; }
+/* as janelas (perfil e tema): 30 px por fora = 22 de margem + 8 das opções por dentro */
+html.vd-on .profile-dlg { border-radius: 30px; }
+html.vd-on .profile-dlg .opt { border-radius: 8px; }
+html.vd-on .profile-dlg :is(.btn-solid, .btn-ghost) { border-radius: 999px; }
+
+/* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
+html.vd-on .le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
+html.vd-on .le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
+html.vd-on :is(.le-lingua, .le-abrir) { border-radius: 20px; }
+
+/* ---------------------------------------------------------------- o toque: luz e um leve pulo, com mola */
+html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: padding 0.25s ease, gap 0.25s ease, opacity 0.25s ease, transform 0.5s var(--vd-mola), background-color 0.25s ease; }
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .rv-mini, .vd-chip)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--vd-x, 50%) var(--vd-y, 50%), var(--vd-brilho), transparent 65%);
+  opacity: 0; transition: opacity 0.6s ease;
+}
+html.vd-on .vd-toque::after { opacity: 1; transition-duration: 0.06s; }
+html.vd-on .vd-toque { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  html.vd-on .vd-toque { transform: none; }
+  html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: none; }
+}
+
+/* ---------------------------------------------------------------- o botão Menu encolhe ao rolar para baixo e volta ao subir */
+html.vd-on .sintonia.compacto.vd-solta { gap: 12px; padding-left: 18px; border-radius: 28px; }
+html.vd-on .sintonia.compacto.vd-solta .sin-rot { max-width: 170px; opacity: 1; }
+
+/* ---------------------------------------------------------------- a borda de rolagem: o texto esmaece ao passar por baixo dos controles */
+.vd-borda { display: none; }
+@media (max-width: 1279px), (pointer: coarse) {
+  html.vd-on .vd-borda {
+    display: block; position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; height: calc(84px + env(safe-area-inset-bottom, 0px)); pointer-events: none;
+    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 72%, transparent), transparent);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask: linear-gradient(to top, #000 30%, transparent); mask: linear-gradient(to top, #000 30%, transparent);
+  }
+  body.no-titulo .vd-borda, body.pausado .vd-borda { display: none !important; }
+}
+
+/* ---------------------------------------------------------------- reduzir transparência: no aparelho (Chrome) ou no menu */
+html.vd-sem :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.vd-sem .vd-borda { display: none !important; }
+@media (prefers-reduced-transparency: reduce) {
+  html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+    background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.vd-on .vd-borda { display: none !important; }
+}
+
+/* o botão "Reduzir transparência" no rodapé do menu, no mesmo desenho do botão de tema */
+.vd-reduzir { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.875rem var(--font-sans); cursor: pointer; }
+.vd-reduzir svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.vd-reduzir[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.vd-reduzir:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+@media (pointer: coarse) { .vd-reduzir { min-height: 44px; } }
+
+/* ---------------------------------------------------------------- o painel do protótipo (só nesta prévia) */
+.vd-proto { position: fixed; z-index: 66; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; font: 400 0.875rem/1.4 var(--font-sans); }
+body.pausado .vd-proto, body:has(#radio-doca[data-estado="aberto"]) .vd-proto { display: none; }
+.vd-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); font: 600 0.8125rem var(--font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vd-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-mark); }
+.vd-painel { position: relative; width: min(300px, calc(100vw - 32px)); padding: 14px 16px 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); }
+.vd-painel[hidden] { display: none; }
+.vd-painel p { margin: 0; }
+.vd-tit { font: 600 0.9375rem var(--font-display); }
+.vd-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.vd-seg { display: inline-flex; padding: 3px; border-radius: 14px; background: color-mix(in srgb, var(--vd-texto) 8%, transparent); }
+.vd-seg button { min-height: 38px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: none; color: inherit; font: 500 0.8125rem var(--font-sans); cursor: pointer; }
+.vd-seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); font-weight: 600; }
+.vd-nota { margin-top: 12px !important; font-size: 0.8125rem; color: var(--vd-texto-2); }
+@media (pointer: coarse) { .vd-seg button { min-height: 44px; } }
+.vd-chip:focus-visible, .vd-seg button:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+</style>
+<script>
+// protótipo do vidro: aplica as escolhas guardadas antes de a página aparecer
+(function () {
+  var r = document.documentElement;
+  var pega = function (k, d) { try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  r.classList.toggle("vd-on", pega("dp666.proto.vidro", "on") === "on");
+  r.classList.toggle("vd-fume", pega("dp666.proto.tom", "tema") === "fume");
+  r.classList.toggle("vd-sem", pega("dp666.vidro", "") === "reduzir");
+})();
+</script>
+</head>
+<body class="leitura"><svg class="vd-filtros" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="vd-lente" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28255%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="h"/><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%280%2C255%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="v"/><feComposite in="h" in2="v" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mapa"/><feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="le-topo"><div class="le-topo-in">
+  <a class="le-marca" href="../">DP-666<span class="le-marca-resto">: the definitive guide</span></a>
+  <nav class="le-acoes" aria-label="Language and interactive guide">
+    <a class="le-lingua" href="../../laboratorio/" hreflang="pt-BR" lang="pt-BR">PT</a>
+    <a class="le-abrir" href="../#laboratorio">Open in the interactive guide</a>
+  </nav>
+</div></header>
+<div class="app"><div class="main">
+<main id="main">
+<article class="page" id="page-laboratorio">
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>More</p><h1>Lab</h1><p class="meta">Updated Nov 21, 2026 · 19 sources</p></header>
+<p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
+<div class="prose"><p>Project ideas around the DP-666, with what is already known about each one. Nothing here is finished: these are paths that have been studied, with the limits found.</p>
+<h2 id="laboratorio--ai-controlled-radio">AI-controlled radio</h2>
+<p>An AI agent that runs commands on the computer, such as Claude Code, can talk to the radio through the XDR-GTK protocol: tune (<code>T99500</code> goes to 99.5 MHz), change the filter and AGC and read the signal and RDS back.</p>
+<ul>
+<li><strong>Straight over USB:</strong> a script talks to the serial port. It is the simplest way, but it keeps the port to itself.</li>
+<li><strong>Through fm-dx-webserver:</strong> it also accepts commands from other programs, as the fm-dx-console terminal client does. That way the radio stays reachable from the browser.</li>
+<li><strong>How to package it:</strong> a local MCP server with tools such as "tune", "read RDS" and "scan band". Claude Code accepts MCP servers that run as processes on the machine, and the non-interactive mode (<code>claude -p</code>) lets you schedule routines, such as a scan in the small hours.</li>
+</ul>
+<p><strong>Limits:</strong> the AI reads numbers and RDS, but doesn’t hear the audio. Each action takes a few seconds, so monitoring for hours requires a script that runs on its own. And Mod17’s compatibility with the protocol needs testing.</p>
+<h2 id="laboratorio--monitoring-radio-news">Monitoring radio news</h2>
+<p>AI doesn’t process audio, but you can put a transcription step in between:</p>
+<ol>
+<li><strong>Capture:</strong> a cable from the radio’s headphone output to a sound card on the computer.</li>
+<li><strong>Transcription:</strong> a speech-to-text model, such as Whisper, transcribes the speech.</li>
+<li><strong>Filter:</strong> a script picks out the passages with words such as "accident", "road closed" or "fire". This keeps the cost low.</li>
+<li><strong>Analysis:</strong> the AI summarizes and organizes each case (what, where, when, severity) and checks it on the web.</li>
+<li><strong>Delivery:</strong> an alert on the phone or a daily summary.</li>
+</ol>
+<p><strong>Limits:</strong> the DP-666 tunes one station at a time; for several at once, you need more radios or an SDR. Many stations also stream online, which is simpler for news. The DP-666 doesn’t receive police, fire or rescue radio, only FM, AM and shortwave stations.</p>
+<h2 id="laboratorio--emulating-the-interface-on-a-computer">Emulating the interface on a computer</h2>
+<ul>
+<li><strong>Official firmware:</strong> feasible on Wokwi, an ESP32 simulator that is free for personal use, with an ESP32, an ILI9341 screen, an encoder and buttons. Without the tuner, the firmware would stop at "Tuner: !None!", but the open code lets you swap the TEF6686 for a fake one or create a virtual chip with Wokwi’s I²C chips API. Touch wouldn’t work, because Wokwi’s touchscreen is capacitive (FT6206), not resistive like the DP-666’s.</li>
+<li><strong>Megatron:</strong> only in theory. You would need to run the binary as it is and create virtual versions of the tuner, the keypad and touch that give the expected answers. Espressif’s QEMU isn’t practical for this, because SPI devices, such as the screen, don’t work well in it.</li>
+<li><strong>Mirroring the radio’s screen on a PC:</strong> neither firmware sends the screen image.</li>
+</ul>
+<h2 id="laboratorio--configurator-on-a-computer-and-a-phone">Configurator on a computer and a phone</h2>
+<p>The idea: put together settings and memory channels on a computer or a phone and send them to the radio.</p>
+<p><strong>What already exists:</strong></p>
+<ul>
+<li><strong>Official firmware, over USB:</strong> <code>s</code> lists the memory channels, <code>S</code> saves one and <code>l</code> exports the station log.</li>
+<li><strong>Mod17:</strong> the data lives in internal files (see <a href="../mod17/">Hidden features of Mod17</a>), and Manage my data mode waits for commands from a PC, but the protocol isn’t public.</li>
+</ul>
+<p><strong>Three paths:</strong></p>
+<ol>
+<li><strong>Editing the backup:</strong> read the flash with esptool, edit memory channels, names and settings and write it back. On Mod17, the format can be worked out by comparing two backups, before and after changing a setting. It is safe, but only works over USB, with the radio in flashing mode.</li>
+<li><strong>A web page over USB:</strong> Web Serial lets a page talk to the radio without installing anything, in Chrome and Edge on a computer. It doesn’t work in Safari.</li>
+<li><strong>A settings page on the radio itself:</strong> the official firmware already has a web server. By modifying the firmware, you could add a configuration page that any phone opens over Wi-Fi.</li>
+</ol>
+<p><strong>On a phone:</strong> the iPhone doesn’t talk to common USB-serial adapters, so only over Wi-Fi or Bluetooth Low Energy. On Android, you can use the cable, with the usb-serial-for-android library, which supports the CH340.</p>
+<h2 id="laboratorio--bluetooth-as-a-configuration-channel">Bluetooth as a configuration channel</h2>
+<ul>
+<li><strong>Pros:</strong> Bluetooth Low Energy (BLE) is the only way for an iPhone app to talk to the radio without a router, because BLE devices don’t depend on Apple’s MFi program. It also uses less battery than Wi-Fi.</li>
+<li><strong>Cons:</strong> classic Bluetooth, in serial mode, doesn’t work with iPhone apps. From the browser, Web Bluetooth works in Chrome and Edge, but not in Safari or on iOS.</li>
+<li><strong>In the firmware:</strong> Mod17 already includes Bluetooth, but only for the "slave host" function. The official firmware doesn’t use Bluetooth, and a v2.20 package for the DP-666 takes 3,064 of the 3,072 KB reserved for the program. To make it fit, the radio’s memory would have to be reorganized.</li>
+</ul>
+<h2 id="laboratorio--swapping-the-esp32-for-a-newer-model">Swapping the ESP32 for a newer model?</h2>
+<p>The DP-666 uses the ESP32-WROOM-32U: 4 MB of flash, no PSRAM and a connector for an external antenna. Espressif classifies this module as not recommended for new designs. The current model in the same family is the WROOM-32UE, with the same footprint. On it, the six flash pins (17 to 22) are left unconnected, but the DP-666 doesn’t use those pins.</p>
+<p>Short answer: only the WROOM-32UE without PSRAM can replace the current one. The others need a new board, and none of them improves reception.</p>
+<p>The figure below shows the modules to scale. Tap a pin to see what it does on the DP-666.</p>
+<figure class="figure figure-3d"><div class="figure-body"><div class="viewer3d"><div class="v3-ui"><a class="v3-open" href="../#laboratorio">Open the 3D view</a><p class="v3-note">Downloads a 648 KB file only when you ask. Works on phones and computers.</p></div></div></div><figcaption><span class="fig-n">Figure 1</span>ESP32 modules to scale, with the pins colored by their function on the DP-666. Outer dimensions from Espressif’s datasheets; the position of the side pins and of the antenna connector is approximate. The grid has 5 mm squares.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Dimensions</th>
+<th>Memory</th>
+<th>Does it fit the DP-666?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WROOM-32U (the current one)</td>
+<td>18 × 19.2 × 3.2 mm</td>
+<td>4 MB of flash</td>
+<td>It is the original</td>
+</tr>
+<tr>
+<td>WROOM-32UE, versions N4, N8 and N16</td>
+<td>18 × 19.2 × 3.2 mm</td>
+<td>4, 8 or 16 MB of flash</td>
+<td><strong>Yes:</strong> the pins the DP-666 uses are in the same places</td>
+</tr>
+<tr>
+<td>WROOM-32UE with PSRAM (N4R2, N8R2 and N16R2)</td>
+<td>18 × 19.2 × 3.2 mm</td>
+<td>Up to 16 MB of flash and 2 MB of PSRAM</td>
+<td><strong>No:</strong> GPIO 16, the screen reset, is tied to the PSRAM</td>
+</tr>
+<tr>
+<td>WROVER-IE</td>
+<td>18 × 31.4 × 3.3 mm</td>
+<td>Up to 16 MB of flash and 8 MB of PSRAM</td>
+<td><strong>No:</strong> it is 12 mm longer, and GPIO 16 and 17 (screen reset and DC) go to the PSRAM</td>
+</tr>
+<tr>
+<td>S3-WROOM-1U</td>
+<td>18 × 19.2 × 3.2 mm</td>
+<td>Up to 16 MB of flash and PSRAM</td>
+<td><strong>No:</strong> 41 pins in a different order</td>
+</tr>
+<tr>
+<td>C5-WROOM-1U</td>
+<td>18 × 21.2 × 3.3 mm</td>
+<td>Up to 32 MB of flash and 8 MB of PSRAM</td>
+<td><strong>No:</strong> a different pinout and up to 22 GPIOs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="laboratorio--what-you-could-gain">What you could gain</h3>
+<ul>
+<li><strong>More flash (WROOM-32UE N8 or N16):</strong> the program already fills almost all of its reserved area. The v2.20 package used 3,064 of the 3,072 KB, and v2.20.12 grew that area to 3,776 KB, leaving 192 KB for files, where the station log lives. With 8 or 16 MB, a bigger log and two copies of the program would fit, which allows updating over Wi-Fi. To use the space, you have to compile with another partition table, and the official firmware has no over-the-air update.</li>
+<li><strong>PSRAM:</strong> it would give memory to build the whole screen before showing it, without flicker. Today the code draws in small pieces (the largest, the frequency, is 200 × 50 pixels), because the whole 320 × 240 screen at 16 bits takes 150 KB and would compete with Wi-Fi for internal RAM.</li>
+<li><strong>Native USB (S3):</strong> the radio would show up on the computer as a serial port without the CH340. It could even work as a sound card, if the new board routed the audio to the ESP32.</li>
+<li><strong>More analog inputs (S3):</strong> the S3’s ADC1 has 10 channels, so the battery could sit on a channel that works with Wi-Fi on. On the DP-666, it is on GPIO 13, on ADC2, which is why the reading disappears with Wi-Fi.</li>
+<li><strong>Wi-Fi 6 at 5 GHz (C5):</strong> it only helps with the connection to the router. The C5 has a single core and Bluetooth LE only.</li>
+</ul>
+<h3 id="laboratorio--what-doesnt-change">What doesn’t change</h3>
+<ul>
+<li><strong>Reception and sound:</strong> the TEF6686 does the tuning and signal processing. The ESP32 handles the screen, the buttons and communication, so a faster processor doesn’t change sensitivity, selectivity or audio.</li>
+<li><strong>Screen speed:</strong> the official firmware’s wiki says to run the screen’s SPI at 7.5 MHz, and even lower if noise shows up around 90 MHz. The limit is interference with the radio, not the processor.</li>
+<li><strong>Free pins:</strong> the official code uses 25 of the module’s 26 GPIOs. GPIO 12 is left, and it can’t be high at boot. A new function would need a pin expander.</li>
+</ul>
+<h3 id="laboratorio--in-practice">In practice</h3>
+<ul>
+<li><strong>If the module burns out:</strong> use the WROOM-32UE without PSRAM (N4, N8 or N16). It has the same chip in a newer revision (ESP32-D0WD-V3) and the same antenna connector. The swap needs a hot air station, because of the ground pad under the module.</li>
+<li><strong>To get PSRAM, native USB or 5 GHz:</strong> that is a new board design, with the firmware adapted. The official firmware is made for the classic ESP32.</li>
+</ul>
+<h2 id="laboratorio--sources">Sources</h2>
+<ul>
+<li class="so-link"><a href="https://documentation.espressif.com/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf" target="_blank" rel="noopener noreferrer">Espressif — ESP32-WROOM-32D and WROOM-32U datasheet</a></li>
+<li class="so-link"><a href="https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.html" target="_blank" rel="noopener noreferrer">Espressif — ESP32-WROOM-32E and WROOM-32UE datasheet</a></li>
+<li class="so-link"><a href="https://documentation.espressif.com/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf" target="_blank" rel="noopener noreferrer">Espressif — ESP32-WROVER-E and WROVER-IE datasheet</a></li>
+<li class="so-link"><a href="https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.html" target="_blank" rel="noopener noreferrer">Espressif — ESP32-S3-WROOM-1 and WROOM-1U datasheet</a></li>
+<li class="so-link"><a href="https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.html" target="_blank" rel="noopener noreferrer">Espressif — ESP32-C5-WROOM-1 and WROOM-1U datasheet</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/TEF6686_ESP32.ino" target="_blank" rel="noopener noreferrer">PE5PVB — TEF6686_ESP32.ino, with the pins used</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki/Installing-the-software" target="_blank" rel="noopener noreferrer">PE5PVB wiki — Installing the software (screen SPI)</a></li>
+<li class="so-link"><a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">three.js, the library used in the 3D view (MIT license)</a></li>
+<li class="so-link"><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">Claude Code — MCP</a></li>
+<li class="so-link"><a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer">Claude Code — non-interactive mode</a></li>
+<li class="so-link"><a href="https://github.com/bkram/fm-dx-console" target="_blank" rel="noopener noreferrer">fm-dx-console</a></li>
+<li class="so-link"><a href="https://docs.wokwi.com/guides/esp32" target="_blank" rel="noopener noreferrer">Wokwi — ESP32 simulation</a></li>
+<li class="so-link"><a href="https://docs.wokwi.com/chips-api/getting-started" target="_blank" rel="noopener noreferrer">Wokwi — custom chips</a></li>
+<li class="so-link"><a href="https://esp32.com/viewtopic.php?p=151786" target="_blank" rel="noopener noreferrer">ESP32 forum — devices in QEMU</a></li>
+<li class="so-link"><a href="https://www.testmuai.com/web-technologies/web-serial/" target="_blank" rel="noopener noreferrer">Web Serial — compatibility</a></li>
+<li class="so-link"><a href="https://origin-devforums.apple.com/forums/thread/834899" target="_blank" rel="noopener noreferrer">Apple forum — USB-serial on the iPhone</a></li>
+<li class="so-link"><a href="https://github.com/mik3y/usb-serial-for-android" target="_blank" rel="noopener noreferrer">usb-serial-for-android</a></li>
+<li class="so-link"><a href="https://developer.apple.com/forums/thread/765687" target="_blank" rel="noopener noreferrer">Apple forum — BLE and MFi</a></li>
+<li class="so-link"><a href="https://web-platform-dx.github.io/web-features-explorer/features/web-bluetooth" target="_blank" rel="noopener noreferrer">Web Bluetooth — compatibility</a></li>
+</ul></div>
+<nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Lab</p><a class="prox-next" href="../fontes/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Sources</span><span class="prox-desc">Every source cited in the guide, without repeats.</span></span></a><h2 class="mi-grupo">Related reading</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../computador/"><span class="mi-nome">Computer and connectivity<span class="mi-sub">What already works from a computer</span></span></a></li><li class="mi-item"><a class="mi" href="../hardware/#hardware--pins-and-addresses"><span class="mi-nome">Hardware<span class="mi-sub">Pins and addresses</span></span></a></li></ul><p class="prox-volta"><a href="../comparacao/">Previous page: Comparison with other radios</a><a href="../">Back to the menu</a></p></nav>
+</article>
+<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/">Common problems</a></li><li><a href="../codigos/">Screen messages and codes</a></li><li><a href="../firmwares/">Megatron vs. official</a></li><li><a href="../oficial/">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/" aria-current="page">Lab</a></li><li><a href="../fontes/">Sources</a></li></ul></nav>
+</main>
+<footer class="site-foot">
+      <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
+      <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
+      <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
+      <p>Updated Nov 21, 2026 · 15 pages · 124 sources cited.</p>
+    </footer>
+</div></div>
+<script>if (false) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>
+<script>
+// PROTÓTIPO · Liquid Glass e detalhes do iOS 26: o painel da prévia, o botão "Reduzir transparência" no menu, a luz do
+// toque, o botão Menu que volta ao subir a página e a lente (só nos navegadores Chromium)
+(function () {
+  var r = document.documentElement, en = /^en/.test(r.lang);
+  var T = en ? {
+    chip: "Prototype: glass", titulo: "Liquid Glass prototype", vidro: "Glass", on: "On", off: "Off", tom: "Tone",
+    tema: "Theme", fume: "Smoked", reduzir: "Reduce transparency",
+    lente: "Lens: active in this browser (Chrome or Edge).",
+    semLente: "Lens: Chrome and Edge only. Safari shows frosted glass, without the edge bending.",
+    nota: "Glass only on the floating controls: Menu, section card, minimized radio and reading bar."
+  } : {
+    chip: "Protótipo: vidro", titulo: "Protótipo do Liquid Glass", vidro: "Vidro", on: "Ligado", off: "Desligado", tom: "Tom",
+    tema: "Do tema", fume: "Fumê", reduzir: "Reduzir transparência",
+    lente: "Lente: ativa neste navegador (Chrome ou Edge).",
+    semLente: "Lente: só no Chrome e no Edge. No Safari, fica o vidro fosco, sem a curva nas bordas.",
+    nota: "Vidro só nos controles que flutuam: Menu, cartão da seção, rádio minimizado e barra de leitura."
+  };
+  var pega = function (k, d) { try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  var guarda = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } };
+  var el = function (tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+    if (html) e.innerHTML = html;
+    return e;
+  };
+
+  // a lente: só onde o backdrop-filter aceita filtro SVG (Chromium). O filtro já está no começo do <body>
+  var marcas = navigator.userAgentData && navigator.userAgentData.brands;
+  var chromium = !!(marcas && marcas.some(function (x) { return /Chromium/.test(x.brand); }));
+  if (chromium && document.getElementById("vd-lente")) r.classList.add("vd-lente");
+
+  function pintar() {
+    r.classList.toggle("vd-on", pega("dp666.proto.vidro", "on") === "on");
+    r.classList.toggle("vd-fume", pega("dp666.proto.tom", "tema") === "fume");
+    r.classList.toggle("vd-sem", pega("dp666.vidro", "") === "reduzir");
+    document.querySelectorAll("[data-vd-vidro]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vd-vidro") === pega("dp666.proto.vidro", "on"))); });
+    document.querySelectorAll("[data-vd-tom]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vd-tom") === pega("dp666.proto.tom", "tema"))); });
+    document.querySelectorAll(".vd-reduzir").forEach(function (b) { b.setAttribute("aria-pressed", String(pega("dp666.vidro", "") === "reduzir")); });
+  }
+
+  // a borda de rolagem, embaixo, onde ficam o botão Menu e o rádio minimizado (só no guia interativo)
+  var knob = document.getElementById("sintonia");
+  if (knob) document.body.appendChild(el("div", { "class": "vd-borda", "aria-hidden": "true" }));
+
+  // o painel do protótipo
+  var proto = el("div", { "class": "vd-proto" });
+  var chip = el("button", { "class": "vd-chip", type: "button", "aria-expanded": "false", "aria-controls": "vd-painel" }, '<i aria-hidden="true"></i>' + T.chip);
+  var painel = el("div", { "class": "vd-painel", id: "vd-painel", role: "group", "aria-label": T.titulo, hidden: "" },
+    '<p class="vd-tit">' + T.titulo + "</p>" +
+    '<div class="vd-linha"><span id="vd-l1">' + T.vidro + '</span><div class="vd-seg" role="group" aria-labelledby="vd-l1">' +
+    '<button type="button" data-vd-vidro="on">' + T.on + '</button><button type="button" data-vd-vidro="off">' + T.off + "</button></div></div>" +
+    '<div class="vd-linha"><span id="vd-l2">' + T.tom + '</span><div class="vd-seg" role="group" aria-labelledby="vd-l2">' +
+    '<button type="button" data-vd-tom="tema">' + T.tema + '</button><button type="button" data-vd-tom="fume">' + T.fume + "</button></div></div>" +
+    (knob ? "" : '<div class="vd-linha"><button type="button" class="vd-reduzir" aria-pressed="false">' + T.reduzir + "</button></div>") +
+    '<p class="vd-nota">' + (r.classList.contains("vd-lente") ? T.lente : T.semLente) + "</p>" +
+    '<p class="vd-nota">' + T.nota + "</p>");
+  proto.appendChild(chip);
+  proto.appendChild(painel);
+  document.body.appendChild(proto);
+  chip.addEventListener("click", function () {
+    var abrir = painel.hidden;
+    painel.hidden = !abrir;
+    chip.setAttribute("aria-expanded", String(abrir));
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !painel.hidden) { painel.hidden = true; chip.setAttribute("aria-expanded", "false"); chip.focus(); } });
+  painel.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.hasAttribute("data-vd-vidro")) guarda("dp666.proto.vidro", b.getAttribute("data-vd-vidro"));
+    if (b.hasAttribute("data-vd-tom")) guarda("dp666.proto.tom", b.getAttribute("data-vd-tom"));
+    pintar();
+  });
+
+  // "Reduzir transparência" no rodapé do menu, ao lado do tema: o Safari não informa essa escolha do aparelho ao site
+  var conta = document.querySelector(".pausa-conta");
+  if (conta) {
+    var red = el("button", { "class": "vd-reduzir", type: "button", "aria-pressed": "false" },
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M4 14 L14 4 M9 20 L20 9"></path></svg><span>' + T.reduzir + "</span>");
+    var temaBtn = conta.querySelector(".tema-btn");
+    if (temaBtn && temaBtn.nextSibling) conta.insertBefore(red, temaBtn.nextSibling); else conta.appendChild(red);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".vd-reduzir");
+    if (!b) return;
+    guarda("dp666.vidro", pega("dp666.vidro", "") === "reduzir" ? "" : "reduzir");
+    pintar();
+  });
+
+  // a luz do toque: nasce onde o dedo (ou o ponteiro) encosta e se apaga devagar
+  var vidros = ".sintonia, .rv-mini, .vd-chip";
+  document.addEventListener("pointerdown", function (e) {
+    var v = e.target.closest(vidros);
+    if (!v || !r.classList.contains("vd-on")) return;
+    var q = v.getBoundingClientRect();
+    v.style.setProperty("--vd-x", (e.clientX - q.left) + "px");
+    v.style.setProperty("--vd-y", (e.clientY - q.top) + "px");
+    v.classList.add("vd-toque");
+  }, { passive: true });
+  var soltar = function () { document.querySelectorAll(".vd-toque").forEach(function (v) { v.classList.remove("vd-toque"); }); };
+  ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(function (t) { window.addEventListener(t, soltar, { passive: true }); });
+
+  // o botão Menu encolhe ao descer a página (o guia já faz) e volta inteiro ao subir, como a barra de abas do iOS 26
+  if (knob) {
+    var ultimo = window.scrollY, conta2 = 0;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, d = y - ultimo;
+      ultimo = y;
+      conta2 = (d > 0) === (conta2 > 0) ? conta2 + d : d;
+      if (conta2 < -24) knob.classList.add("vd-solta");
+      else if (conta2 > 12 || y <= 48) knob.classList.remove("vd-solta");
+    }, { passive: true });
+  }
+
+  pintar();
+})();
+</script>
+</body>
+</html>

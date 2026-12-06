@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1f5" data-auto="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e131d" data-auto="#0e131d" media="(prefers-color-scheme: dark)">
+<script>
+// tema do guia (tema.py): aplica a escolha guardada antes de a página aparecer; sem escolha, segue o aparelho
+(function () {
+  var T = {"claro": "#eef1f5", "escuro": "#0e131d", "radio-essence": "#000000", "radio-cyan": "#000000", "radio-crimson": "#000000", "radio-monochrome": "#000000", "radio-volcano": "#080031", "radio-dendro": "#000000", "radio-sakura": "#000000", "radio-whiteout": "#deffe6", "radio-tangerine": "#000000", "radio-ocean": "#000000", "radio-indigo": "#000000", "radio-queer": "#210008", "radio-goldbrite": "#000000", "radio-bubblegum": "#190429", "radio-aurora": "#000000", "radio-ember": "#000000", "radio-glacier": "#000000"};
+  window.dp666Tema = function (t) {
+    var ok = Object.prototype.hasOwnProperty.call(T, t), r = document.documentElement;
+    if (ok) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < m.length; i++) m[i].setAttribute("content", ok ? T[t] : m[i].getAttribute("data-auto"));
+  };
+  try { window.dp666Tema(JSON.parse(window.localStorage.getItem("dp666.tema"))); } catch (e) { /* sem armazenamento: segue o aparelho */ }
+})();
+</script>
+<title>Protótipo do vidro · Uso do rádio | DP-666: o guia definitivo</title>
+<meta name="description" content="Controles, sintonia, memórias e buscas no Megatron Mod17.">
+<meta name="author" content="mflipe">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" hreflang="pt-BR" href="https://mflipe.github.io/guia-dp666/uso/">
+<link rel="alternate" hreflang="en" href="https://mflipe.github.io/guia-dp666/en/uso/">
+<link rel="canonical" href="https://mflipe.github.io/guia-dp666/uso/">
+<link rel="icon" href="../icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DP-666: o guia definitivo">
+<meta property="og:title" content="Uso do rádio">
+<meta property="og:description" content="Controles, sintonia, memórias e buscas no Megatron Mod17.">
+<meta property="og:url" content="https://mflipe.github.io/guia-dp666/uso/">
+<meta property="og:image" content="https://mflipe.github.io/guia-dp666/img/compartilhar-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O título do guia, o que ele cobre e o endereço, ao lado do botão de sintonia do menu do guia.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<style id="vidro-css">
+/* PROTÓTIPO · Liquid Glass e detalhes do iOS 26 no guia do DP-666
+   O vidro fica só na camada dos controles que flutuam sobre o conteúdo (HIG: materials.md › Liquid Glass): o botão
+   Menu, o cartão da seção, o rádio minimizado e a barra das páginas de leitura. Texto, tabelas e desenhos continuam
+   sólidos. O vidro tem 80% de tinta: o texto por cima passa de 7:1, e o secundário de 4,5:1, mesmo com branco ou preto
+   puro atrás, porque o Safari não avisa quando o aparelho pede "Reduzir transparência". Estes estilos ficam fora das
+   camadas do guia, então valem por cima delas. */
+
+:root {
+  --vd-base: var(--surface);
+  --vd-fundo: color-mix(in srgb, var(--vd-base) 80%, transparent);
+  --vd-texto: var(--ink);
+  --vd-texto-2: color-mix(in srgb, var(--ink) 78%, var(--surface));
+  --vd-luz: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.30));
+  --vd-luz-fraca: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.07));
+  --vd-fio: light-dark(rgb(15 20 28 / 0.10), rgb(255 255 255 / 0.10));
+  --vd-sombra: 0 10px 30px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.12);
+  --vd-desfoque: blur(14px) saturate(180%);
+  --vd-brilho: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));
+  /* mola: passa um pouco do ponto e volta, como o vidro que "flexiona" ao toque */
+  --vd-mola: linear(0, 0.22 7%, 0.62 17%, 0.98 29%, 1.07 37%, 1.06 45%, 1.01 58%, 0.99 72%, 1);
+}
+/* fumê: o vidro escuro dos controles do jogo, em qualquer tema */
+html.vd-fume {
+  --vd-base: rgb(12 16 24);
+  --vd-texto: rgb(238 242 248);
+  --vd-texto-2: rgb(169 180 196);
+  --vd-luz: rgb(255 255 255 / 0.38);
+  --vd-luz-fraca: rgb(255 255 255 / 0.06);
+  --vd-fio: rgb(255 255 255 / 0.10);
+  --vd-brilho: rgb(255 255 255 / 0.22);
+}
+
+/* ---------------------------------------------------------------- o vidro */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-fundo);
+  -webkit-backdrop-filter: var(--vd-desfoque);
+  backdrop-filter: var(--vd-desfoque);
+  color: var(--vd-texto);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--vd-fio), var(--vd-sombra);
+}
+/* o fio de luz da borda, mais forte no alto à esquerda, de onde vem a luz */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, var(--vd-luz), transparent 34%, transparent 66%, var(--vd-luz-fraca));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+html.vd-on .rv-mini { position: relative; }
+/* minimizado, o rádio é só o mini player: sem o corte do painel, o vidro (e a lente do Chrome) vê o que está atrás */
+html.vd-on .rv-doca[data-estado="minimizado"] .rv { overflow: visible; }
+html.vd-on .cartao-n, html.vd-on .rv-mini-t span { color: var(--vd-texto-2); }
+html.vd-on .rv-mini { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico:hover { background: color-mix(in srgb, var(--vd-texto) 9%, transparent); }
+html.vd-on:not(.vd-fume) .rv-mini-som[aria-pressed="true"] { color: var(--accent); }
+
+/* a lente: no Chrome e no Edge, o fundo se curva nas bordas do vidro (filtro SVG no backdrop-filter). O Safari ainda não
+   aplica filtro SVG no backdrop-filter; lá fica o vidro fosco */
+html.vd-on.vd-lente :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip) {
+  -webkit-backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+  backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+}
+
+/* ---------------------------------------------------------------- formas: cápsulas e cantos concêntricos */
+/* o canto de dentro acompanha o de fora: raio de dentro = raio de fora − a margem entre os dois */
+html.vd-on .rv-mini { border-radius: 24px; padding: 6px; }
+html.vd-on .rv-mini-abrir, html.vd-on .rv-mini .rv-ico { border-radius: 18px; }
+html.vd-on .rv-mini-tela { border-radius: 14px; padding: 4px; }
+html.vd-on .rv-mini-tela .rv-tela { border-radius: 10px; }
+/* as janelas (perfil e tema): 30 px por fora = 22 de margem + 8 das opções por dentro */
+html.vd-on .profile-dlg { border-radius: 30px; }
+html.vd-on .profile-dlg .opt { border-radius: 8px; }
+html.vd-on .profile-dlg :is(.btn-solid, .btn-ghost) { border-radius: 999px; }
+
+/* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
+html.vd-on .le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
+html.vd-on .le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
+html.vd-on :is(.le-lingua, .le-abrir) { border-radius: 20px; }
+
+/* ---------------------------------------------------------------- o toque: luz e um leve pulo, com mola */
+html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: padding 0.25s ease, gap 0.25s ease, opacity 0.25s ease, transform 0.5s var(--vd-mola), background-color 0.25s ease; }
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .rv-mini, .vd-chip)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--vd-x, 50%) var(--vd-y, 50%), var(--vd-brilho), transparent 65%);
+  opacity: 0; transition: opacity 0.6s ease;
+}
+html.vd-on .vd-toque::after { opacity: 1; transition-duration: 0.06s; }
+html.vd-on .vd-toque { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  html.vd-on .vd-toque { transform: none; }
+  html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: none; }
+}
+
+/* ---------------------------------------------------------------- o botão Menu encolhe ao rolar para baixo e volta ao subir */
+html.vd-on .sintonia.compacto.vd-solta { gap: 12px; padding-left: 18px; border-radius: 28px; }
+html.vd-on .sintonia.compacto.vd-solta .sin-rot { max-width: 170px; opacity: 1; }
+
+/* ---------------------------------------------------------------- a borda de rolagem: o texto esmaece ao passar por baixo dos controles */
+.vd-borda { display: none; }
+@media (max-width: 1279px), (pointer: coarse) {
+  html.vd-on .vd-borda {
+    display: block; position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; height: calc(84px + env(safe-area-inset-bottom, 0px)); pointer-events: none;
+    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 72%, transparent), transparent);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask: linear-gradient(to top, #000 30%, transparent); mask: linear-gradient(to top, #000 30%, transparent);
+  }
+  body.no-titulo .vd-borda, body.pausado .vd-borda { display: none !important; }
+}
+
+/* ---------------------------------------------------------------- reduzir transparência: no aparelho (Chrome) ou no menu */
+html.vd-sem :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.vd-sem .vd-borda { display: none !important; }
+@media (prefers-reduced-transparency: reduce) {
+  html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+    background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.vd-on .vd-borda { display: none !important; }
+}
+
+/* o botão "Reduzir transparência" no rodapé do menu, no mesmo desenho do botão de tema */
+.vd-reduzir { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.875rem var(--font-sans); cursor: pointer; }
+.vd-reduzir svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.vd-reduzir[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.vd-reduzir:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+@media (pointer: coarse) { .vd-reduzir { min-height: 44px; } }
+
+/* ---------------------------------------------------------------- o painel do protótipo (só nesta prévia) */
+.vd-proto { position: fixed; z-index: 66; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; font: 400 0.875rem/1.4 var(--font-sans); }
+body.pausado .vd-proto, body:has(#radio-doca[data-estado="aberto"]) .vd-proto { display: none; }
+.vd-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); font: 600 0.8125rem var(--font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vd-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-mark); }
+.vd-painel { position: relative; width: min(300px, calc(100vw - 32px)); padding: 14px 16px 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); }
+.vd-painel[hidden] { display: none; }
+.vd-painel p { margin: 0; }
+.vd-tit { font: 600 0.9375rem var(--font-display); }
+.vd-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.vd-seg { display: inline-flex; padding: 3px; border-radius: 14px; background: color-mix(in srgb, var(--vd-texto) 8%, transparent); }
+.vd-seg button { min-height: 38px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: none; color: inherit; font: 500 0.8125rem var(--font-sans); cursor: pointer; }
+.vd-seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); font-weight: 600; }
+.vd-nota { margin-top: 12px !important; font-size: 0.8125rem; color: var(--vd-texto-2); }
+@media (pointer: coarse) { .vd-seg button { min-height: 44px; } }
+.vd-chip:focus-visible, .vd-seg button:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+</style>
+<script>
+// protótipo do vidro: aplica as escolhas guardadas antes de a página aparecer
+(function () {
+  var r = document.documentElement;
+  var pega = function (k, d) { try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  r.classList.toggle("vd-on", pega("dp666.proto.vidro", "on") === "on");
+  r.classList.toggle("vd-fume", pega("dp666.proto.tom", "tema") === "fume");
+  r.classList.toggle("vd-sem", pega("dp666.vidro", "") === "reduzir");
+})();
+</script>
+</head>
+<body class="leitura"><svg class="vd-filtros" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="vd-lente" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28255%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="h"/><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%280%2C255%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="v"/><feComposite in="h" in2="v" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mapa"/><feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="le-topo"><div class="le-topo-in">
+  <a class="le-marca" href="../">DP-666<span class="le-marca-resto">: o guia definitivo</span></a>
+  <nav class="le-acoes" aria-label="Idioma e guia interativo">
+    <a class="le-lingua" href="../en/uso/" hreflang="en" lang="en">EN</a>
+    <a class="le-abrir" href="../#uso">Abrir no guia interativo</a>
+  </nav>
+</div></header>
+<div class="app"><div class="main">
+<main id="main">
+<article class="page" id="page-uso">
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>O rádio</p><h1>Uso do rádio</h1><p class="meta">Atualizado em 21/11/2026 · 2 fontes</p></header>
+<p class="le-aviso">Versão para leitura desta página. A busca, as ferramentas e o rádio virtual ficam no guia interativo.</p>
+<div class="prose"><p>Controles, sintonia, memórias e buscas no Megatron Mod17. Quando o comportamento vem do código do PE5PVB v2.00, base do Megatron, isso aparece como <span class="nw"><span class="src">código-base</span>.</span> Para o firmware oficial, veja <a href="../oficial/">Uso da linha oficial</a>.</p>
+<h2 id="botoes">Controles do rádio</h2><p class="tool-lead">Toque ou segure cada botão e knob para ver o que ele faz no seu firmware, em 3D ou na visualização simples.</p></div><div class="le-ferramenta"><p>Esta ferramenta funciona no guia interativo: <a href="../#uso">abrir a ferramenta</a>.</p></div><div class="prose">
+
+<h2 id="uso--onde-fica-cada-coisa">Onde fica cada coisa</h2>
+<figure class="figure figure-3d"><div class="figure-body"><div class="viewer3d"><div class="v3-ui"><a class="v3-open" href="../#uso">Ver o rádio em 3D</a><p class="v3-note">Baixa cerca de 860 KB só quando você pede. Funciona no celular e no computador.</p></div></div></div><figcaption><span class="fig-n">Figura 1</span>O rádio em 3D, montado com as fotos abaixo: uma caixa nas medidas do corpo, com a foto de cada lado, e os knobs e o conector da antena em 3D. A antena em si aparece só nas fotos.</figcaption></figure>
+
+<div class="fotos">
+<figure class="foto foto-larga"><img src="../img/dp666-frente.webp" width="1200" height="928" loading="lazy" alt="Frente do rádio: alto-falante à esquerda e tela à direita; embaixo da tela, BW, MODE e BAND, o teclado numérico com DX e Enter e o botão POWER, vermelho. A antena sai do topo, perto da lateral esquerda."><figcaption>Frente</figcaption></figure>
+<figure class="foto foto-larga"><img src="../img/dp666-verso.webp" width="1200" height="916" loading="lazy" alt="Verso do rádio com a etiqueta: FM de 65 a 108 MHz, LW de 144 a 513 kHz, MW de 520 a 1720 kHz (522 a 1791 kHz), SW de 1700 a 27000 kHz, bateria de 3,7 V e 5000 mAh e alimentação de 5 V pela USB, até 1,5 A."><figcaption>Verso</figcaption></figure>
+<figure class="foto foto-lado"><img src="../img/dp666-esquerda.webp" width="327" height="1000" loading="lazy" alt="Lateral esquerda, de cima para baixo: botão BOOT, marcado ESP32 BOOT, entrada de fone, LED e porta USB-C, marcada DC-IN 5V."><figcaption>Lateral esquerda</figcaption></figure>
+<figure class="foto foto-lado"><img src="../img/dp666-direita.webp" width="329" height="813" loading="lazy" alt="Lateral direita, de cima para baixo: knob TUNING, roda SQL com + em cima e − embaixo, e knob VOLUME."><figcaption>Lateral direita</figcaption></figure>
+<figure class="foto foto-faixa"><img src="../img/dp666-topo.webp" width="1200" height="272" loading="lazy" alt="Topo do rádio: o conector SMA da antena, marcado ANT, perto da lateral esquerda, e uma grade de doze furos ao lado dele."><figcaption>Topo, visto de cima com a frente para baixo</figcaption></figure>
+<figure class="foto foto-faixa"><img src="../img/dp666-fundo.webp" width="1200" height="254" loading="lazy" alt="Fundo do rádio: a chave geral, marcada Main switch, com ON à esquerda e OFF à direita, e uma grade de doze furos perto da lateral esquerda."><figcaption>Fundo, visto com a frente para cima</figcaption></figure>
+</div>
+
+<p class="fotos-credito">Fotos: mflipe, sob a licença CC BY 4.0.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lado</th>
+<th>O que tem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frente</td>
+<td>tela de toque, teclado numérico (0 a 9, DX e Enter), BW, MODE, BAND, POWER e alto-falante</td>
+</tr>
+<tr>
+<td>Lateral direita</td>
+<td>de cima para baixo: TUNING, a roda SQL (+ em cima, − embaixo) e VOLUME</td>
+</tr>
+<tr>
+<td>Lateral esquerda</td>
+<td>de cima para baixo: BOOT (marcado ESP32 BOOT), fone de 3,5 mm, LED de carga e USB-C (marcada DC-IN 5V)</td>
+</tr>
+<tr>
+<td>Topo</td>
+<td>conector SMA da antena, marcado ANT, perto da lateral esquerda, e uma grade de doze furos ao lado dele</td>
+</tr>
+<tr>
+<td>Verso</td>
+<td>etiqueta com as faixas, a bateria e a alimentação</td>
+</tr>
+<tr>
+<td>Fundo</td>
+<td>chave geral, marcada Main switch: ON para o lado esquerdo, OFF para o direito; e uma grade de furos embaixo do alto-falante</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="uso--teclado-físico-firmware">Teclado físico <span class="src">firmware</span></h2>
+<ul>
+<li><strong>0 a 9:</strong> digitam a frequência. A faixa e a frequência ficam verdes enquanto você digita.</li>
+<li><strong>Enter:</strong> confirma. Fora da digitação, age como o botão do knob.</li>
+<li><strong>DX durante a digitação:</strong> apaga o último dígito; toque longo limpa tudo.</li>
+<li><strong>DX:</strong> alterna entre digitar frequência e gravar memória.</li>
+<li><strong>DX longo:</strong> inicia o DX scan, só na tela principal. Qualquer tecla cancela.</li>
+<li><strong>0 curto, fora da digitação:</strong> liga e desliga o mudo.</li>
+</ul>
+<h2 id="uso--tela-e-toque">Tela e toque</h2>
+<ul>
+<li><strong>Áreas de toque:</strong> a metade esquerda da área de sinal abre os atalhos e a metade direita abre o menu. O volume se ajusta tocando nas metades da área de volume.</li>
+<li><strong>Abrem o teclado na tela:</strong> a frequência, a barra de passo e o rótulo da faixa.</li>
+<li><strong>Ícones tocáveis:</strong> MAN/AUTO/MEM, estéreo, mudo, RDS (abre a vista avançada), largura de banda (inclui AUTO BW), iMS, EQ, indicador de desvio, bateria e sono.</li>
+<li><strong>Squelch pelo toque:</strong> toque em SQ (fica verde) e gire o knob. Requer Rotary adjust squelch ligado.</li>
+<li><strong>Gestos extras <span class="nw"><span class="src">firmware</span>:</span></strong> tocar no canto superior esquerdo ativa a tela estática; toque longo no relógio sincroniza a hora; tocar em AUTO no SW ativa as bandas métricas; nas páginas RDS avançada e AF, tocar na metade inferior alterna entre elas.</li>
+<li><strong>Cores <span class="nw"><span class="src">firmware</span>:</span></strong> sinal a partir de 60 fica vermelho, a partir de 40 verde e abaixo disso amarelo. A bateria ganha moldura vermelha em 3,3 V. Com Wi-Fi, o ícone mostra "wifi" no lugar da bateria.</li>
+<li><strong>O que cada marca e mensagem quer dizer:</strong> veja <a href="../codigos/">Mensagens e códigos da tela</a>, com um campo para digitar o que aparece no rádio.</li>
+</ul>
+<h2 id="uso--sintonia">Sintonia</h2>
+<ul>
+<li><strong>Passos:</strong> FM aceita 50, 100 ou 200 kHz. A barra acima da frequência mostra o passo ativo; toda apagada significa passo padrão. No código-base, o knob alterna entre passo padrão, 10 kHz, 100 kHz, 1 MHz e 10 MHz.</li>
+<li><strong>AUTO:</strong> no código-base, a busca para em sinal com pouco ruído e pouco multipercurso, offset de até ±8 kHz e acima do squelch. Sensibilidade maior deixa a busca mais permissiva.</li>
+<li><strong>Largura de banda em FM:</strong> AUTO, 56, 64, 72, 84, 97, 114, 133, 151, 168, 184, 200, 217, 236, 254, 287 e 311 kHz. Em AM: 3, 4, 6 e 8 kHz.</li>
+<li><strong>iMS e EQ:</strong> supressão de multipercurso e equalização de canal do FM.</li>
+<li><strong>Squelch (Use squelch):</strong> On, Off ou Auto. Em On <span class="nw"><span class="src">código-base</span>,</span> no mínimo fica OFF e no máximo vira "ST", que só abre com sinal estéreo. Auto é um algoritmo próprio do Megatron. Para sinais fracos, use Off.</li>
+<li><strong>Saída MPX:</strong> Audio output em MPX entrega o sinal multiplex bruto, para decodificadores externos. Não serve para ouvir.</li>
+</ul>
+<h2 id="uso--memórias">Memórias</h2>
+<ul>
+<li><strong>Capacidade:</strong> 99 posições. Cada uma guarda faixa, frequência, largura de banda e estéreo/mono <span class="nw"><span class="src">código-base</span>.</span> Há também nomes por frequência (My frequency name).</li>
+<li><strong>Gravar:</strong> sintonize, aperte MODE até aparecer MEM, aperte o knob (MEM fica vermelho), escolha a posição e aperte de novo. Número vermelho indica posição ocupada; verde, livre.</li>
+<li><strong>Chamar:</strong> em MEM, gire o knob.</li>
+<li><strong>Apagar uma:</strong> no teclado da tela, use MEM/Delete no modo MEM, escolha a posição e confirme <span class="nw"><span class="src">firmware</span>.</span> Teste antes numa posição sem importância.</li>
+<li><strong>Arrange stations:</strong> "brokens" são buracos na lista. Only defrag fecha os buracos; Defrag and sort também ordena e remove duplicadas.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Delete stations apaga a faixa inteira</p>
+<p>Delete stations não apaga uma memória só. Ele pergunta a faixa e esvazia todas as memórias dela. Auto search em Overwrite também sobrescreve tudo. Só um backup recupera.</p>
+</div>
+<ul>
+<li><strong>Band save mode <span class="nw"><span class="src">firmware</span>:</span></strong> guarda as memórias juntas (Mixed Save), por faixa (Save by band) ou por horário (Save by time segment).</li>
+</ul>
+<h2 id="uso--auto-search-busca-automática">Auto search (busca automática)</h2>
+<ul>
+<li><strong>Opções:</strong> modo de gravação, faixa, amostras e tempo de retenção, limite de multipercurso, sensibilidade (FM de 1 a 15, AM de 1 a 20), prioridade Quality ou Quantity, largura salva, mudo e tela apagada durante a busca, canal inicial e limites do SW.</li>
+<li><strong>Modos de gravação:</strong> Overwrite, Append e Continuously append. O terceiro só aparece no firmware.</li>
+<li><strong>"99 Free":</strong> "Free" mostra as posições disponíveis. Em Overwrite, as 99 contam como livres porque serão sobrescritas.</li>
+</ul>
+<h3 id="uso--para-achar-estações-com-menos-chiado">Para achar estações com menos chiado</h3>
+<ol>
+<li>Faça o <a href="../backup/">backup</a> antes.</li>
+<li>Use Append, com o canal inicial depois da última memória.</li>
+<li>Use Quality priority e sensibilidade FM entre 3 e 5. No código-base, número menor é mais exigente.</li>
+<li>Use de 5 a 10 amostras e retenção de 100 a 200 ms.</li>
+<li>Deixe a tela apagada e o AF desligado durante a busca.</li>
+</ol>
+<h2 id="uso--dx-scan-frequency-scanning">DX scan (Frequency scanning)</h2>
+<ul>
+<li><strong>Opções:</strong> faixa, canal inicial e final, espera, Exclude/Only, cancelamento por Signal, Off ou Correct PI, Stay/Break, mudo e tela apagada. O firmware acrescenta Wait on signal only e Hold time.</li>
+<li><strong>Only <span class="nw"><span class="src">código-base</span>:</span></strong> percorre só as memórias ocupadas entre o canal inicial e o final.</li>
+<li><strong>Exclude <span class="nw"><span class="src">código-base</span>:</span></strong> varre a faixa passo a passo, sem usar as memórias.</li>
+<li><strong>Correct PI</strong> para quando decodifica o PI. <strong>Signal</strong> para quando encontra sinal limpo.</li>
+<li>O scan não grava nada. Qualquer tecla ou toque cancela.</li>
+</ul>
+<h2 id="uso--fontes">Fontes</h2>
+<ul>
+<li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">Manual DP-666 Megatron Mod17</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" rel="noopener noreferrer">PE5PVB/TEF6686_ESP32</a></li>
+</ul></div>
+<nav class="proximo" aria-label="Depois desta página"><p class="prox-fim">Fim de Uso do rádio</p><a class="prox-next" href="../ajustes/"><span class="prox-txt"><span class="prox-rot">Próxima página</span><span class="prox-nome">Ajustes do rádio</span><span class="prox-desc">Cada opção do menu dos dois firmwares, com os valores possíveis, o padrão de fábrica e o recomendado para o Brasil.</span></span></a><h2 class="mi-grupo">Também tem a ver</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../oficial/"><span class="mi-nome">Uso da linha oficial<span class="mi-sub">Os mesmos controles na linha oficial</span></span></a></li><li class="mi-item"><a class="mi" href="../problemas/"><span class="mi-nome">Problemas comuns<span class="mi-sub">Quando algo não responde como deveria</span></span></a></li></ul><p class="prox-volta"><a href="../hardware/">Página anterior: Hardware</a><a href="../">Voltar ao menu</a></p></nav>
+</article>
+<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Páginas do guia</h2><ul><li><a href="../brasil/">Configuração para o Brasil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/" aria-current="page">Uso do rádio</a></li><li><a href="../ajustes/">Ajustes do rádio</a></li><li><a href="../computador/">Computador e conectividade</a></li><li><a href="../problemas/">Problemas comuns</a></li><li><a href="../codigos/">Mensagens e códigos da tela</a></li><li><a href="../firmwares/">Megatron × oficial</a></li><li><a href="../oficial/">Uso da linha oficial</a></li><li><a href="../mod17/">Recursos ocultos do Mod17</a></li><li><a href="../backup/">Backup e gravação</a></li><li><a href="../comparacao/">Comparação com outros rádios</a></li><li><a href="../laboratorio/">Laboratório</a></li><li><a href="../fontes/">Fontes</a></li></ul></nav>
+</main>
+<footer class="site-foot">
+      <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
+      <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
+      <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
+      <p>Prévia de 21/11/2026 · 15 páginas · 124 fontes citadas.</p>
+    </footer>
+</div></div>
+<script>if (false) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>
+<script>
+// PROTÓTIPO · Liquid Glass e detalhes do iOS 26: o painel da prévia, o botão "Reduzir transparência" no menu, a luz do
+// toque, o botão Menu que volta ao subir a página e a lente (só nos navegadores Chromium)
+(function () {
+  var r = document.documentElement, en = /^en/.test(r.lang);
+  var T = en ? {
+    chip: "Prototype: glass", titulo: "Liquid Glass prototype", vidro: "Glass", on: "On", off: "Off", tom: "Tone",
+    tema: "Theme", fume: "Smoked", reduzir: "Reduce transparency",
+    lente: "Lens: active in this browser (Chrome or Edge).",
+    semLente: "Lens: Chrome and Edge only. Safari shows frosted glass, without the edge bending.",
+    nota: "Glass only on the floating controls: Menu, section card, minimized radio and reading bar."
+  } : {
+    chip: "Protótipo: vidro", titulo: "Protótipo do Liquid Glass", vidro: "Vidro", on: "Ligado", off: "Desligado", tom: "Tom",
+    tema: "Do tema", fume: "Fumê", reduzir: "Reduzir transparência",
+    lente: "Lente: ativa neste navegador (Chrome ou Edge).",
+    semLente: "Lente: só no Chrome e no Edge. No Safari, fica o vidro fosco, sem a curva nas bordas.",
+    nota: "Vidro só nos controles que flutuam: Menu, cartão da seção, rádio minimizado e barra de leitura."
+  };
+  var pega = function (k, d) { try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  var guarda = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } };
+  var el = function (tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+    if (html) e.innerHTML = html;
+    return e;
+  };
+
+  // a lente: só onde o backdrop-filter aceita filtro SVG (Chromium). O filtro já está no começo do <body>
+  var marcas = navigator.userAgentData && navigator.userAgentData.brands;
+  var chromium = !!(marcas && marcas.some(function (x) { return /Chromium/.test(x.brand); }));
+  if (chromium && document.getElementById("vd-lente")) r.classList.add("vd-lente");
+
+  function pintar() {
+    r.classList.toggle("vd-on", pega("dp666.proto.vidro", "on") === "on");
+    r.classList.toggle("vd-fume", pega("dp666.proto.tom", "tema") === "fume");
+    r.classList.toggle("vd-sem", pega("dp666.vidro", "") === "reduzir");
+    document.querySelectorAll("[data-vd-vidro]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vd-vidro") === pega("dp666.proto.vidro", "on"))); });
+    document.querySelectorAll("[data-vd-tom]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vd-tom") === pega("dp666.proto.tom", "tema"))); });
+    document.querySelectorAll(".vd-reduzir").forEach(function (b) { b.setAttribute("aria-pressed", String(pega("dp666.vidro", "") === "reduzir")); });
+  }
+
+  // a borda de rolagem, embaixo, onde ficam o botão Menu e o rádio minimizado (só no guia interativo)
+  var knob = document.getElementById("sintonia");
+  if (knob) document.body.appendChild(el("div", { "class": "vd-borda", "aria-hidden": "true" }));
+
+  // o painel do protótipo
+  var proto = el("div", { "class": "vd-proto" });
+  var chip = el("button", { "class": "vd-chip", type: "button", "aria-expanded": "false", "aria-controls": "vd-painel" }, '<i aria-hidden="true"></i>' + T.chip);
+  var painel = el("div", { "class": "vd-painel", id: "vd-painel", role: "group", "aria-label": T.titulo, hidden: "" },
+    '<p class="vd-tit">' + T.titulo + "</p>" +
+    '<div class="vd-linha"><span id="vd-l1">' + T.vidro + '</span><div class="vd-seg" role="group" aria-labelledby="vd-l1">' +
+    '<button type="button" data-vd-vidro="on">' + T.on + '</button><button type="button" data-vd-vidro="off">' + T.off + "</button></div></div>" +
+    '<div class="vd-linha"><span id="vd-l2">' + T.tom + '</span><div class="vd-seg" role="group" aria-labelledby="vd-l2">' +
+    '<button type="button" data-vd-tom="tema">' + T.tema + '</button><button type="button" data-vd-tom="fume">' + T.fume + "</button></div></div>" +
+    (knob ? "" : '<div class="vd-linha"><button type="button" class="vd-reduzir" aria-pressed="false">' + T.reduzir + "</button></div>") +
+    '<p class="vd-nota">' + (r.classList.contains("vd-lente") ? T.lente : T.semLente) + "</p>" +
+    '<p class="vd-nota">' + T.nota + "</p>");
+  proto.appendChild(chip);
+  proto.appendChild(painel);
+  document.body.appendChild(proto);
+  chip.addEventListener("click", function () {
+    var abrir = painel.hidden;
+    painel.hidden = !abrir;
+    chip.setAttribute("aria-expanded", String(abrir));
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !painel.hidden) { painel.hidden = true; chip.setAttribute("aria-expanded", "false"); chip.focus(); } });
+  painel.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.hasAttribute("data-vd-vidro")) guarda("dp666.proto.vidro", b.getAttribute("data-vd-vidro"));
+    if (b.hasAttribute("data-vd-tom")) guarda("dp666.proto.tom", b.getAttribute("data-vd-tom"));
+    pintar();
+  });
+
+  // "Reduzir transparência" no rodapé do menu, ao lado do tema: o Safari não informa essa escolha do aparelho ao site
+  var conta = document.querySelector(".pausa-conta");
+  if (conta) {
+    var red = el("button", { "class": "vd-reduzir", type: "button", "aria-pressed": "false" },
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M4 14 L14 4 M9 20 L20 9"></path></svg><span>' + T.reduzir + "</span>");
+    var temaBtn = conta.querySelector(".tema-btn");
+    if (temaBtn && temaBtn.nextSibling) conta.insertBefore(red, temaBtn.nextSibling); else conta.appendChild(red);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".vd-reduzir");
+    if (!b) return;
+    guarda("dp666.vidro", pega("dp666.vidro", "") === "reduzir" ? "" : "reduzir");
+    pintar();
+  });
+
+  // a luz do toque: nasce onde o dedo (ou o ponteiro) encosta e se apaga devagar
+  var vidros = ".sintonia, .rv-mini, .vd-chip";
+  document.addEventListener("pointerdown", function (e) {
+    var v = e.target.closest(vidros);
+    if (!v || !r.classList.contains("vd-on")) return;
+    var q = v.getBoundingClientRect();
+    v.style.setProperty("--vd-x", (e.clientX - q.left) + "px");
+    v.style.setProperty("--vd-y", (e.clientY - q.top) + "px");
+    v.classList.add("vd-toque");
+  }, { passive: true });
+  var soltar = function () { document.querySelectorAll(".vd-toque").forEach(function (v) { v.classList.remove("vd-toque"); }); };
+  ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(function (t) { window.addEventListener(t, soltar, { passive: true }); });
+
+  // o botão Menu encolhe ao descer a página (o guia já faz) e volta inteiro ao subir, como a barra de abas do iOS 26
+  if (knob) {
+    var ultimo = window.scrollY, conta2 = 0;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, d = y - ultimo;
+      ultimo = y;
+      conta2 = (d > 0) === (conta2 > 0) ? conta2 + d : d;
+      if (conta2 < -24) knob.classList.add("vd-solta");
+      else if (conta2 > 12 || y <= 48) knob.classList.remove("vd-solta");
+    }, { passive: true });
+  }
+
+  pintar();
+})();
+</script>
+</body>
+</html>

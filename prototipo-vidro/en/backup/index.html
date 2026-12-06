@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1f5" data-auto="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e131d" data-auto="#0e131d" media="(prefers-color-scheme: dark)">
+<script>
+// tema do guia (tema.py): aplica a escolha guardada antes de a página aparecer; sem escolha, segue o aparelho
+(function () {
+  var T = {"claro": "#eef1f5", "escuro": "#0e131d", "radio-essence": "#000000", "radio-cyan": "#000000", "radio-crimson": "#000000", "radio-monochrome": "#000000", "radio-volcano": "#080031", "radio-dendro": "#000000", "radio-sakura": "#000000", "radio-whiteout": "#deffe6", "radio-tangerine": "#000000", "radio-ocean": "#000000", "radio-indigo": "#000000", "radio-queer": "#210008", "radio-goldbrite": "#000000", "radio-bubblegum": "#190429", "radio-aurora": "#000000", "radio-ember": "#000000", "radio-glacier": "#000000"};
+  window.dp666Tema = function (t) {
+    var ok = Object.prototype.hasOwnProperty.call(T, t), r = document.documentElement;
+    if (ok) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < m.length; i++) m[i].setAttribute("content", ok ? T[t] : m[i].getAttribute("data-auto"));
+  };
+  try { window.dp666Tema(JSON.parse(window.localStorage.getItem("dp666.tema"))); } catch (e) { /* sem armazenamento: segue o aparelho */ }
+})();
+</script>
+<title>Glass prototype · Backup, flashing and restoring | DP-666: the definitive guide</title>
+<meta name="description" content="A full flash backup saves the firmware, settings, memory channels and internal files. With it, any experiment can be undone.">
+<meta name="author" content="mflipe">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" hreflang="pt-BR" href="https://mflipe.github.io/guia-dp666/backup/">
+<link rel="alternate" hreflang="en" href="https://mflipe.github.io/guia-dp666/en/backup/">
+<link rel="canonical" href="https://mflipe.github.io/guia-dp666/en/backup/">
+<link rel="icon" href="../../icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../icones/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../icones/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DP-666: the definitive guide">
+<meta property="og:title" content="Backup, flashing and restoring">
+<meta property="og:description" content="A full flash backup saves the firmware, settings, memory channels and internal files. With it, any experiment can be undone.">
+<meta property="og:url" content="https://mflipe.github.io/guia-dp666/en/backup/">
+<meta property="og:image" content="https://mflipe.github.io/guia-dp666/img/compartilhar-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The guide’s title, what it covers and its address, next to the tuning knob from the guide’s menu.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../estilo.css">
+<style id="vidro-css">
+/* PROTÓTIPO · Liquid Glass e detalhes do iOS 26 no guia do DP-666
+   O vidro fica só na camada dos controles que flutuam sobre o conteúdo (HIG: materials.md › Liquid Glass): o botão
+   Menu, o cartão da seção, o rádio minimizado e a barra das páginas de leitura. Texto, tabelas e desenhos continuam
+   sólidos. O vidro tem 80% de tinta: o texto por cima passa de 7:1, e o secundário de 4,5:1, mesmo com branco ou preto
+   puro atrás, porque o Safari não avisa quando o aparelho pede "Reduzir transparência". Estes estilos ficam fora das
+   camadas do guia, então valem por cima delas. */
+
+:root {
+  --vd-base: var(--surface);
+  --vd-fundo: color-mix(in srgb, var(--vd-base) 80%, transparent);
+  --vd-texto: var(--ink);
+  --vd-texto-2: color-mix(in srgb, var(--ink) 78%, var(--surface));
+  --vd-luz: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.30));
+  --vd-luz-fraca: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.07));
+  --vd-fio: light-dark(rgb(15 20 28 / 0.10), rgb(255 255 255 / 0.10));
+  --vd-sombra: 0 10px 30px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.12);
+  --vd-desfoque: blur(14px) saturate(180%);
+  --vd-brilho: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));
+  /* mola: passa um pouco do ponto e volta, como o vidro que "flexiona" ao toque */
+  --vd-mola: linear(0, 0.22 7%, 0.62 17%, 0.98 29%, 1.07 37%, 1.06 45%, 1.01 58%, 0.99 72%, 1);
+}
+/* fumê: o vidro escuro dos controles do jogo, em qualquer tema */
+html.vd-fume {
+  --vd-base: rgb(12 16 24);
+  --vd-texto: rgb(238 242 248);
+  --vd-texto-2: rgb(169 180 196);
+  --vd-luz: rgb(255 255 255 / 0.38);
+  --vd-luz-fraca: rgb(255 255 255 / 0.06);
+  --vd-fio: rgb(255 255 255 / 0.10);
+  --vd-brilho: rgb(255 255 255 / 0.22);
+}
+
+/* ---------------------------------------------------------------- o vidro */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-fundo);
+  -webkit-backdrop-filter: var(--vd-desfoque);
+  backdrop-filter: var(--vd-desfoque);
+  color: var(--vd-texto);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--vd-fio), var(--vd-sombra);
+}
+/* o fio de luz da borda, mais forte no alto à esquerda, de onde vem a luz */
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, var(--vd-luz), transparent 34%, transparent 66%, var(--vd-luz-fraca));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+html.vd-on .rv-mini { position: relative; }
+/* minimizado, o rádio é só o mini player: sem o corte do painel, o vidro (e a lente do Chrome) vê o que está atrás */
+html.vd-on .rv-doca[data-estado="minimizado"] .rv { overflow: visible; }
+html.vd-on .cartao-n, html.vd-on .rv-mini-t span { color: var(--vd-texto-2); }
+html.vd-on .rv-mini { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico { color: var(--vd-texto); }
+html.vd-on .rv-mini .rv-ico:hover { background: color-mix(in srgb, var(--vd-texto) 9%, transparent); }
+html.vd-on:not(.vd-fume) .rv-mini-som[aria-pressed="true"] { color: var(--accent); }
+
+/* a lente: no Chrome e no Edge, o fundo se curva nas bordas do vidro (filtro SVG no backdrop-filter). O Safari ainda não
+   aplica filtro SVG no backdrop-filter; lá fica o vidro fosco */
+html.vd-on.vd-lente :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip) {
+  -webkit-backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+  backdrop-filter: url(#vd-lente) blur(10px) saturate(180%);
+}
+
+/* ---------------------------------------------------------------- formas: cápsulas e cantos concêntricos */
+/* o canto de dentro acompanha o de fora: raio de dentro = raio de fora − a margem entre os dois */
+html.vd-on .rv-mini { border-radius: 24px; padding: 6px; }
+html.vd-on .rv-mini-abrir, html.vd-on .rv-mini .rv-ico { border-radius: 18px; }
+html.vd-on .rv-mini-tela { border-radius: 14px; padding: 4px; }
+html.vd-on .rv-mini-tela .rv-tela { border-radius: 10px; }
+/* as janelas (perfil e tema): 30 px por fora = 22 de margem + 8 das opções por dentro */
+html.vd-on .profile-dlg { border-radius: 30px; }
+html.vd-on .profile-dlg .opt { border-radius: 8px; }
+html.vd-on .profile-dlg :is(.btn-solid, .btn-ghost) { border-radius: 999px; }
+
+/* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
+html.vd-on .le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
+html.vd-on .le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
+html.vd-on :is(.le-lingua, .le-abrir) { border-radius: 20px; }
+
+/* ---------------------------------------------------------------- o toque: luz e um leve pulo, com mola */
+html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: padding 0.25s ease, gap 0.25s ease, opacity 0.25s ease, transform 0.5s var(--vd-mola), background-color 0.25s ease; }
+html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .rv-mini, .vd-chip)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--vd-x, 50%) var(--vd-y, 50%), var(--vd-brilho), transparent 65%);
+  opacity: 0; transition: opacity 0.6s ease;
+}
+html.vd-on .vd-toque::after { opacity: 1; transition-duration: 0.06s; }
+html.vd-on .vd-toque { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  html.vd-on .vd-toque { transform: none; }
+  html.vd-on :is(.sintonia, .rv-mini, .vd-chip) { transition: none; }
+}
+
+/* ---------------------------------------------------------------- o botão Menu encolhe ao rolar para baixo e volta ao subir */
+html.vd-on .sintonia.compacto.vd-solta { gap: 12px; padding-left: 18px; border-radius: 28px; }
+html.vd-on .sintonia.compacto.vd-solta .sin-rot { max-width: 170px; opacity: 1; }
+
+/* ---------------------------------------------------------------- a borda de rolagem: o texto esmaece ao passar por baixo dos controles */
+.vd-borda { display: none; }
+@media (max-width: 1279px), (pointer: coarse) {
+  html.vd-on .vd-borda {
+    display: block; position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; height: calc(84px + env(safe-area-inset-bottom, 0px)); pointer-events: none;
+    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 72%, transparent), transparent);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask: linear-gradient(to top, #000 30%, transparent); mask: linear-gradient(to top, #000 30%, transparent);
+  }
+  body.no-titulo .vd-borda, body.pausado .vd-borda { display: none !important; }
+}
+
+/* ---------------------------------------------------------------- reduzir transparência: no aparelho (Chrome) ou no menu */
+html.vd-sem :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+  background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.vd-sem .vd-borda { display: none !important; }
+@media (prefers-reduced-transparency: reduce) {
+  html.vd-on :is(.sintonia:not(.compacto), .sintonia.vd-solta, .cartao, .rv-mini, .le-topo, .vd-chip, .vd-painel) {
+    background: var(--vd-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.vd-on .vd-borda { display: none !important; }
+}
+
+/* o botão "Reduzir transparência" no rodapé do menu, no mesmo desenho do botão de tema */
+.vd-reduzir { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.875rem var(--font-sans); cursor: pointer; }
+.vd-reduzir svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.vd-reduzir[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.vd-reduzir:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+@media (pointer: coarse) { .vd-reduzir { min-height: 44px; } }
+
+/* ---------------------------------------------------------------- o painel do protótipo (só nesta prévia) */
+.vd-proto { position: fixed; z-index: 66; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; font: 400 0.875rem/1.4 var(--font-sans); }
+body.pausado .vd-proto, body:has(#radio-doca[data-estado="aberto"]) .vd-proto { display: none; }
+.vd-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); font: 600 0.8125rem var(--font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vd-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-mark); }
+.vd-painel { position: relative; width: min(300px, calc(100vw - 32px)); padding: 14px 16px 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); }
+.vd-painel[hidden] { display: none; }
+.vd-painel p { margin: 0; }
+.vd-tit { font: 600 0.9375rem var(--font-display); }
+.vd-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.vd-seg { display: inline-flex; padding: 3px; border-radius: 14px; background: color-mix(in srgb, var(--vd-texto) 8%, transparent); }
+.vd-seg button { min-height: 38px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: none; color: inherit; font: 500 0.8125rem var(--font-sans); cursor: pointer; }
+.vd-seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); font-weight: 600; }
+.vd-nota { margin-top: 12px !important; font-size: 0.8125rem; color: var(--vd-texto-2); }
+@media (pointer: coarse) { .vd-seg button { min-height: 44px; } }
+.vd-chip:focus-visible, .vd-seg button:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+</style>
+<script>
+// protótipo do vidro: aplica as escolhas guardadas antes de a página aparecer
+(function () {
+  var r = document.documentElement;
+  var pega = function (k, d) { try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  r.classList.toggle("vd-on", pega("dp666.proto.vidro", "on") === "on");
+  r.classList.toggle("vd-fume", pega("dp666.proto.tom", "tema") === "fume");
+  r.classList.toggle("vd-sem", pega("dp666.vidro", "") === "reduzir");
+})();
+</script>
+</head>
+<body class="leitura"><svg class="vd-filtros" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="vd-lente" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28255%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="h"/><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%280%2C255%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="v"/><feComposite in="h" in2="v" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mapa"/><feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="le-topo"><div class="le-topo-in">
+  <a class="le-marca" href="../">DP-666<span class="le-marca-resto">: the definitive guide</span></a>
+  <nav class="le-acoes" aria-label="Language and interactive guide">
+    <a class="le-lingua" href="../../backup/" hreflang="pt-BR" lang="pt-BR">PT</a>
+    <a class="le-abrir" href="../#backup">Open in the interactive guide</a>
+  </nav>
+</div></header>
+<div class="app"><div class="main">
+<main id="main">
+<article class="page" id="page-backup">
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Backup, flashing and restoring</h1><p class="meta">Updated Nov 21, 2026 · 10 sources</p></header>
+<p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
+<div class="prose"><p>A full flash backup saves everything: firmware, settings, memory channels and internal files. With it, any experiment can be undone.</p>
+<h2 id="backup--flash-map-4-mb">Flash map (4 MB)</h2>
+<figure class="figure figure-scroll"><div class="figure-body"><svg class="diagram d-wide" viewBox="0 0 960 214" role="img" aria-labelledby="fig-flash fig-flash-d"><title id="fig-flash">Flash map</title><desc id="fig-flash-d">4 MB flash: bootloader, partition table, nvs, otadata, 3072 KB firmware, 896 KB file area and coredump.</desc><defs><marker id="fig-flash-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><text class="d-cap" x="40" y="34" text-anchor="start">4 MB FLASH</text><rect class="d-box" x="40.0" y="56" width="13.8" height="38"/><rect class="d-key" x="53.8" y="56" width="660.0" height="38"/><rect class="d-box2" x="713.8" y="56" width="192.5" height="38"/><rect class="d-box" x="906.2" y="56" width="13.8" height="38"/><text class="d-title" x="383.75" y="80" text-anchor="middle">app0 · firmware · 3072 KB</text><text class="d-title" x="810.0" y="80" text-anchor="middle">spiffs · 896 KB</text><line class="d-line" x1="40.0" y1="94" x2="40.0" y2="100"/><text class="d-mono" x="40.0" y="114" text-anchor="start">0x000000</text><line class="d-line" x1="53.75" y1="94" x2="53.75" y2="100"/><text class="d-mono" x="55.75" y="130" text-anchor="start">0x010000</text><line class="d-line" x1="713.75" y1="94" x2="713.75" y2="100"/><text class="d-mono" x="713.75" y="114" text-anchor="middle">0x310000</text><line class="d-line" x1="920.0" y1="94" x2="920.0" y2="100"/><text class="d-mono" x="920.0" y="114" text-anchor="end">0x400000</text><line class="d-line" x1="913.125" y1="56" x2="913.125" y2="42"/><text class="d-lbl" x="920.0" y="38" text-anchor="end">coredump · 64 KB</text><path class="d-guide" d="M40.0,94 L40,150 M53.8,94 L520,150" fill="none"/><rect class="d-box" x="40.0" y="150" width="30.0" height="32"/><rect class="d-box2" x="70.0" y="150" width="210.0" height="32"/><text class="d-sub" x="175.0" y="171" text-anchor="middle">bootloader</text><rect class="d-acc-fill" x="280.0" y="150" width="30.0" height="32"/><rect class="d-key" x="310.0" y="150" width="150.0" height="32"/><text class="d-sub" x="385.0" y="171" text-anchor="middle">nvs · 20 KB</text><rect class="d-box2" x="460.0" y="150" width="60.0" height="32"/><text class="d-lbl" x="295.0" y="200" text-anchor="middle">partition table</text><text class="d-lbl" x="490.0" y="200" text-anchor="middle">otadata</text><text class="d-sub" x="536" y="164" text-anchor="start">first 64 KB enlarged:</text><text class="d-sub" x="536" y="182" text-anchor="start">nvs holds settings and memory channels</text></svg><svg class="diagram d-narrow" viewBox="0 0 340 280" role="img" aria-labelledby="fig-flash-n fig-flash-n-d"><title id="fig-flash-n">Flash map</title><desc id="fig-flash-n-d">4 MB flash: bootloader, partition table, nvs, otadata, 3072 KB firmware, 896 KB file area and coredump.</desc><defs><marker id="fig-flash-n-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><text class="d-cap" x="10" y="30" text-anchor="start">4 MB FLASH</text><text class="d-lbl" x="330" y="30" text-anchor="end">coredump · 64 KB</text><line class="d-line" x1="327.5" y1="44" x2="327.5" y2="36"/><rect class="d-box" x="10.0" y="44" width="5.0" height="40"/><rect class="d-key" x="15.0" y="44" width="240.0" height="40"/><rect class="d-box2" x="255.0" y="44" width="70.0" height="40"/><rect class="d-box" x="325.0" y="44" width="5.0" height="40"/><text class="d-title" x="135.0" y="69" text-anchor="middle">app0 · firmware · 3072 KB</text><text class="d-title" x="330" y="104" text-anchor="end">spiffs · 896 KB</text><line class="d-line" x1="10.0" y1="84" x2="10.0" y2="90"/><text class="d-mono" x="10.0" y="124" text-anchor="start">0x000000</text><line class="d-line" x1="255.0" y1="84" x2="255.0" y2="90"/><text class="d-mono" x="255.0" y="124" text-anchor="end">0x310000</text><line class="d-line" x1="330.0" y1="84" x2="330.0" y2="90"/><text class="d-mono" x="330.0" y="124" text-anchor="end">0x400000</text><path class="d-guide" d="M10.0,84 L10,168 M15.0,84 L330,168" fill="none"/><rect class="d-box" x="10.0" y="168" width="20.0" height="32"/><rect class="d-box2" x="30.0" y="168" width="140.0" height="32"/><text class="d-sub" x="100.0" y="189" text-anchor="middle">bootloader</text><rect class="d-acc-fill" x="170.0" y="168" width="20.0" height="32"/><rect class="d-key" x="190.0" y="168" width="100.0" height="32"/><text class="d-sub" x="240.0" y="189" text-anchor="middle">nvs · 20 KB</text><rect class="d-box2" x="290.0" y="168" width="40.0" height="32"/><text class="d-lbl" x="180.0" y="220" text-anchor="middle">partition table</text><text class="d-lbl" x="330" y="220" text-anchor="end">otadata</text><text class="d-sub" x="10" y="248" text-anchor="start">first 64 KB enlarged:</text><text class="d-sub" x="10" y="266" text-anchor="start">nvs holds settings and memory channels</text></svg></div><figcaption><span class="fig-n">Figure 1</span>Map of the 4 MB flash, the same in the analyzed Mod17 and v2.20 packages. nvs holds settings and memory channels; spiffs holds logos, color schemes, wallpapers, names and My settings.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Partition</th>
+<th>Address</th>
+<th>Size</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nvs</td>
+<td>0x9000</td>
+<td>20 KB</td>
+<td>settings and memory channels</td>
+</tr>
+<tr>
+<td>otadata</td>
+<td>0xE000</td>
+<td>8 KB</td>
+<td>boot control</td>
+</tr>
+<tr>
+<td>app0</td>
+<td>0x10000</td>
+<td>3072 KB</td>
+<td>the firmware</td>
+</tr>
+<tr>
+<td>spiffs</td>
+<td>0x310000</td>
+<td>896 KB</td>
+<td>logos, schemes, plans, names and My settings</td>
+</tr>
+<tr>
+<td>coredump</td>
+<td>0x3F0000</td>
+<td>64 KB</td>
+<td>crash log</td>
+</tr>
+</tbody>
+</table></div>
+<p>The analyzed Mod17 and v2.20 packages use the same map.</p>
+<h2 id="backup--flashing-mode">Flashing mode</h2>
+<p>With the main switch ON, hold BOOT and press POWER. On Windows, first install the <a href="https://www.deepelec.com/files/dp-666/CH341SER.zip" target="_blank" rel="noopener noreferrer">CH340 driver DEEPELEC provides</a>. The radio shows up as a COM port on Windows, /dev/ttyUSB0 on Linux or /dev/cu.wchusbserial… on macOS.</p>
+<p>esptool is Espressif’s command-line tool. Install it with <code>pip install esptool</code>.</p>
+<h2 id="backup--making-the-full-backup">Making the full backup</h2>
+<pre><code>esptool --chip esp32 --port COM3 --baud 921600 read_flash 0 0x400000 dp666_backup.bin
+</code></pre>
+<p>Replace COM3 with your port. If you get an error, repeat with <code>--baud 460800</code>. Keep the 4 MB file in more than one place.</p>
+<h2 id="backup--restoring-the-backup">Restoring the backup</h2>
+<pre><code>esptool --chip esp32 --port COM3 --baud 921600 write_flash 0 dp666_backup.bin
+</code></pre>
+<p>The radio returns exactly to the state of the backup, with firmware, settings and memory channels.</p>
+<h2 id="backup--how-flashbat-writes-mod17">How flash.bat writes Mod17</h2>
+<p>The package’s script runs esptool at 921600 baud, DIO mode, 80 MHz and 4 MB. It writes the bootloader at 0x1000, the partition table at 0x8000, boot_app0 at 0xE000, the firmware at 0x10000 and the file area at 0x310000.</p>
+<div class="admonition warning">
+<p class="admonition-title">Flashing firmware erases data</p>
+<p>flash.bat rewrites the whole file area (896 KB), where schemes, plans, names and My settings live. The Megatron changelog also warns that updates reset the settings. Make the backup first.</p>
+</div>
+<h2 id="backup--installing-the-official-firmware">Installing the official firmware</h2>
+<h3 id="backup--ready-made-package">Ready-made package</h3>
+<p>PE5PVB’s GitHub has a Releases page, with the most stable versions, which aren’t always the newest. Packages with ARS in the name are for AmateurRadioShop’s kits. For the DP-666, prefer DEEPELEC’s package, already prepared for it.</p>
+<ol>
+<li>Put the radio in flashing mode (see above). The wiki describes the generic way: hold BOOT while plugging in the USB cable, with the radio on and the screen dark.</li>
+<li>Unzip the package and run <code>flash.bat</code>.</li>
+<li>Enter the COM port. If the script doesn’t list the ports, open Device Manager (Win+R and <code>devmgmt.msc</code>) and look under Ports.</li>
+<li>Wait for the message "Leaving... Hard resetting via RTS pin...". Turn the radio off, unplug the cable and turn it on again.</li>
+</ol>
+<h3 id="backup--compiling-the-code">Compiling the code</h3>
+<p>This is the way to get the fixes released after the last package, such as the keypad and tuner fixes of November 2026.</p>
+<ol>
+<li>Download the code with <code>git clone https://github.com/PE5PVB/TEF6686_ESP32</code> or as the repository ZIP.</li>
+<li>In the Arduino IDE, under Preferences, add the boards URL <code>https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</code>. Then install Espressif’s esp32 package, version 3.x, from the Boards Manager and choose the ESP32 Dev Module board.</li>
+<li>Install the TFT_eSPI, ESP32Time and Hash libraries in Sketch → Include Library → Add .ZIP Library, without unzipping the ZIPs. The links are at the top of the TEF6686_ESP32.ino file.</li>
+<li>Under Partition scheme, choose Custom.</li>
+</ol>
+<p>In the TFT_eSPI library’s <code>User_Setup.h</code> file (in Documents/Arduino/libraries/TFT_eSPI), keep only the lines below active and comment out everything else. The first line turns on the DP-666 defaults.</p>
+<pre><code>#define DEEPELEC_DP_66X
+#define ILI9341_DRIVER
+#define TFT_DMA_SUPPORT
+#define TFT_CS   5
+#define TFT_DC   17
+#define TFT_RST  16
+#define TOUCH_CS 32
+#define SPI_FREQUENCY        7500000
+#define SPI_READ_FREQUENCY  20000000
+#define SPI_TOUCH_FREQUENCY  2500000
+#define SMOOTH_FONT
+</code></pre>
+<p>If noise shows up around 90 MHz, lower <code>SPI_FREQUENCY</code>. To flash, click Verify, choose the port in Tools → Port, put the radio in flashing mode and click Upload. At the end, "Done uploading" appears.</p>
+<div class="admonition warning">
+<p class="admonition-title">The current code uses a different partition map</p>
+<p>Since Feb 16, 2026, the repository’s <code>partitions.csv</code> gives more room to the firmware and less to files. In v2.20.12, it is 16 KB of nvs, 3,776 KB of firmware, 64 KB of coredump and a 192 KB file area, without OTA. The map of the packages analyzed above has 3,072 KB of firmware and an 896 KB file area. When the map changes, the file area is recreated and the logbook starts empty; settings may also return to defaults. Make the full backup first and, to go back, restore the whole backup.</p>
+</div>
+<h2 id="backup--after-flashing">After flashing</h2>
+<ul>
+<li>Calibrate touch and set up Wi-Fi again.</li>
+<li>Check the time zone, the NTP server and the settings in <a href="../brasil/">Setup for Brazil</a>.</li>
+<li>Only download firmware from DEEPELEC’s site, which warns that clones exist. Packages from clone repositories may be for another board.</li>
+</ul>
+<h2 id="backup--sources">Sources</h2>
+<ul>
+<li class="so-link"><a href="https://www.deepelec.com/en/dp-666/" target="_blank" rel="noopener noreferrer">DEEPELEC DP-666 — downloads</a></li>
+<li class="so-link"><a href="https://docs.espressif.com/projects/esptool/en/latest/esp32/" target="_blank" rel="noopener noreferrer">esptool — documentation</a></li>
+<li class="so-link"><a href="https://www.deepelec.com/files/dp-666/CH341SER.zip" target="_blank" rel="noopener noreferrer">DEEPELEC — CH341SER driver for Windows (zip)</a></li>
+<li class="so-link"><a href="https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers" target="_blank" rel="noopener noreferrer">SparkFun — how to install the CH340 driver, with the WCH links</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki/Installing-the-software" target="_blank" rel="noopener noreferrer">TEF6686_ESP32 wiki — Installing the software</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/" target="_blank" rel="noopener noreferrer">PE5PVB — Releases</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/partitions.csv" target="_blank" rel="noopener noreferrer">PE5PVB — current partitions.csv</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commits/main/partitions.csv" target="_blank" rel="noopener noreferrer">PE5PVB — partitions.csv history</a></li>
+<li class="so-link"><a href="https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/" target="_blank" rel="noopener noreferrer">Random Nerd Tutorials — ESP32 in the Arduino IDE</a></li>
+<li class="so-link"><a href="https://www.youtube.com/watch?v=cXZ5rHwfRz4" target="_blank" rel="noopener noreferrer">Video recommended by the wiki: installing and updating the firmware</a></li>
+</ul></div>
+<nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Backup and flashing</p><a class="prox-next" href="../comparacao/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Comparison with other radios</span><span class="prox-desc">Where the DP-666 does better and worse than other portables with the TEF6686.</span></span></a><h2 class="mi-grupo">Related reading</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../firmwares/"><span class="mi-nome">Megatron vs. official<span class="mi-sub">Which firmware to flash</span></span></a></li><li class="mi-item"><a class="mi" href="../problemas/"><span class="mi-nome">Common problems<span class="mi-sub">When flashing fails</span></span></a></li></ul><p class="prox-volta"><a href="../mod17/">Previous page: Hidden features of Mod17</a><a href="../">Back to the menu</a></p></nav>
+</article>
+<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/">Common problems</a></li><li><a href="../codigos/">Screen messages and codes</a></li><li><a href="../firmwares/">Megatron vs. official</a></li><li><a href="../oficial/">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/" aria-current="page">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/">Lab</a></li><li><a href="../fontes/">Sources</a></li></ul></nav>
+</main>
+<footer class="site-foot">
+      <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
+      <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
+      <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
+      <p>Updated Nov 21, 2026 · 15 pages · 124 sources cited.</p>
+    </footer>
+</div></div>
+<script>if (false) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>
+<script>
+// PROTÓTIPO · Liquid Glass e detalhes do iOS 26: o painel da prévia, o botão "Reduzir transparência" no menu, a luz do
+// toque, o botão Menu que volta ao subir a página e a lente (só nos navegadores Chromium)
+(function () {
+  var r = document.documentElement, en = /^en/.test(r.lang);
+  var T = en ? {
+    chip: "Prototype: glass", titulo: "Liquid Glass prototype", vidro: "Glass", on: "On", off: "Off", tom: "Tone",
+    tema: "Theme", fume: "Smoked", reduzir: "Reduce transparency",
+    lente: "Lens: active in this browser (Chrome or Edge).",
+    semLente: "Lens: Chrome and Edge only. Safari shows frosted glass, without the edge bending.",
+    nota: "Glass only on the floating controls: Menu, section card, minimized radio and reading bar."
+  } : {
+    chip: "Protótipo: vidro", titulo: "Protótipo do Liquid Glass", vidro: "Vidro", on: "Ligado", off: "Desligado", tom: "Tom",
+    tema: "Do tema", fume: "Fumê", reduzir: "Reduzir transparência",
+    lente: "Lente: ativa neste navegador (Chrome ou Edge).",
+    semLente: "Lente: só no Chrome e no Edge. No Safari, fica o vidro fosco, sem a curva nas bordas.",
+    nota: "Vidro só nos controles que flutuam: Menu, cartão da seção, rádio minimizado e barra de leitura."
+  };
+  var pega = function (k, d) { try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  var guarda = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } };
+  var el = function (tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+    if (html) e.innerHTML = html;
+    return e;
+  };
+
+  // a lente: só onde o backdrop-filter aceita filtro SVG (Chromium). O filtro já está no começo do <body>
+  var marcas = navigator.userAgentData && navigator.userAgentData.brands;
+  var chromium = !!(marcas && marcas.some(function (x) { return /Chromium/.test(x.brand); }));
+  if (chromium && document.getElementById("vd-lente")) r.classList.add("vd-lente");
+
+  function pintar() {
+    r.classList.toggle("vd-on", pega("dp666.proto.vidro", "on") === "on");
+    r.classList.toggle("vd-fume", pega("dp666.proto.tom", "tema") === "fume");
+    r.classList.toggle("vd-sem", pega("dp666.vidro", "") === "reduzir");
+    document.querySelectorAll("[data-vd-vidro]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vd-vidro") === pega("dp666.proto.vidro", "on"))); });
+    document.querySelectorAll("[data-vd-tom]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-vd-tom") === pega("dp666.proto.tom", "tema"))); });
+    document.querySelectorAll(".vd-reduzir").forEach(function (b) { b.setAttribute("aria-pressed", String(pega("dp666.vidro", "") === "reduzir")); });
+  }
+
+  // a borda de rolagem, embaixo, onde ficam o botão Menu e o rádio minimizado (só no guia interativo)
+  var knob = document.getElementById("sintonia");
+  if (knob) document.body.appendChild(el("div", { "class": "vd-borda", "aria-hidden": "true" }));
+
+  // o painel do protótipo
+  var proto = el("div", { "class": "vd-proto" });
+  var chip = el("button", { "class": "vd-chip", type: "button", "aria-expanded": "false", "aria-controls": "vd-painel" }, '<i aria-hidden="true"></i>' + T.chip);
+  var painel = el("div", { "class": "vd-painel", id: "vd-painel", role: "group", "aria-label": T.titulo, hidden: "" },
+    '<p class="vd-tit">' + T.titulo + "</p>" +
+    '<div class="vd-linha"><span id="vd-l1">' + T.vidro + '</span><div class="vd-seg" role="group" aria-labelledby="vd-l1">' +
+    '<button type="button" data-vd-vidro="on">' + T.on + '</button><button type="button" data-vd-vidro="off">' + T.off + "</button></div></div>" +
+    '<div class="vd-linha"><span id="vd-l2">' + T.tom + '</span><div class="vd-seg" role="group" aria-labelledby="vd-l2">' +
+    '<button type="button" data-vd-tom="tema">' + T.tema + '</button><button type="button" data-vd-tom="fume">' + T.fume + "</button></div></div>" +
+    (knob ? "" : '<div class="vd-linha"><button type="button" class="vd-reduzir" aria-pressed="false">' + T.reduzir + "</button></div>") +
+    '<p class="vd-nota">' + (r.classList.contains("vd-lente") ? T.lente : T.semLente) + "</p>" +
+    '<p class="vd-nota">' + T.nota + "</p>");
+  proto.appendChild(chip);
+  proto.appendChild(painel);
+  document.body.appendChild(proto);
+  chip.addEventListener("click", function () {
+    var abrir = painel.hidden;
+    painel.hidden = !abrir;
+    chip.setAttribute("aria-expanded", String(abrir));
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !painel.hidden) { painel.hidden = true; chip.setAttribute("aria-expanded", "false"); chip.focus(); } });
+  painel.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.hasAttribute("data-vd-vidro")) guarda("dp666.proto.vidro", b.getAttribute("data-vd-vidro"));
+    if (b.hasAttribute("data-vd-tom")) guarda("dp666.proto.tom", b.getAttribute("data-vd-tom"));
+    pintar();
+  });
+
+  // "Reduzir transparência" no rodapé do menu, ao lado do tema: o Safari não informa essa escolha do aparelho ao site
+  var conta = document.querySelector(".pausa-conta");
+  if (conta) {
+    var red = el("button", { "class": "vd-reduzir", type: "button", "aria-pressed": "false" },
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M4 14 L14 4 M9 20 L20 9"></path></svg><span>' + T.reduzir + "</span>");
+    var temaBtn = conta.querySelector(".tema-btn");
+    if (temaBtn && temaBtn.nextSibling) conta.insertBefore(red, temaBtn.nextSibling); else conta.appendChild(red);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".vd-reduzir");
+    if (!b) return;
+    guarda("dp666.vidro", pega("dp666.vidro", "") === "reduzir" ? "" : "reduzir");
+    pintar();
+  });
+
+  // a luz do toque: nasce onde o dedo (ou o ponteiro) encosta e se apaga devagar
+  var vidros = ".sintonia, .rv-mini, .vd-chip";
+  document.addEventListener("pointerdown", function (e) {
+    var v = e.target.closest(vidros);
+    if (!v || !r.classList.contains("vd-on")) return;
+    var q = v.getBoundingClientRect();
+    v.style.setProperty("--vd-x", (e.clientX - q.left) + "px");
+    v.style.setProperty("--vd-y", (e.clientY - q.top) + "px");
+    v.classList.add("vd-toque");
+  }, { passive: true });
+  var soltar = function () { document.querySelectorAll(".vd-toque").forEach(function (v) { v.classList.remove("vd-toque"); }); };
+  ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(function (t) { window.addEventListener(t, soltar, { passive: true }); });
+
+  // o botão Menu encolhe ao descer a página (o guia já faz) e volta inteiro ao subir, como a barra de abas do iOS 26
+  if (knob) {
+    var ultimo = window.scrollY, conta2 = 0;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, d = y - ultimo;
+      ultimo = y;
+      conta2 = (d > 0) === (conta2 > 0) ? conta2 + d : d;
+      if (conta2 < -24) knob.classList.add("vd-solta");
+      else if (conta2 > 12 || y <= 48) knob.classList.remove("vd-solta");
+    }, { passive: true });
+  }
+
+  pintar();
+})();
+</script>
+</body>
+</html>
