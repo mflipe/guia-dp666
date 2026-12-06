@@ -58,6 +58,28 @@ jobs:
           path: site/preview
           retention-days: 7
 
+  links:
+    # Os links das fontes ainda abrem? Saiu firmware novo? Roda em cada PR e quando alguém pedir, com o relatório no
+    # resumo da execução. Só informa: um site fora do ar não impede a publicação do guia.
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Links e firmware
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/verificar.py --relatorio relatorio.md
+
+      - name: Resumo
+        if: always()
+        run: cat relatorio.md >> "$GITHUB_STEP_SUMMARY"
+
   publicar:
     needs: testes
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
