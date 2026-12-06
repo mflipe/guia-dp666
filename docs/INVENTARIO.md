@@ -114,7 +114,8 @@ Não há data por seção. A última mudança de cada texto, pelo histórico do 
 - **Páginas de leitura:** `/<rota>/` e `/en/<rota>/`, com título no formato "Problemas comuns | DP-666: o guia
   definitivo", descrição de `i18n.py`, `canonical`, `hreflang` PT/EN, Open Graph e Twitter Card (imagem
   `img/compartilhar-pt.png` ou `-en.png`, 1200 × 630) e o link "Abrir no guia interativo".
-- **Sem JSON-LD** em nenhuma página.
+- **JSON-LD:** só o guia interativo tem, um `TechArticle` escrito à mão em `site/ui/cabeca.html` (traduzido por
+  `TEMPLATE_EN`). As páginas de leitura não têm.
 - **Sitemap:** `sitemap.xml`, 30 URLs.
 
 ## Origem e certeza
@@ -239,7 +240,7 @@ v2.20.12); Megatron 2.0.15mod17 (o guia documenta 2.0.15mod17).
 | 1 | Description de 120 a 155 caracteres | A verificar página a página (a de Problemas tem 116). |
 | 1 | Hashes antigos | Funcionam dentro do guia interativo; não redirecionam para as páginas de leitura, que não têm as ferramentas. |
 | 1 | Sitemap e robots.txt | Sitemap feito (30 URLs); robots.txt não se aplica (ver acima). |
-| 1 | JSON-LD (TechArticle, FAQPage) | Falta. |
+| 1 | JSON-LD (TechArticle, FAQPage) | Só um `TechArticle` no guia interativo; faltam as páginas de leitura e o FAQPage. |
 | 2 | Rodapé sem "Prévia", data por seção, página Atualizações | Falta. |
 | 2 | Bateria "cerca de 15 h" como dado do fabricante | Hoje sem marca de origem (`index.md`, `hardware.md`). |
 | 2 | Data da consulta à Anatel | Hoje sem data (`brasil.md`). |
