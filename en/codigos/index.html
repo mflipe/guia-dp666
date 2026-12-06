@@ -64,6 +64,7 @@
 <article class="page" id="page-codigos">
 <header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>The radio</p><h1>Screen messages and codes</h1><p class="meta"><a href="../atualizacoes/">Checked December 6, 2026</a> · 7 sources</p></header>
 <p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
+<p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Print or save as PDF</button></p>
 <div class="prose"><p>Type what shows on the radio’s screen, such as TMC, PTYN N/A or Tuner: !None!, to see what it means.</p>
 </div><div class="le-ferramenta"><p>This tool works in the interactive guide: <a href="../#codigos">open the tool</a>.</p></div><div class="prose">
 
@@ -395,7 +396,8 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="codigos--messages-only-on-the-mod17">Messages only on the Mod17</h2>
+<div class="so-fw" data-fw="mod17"><h2 id="codigos--messages-only-on-the-mod17">Messages only on the Mod17</h2>
+
 <div class="table-wrap cod-tabela"><table>
 <thead>
 <tr>
@@ -518,7 +520,8 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="codigos--messages-only-on-the-official-firmware">Messages only on the official firmware</h2>
+</div><div class="so-fw" data-fw="oficial"><h2 id="codigos--messages-only-on-the-official-firmware">Messages only on the official firmware</h2>
+
 <div class="table-wrap cod-tabela"><table>
 <thead>
 <tr>
@@ -581,7 +584,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="codigos--sources">Sources</h2>
+</div><h2 id="codigos--sources">Sources</h2>
 <ul>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/rds.cpp" target="_blank" rel="noopener noreferrer">PE5PVB — rds.cpp: advanced RDS screen and AF and EON lists</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/language.h" target="_blank" rel="noopener noreferrer">PE5PVB — language.h: firmware texts in each language</a></li>
@@ -591,7 +594,7 @@
 <li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">DP-666 Megatron Mod17 manual</a></li>
 <li class="so-link"><a href="https://biblioteca.sbrt.org.br/articlefile/573.pdf" target="_blank" rel="noopener noreferrer">SBrT 2017 — Radio Data System em Rádio Definido por Software, with Anatel's RDS specification (in Portuguese)</a></li>
 </ul></div>
-<nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Screen messages and codes</p><a class="prox-next" href="../firmwares/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Megatron vs. official</span><span class="prox-desc">The two firmware lines the DP-666 accepts. Switching from one to the other changes menus and features and resets the settings.</span></span></a><p class="prox-volta"><a href="../problemas/">Previous page: Common problems</a><a href="../">Back to the menu</a></p></nav>
+<nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Screen messages and codes</p><a class="prox-next" href="../firmwares/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Megatron vs. official</span><span class="prox-desc">The two firmware lines the DP-666 accepts. Switching from one to the other changes menus and features and resets the settings.</span></span></a><p class="prox-volta"><a class="prox-erro" href="https://github.com/mflipe/guia-dp666/issues/new?title=Mistake%20in%3A%20Screen%20messages%20and%20codes&amp;body=Page%3A%20https%3A//mflipe.github.io/guia-dp666/en/codigos/%0A%0AWhat%20is%20wrong%3A%0A%0A%0AWhere%20the%20right%20information%20is%20%28link%20or%20source%29%3A%0A" target="_blank" rel="noopener noreferrer">Found a mistake? Tell us here</a><a href="../problemas/">Previous page: Common problems</a><a href="../">Back to the menu</a></p></nav>
 </article>
 <nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../primeiros-passos/">First steps</a></li><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/">Common problems</a></li><li><a href="../codigos/" aria-current="page">Screen messages and codes</a></li><li><a href="../firmwares/">Megatron vs. official</a></li><li><a href="../oficial/">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/">Lab</a></li><li><a href="../glossario/">Glossary</a></li><li><a href="../fontes/">Sources</a></li><li><a href="../atualizacoes/">Updates</a></li></ul></nav>
 </main>
@@ -599,9 +602,10 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 129 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a></p>
+      <p>18 pages · 129 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>
+<script>(function () { var b = document.querySelector(".le-imprimir"); if (b) b.addEventListener("click", function () { print(); }); if (/[?&]imprimir/.test(location.search)) addEventListener("load", function () { setTimeout(print, 300); }); })();</script>
 </body>
 </html>

@@ -1280,6 +1280,9 @@ tbody tr:last-child td { border-bottom: 0; }
 .glossario dd { margin: 4px 0 14px; max-width: 70ch; }
 /* a primeira vez de um termo, no texto das páginas: link comum, com o sublinhado pontilhado de "definição" */
 a.gl { text-decoration-style: dotted; }
+/* selo "Testado num DP-666…", logo abaixo do título da seção de backup e de gravação */
+.testado { margin: -4px 0 12px; }
+.testado .tag { margin-left: 0; }
 /* ---------- conteudo/diagramas.css ---------- */
 /* diagramas em SVG: versões larga e estreita, traços, rótulos, faixas de FM e a tela do rádio */
 /* cada diagrama tem duas versões: a larga só aparece com mouse e janela de 1024 px ou mais; a estreita, no toque e
@@ -1369,6 +1372,11 @@ a.gl { text-decoration-style: dotted; }
 .lang .lang-on { background: var(--accent-soft); color: var(--accent); }
 .lang a:hover { color: var(--ink); }
 .lang a:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: -3px; }
+
+/* filtro "Seu rádio" (app.js): o selo no alto da página diz o que se vê; o que some fica em acesso/preferencias.css */
+.seu-filtro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 20px; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.seu-filtro:empty { display: none; }
+.sf-txt { margin: 0; flex: 1 1 18ch; color: var(--text); }
 /* ---------- componentes/tema.css ---------- */
 /* tema do guia: o botão (no rodapé do menu e na tela de título) e as opções da janela, que tem o visual da
    janela do perfil (perfil.css). As amostras são o componente paleta, com as cores de cada tema. */
@@ -2122,8 +2130,17 @@ body.leitura .main { padding-bottom: 64px; }
   .le-abrir { min-height: 40px; }
   .le-abrir { padding: 0 12px; font-size: 0.84375rem; }
 }
+/* imprimir: o botão das páginas de leitura e o guia completo, todas as páginas numa só (web.guia_completo) */
+.le-imprimir-p { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.gc-indice { margin: 8px 0 0; }
+.gc-indice h2 { font-size: 1.05rem; }
+.gc-indice ol { columns: 2 18ch; column-gap: 32px; margin: 8px 0 0; padding-left: 1.4em; }
+.gc-secao { margin-top: 64px; }
+.gc-secao > h1 { font: 700 1.9rem/1.15 var(--font-display); margin: 4px 0 18px; }
 @media print {
-  .le-topo, .le-aviso, .le-paginas { display: none; }
+  .le-topo, .le-aviso, .le-paginas, .le-imprimir-p, .proximo { display: none; }
+  .gc-secao { break-before: page; margin-top: 0; }
+  .prose a { color: inherit; }
 }
 /* ---------- layout/vidro.css ---------- */
 /* O vidro (Liquid Glass), nos controles que flutuam sobre o conteúdo: o botão Menu, o cartão da seção, a barra das
@@ -2268,4 +2285,8 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
   }
   :root .borda-rolagem { display: none; }
 }
+
+/* filtro "Seu rádio" (app.js): o que só vale para o outro firmware some. Fica nesta camada, a última, para vencer o
+   display de qualquer componente */
+html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"] [data-fw="mod17"] { display: none; }
 }

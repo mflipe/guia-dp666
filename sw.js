@@ -5,9 +5,9 @@
 // - Arquivos (fontes, imagens, 3D, rádio virtual): a cópia guardada na hora, e a rede atualiza a cópia por trás.
 // - Fica de fora o que não é do guia: as prévias (prototipo-*), outros sites, as rádios do rádio virtual.
 //
-// O build troca 84ea4724cc49 e ["./", "en/", "manifest.webmanifest", "en/manifest.webmanifest", "estilo.css", "icones/favicon.svg", "icones/icone-192.png", "letras/geist-sans-latin-400-normal.woff2", "letras/geist-sans-latin-500-normal.woff2", "letras/geist-sans-latin-600-normal.woff2", "letras/geist-sans-latin-700-normal.woff2", "letras/geist-mono-latin-400-normal.woff2", "letras/geist-mono-latin-500-normal.woff2", "letras/tektur-latin-500-normal.woff2", "letras/tektur-latin-600-normal.woff2", "letras/tektur-latin-700-normal.woff2"]. Uma versão nova apaga as cópias da anterior. Para desligar o service
+// O build troca 5c676e1c4e62 e ["./", "en/", "manifest.webmanifest", "en/manifest.webmanifest", "estilo.css", "icones/favicon.svg", "icones/icone-192.png", "letras/geist-sans-latin-400-normal.woff2", "letras/geist-sans-latin-500-normal.woff2", "letras/geist-sans-latin-600-normal.woff2", "letras/geist-sans-latin-700-normal.woff2", "letras/geist-mono-latin-400-normal.woff2", "letras/geist-mono-latin-500-normal.woff2", "letras/tektur-latin-500-normal.woff2", "letras/tektur-latin-600-normal.woff2", "letras/tektur-latin-700-normal.woff2"]. Uma versão nova apaga as cópias da anterior. Para desligar o service
 // worker de vez, publique no lugar deste um que só chame self.registration.unregister().
-const VERSAO = "84ea4724cc49";
+const VERSAO = "5c676e1c4e62";
 const CACHE = "guia-dp666-" + VERSAO;
 const BASE = new URL("./", self.location).pathname;
 const ESSENCIAL = ["./", "en/", "manifest.webmanifest", "en/manifest.webmanifest", "estilo.css", "icones/favicon.svg", "icones/icone-192.png", "letras/geist-sans-latin-400-normal.woff2", "letras/geist-sans-latin-500-normal.woff2", "letras/geist-sans-latin-600-normal.woff2", "letras/geist-sans-latin-700-normal.woff2", "letras/geist-mono-latin-400-normal.woff2", "letras/geist-mono-latin-500-normal.woff2", "letras/tektur-latin-500-normal.woff2", "letras/tektur-latin-600-normal.woff2", "letras/tektur-latin-700-normal.woff2"];
@@ -28,7 +28,7 @@ self.addEventListener("activate", (e) => {
 function doGuia(url) {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return false;
   const resto = url.pathname.slice(BASE.length);
-  return !resto.startsWith("prototipo-") && resto !== "sw.js";
+  return !resto.startsWith("prototipo-") && resto !== "sw.js" && !resto.endsWith(".pdf");   // o PDF do guia é grande
 }
 
 self.addEventListener("fetch", (e) => {

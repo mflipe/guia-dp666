@@ -64,6 +64,7 @@
 <article class="page" id="page-problemas">
 <header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>The radio</p><h1>Common problems</h1><p class="meta"><a href="../atualizacoes/">Checked December 6, 2026</a> · 10 sources</p></header>
 <p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
+<p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Print or save as PDF</button></p>
 <div class="prose"><p>Problems acknowledged by DEEPELEC, reported by the community or anticipated in the <a class="gl" href="../glossario/#glossario--firmware">firmware</a> code. Pick what is happening and follow the steps, from the simplest to the most involved. Before any repair or reflash, make a <a href="../backup/">full backup</a>. If a message or code showed up on the screen, see what it means in <a href="../codigos/">Screen messages and codes</a>.</p>
 <h2 id="problemas--screen-stuck-on-tuner-none">Screen stuck on "Tuner: !None!"</h2>
 <p>The startup screen shows the logo and the firmware version and, in red, "Tuner: !None!". Sometimes the radio restarts on its own, in the middle of use, and stops on this screen.</p>
@@ -87,7 +88,7 @@
 <ul>
 <li><strong>The update won’t flash over USB:</strong> enter flashing mode by holding BOOT while powering on and install the <a class="gl" href="../glossario/#glossario--ch340">CH340</a> driver on Windows. There is an unconfirmed report that the USB port of early units can’t be used for updates.</li>
 <li><strong>Settings disappeared after an update:</strong> that is expected. Updates reset the settings, require a new touch calibration and, in some versions, a new Wi-Fi setup.</li>
-<li><strong>Radio in Chinese or without the advanced options:</strong> change the language in 显示设置 → 语言 → English. For advanced mode, with the language set to Chinese, turn on 高级模式 in 主要设置 → 系统使用模式 and switch back to English.</li>
+<li data-fw="mod17"><strong>Radio in Chinese or without the advanced options:</strong> change the language in 显示设置 → 语言 → English. For advanced mode, with the language set to Chinese, turn on 高级模式 in 主要设置 → 系统使用模式 and switch back to English.</li>
 <li><strong>Occasional encoder error at startup:</strong> in one reported case, the encoder’s solder joints were touching the contacts on the back of the screen. The owner fixed it with a small piece of insulating plastic between them (<a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">report with photos</a>); opening the case takes a 0.7 mm hex key. Under warranty, talk to the seller or DEEPELEC first.</li>
 </ul>
 <h2 id="problemas--audio">Audio</h2>
@@ -111,13 +112,13 @@
 </ul>
 <h2 id="problemas--screen-and-touch">Screen and touch</h2>
 <ul>
-<li><strong>Touch misaligned or failing:</strong> redo the calibration in Operation settings → Touch calibration, which is required after installing the touch firmware. If it continues, try another Touch Type (Int33, Int27 or Polling).</li>
+<li data-fw="mod17"><strong>Touch misaligned or failing:</strong> redo the calibration in Operation settings → Touch calibration, which is required after installing the touch firmware. If it continues, try another Touch Type (Int33, Int27 or Polling).</li>
 <li><strong>Screen upside down or with inverted colors:</strong> powering on while holding MODE rotates the screen; Invert screen color inverts the colors.</li>
-<li><strong>On the official firmware:</strong> calibrate touch by powering on the radio with BW + MODE or in Screen settings. Powering on with BW + BAND inverts the colors, and MODE + encoder changes the panel type when the menu becomes unreadable (see <a href="../oficial/">Using the official firmware</a>).</li>
+<li data-fw="oficial"><strong>On the official firmware:</strong> calibrate touch by powering on the radio with BW + MODE or in Screen settings. Powering on with BW + BAND inverts the colors, and MODE + encoder changes the panel type when the menu becomes unreadable (see <a href="../oficial/">Using the official firmware</a>).</li>
 </ul>
 <h2 id="problemas--clock-wi-fi-and-battery">Clock, Wi-Fi and battery</h2>
 <ul>
-<li><strong>Time 8 hours ahead:</strong> it is the default Chinese time zone. Change Set local time zone to your time zone (Brasília: GMT−03:00) and, with <a class="gl" href="../glossario/#glossario--ntp">NTP</a> working, leave RDS time sync at Off.</li>
+<li data-fw="mod17"><strong>Time 8 hours ahead:</strong> it is the default Chinese time zone. Change Set local time zone to your time zone (Brasília: GMT−03:00) and, with <a class="gl" href="../glossario/#glossario--ntp">NTP</a> working, leave RDS time sync at Off.</li>
 <li><strong>The battery indicator disappears:</strong> a limitation of the <a class="gl" href="../glossario/#glossario--esp32">ESP32</a> with Wi-Fi on. Set Wi-Fi auto disconnect to After time sync.</li>
 <li><strong>The time is lost with the main switch off:</strong> it means the unit has no <a class="gl" href="../glossario/#glossario--rtc">RTC</a>. Sleep clock correction partly makes up for it.</li>
 <li><strong>Charging:</strong> a 5 V charger of 1 A or more, 5 W at most, without fast charging, preferably with the radio off. Red LED while charging; at the end it changes color (blue in schematic V2.5.3). Charging takes more than 5 hours and works with the main switch at OFF.</li>
@@ -126,9 +127,9 @@
 <ul>
 <li><strong>Settings don’t stay saved:</strong> leave the menu with MODE ("PRESS MODE TO EXIT AND STORE") and, if Save/Discard appears, choose Save.</li>
 <li><strong>Memory channels erased all at once:</strong> Delete stations empties the whole band and Auto search in Overwrite overwrites it. Only restoring a backup gets them back.</li>
-<li><strong>Factory reset on the official firmware:</strong> powering on the radio with BW + encoder restores the settings and also empties the 99 memory channels and the logbook.</li>
+<li data-fw="oficial"><strong>Factory reset on the official firmware:</strong> powering on the radio with BW + encoder restores the settings and also empties the 99 memory channels and the logbook.</li>
 <li><strong>The radio turns off on its own:</strong> check Power Off timer, Low battery protect, an active receive plan or BAND held for 3 s with the Power off action.</li>
-<li><strong>The radio turns on on its own:</strong> check Power on timer and Using receive plan. mod14 fixed an automatic power-on that happened with no plan set up.</li>
+<li data-fw="mod17"><strong>The radio turns on on its own:</strong> check Power on timer and Using receive plan. mod14 fixed an automatic power-on that happened with no plan set up.</li>
 </ul>
 <h2 id="problemas--connecting-to-a-computer">Connecting to a computer</h2>
 <ul>
@@ -153,7 +154,7 @@
 <li><a href="https://www.blogordie.com/?p=7848" target="_blank" rel="noopener noreferrer">Blog or Die — DX-286 vs. DP-666</a></li>
 <li><a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">Guido Schotmans — the DP-666 taken apart and the encoder error (wijnants.info, August 4, 2025)</a></li>
 </ul></div>
-<nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Common problems</p><a class="prox-next" href="../codigos/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Screen messages and codes</span><span class="prox-desc">What each mark, code and message on the screen means, with a field to type what shows on the radio.</span></span></a><h2 class="mi-grupo">Related reading</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../backup/"><span class="mi-nome">Backup and flashing<span class="mi-sub">Do it before any repair</span></span></a></li><li class="mi-item"><a class="mi" href="../hardware/"><span class="mi-nome">Hardware<span class="mi-sub">Where power and sound flow</span></span></a></li></ul><p class="prox-volta"><a href="../computador/">Previous page: Computer and connectivity</a><a href="../">Back to the menu</a></p></nav>
+<nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Common problems</p><a class="prox-next" href="../codigos/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Screen messages and codes</span><span class="prox-desc">What each mark, code and message on the screen means, with a field to type what shows on the radio.</span></span></a><h2 class="mi-grupo">Related reading</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../backup/"><span class="mi-nome">Backup and flashing<span class="mi-sub">Do it before any repair</span></span></a></li><li class="mi-item"><a class="mi" href="../hardware/"><span class="mi-nome">Hardware<span class="mi-sub">Where power and sound flow</span></span></a></li></ul><p class="prox-volta"><a class="prox-erro" href="https://github.com/mflipe/guia-dp666/issues/new?title=Mistake%20in%3A%20Common%20problems&amp;body=Page%3A%20https%3A//mflipe.github.io/guia-dp666/en/problemas/%0A%0AWhat%20is%20wrong%3A%0A%0A%0AWhere%20the%20right%20information%20is%20%28link%20or%20source%29%3A%0A" target="_blank" rel="noopener noreferrer">Found a mistake? Tell us here</a><a href="../computador/">Previous page: Computer and connectivity</a><a href="../">Back to the menu</a></p></nav>
 </article>
 <nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../primeiros-passos/">First steps</a></li><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/" aria-current="page">Common problems</a></li><li><a href="../codigos/">Screen messages and codes</a></li><li><a href="../firmwares/">Megatron vs. official</a></li><li><a href="../oficial/">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/">Lab</a></li><li><a href="../glossario/">Glossary</a></li><li><a href="../fontes/">Sources</a></li><li><a href="../atualizacoes/">Updates</a></li></ul></nav>
 </main>
@@ -161,9 +162,10 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 129 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a></p>
+      <p>18 pages · 129 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>
+<script>(function () { var b = document.querySelector(".le-imprimir"); if (b) b.addEventListener("click", function () { print(); }); if (/[?&]imprimir/.test(location.search)) addEventListener("load", function () { setTimeout(print, 300); }); })();</script>
 </body>
 </html>
