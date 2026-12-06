@@ -1,5 +1,5 @@
-"""O rádio virtual no guia: o botão ao lado do tema e do idioma (no rodapé do menu, na tela de título e no alto de
-cada página) e a doca onde o painel abre, por cima de qualquer página.
+"""O rádio virtual no guia: o botão ao lado do tema e do idioma (no rodapé do menu e na barra do alto, a mesma em
+todas as páginas) e a doca onde o painel abre, por cima de qualquer página.
 
 O rádio mora em radio/ (radio.js, painel.js, painel.css e dados.json), que o build copia para preview/radio; as
 duas versões do guia buscam ali, e só no primeiro toque no botão. O app.js liga o botão à doca: abre, minimiza e
