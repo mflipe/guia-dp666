@@ -18,11 +18,15 @@ Os pacotes analisados do Mod17 e da v2.20 usam o mesmo mapa.
 
 ## Modo de gravação
 
+<!--TESTADO-->
+
 Com a chave geral em ON, segure o BOOT e aperte POWER. No Windows, instale antes o [driver CH340 que a DEEPELEC disponibiliza](https://www.deepelec.com/files/dp-666/CH341SER.zip). O rádio aparece como uma porta COM no Windows, /dev/ttyUSB0 no Linux ou /dev/cu.wchusbserial… no macOS.
 
 O esptool é a ferramenta de linha de comando da Espressif. Ela instala com `pip install esptool`.
 
 ## Fazer o backup completo
+
+<!--TESTADO-->
 
 ```
 esptool --chip esp32 --port COM3 --baud 921600 read_flash 0 0x400000 dp666_backup.bin
@@ -31,6 +35,8 @@ esptool --chip esp32 --port COM3 --baud 921600 read_flash 0 0x400000 dp666_backu
 Troque COM3 pela sua porta. Se der erro, repita com `--baud 460800`. Guarde o arquivo de 4 MB em mais de um lugar.
 
 ## Restaurar o backup
+
+<!--TESTADO-->
 
 ```
 esptool --chip esp32 --port COM3 --baud 921600 write_flash 0 dp666_backup.bin

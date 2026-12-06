@@ -359,15 +359,15 @@ def build_problems(md, inline, diagram_html):
             s = raw.strip()
             if not s:
                 continue
-            m_item = re.match(r"- \*\*(.+?):\*\*\s*(.*)", s)
+            m_item = re.match(r"- (?:<!--SO:(\w+)-->)?\*\*(.+?):\*\*\s*(.*)", s)   # SO: só vale para um firmware
             m_step = re.match(r"\d+\. (.*)", s)
             if s.startswith("<!--DIAGRAM:"):
                 cat["intro"].append(diagram_html(re.search(r"DIAGRAM:(\w+)", s).group(1)))
             elif m_item:
-                t = m_item.group(1)
+                so, t, texto = m_item.group(1) or "", m_item.group(2), m_item.group(3)
                 tag = "oficial" if T["official_marker"] in t.lower() else ""
-                cat["itens"].append({"id": f"ajuda--{cid}-{slug(t)}", "titulo": t, "html": inline(m_item.group(2)), "tag": tag,
-                                     "busca": norm(t + " " + m_item.group(2))})
+                cat["itens"].append({"id": f"ajuda--{cid}-{slug(t)}", "titulo": t, "html": inline(texto), "tag": tag, "fw": so,
+                                     "busca": norm(t + " " + texto)})
             elif m_step:
                 cat["passos"].append(inline(m_step.group(1)))
             elif s.startswith(T["steps_line"]):

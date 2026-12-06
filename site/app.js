@@ -117,6 +117,45 @@
     else setProfile({ fw: b.dataset.fw, rtc: profile.rtc || "?" });
   });
 
+  // ---------------------------------------------------------------- filtro "Seu rádio"
+  // Com o firmware escolhido em "Seu rádio", Códigos da tela, Problemas comuns e Ajustes mostram só o que vale para ele
+  // (o que o Markdown marca com <!--SO:…-->, data-fw no HTML; o CSS esconde pelo atributo data-filtro-fw do <html>,
+  // então vale também para o que as ferramentas desenham depois). Um selo no alto dessas páginas diz o que está sendo
+  // mostrado e deixa ver tudo; a escolha fica guardada no navegador.
+  var FKEY = "dp666.filtro.v1";
+  var filtro = store.get(FKEY, { tudo: false });
+  function soMeu() { return !!profile.fw && !filtro.tudo; }
+  ["codigos", "problemas", "ajustes"].forEach(function (r) {
+    var a = document.getElementById("page-" + r), prose = a && $(".prose", a);
+    if (!prose) return;
+    var box = document.createElement("div");
+    box.className = "seu-filtro";
+    box.setAttribute("role", "status");
+    prose.insertBefore(box, prose.firstChild);
+  });
+  function pintarFiltro() {
+    document.documentElement.setAttribute("data-filtro-fw", soMeu() ? profile.fw : "");
+    var h;
+    if (!profile.fw) h = '<p class="sf-txt">' + "Diga qual firmware tem o seu rádio para ver só o que vale para ele." + "</p>" +
+      C.botao("Escolher o rádio", { variante: "fantasma", attrs: { "data-open-profile": true } });
+    else if (soMeu()) h = '<p class="sf-txt">' + (profile.fw === "oficial" ? "Você está vendo só o que vale para a linha oficial." :
+      "Você está vendo só o que vale para o Megatron Mod17.") + "</p>" + C.botao("Ver tudo", { variante: "fantasma", attrs: { "data-filtro": "tudo" } });
+    else h = '<p class="sf-txt">' + "Você está vendo tudo, dos dois firmwares." + "</p>" +
+      C.botao("Só o meu rádio", { variante: "fantasma", attrs: { "data-filtro": "meu" } });
+    $$(".seu-filtro").forEach(function (box) { box.innerHTML = h; });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".seu-filtro [data-filtro], .seu-filtro [data-open-profile]");
+    if (!b) return;
+    if (b.hasAttribute("data-open-profile")) { openProfile(); return; }
+    filtro = { tudo: b.getAttribute("data-filtro") === "tudo" };
+    store.set(FKEY, filtro);
+    pintarFiltro();
+    listeners.forEach(function (fn) { try { fn(profile); } catch (err) { /* ferramenta isolada */ } });
+  });
+  onProfile(pintarFiltro);
+  pintarFiltro();
+
   // ---------------------------------------------------------------- tema do guia (tema.py)
   // o botão fica no rodapé do menu; a escolha vale na hora. Sem escolha, o Automático segue o aparelho. O script do
   // <head> já aplicou a escolha guardada antes de a página aparecer, e é ele que troca o tema (window.dp666Tema).
@@ -924,7 +963,10 @@
       if (t && t.classList.contains("aj-item")) { toggle(t, true); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }
       if (t) requestAnimationFrame(function () { t.scrollIntoView({ block: "start" }); });
     });
-    onProfile(function () { st.fw = curFw(); renderAll(); });
+    // com o filtro de "Seu rádio" ligado, o explorador mostra só o firmware do rádio, sem o seletor
+    function seguirRadio() { segs[0].hidden = soMeu(); if (soMeu()) { st.fw = curFw(); fwSeg.set(st.fw); } }
+    onProfile(function () { st.fw = curFw(); seguirRadio(); renderAll(); });
+    seguirRadio();
     renderAll();
     showView();
     syncBarHeight();
@@ -952,7 +994,7 @@
       if (c.passos.length) {
         h += '<div class="hlp-card" id="' + c.id + '"><h2>' + esc(c.titulo) + "</h2>" + (c.intro[0] || "") +
           '<details class="hlp-why"' + (openWhy ? " open" : "") + "><summary>Por que acontece</summary>" + c.intro.slice(1).join("") +
-          '<ul class="hlp-items">' + c.itens.map(function (it) { return '<li id="' + it.id + '"><strong>' + esc(it.titulo) + ":</strong> " + it.html + tag(it) + "</li>"; }).join("") +
+          '<ul class="hlp-items">' + c.itens.map(function (it) { return '<li id="' + it.id + '"' + (it.fw ? ' data-fw="' + it.fw + '"' : "") + '><strong>' + esc(it.titulo) + ":</strong> " + it.html + tag(it) + "</li>"; }).join("") +
           "</ul></details></div>" + '<div class="hlp-steps"></div>';
         view.innerHTML = h;
         stepView(c, 0);

@@ -26,7 +26,7 @@ Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi des
 
 - **Atualização não grava pelo USB:** entre no modo de gravação segurando BOOT ao ligar e instale o driver CH340 no Windows. Há relato, não confirmado, de que a porta USB de unidades antigas não serve para atualizar.
 - **Configurações sumiram depois de atualizar:** é esperado. As atualizações zeram as configurações, pedem nova calibração do toque e, em algumas versões, nova configuração do Wi-Fi.
-- **Rádio em chinês ou sem as opções avançadas:** troque o idioma em 显示设置 → 语言 → English. Para o modo avançado, com o idioma em chinês, ative 高级模式 em 主要设置 → 系统使用模式 e volte para English.
+- <!--SO:mod17-->**Rádio em chinês ou sem as opções avançadas:** troque o idioma em 显示设置 → 语言 → English. Para o modo avançado, com o idioma em chinês, ative 高级模式 em 主要设置 → 系统使用模式 e volte para English.
 - **Erro do encoder ao ligar, de vez em quando:** num caso relatado, as soldas do encoder encostavam nos contatos atrás da tela. O dono resolveu pondo uma pecinha de plástico isolante entre os dois ([relato com fotos](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)); abrir o gabinete pede uma chave Allen de 0,7 mm. Na garantia, fale antes com o vendedor ou a DEEPELEC.
 
 ## Áudio
@@ -50,13 +50,13 @@ Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi des
 
 ## Tela e toque
 
-- **Toque desalinhado ou falhando:** refaça a calibração em Operation settings → Touch calibration, obrigatória depois de instalar o firmware de toque. Se continuar, teste outro Touch Type (Int33, Int27 ou Polling).
+- <!--SO:mod17-->**Toque desalinhado ou falhando:** refaça a calibração em Operation settings → Touch calibration, obrigatória depois de instalar o firmware de toque. Se continuar, teste outro Touch Type (Int33, Int27 ou Polling).
 - **Tela de cabeça para baixo ou com cores invertidas:** ligar segurando MODE gira a tela; Invert screen color inverte as cores.
-- **Na linha oficial:** calibre o toque ligando o rádio com BW + MODE ou em Definições do ecrã. Ligar com BW + BAND inverte as cores, e MODE + encoder troca o tipo de painel quando o menu fica ilegível (veja [Uso da linha oficial](oficial.md)).
+- <!--SO:oficial-->**Na linha oficial:** calibre o toque ligando o rádio com BW + MODE ou em Definições do ecrã. Ligar com BW + BAND inverte as cores, e MODE + encoder troca o tipo de painel quando o menu fica ilegível (veja [Uso da linha oficial](oficial.md)).
 
 ## Relógio, Wi-Fi e bateria
 
-- **Hora adiantada 8 horas:** é o fuso padrão chinês. Ajuste Set local time zone para o seu fuso (Brasília: GMT−03:00) e, com o NTP funcionando, deixe RDS time sync em Off.
+- <!--SO:mod17-->**Hora adiantada 8 horas:** é o fuso padrão chinês. Ajuste Set local time zone para o seu fuso (Brasília: GMT−03:00) e, com o NTP funcionando, deixe RDS time sync em Off.
 - **Indicador de bateria some:** limitação do ESP32 com o Wi-Fi ligado. Use Wi-Fi auto disconnect em After time sync.
 - **Hora se perde com a chave geral desligada:** indica que o aparelho não tem RTC. Sleep clock correction compensa em parte.
 - **Carga:** carregador de 5 V e 1 A ou mais, no máximo 5 W, sem carga rápida, de preferência com o rádio desligado. LED vermelho carregando; no fim, ele muda de cor (azul no esquema V2.5.3). A carga leva mais de 5 horas e funciona com a chave geral em OFF.
@@ -65,9 +65,9 @@ Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi des
 
 - **Ajustes não ficam salvos:** saia do menu com MODE ("PRESS MODE TO EXIT AND STORE") e, se aparecer Save/Discard, escolha Save.
 - **Memórias apagadas de uma vez:** Delete stations esvazia a faixa inteira e Auto search em Overwrite sobrescreve. Só a restauração de um backup recupera.
-- **Padrão de fábrica na linha oficial:** ligar o rádio com BW + encoder restaura os ajustes e também esvazia as 99 memórias e o logbook.
+- <!--SO:oficial-->**Padrão de fábrica na linha oficial:** ligar o rádio com BW + encoder restaura os ajustes e também esvazia as 99 memórias e o logbook.
 - **Rádio desliga sozinho:** confira Power Off timer, Low battery protect, plano de recepção ativo ou BAND segurado por 3 s com a ação Power off.
-- **Rádio liga sozinho:** confira Power on timer e Using receive plan. O mod14 corrigiu um ligamento automático que acontecia sem plano configurado.
+- <!--SO:mod17-->**Rádio liga sozinho:** confira Power on timer e Using receive plan. O mod14 corrigiu um ligamento automático que acontecia sem plano configurado.
 
 ## Conexão com o computador
 

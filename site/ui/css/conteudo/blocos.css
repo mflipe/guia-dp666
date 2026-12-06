@@ -54,3 +54,6 @@
 .glossario dd { margin: 4px 0 14px; max-width: 70ch; }
 /* a primeira vez de um termo, no texto das páginas: link comum, com o sublinhado pontilhado de "definição" */
 a.gl { text-decoration-style: dotted; }
+/* selo "Testado num DP-666…", logo abaixo do título da seção de backup e de gravação */
+.testado { margin: -4px 0 12px; }
+.testado .tag { margin-left: 0; }

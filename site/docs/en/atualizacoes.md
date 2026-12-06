@@ -55,7 +55,7 @@ Every month, an automatic check opens the links again and flags any new firmware
 
 ## History
 
-- **December 6, 2026:** First steps, with a shortcut at the top of the Home page; a glossary of 32 terms, linked from the first time each one appears on the other pages; still images in place of the 3D views when the browser has no WebGL. Pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.
+- **December 6, 2026:** the "Your radio" filter on Screen messages and codes, Common problems and Radio settings, which shows only what applies to your radio's firmware; "Found a mistake?" at the end of every page; a tested badge on the backup and flashing sections; a print button and the [complete guide as a PDF](guia-completo/). First steps, with a shortcut at the top of the Home page; a glossary of 32 terms, linked from the first time each one appears on the other pages; still images in place of the 3D views when the browser has no WebGL. Pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.
 - **December 4 and 5, 2026:** Apple's design guidelines (touch targets, text, safe area), adjustments for Mac and iPad and the radio's themes in the guide.
 - **November 28, 2026:** monthly automatic check of links and firmware versions.
 - **November 21, 2026:** screen codes page; installable guide that works offline; reading pages with their own address; automated tests and publishing.

@@ -89,6 +89,27 @@ export async function rodar(url) {
     return !document.getElementById('page-problemas').hidden && !!c && c.getBoundingClientRect().height > 0;
   }));
 
+  // ---------------------------------------------------------------- filtro "Seu rádio"
+  // com o rádio no Mod17, Códigos esconde as mensagens só da linha oficial e o explorador de ajustes fica no Mod17, sem
+  // o seletor; "Ver tudo" mostra os dois firmwares, e a escolha continua depois de recarregar
+  await p.goto(url + '#codigos', { waitUntil: 'networkidle0' });
+  await p.evaluate(() => { localStorage.setItem('dp666.perfil.v1', JSON.stringify({ fw: 'mod17', rtc: '?' })); localStorage.removeItem('dp666.filtro.v1'); });
+  const estado = () => p.evaluate(() => {
+    const vis = (sel) => [...document.querySelectorAll(sel)].map((e) => getComputedStyle(e).display !== 'none');
+    return { oficial: vis('#page-codigos [data-fw="oficial"]'), mod17: vis('#page-codigos [data-fw="mod17"]'),
+      selo: (document.querySelector('#page-codigos .seu-filtro') || {}).textContent || '',
+      seletor: !(document.querySelector('#tool-ajustes .seg') || {}).hidden };
+  });
+  await p.reload({ waitUntil: 'networkidle0' }); await sleep(300);
+  let f = await estado();
+  r.ok('Seu rádio no Mod17: Códigos sem as mensagens só da linha oficial, com o selo, e ajustes só do Mod17',
+    f.oficial.length && f.oficial.every((x) => !x) && f.mod17.every(Boolean) && /Megatron Mod17/.test(f.selo) && !f.seletor, f);
+  await p.$eval('#page-codigos .seu-filtro [data-filtro="tudo"]', (x) => x.click()); await sleep(200);
+  await p.reload({ waitUntil: 'networkidle0' }); await sleep(300);
+  f = await estado();
+  r.ok('"Ver tudo" mostra os dois firmwares e continua depois de recarregar', f.oficial.every(Boolean) && /dois firmwares/.test(f.selo) && f.seletor, f);
+  await p.evaluate(() => { localStorage.removeItem('dp666.perfil.v1'); localStorage.removeItem('dp666.filtro.v1'); });
+
   // ---------------------------------------------------------------- 3D: nada baixa antes do toque; depois, aparece
   await p.goto(url + '#laboratorio', { waitUntil: 'networkidle0' }); await sleep(400);
   const pedidos = [];

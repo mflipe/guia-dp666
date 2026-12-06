@@ -47,6 +47,12 @@ jobs:
           (cd viewer3d && npm run build)
           python3 site/build.py
 
+      - name: PDF do guia
+        working-directory: testes
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: node gerar-pdf.mjs
+
       - name: Testes
         working-directory: testes
         env:

@@ -314,5 +314,12 @@
  "O rádio DP-666 visto de frente e um pouco de lado, montado com as fotos de cada lado.": "The DP-666 radio seen from the front and slightly to the side, assembled from photos of each side.",
  "Este navegador não abre a visão 3D. As fotos de cada lado estão em <a href=\"#uso--onde-fica-cada-coisa\">Onde fica cada coisa</a>.": "This browser can’t open the 3D view. The photos of each side are in <a href=\"#uso--where-everything-is\">Where everything is</a>.",
  "O módulo ESP32-WROOM-32U em escala, com os pinos coloridos pela função no DP-666.": "The ESP32-WROOM-32U module to scale, with the pins coloured by their role on the DP-666.",
- "Este navegador não abre a visão 3D. Esta é uma imagem fixa do módulo atual; a tabela abaixo tem os mesmos dados.": "This browser can’t open the 3D view. This is a still image of the current module; the table below has the same data."
+ "Este navegador não abre a visão 3D. Esta é uma imagem fixa do módulo atual; a tabela abaixo tem os mesmos dados.": "This browser can’t open the 3D view. This is a still image of the current module; the table below has the same data.",
+ "Diga qual firmware tem o seu rádio para ver só o que vale para ele.": "Tell us which firmware your radio has to see only what applies to it.",
+ "Escolher o rádio": "Choose your radio",
+ "Você está vendo só o que vale para a linha oficial.": "You’re seeing only what applies to the official firmware.",
+ "Você está vendo só o que vale para o Megatron Mod17.": "You’re seeing only what applies to Megatron Mod17.",
+ "Ver tudo": "Show everything",
+ "Você está vendo tudo, dos dois firmwares.": "You’re seeing everything, for both firmwares.",
+ "Só o meu rádio": "Only my radio"
 }
