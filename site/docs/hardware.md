@@ -21,7 +21,7 @@ O sintonizador, o teclado e o relógio dividem o mesmo barramento I²C do ESP32,
 | MW | 522 a 1791 kHz (9 kHz) ou 520 a 1720 kHz (10 kHz) |
 | LW | 144 a 513 kHz, passo de 9 kHz |
 | AIR | só com conversor externo |
-| Bateria | 3,7 V, 5000 mAh (18,5 Wh), cerca de 350 mA e 15 h de uso |
+| Bateria | 3,7 V, 5000 mAh (18,5 Wh); cerca de 350 mA e 15 h de uso, dados da DEEPELEC, não medidos pelo guia |
 | Medidas | 142×30×80 mm, 300 g |
 
 ## Por dentro do rádio
@@ -118,7 +118,7 @@ As notas de cada versão vêm dos próprios esquemas: o V2.5.3 traz as de v2.5.1
 - **v2.5.2:** entrou o C15, de 1 µF, no pino EN do ESP32. É o capacitor que a Espressif recomenda para atrasar o reset na partida.
 - **v2.5.3:** entrou o relógio (RTC, U11).
 - **v2.5.4:** é a versão do esquema que a DEEPELEC publica; a página do rádio não diz a partir de quando as unidades saem com ela. O relógio passou a ser o RS4C8010BW, compatível com o RX8010SJ. O R33, entre a chave geral e o transistor que liga a placa, passou de 1 kΩ para 100 kΩ, o que faz esse transistor ligar e desligar mais devagar. E o sintonizador passou a usar um cristal de 12 MHz, no lugar do de 9,216 MHz; o novo R49, de 20 kΩ, avisa o firmware pelo GPIO 15. O código oficial e o do projeto do DP-666 leem esse pino, então se ajustam sozinhos às duas placas.
-- **Clones:** a placa V2.5 aparece em clones como os da SPARKELEC, sem RTC. O que muda neles está em [Clones](#ajuda--clones), nos Problemas comuns.
+- **Clones:** segundo a DEEPELEC, a cópia 1:1 do DP-666 usa a placa V2.5, e o SPARKELEC DP-666 usa hardware antigo, sem RTC. O que muda neles está em [Clones](#ajuda--clones), nos Problemas comuns.
 - **Relógio interno:** só as unidades enviadas a partir de 01/04/2025 têm RTC. Como o esquema V2.5.3 já o inclui, as placas V2.5.3 anteriores devem ter o lugar dele vazio, o que combina com a sugestão da DEEPELEC de instalar o chip por conta própria; ela não oferece essa atualização. O esquema V2.5.3 e o anúncio chamam o chip de RX8010SJ.
 
 ## Como saber a revisão da sua placa
@@ -159,6 +159,7 @@ As fotos de terceiros têm direitos reservados, então o guia não as copia: cad
 - [DEEPELEC — esquema elétrico V2.5.4](https://www.deepelec.com/files/dp-666/Schematic_DP-666_V2.5.4.pdf)
 - [Guido Schotmans — DP-666 desmontado e o erro do encoder (wijnants.info, 04/08/2025)](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)
 - [DEEPELEC DP-666](https://www.deepelec.com/en/dp-666/)
+- [DEEPELEC — lançamento do DP-666, com as especificações (07/09/2024)](https://deepelec.com/2024/09/07/dp-666-tef6686-radio-release/)
 - [DEEPELEC — RTC no DP-666](https://www.deepelec.com/en/2025/04/09/dp-666-add-rtc/)
 - [PE5PVB — TEF6686_ESP32.ino, com os pinos usados](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/TEF6686_ESP32.ino)
 - [PE5PVB — TEF668X.cpp, com a leitura do cristal no GPIO 15](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/TEF668X.cpp)

@@ -168,7 +168,7 @@ OFICIAL = [
           desc="Mostra o nome longo da emissora (Long PS), quando ela transmite."),
     ]),
     ("Configurações FM", [], [
-        o("Definir deslocamento do conversor", "Converter offset", R(0, 2400, 1, "MHz"), "0 MHz"),
+        o("Definir deslocamento do conversor", "Converter offset", R(200, 2400, 1, "MHz", off="0"), "0"),
         o("Definir borda da faixa baixa", "Low band edge", R(65, 107.9, None, "MHz", nota=EDGE_LOW), "87,5 MHz",
           br="76,1 MHz", desc="Limite inferior da faixa de FM. Em 76,1 MHz, a faixa cobre o FM estendido."),
         o("Definir borda da faixa alta", "High band edge", R(66, 108, None, "MHz", nota=EDGE), "108,0 MHz",
@@ -340,7 +340,9 @@ MOD17 = [
         m("Disable all RDS", T("Off", "On"), "M C", desc="Desliga toda a decodificação de RDS. Entrou no Mod16."),
     ]),
     ("FM settings", [], [
-        m("Set converter offset", R(0, 2400, None, "MHz"), "M W", desc="Só para quem usa conversor de RF externo."),
+        m("Set converter offset", R(200, 2400, None, "MHz", off="0"), "M W", padrao="0",
+          desc="Só para quem usa conversor de RF externo. O manual não dá a faixa, e a wiki da linha oficial diz 0 a 2400 MHz; "
+               "no código-base v2.00, depois de 0 (sem conversor) o valor pula para 200 MHz."),
         m("Set low band edge", R(65, 107.9, None, "MHz"), "M W", br="76,1 MHz",
           desc="Limite inferior da faixa de FM. Em 76,1 MHz, a faixa cobre o FM estendido."),
         m("Set high band edge", R(66, 108, None, "MHz"), "M W", br="108,0 MHz", desc="Limite superior da faixa de FM."),

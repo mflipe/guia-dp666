@@ -37,7 +37,7 @@ O brief partiu de uma leitura do site que não bate com o código em alguns pont
 | `site/web.py` | Páginas de leitura, `manifest.webmanifest`, service worker (`sw.js`) e `sitemap.xml`. |
 | `site/docs/*.md` | Texto das seções em português (`index.md` é o Início). |
 | `site/docs/en/*.md` | O mesmo texto em inglês, arquivo por arquivo. |
-| `site/i18n.py` | Textos da interface nos dois idiomas: navegação, nomes e descrições das páginas, rodapé, data da prévia (`updated`), tradução do modelo HTML e do JavaScript. |
+| `site/i18n.py` | Textos da interface nos dois idiomas: navegação, nomes e descrições das páginas, rodapé, linha de data abaixo do título (`meta_ok`, `meta_rev`), tradução do modelo HTML e do JavaScript. |
 | `site/i18n/*.json` | Tradução para o inglês dos dados das ferramentas, dos rótulos de firmware e dos diagramas. |
 | `site/data.py`, `site/appdata.py` | Dados do hardware (componentes, barramentos, painel, checklist) e das ferramentas. |
 | `site/menuspec.py`, `site/menuspec_en.py` | Os menus de ajustes dos dois firmwares, com a fonte de cada opção. |
@@ -81,8 +81,10 @@ python3 site/build.py                    # tudo o mais, em site/preview/
 `site/docs/en/`; os dados das ferramentas em `site/i18n/*.json`, `menuspec_en.py` e `didatica_en.py`. O inglês
 espelha o português arquivo por arquivo.
 
-**Datas:** o rodapé mostra "Prévia de {{UPDATED}}", com a data única de `i18n.UI[lang]["updated"]` (21/11/2026).
-Não há data por seção. A última mudança de cada texto, pelo histórico do git:
+**Datas (antes da Fase 2):** o rodapé mostrava "Prévia de {{UPDATED}}", com a data única de
+`i18n.UI[lang]["updated"]` (21/11/2026), e não havia data por seção. Desde a Fase 2, cada página mostra "Verificado em"
+com o dia da conferência (`site/verificacao.json`), o rodapé mostra a última verificação e leva à página Atualizações.
+A última mudança de cada texto, pelo histórico do git, em 06/12/2026, antes da Fase 2:
 
 | Seção | Último ajuste no texto (PT e EN) | Links externos |
 |---|---|---|
@@ -239,12 +241,12 @@ v2.20.12); Megatron 2.0.15mod17 (o guia documenta 2.0.15mod17).
 | 1 | Formato "Nome da seção — DP-666: o guia definitivo" | Feito (Fase 1). |
 | 1 | Description de 120 a 155 caracteres | Feito (Fase 1): `L["seo"]` em `i18n.py`; a frase curta do menu continua em `L["desc"]`. |
 | 1 | Hashes antigos | Funcionam dentro do guia interativo; não redirecionam para as páginas de leitura, que não têm as ferramentas. |
-| 1 | Sitemap e robots.txt | Sitemap feito (30 URLs); robots.txt não se aplica (ver acima). |
-| 1 | JSON-LD (TechArticle, FAQPage) | Feito (Fase 1): `WebSite` e `TechArticle` em todas as 30 páginas, `FAQPage` no Início, gerados por `web.py`. |
-| 2 | Rodapé sem "Prévia", data por seção, página Atualizações | Falta. |
-| 2 | Bateria "cerca de 15 h" como dado do fabricante | Hoje sem marca de origem (`index.md`, `hardware.md`). |
-| 2 | Data da consulta à Anatel | Hoje sem data (`brasil.md`). |
-| 2 | Verificador de links | Existe (`scripts/verificar.py`), mensal e em cada PR; 8 links sem resposta em 06/12/2026. |
+| 1 | Sitemap e robots.txt | Sitemap feito (32 URLs desde a Fase 2, com Atualizações); robots.txt não se aplica (ver acima). |
+| 1 | JSON-LD (TechArticle, FAQPage) | Feito (Fase 1): `WebSite` e `TechArticle` em todas as páginas, `FAQPage` no Início, gerados por `web.py`. |
+| 2 | Rodapé sem "Prévia", data por seção, página Atualizações | Feito (Fase 2): as 15 páginas conferidas em 06/12/2026, afirmação por afirmação (registro em `docs/VERIFICACAO-2026-12.md`); "Verificado em" abaixo de cada título; página Atualizações (PT e EN). |
+| 2 | Bateria "cerca de 15 h" como dado do fabricante | Feito (Fase 2): "segundo a DEEPELEC", com o post de lançamento como fonte. |
+| 2 | Data da consulta à Anatel | Feito (Fase 2): "consulta feita até 16/11/2026 e não refeita depois; a verificar". |
+| 2 | Verificador de links | Feito (Fase 2): dos 8 links sem resposta, 4 trocados, 2 marcados como fora do ar e 2 (Analog Devices) mantidos porque existem; o verificador separa os já marcados. |
 | 3 | Fotos reais | Há fotos do rádio de fora (texturas e vistas em `img/`); faltam fotos das telas, menus e portas. |
 | 3 | Primeiros passos, glossário | Faltam. |
 | 3 | Imagem quando não há WebGL | A verificar o que aparece hoje. |

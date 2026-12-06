@@ -263,7 +263,10 @@ def _spec(fw, raw, padrao, br):
         if s.get("passo"):
             p = fmtn(s["passo"])
             s["passof"] = T["step_fmt"].format(p=p) + ("%" if un == "%" else f" {un}" if un else "")
-        s["offlbl"] = T["off_label"][fw]
+        # off=True: o valor desligado tem o nome da língua ("Desligado", "Off"); off="0": o rádio mostra esse valor
+        proprio = s["off"] if isinstance(s.get("off"), str) else None
+        s["offlbl"] = proprio or T["off_label"][fw]
+        desligado = OFF | ({norm(proprio)} if proprio else set())
 
         def pos(v):
             if not v:
@@ -272,11 +275,11 @@ def _spec(fw, raw, padrao, br):
             if n is None or not s["min"] <= n <= s["max"]:
                 return None
             return round((n - s["min"]) / (s["max"] - s["min"]) * 100, 1)
-        if norm(padrao) in OFF:
+        if norm(padrao) in desligado:
             s["pd_off"] = True
         elif pos(padrao) is not None:
             s["pd"] = pos(padrao)
-        if norm(br) in OFF:
+        if norm(br) in desligado:
             s["pb_off"] = True
         elif pos(br) is not None:
             s["pb"] = pos(br)

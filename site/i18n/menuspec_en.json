@@ -122,6 +122,7 @@
  "Inclui Initial; os outros valores não foram confirmados": "Includes Initial; the other values have not been confirmed",
  "Desliga toda a decodificação de RDS. Entrou no Mod16.": "Turns off all RDS decoding. Added in Mod16.",
  "Só para quem usa conversor de RF externo.": "Only for those using an external RF converter.",
+ "Só para quem usa conversor de RF externo. O manual não dá a faixa, e a wiki da linha oficial diz 0 a 2400 MHz; no código-base v2.00, depois de 0 (sem conversor) o valor pula para 200 MHz.": "Only for those using an external RF converter. The manual gives no range, and the official line’s wiki says 0 to 2400 MHz; in the v2.00 base code, after 0 (no converter) the value jumps to 200 MHz.",
  "76,1 MHz": "76.1 MHz",
  "108,0 MHz": "108.0 MHz",
  "Compensa perda ou ganho de sinal antes do rádio.": "Compensates for signal loss or gain before the radio.",

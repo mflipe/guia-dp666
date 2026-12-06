@@ -42,7 +42,7 @@ The idea: put together settings and memory channels on a computer or a phone and
 **Three paths:**
 
 1. **Editing the backup:** read the flash with esptool, edit memory channels, names and settings and write it back. On Mod17, the format can be worked out by comparing two backups, before and after changing a setting. It is safe, but only works over USB, with the radio in flashing mode.
-2. **A web page over USB:** Web Serial lets a page talk to the radio without installing anything, in Chrome and Edge on a computer. It doesn’t work in Safari.
+2. **A web page over USB:** Web Serial lets a page talk to the radio without installing anything, in Chrome and Edge on a computer and, in recent versions, also in Firefox (151) and Chrome for Android (158). It doesn’t work in Safari or on the iPhone.
 3. **A settings page on the radio itself:** the official firmware already has a web server. By modifying the firmware, you could add a configuration page that any phone opens over Wi-Fi.
 
 **On a phone:** the iPhone doesn’t talk to common USB-serial adapters, so only over Wi-Fi or Bluetooth Low Energy. On Android, you can use the cable, with the usb-serial-for-android library, which supports the CH340.
@@ -108,6 +108,7 @@ The figure below shows the modules to scale. Tap a pin to see what it does on th
 - [Wokwi — custom chips](https://docs.wokwi.com/chips-api/getting-started)
 - [ESP32 forum — devices in QEMU](https://esp32.com/viewtopic.php?p=151786)
 - [Web Serial — compatibility](https://www.testmuai.com/web-technologies/web-serial/)
+- [Can I use — Web Serial (checked December 6, 2026)](https://caniuse.com/web-serial)
 - [Apple forum — USB-serial on the iPhone](https://origin-devforums.apple.com/forums/thread/834899)
 - [usb-serial-for-android](https://github.com/mik3y/usb-serial-for-android)
 - [Apple forum — BLE and MFi](https://developer.apple.com/forums/thread/765687)

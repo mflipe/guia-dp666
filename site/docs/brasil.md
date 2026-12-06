@@ -57,7 +57,7 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 
 ### FM: faixa, canais e pré-ênfase
 
-- **Faixa.** A Resolução Anatel nº 721/2020, em vigor desde 3 de novembro de 2020, destina 76 a 108 MHz ao FM e mantém 87,4 a 88 MHz para a radiodifusão comunitária (RadCom).
+- **Faixa.** A Resolução Anatel nº 721/2020, em vigor desde 3 de novembro de 2020, destinou 76 a 108 MHz ao FM e manteve 87,4 a 88 MHz para a radiodifusão comunitária (RadCom). Desde 2023, as destinações de faixas ficam no Plano de Atribuição, Destinação e Distribuição de Faixas (PDFF) da Anatel, que revogou esses artigos da Resolução 721; o regulamento de canalização dela continua em vigor.
 - **Canais.** O Ato Anatel nº 8.104/2022 numera os canais de 200 kHz: 76,1 MHz é o canal 141, 87,3 MHz é o 197 e 107,9 MHz é o 300. Por isso as frequências terminam em decimal ímpar.
 - **Pré-ênfase de 50 µs.** O mesmo Ato, em vigor desde 1º de agosto de 2022, diz que a pré-ênfase de 50 µs deve ser usada "preferencialmente". O texto do Ato escreve "ms", um erro de digitação herdado das versões anteriores. A regra vem da Resolução nº 67/1998, já revogada. "Preferencialmente" deixa margem para alguma emissora em 75 µs, que soaria um pouco mais aguda no rádio.
 - **A UIT confirma.** A Recomendação UIT-R BS.450-3 lista o Brasil com canais de 200 kHz, pré-ênfase de 50 µs e desvio máximo de ±75 kHz. Os 75 µs que aparecem em outras normas da Anatel valem para o áudio da TV analógica, não para o FM.
@@ -71,7 +71,7 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 
 ### Ondas médias, tropicais e curtas
 
-- A Resolução nº 721/2020 mantém as ondas médias de 525 a 1705 kHz e a onda tropical de 120 m de 2300 a 2495 kHz.
+- A Resolução nº 721/2020 manteve as ondas médias de 525 a 1705 kHz e a onda tropical de 120 m de 2300 a 2495 kHz, destinações que desde 2023 também ficam no PDFF.
 - O Ato nº 8.104/2022 usa espaçamento de 10 kHz nas ondas médias, e o Ato nº 3.116/2020 define as classes A, B e C das emissoras de OM.
 - Com a migração, muitas rádios AM locais saíram do ar. Não há número oficial de quantas ainda transmitem.
 
@@ -83,7 +83,7 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 
 ### Rádio digital
 
-- A Portaria MC nº 290/2010 criou o Sistema Brasileiro de Rádio Digital sem escolher um padrão. Em 2024, o Ministério das Comunicações respondeu a um pedido de informação que não há planejamento para digitalizar o rádio no país (a resposta foi publicada pelo site Rádio Livre, não pelo governo).
+- A Portaria MC nº 290/2010 criou o Sistema Brasileiro de Rádio Digital sem escolher um padrão. Em 2024, o Ministério das Comunicações respondeu a um pedido de informação que não há planejamento para digitalizar o rádio no país (a resposta, do pedido NUP 53125.000306/2024-00, foi publicada pelo site Rádio Livre, não pelo governo, e saiu do ar em 2026).
 - O sintonizador do DP-666 não decodifica HD Radio nem DRM.
 
 ### Hora
@@ -95,12 +95,14 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 ### Homologação
 
 - A Resolução Anatel nº 680/2017 exige certificação dos equipamentos de radiação restrita, como o Wi-Fi e o Bluetooth do ESP32 do DP-666. Os requisitos técnicos estão no Ato nº 14.448/2017, com alterações posteriores.
-- Não foi encontrada homologação da Anatel para o DP-666.
+- Não foi encontrada homologação da Anatel para o DP-666 (consulta feita até 16/11/2026 e não refeita depois; a verificar).
 
 ## Fontes
 
 - [Anatel — Ato nº 8.104/2022, requisitos técnicos do FM](https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2022/1687-ato-8104)
 - [Resolução Anatel nº 721/2020 — notícia da AASP sobre a entrada em vigor](https://www.aasp.org.br/?p=35231)
+- [Anatel — Resolução nº 721/2020, texto com os artigos revogados em 2023](https://informacoes.anatel.gov.br/legislacao/resolucoes/2020/1383-resolucao-721)
+- [Labre — Anatel publica o PDFF de 2023](https://www.labre.org.br/anatel-publica-novo-pdff-de-2023/)
 - [Anatel — Ato nº 3.116/2020, ondas médias](https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2020/1492-ato-3116)
 - [Anatel — Resolução nº 67/1998, revogada](http://arctel-cplp.org/wp-content/uploads/2022/09/Resolucao-n.o-67-de-12-de-novembro-de-1998.pdf)
 - [UIT — Recomendação BS.450-3](https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf)
@@ -108,8 +110,8 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 - [Lei nº 4.117/1962 — Código Brasileiro de Telecomunicações](https://www.planalto.gov.br/ccivil_03/LEIS/L4117.htm)
 - [Código Penal — Decreto-Lei nº 2.848/1940](https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm)
 - [Lei nº 9.472/1997 — Lei Geral de Telecomunicações](https://www.planalto.gov.br/ccivil_03/leis/l9472.htm)
-- [Portaria MC nº 290/2010 — Sistema Brasileiro de Rádio Digital](https://repositorio.mctic.gov.br/bitstream/mctic/1931/1/2010_port_290_03_30.pdf)
-- [Resposta do Ministério das Comunicações sobre rádio digital, 2024](http://orelha2.radiolivre.org/radio_digital/Resposta_MC_Radio_Digital_March_2024.pdf)
+- [Portaria MC nº 290/2010 — Sistema Brasileiro de Rádio Digital (portal da Anatel)](https://informacoes.anatel.gov.br/legislacao/normas-do-mc/1407-portaria-290)
+- [Resposta do Ministério das Comunicações sobre rádio digital, 2024 (fora do ar desde 2026)](http://orelha2.radiolivre.org/radio_digital/Resposta_MC_Radio_Digital_March_2024.pdf)
 - [Decreto nº 9.772/2019 — fim do horário de verão](https://planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d9772.htm)
 - [Lei nº 12.876/2013 — fusos horários](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm)
 - [NTP.br](https://ntp.br/)

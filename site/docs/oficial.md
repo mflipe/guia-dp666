@@ -7,7 +7,7 @@ Botões, combinações ao ligar, memórias, scanner de DX e logbook do firmware 
 
 ## O que a linha oficial faz
 
-- **Faixas:** FM de 65 a 108 MHz e AM de 144 kHz a 27 MHz.
+- **Faixas:** FM de 65 a 108 MHz (a partir de 64 MHz quando o sintonizador é da versão 205) e AM de 144 kHz a 27 MHz.
 - **Conexões:** RDS Spy, XDR-GTK, fm-dx-webserver e StationList pelo Wi-Fi (veja [Computador e conectividade](computador.md)).
 - **Recursos:** quase todo o RDS, com uma tela de RDS avançado; busca automática e manual; squelch; bateria, S-meter e medidor de modulação na tela; temas; vários idiomas, entre eles o português; troca automática para a frequência alternativa (AF); 99 memórias; e registro de estações (logbook).
 - **Só nos chips TEF6687 e TEF6689:** a busca completa de RDS (FullSearch RDS) e a melhoria de estéreo FMSI. O DP-666 usa o TEF6686, então essas duas funções não existem nele.
@@ -142,7 +142,7 @@ Cada opção aparece com o nome do menu em português e, entre parênteses, o no
 
 | Opção | Valores | O que faz |
 | --- | --- | --- |
-| Definir deslocamento do conversor (Converter offset) | 0 a 2400 MHz | Só para quem usa conversor de RF externo. |
+| Definir deslocamento do conversor (Converter offset) | 0 (sem conversor) ou 200 a 2400 MHz | Só para quem usa conversor de RF externo. |
 | Definir borda da faixa baixa e alta (Low e High band edge) | 65 a 107,9 MHz; 66 a 108 MHz | Limites da faixa de FM. |
 | Definir deslocamento de nível (Level offset) | −25 a +15 dB | Compensa perda ou ganho de sinal antes do rádio. |
 | Definir limiar de nível baixo (Low level threshold) | −15 a +30 dBµV | Fora da wiki. |

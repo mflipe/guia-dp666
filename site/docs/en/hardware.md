@@ -21,7 +21,7 @@ The tuner, the keypad and the clock share the ESP32’s I²C bus, each at its ow
 | MW | 522 to 1791 kHz (9 kHz) or 520 to 1720 kHz (10 kHz) |
 | LW | 144 to 513 kHz, 9 kHz step |
 | AIR | only with an external converter |
-| Battery | 3.7 V, 5000 mAh (18.5 Wh), about 350 mA and 15 h of use |
+| Battery | 3.7 V, 5000 mAh (18.5 Wh); about 350 mA and 15 h of use, DEEPELEC figures, not measured by the guide |
 | Dimensions | 142×30×80 mm, 300 g |
 
 ## Inside the radio
@@ -118,7 +118,7 @@ The notes for each version come from the schematics themselves: V2.5.3 carries t
 - **v2.5.2:** C15, 1 µF, was added to the ESP32’s EN pin. It is the capacitor Espressif recommends to delay the reset at power-up.
 - **v2.5.3:** the clock (RTC, U11) was added.
 - **v2.5.4:** this is the schematic version DEEPELEC publishes; the radio’s page doesn’t say from when units ship with it. The clock became the RS4C8010BW, compatible with the RX8010SJ. R33, between the main switch and the transistor that powers the board, went from 1 kΩ to 100 kΩ, which makes that transistor switch on and off more slowly. And the tuner moved to a 12 MHz crystal, instead of the 9.216 MHz one; the new R49, 20 kΩ, tells the firmware through GPIO 15. Both the official code and the DP-666 project’s code read this pin, so they adapt to either board on their own.
-- **Clones:** board V2.5 shows up in clones such as SPARKELEC’s, without an RTC. What is different about them is in [Clones](#ajuda--clones), under Common problems.
+- **Clones:** according to DEEPELEC, the 1:1 copy of the DP-666 uses board V2.5, and the SPARKELEC DP-666 uses older hardware, without an RTC. What is different about them is in [Clones](#ajuda--clones), under Common problems.
 - **Internal clock:** only units shipped from April 1, 2025 have an RTC. Since schematic V2.5.3 already includes it, earlier V2.5.3 boards likely have an empty spot for it, which fits DEEPELEC’s suggestion that owners fit the chip themselves; it doesn’t offer this upgrade. Schematic V2.5.3 and the announcement call the chip RX8010SJ.
 
 ## How to tell your board revision
@@ -159,6 +159,7 @@ Third-party photos are copyrighted, so the guide doesn’t copy them: each item 
 - [DEEPELEC — schematic V2.5.4](https://www.deepelec.com/files/dp-666/Schematic_DP-666_V2.5.4.pdf)
 - [Guido Schotmans — the DP-666 taken apart and the encoder error (wijnants.info, August 4, 2025)](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)
 - [DEEPELEC DP-666](https://www.deepelec.com/en/dp-666/)
+- [DEEPELEC — DP-666 release, with the specifications (September 7, 2024)](https://deepelec.com/2024/09/07/dp-666-tef6686-radio-release/)
 - [DEEPELEC — RTC on the DP-666](https://www.deepelec.com/en/2025/04/09/dp-666-add-rtc/)
 - [PE5PVB — TEF6686_ESP32.ino, with the pins used](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/TEF6686_ESP32.ino)
 - [PE5PVB — TEF668X.cpp, with the crystal reading on GPIO 15](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/TEF668X.cpp)

@@ -39,13 +39,13 @@ export async function rodar(url) {
         await sleep(400);
         achados.push(...await auditar(rota));
       }
-      r.ok(`guia interativo ${lingua || 'pt'}, tema ${t}: as 15 páginas sem violações`, !achados.length, achados.slice(0, 6));
+      r.ok(`guia interativo ${lingua || 'pt'}, tema ${t}: as ${rotas.length} páginas sem violações`, !achados.length, achados.slice(0, 6));
       const leitura = [];
       for (const rota of rotas.filter((x) => x !== 'inicio')) {
         await p.goto(url + lingua + rota + '/', { waitUntil: 'networkidle0' });
         leitura.push(...await auditar(rota + '/'));
       }
-      r.ok(`páginas de leitura ${lingua || 'pt'}, tema ${t}: as 14 sem violações`, !leitura.length, leitura.slice(0, 6));
+      r.ok(`páginas de leitura ${lingua || 'pt'}, tema ${t}: as ${rotas.length - 1} sem violações`, !leitura.length, leitura.slice(0, 6));
     }
   }
 

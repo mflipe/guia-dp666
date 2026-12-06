@@ -3,7 +3,8 @@
 
 - Links: cada link externo das páginas (site/docs/*.md e site/docs/en/*.md) é aberto. Erro 404, 410 ou falha de
   conexão conta como quebrado; 401, 403 e 429 contam como "o site recusa robôs" (o link pode estar bom para pessoas)
-  e só aparecem no relatório.
+  e só aparecem no relatório. Um link cujo texto já avisa que saiu do ar ("fora do ar", "offline") fica fora da
+  conta de quebrados: o guia mantém a fonte, com o aviso, e o relatório só a lista.
 - Firmware: a linha oficial (PE5PVB/TEF6686_ESP32, no GitHub) é conferida em dois lugares: a última versão
   publicada (a tag costuma ter só dois números, como v2.20) e a versão escrita no código em desenvolvimento
   (src/constants.h), que é a que o guia documenta. O maior número de Mod do Megatron citado na página do DP-666 da
@@ -35,6 +36,9 @@ OFICIAL_API = "https://api.github.com/repos/PE5PVB/TEF6686_ESP32/releases/latest
 OFICIAL_CODIGO = "https://raw.githubusercontent.com/PE5PVB/TEF6686_ESP32/main/src/constants.h"
 
 
+AVISO_FORA = re.compile(r"fora do ar|offline", re.I)
+
+
 def links():
     """Os links externos das páginas, com as páginas onde aparecem."""
     achados = {}
@@ -42,6 +46,16 @@ def links():
         for url in re.findall(r"\]\((https?://[^)\s]+)\)", md.read_text(encoding="utf-8")):
             achados.setdefault(url, set()).add(str(md.relative_to(DOCS)))
     return achados
+
+
+def marcados():
+    """Os links cujo texto já avisa que a página saiu do ar."""
+    fora = set()
+    for md in sorted(DOCS.glob("*.md")) + sorted((DOCS / "en").glob("*.md")):
+        for texto, url in re.findall(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", md.read_text(encoding="utf-8")):
+            if AVISO_FORA.search(texto):
+                fora.add(url)
+    return fora
 
 
 def abrir(url, metodo="GET", cabecalhos=None, limite=20):
@@ -131,18 +145,23 @@ def main():
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         resultados = list(ex.map(conferir, sorted(todos)))
-    quebrados = [r for r in resultados if r[1] == "quebrado"]
+    fora = marcados()
+    avisados = [r for r in resultados if r[1] == "quebrado" and r[0] in fora]
+    quebrados = [r for r in resultados if r[1] == "quebrado" and r[0] not in fora]
     robos = [r for r in resultados if r[1] == "robo"]
     versoes = json.loads((RAIZ / "scripts" / "versoes.json").read_text(encoding="utf-8"))
     fw = firmware(versoes)
     novos = [f for f in fw if f[3]]
 
     linhas = ["# Verificação do guia", "",
-              f"- Links conferidos: {len(resultados)}; quebrados: {len(quebrados)}; recusados a robôs: {len(robos)}.", ""]
+              f"- Links conferidos: {len(resultados)}; quebrados: {len(quebrados)}; já marcados como fora do ar: {len(avisados)}; "
+              f"recusados a robôs: {len(robos)}.", ""]
     linhas += ["## Firmware", "", "| Firmware | Encontrado | No guia |", "| --- | --- | --- |"]
     linhas += [f"| {o} | {achado}{' (novo)' if novo else ''} | {doc} |" for o, achado, doc, novo in fw] + [""]
     if quebrados:
         linhas += ["## Links quebrados", ""] + [f"- {u} ({d}), em {', '.join(sorted(todos[u]))}" for u, _, d in quebrados] + [""]
+    if avisados:
+        linhas += ["## Fora do ar, já avisado no guia", ""] + [f"- {u} ({d})" for u, _, d in avisados] + [""]
     if robos:
         linhas += ["## Sites que recusam robôs (confira à mão se quiser)", ""] + [f"- {u} ({d})" for u, _, d in robos] + [""]
     relatorio = "\n".join(linhas)

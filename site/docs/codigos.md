@@ -98,7 +98,7 @@ Abrem a partir da tela de RDS avançado: tocar na metade de baixo troca de pági
 | Alarm!!!<br>EMERGENCY!<br>*Alarme – Alarme !* | Tipo de programa 31: a emissora sinaliza um alerta. EMERGENCY! é o mesmo tipo no padrão americano (RBDS), em que Emergency Test é o tipo 30, de teste. |
 | Rotary direction changed<br>*Direção rotativa alterada* | Você ligou o rádio segurando BW, e o sentido do knob inverteu. Repita para desfazer. Veja [Ao ligar segurando](#oficial--ao-ligar-segurando). |
 | Screen flipped<br>*Tela invertida* | Você ligou segurando MODE, e a tela girou 180°. Repita para desfazer. |
-| Calibrate analog meter<br>Release button when ready<br>*Calibrar o medidor analógico* | Você ligou segurando BAND: é a calibração do medidor analógico, que o DP-666 não tem. Solte o botão. |
+| Calibrate analog meter<br>Release button when ready<br>*Calibrar o medidor analógico* | Você ligou segurando BAND: é a calibração do medidor analógico, que o DP-666 não tem. Solte o botão. Release button when ready é do Mod17 (código-base); na linha oficial, desde 2025, a segunda linha é Please release button. |
 | Encoder set to optical<br>Encoder set to standard<br>*Codificador definido como óptico*<br>*Codificador definido como padrão* | Você ligou segurando o knob, e o tipo de encoder mudou. Se o knob passar a pular ou falhar, repita para voltar ao anterior. |
 | Please release button<br>*Solte o botão, por favor* | Aparece junto dos avisos acima: solte o botão que você segurou ao ligar. |
 
@@ -158,7 +158,7 @@ Abrem a partir da tela de RDS avançado: tocar na metade de baixo troca de pági
 - [PE5PVB — rds.cpp: tela de RDS avançado e listas de AF e EON](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/rds.cpp)
 - [PE5PVB — language.h: textos do firmware em cada idioma](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/language.h)
 - [Wikipedia — Radio Data System](https://en.wikipedia.org/wiki/Radio_Data_System)
-- [RDS Forum — glossário do RDS](https://rds.org.uk/2010/Glossary-Of-Terms.htm)
+- [RDS Forum — glossário do RDS (fora do ar desde 2026)](https://rds.org.uk/2010/Glossary-Of-Terms.htm)
 - [PE5PVB — TEF668X.cpp: decodificação do RDS, do PI e das AF](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/TEF668X.cpp)
 - [Manual DP-666 Megatron Mod17](https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf)
 - [SBrT 2017 — Radio Data System em Rádio Definido por Software, com a especificação de RDS da Anatel](https://biblioteca.sbrt.org.br/articlefile/573.pdf)

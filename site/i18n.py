@@ -36,6 +36,8 @@ The site’s code is under the MIT license, in the [guide’s repository on GitH
 UI = {
     "pt": {
         "dir": "",
+        # só para o mapa do site, quando não há histórico do git (clone raso): a data de cada página vem do git, e a
+        # da conferência, de verificacao.json
         "updated": "21/11/2026",
         "nav": [
             ("Começar", [("index", "inicio", "Início"), ("brasil", "brasil", "Configuração para o Brasil")]),
@@ -45,7 +47,7 @@ UI = {
             ("Firmware", [("firmwares", "firmwares", "Megatron × oficial"), ("oficial", "oficial", "Uso da linha oficial"),
                           ("mod17", "mod17", "Recursos ocultos do Mod17"), ("backup", "backup", "Backup e gravação")]),
             ("Mais", [("comparacao", "comparacao", "Comparação com outros rádios"), ("laboratorio", "laboratorio", "Laboratório"),
-                      ("fontes", "fontes", "Fontes")]),
+                      ("fontes", "fontes", "Fontes"), ("atualizacoes", "atualizacoes", "Atualizações")]),
         ],
         "tools": [
             ("inicio", "Início", "", ""),
@@ -95,7 +97,10 @@ UI = {
         "ref_rights": "direitos reservados, abre no site de origem",
         "pager": "Páginas vizinhas", "prev": "Anterior", "next": "Próxima",
         "src_n": "{n} fontes", "src_1": "1 fonte",
-        "meta": "Atualizado em {d} · {s}",
+        # a linha abaixo do título de cada página: a data da última conferência contra as fontes (verificacao.json) ou,
+        # para página ainda não conferida, a da última mudança no texto, com o aviso
+        "meta_ok": "Verificado em {d}", "meta_rev": "Última revisão: {d} (a verificar)", "meta_hist": "Atualizado em {d}",
+        "meta_sem": "A verificar",
         "sources_h": "Fontes",
         "sources_intro": "Todas as fontes citadas no guia, sem repetição ({n} no total). Cada página também lista as suas no fim.",
         "groups": {},
@@ -142,6 +147,7 @@ UI = {
             "comparacao": "Onde o DP-666 se sai melhor e pior que outros rádios portáteis com o chip TEF6686, com um resumo de qual escolher para cada uso.",
             "laboratorio": "Ideias de projeto em torno do DP-666, como controle por IA, configurador no computador e troca do ESP32, com o que já se sabe de cada uma.",
             "fontes": "Todas as fontes citadas no guia do DP-666, sem repetição: datasheets, manuais, código dos firmwares, normas brasileiras e comunidade de DX.",
+            "atualizacoes": "O que mudou no guia do DP-666 e quando cada página foi conferida contra as fontes: correções, links trocados e versões de firmware cobertas.",
         },
         "desc": {
             "inicio": "A tela de título, com todas as páginas do guia.",
@@ -159,6 +165,7 @@ UI = {
             "comparacao": "Onde o DP-666 se sai melhor e pior que outros portáteis com TEF6686.",
             "laboratorio": "Ideias de projeto em torno do DP-666, com o que já se sabe sobre cada uma.",
             "fontes": "Todas as fontes citadas no guia, sem repetição.",
+            "atualizacoes": "O que mudou no guia e quando cada página foi conferida.",
         },
         # no fim de cada página: duas leituras relacionadas (página, âncora ou None, por quê)
         "rel": {
@@ -177,6 +184,7 @@ UI = {
             "comparacao": [("hardware", "hardware--por-dentro-do-rádio", "As peças por dentro"), ("firmwares", None, "O suporte de firmware")],
             "laboratorio": [("computador", None, "O que já funciona pelo computador"), ("hardware", "hardware--pinos-e-endereços", "Pinos e endereços")],
             "fontes": [("brasil", None, "Por onde começar"), ("hardware", None, "Os esquemas elétricos")],
+            "atualizacoes": [("fontes", None, "Todas as fontes citadas"), ("firmwares", None, "As versões de firmware")],
         },
         "menu_aria": "Menu do guia", "continue": "Continuar", "here": "Você está aqui",
         "radio_rotulo": "Rádio virtual",
@@ -199,7 +207,7 @@ UI = {
             ("Firmware", [("firmwares", "firmwares", "Megatron vs. official"), ("oficial", "oficial", "Using the official firmware"),
                           ("mod17", "mod17", "Hidden features of Mod17"), ("backup", "backup", "Backup and flashing")]),
             ("More", [("comparacao", "comparacao", "Comparison with other radios"), ("laboratorio", "laboratorio", "Lab"),
-                      ("fontes", "fontes", "Sources")]),
+                      ("fontes", "fontes", "Sources"), ("atualizacoes", "atualizacoes", "Updates")]),
         ],
         "tools": [
             ("inicio", "Home", "", ""),
@@ -249,7 +257,8 @@ UI = {
         "ref_rights": "all rights reserved, opens on the original site",
         "pager": "Nearby pages", "prev": "Previous", "next": "Next",
         "src_n": "{n} sources", "src_1": "1 source",
-        "meta": "Updated {d} · {s}",
+        "meta_ok": "Checked {d}", "meta_rev": "Last revised {d} (to be checked)", "meta_hist": "Updated {d}",
+        "meta_sem": "To be checked",
         "sources_h": "Sources",
         "sources_intro": "Every source cited in the guide, without repeats ({n} in total). Each page also lists its own at the end.",
         "groups": {
@@ -301,6 +310,7 @@ UI = {
             "comparacao": "Where the DP-666 does better and worse than other portable radios with the TEF6686 chip, with a summary of which to choose for each use.",
             "laboratorio": "Project ideas around the DP-666, such as AI control, a configurator on the computer and swapping the ESP32, with what is known about each one.",
             "fontes": "Every source cited in the DP-666 guide, without repeats: datasheets, manuals, firmware code, Brazilian standards and the DX community.",
+            "atualizacoes": "What changed in the DP-666 guide and when each page was checked against its sources: corrections, replaced links and firmware versions covered.",
         },
         "desc": {
             "inicio": "The title screen, with every page of the guide.",
@@ -318,6 +328,7 @@ UI = {
             "comparacao": "Where the DP-666 does better and worse than other portables with the TEF6686.",
             "laboratorio": "Project ideas around the DP-666, with what is already known about each one.",
             "fontes": "Every source cited in the guide, without repeats.",
+            "atualizacoes": "What changed in the guide and when each page was checked.",
         },
         "rel": {
             "inicio": [("brasil", None, "Where to start"), ("hardware", None, "The parts inside")],
@@ -335,6 +346,7 @@ UI = {
             "comparacao": [("hardware", "hardware--inside-the-radio", "The parts inside"), ("firmwares", None, "Firmware support")],
             "laboratorio": [("computador", None, "What already works from a computer"), ("hardware", "hardware--pins-and-addresses", "Pins and addresses")],
             "fontes": [("brasil", None, "Where to start"), ("hardware", None, "The schematics")],
+            "atualizacoes": [("fontes", None, "Every source cited"), ("firmwares", None, "The firmware versions")],
         },
         "menu_aria": "Guide menu", "continue": "Continue", "here": "You are here",
         "radio_rotulo": "Virtual radio",
@@ -361,8 +373,8 @@ TEMPLATE_EN = [
      '<p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>'),
     ('<p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>',
      '<p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>'),
-    ('<p>Prévia de {{UPDATED}} · {{NPAGES}} páginas · {{NSOURCES}} fontes citadas.</p>',
-     '<p>Updated {{UPDATED}} · {{NPAGES}} pages · {{NSOURCES}} sources cited.</p>'),
+    ('<p>{{NPAGES}} páginas · {{NSOURCES}} fontes citadas · última verificação em {{VERIFICADO}} · <a href="#atualizacoes">Atualizações</a></p>',
+     '<p>{{NPAGES}} pages · {{NSOURCES}} sources cited · last checked {{VERIFICADO}} · <a href="#atualizacoes">Updates</a></p>'),
     ('aria-label="Mapa da página"', 'aria-label="Page map"'),
     ('<h2 class="lado-t" id="lado-t">Nesta página</h2>', '<h2 class="lado-t" id="lado-t">On this page</h2>'),
     ('aria-label="Abrir o menu" data-abrir="Abrir o menu" data-rotulo="Menu" data-fechar="Voltar à leitura"',
