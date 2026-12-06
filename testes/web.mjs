@@ -187,6 +187,15 @@ export async function rodar(url) {
 
   r.ok('imprimir: botão em cada página de leitura, versão para imprimir no guia interativo, guia completo na ordem do menu e o PDF', !impRuins.length, impRuins.slice(0, 6));
 
+  // paridade PT/EN, página a página: as mesmas páginas, na mesma ordem, e em cada uma a mesma estrutura (seções,
+  // subseções, tabelas, links externos, itens de lista, marcas de firmware e selos)
+  const estrutura = (h) => Object.fromEntries([...h.matchAll(/<article class="page" id="page-([^"]+)"([\s\S]*?)<\/article>/g)].map((m) => [m[1],
+    ['<h2 id=', '<h3 id=', '<table', 'href="http', '<li', 'data-fw=', 'class="testado"'].map((t) => m[2].split(t).length - 1).join(' ')]));
+  const ePt = estrutura(fs.readFileSync(path.join(SITE, 'index.html'), 'utf8')), eEn = estrutura(fs.readFileSync(path.join(SITE, 'en', 'index.html'), 'utf8'));
+  const diferentes = Object.keys(ePt).filter((k) => ePt[k] !== eEn[k]).map((k) => `${k}: ${ePt[k]} × ${eEn[k]}`);
+  r.ok('paridade PT/EN: as mesmas páginas e, em cada uma, as mesmas seções, tabelas, links, listas e marcas',
+    Object.keys(ePt).join() === Object.keys(eEn).join() && !diferentes.length, diferentes.slice(0, 6));
+
   r.ok('datas: cada página com o dia em que foi conferida (ou "a verificar"), rodapé sem prévia, Atualizações com todas as páginas conferidas', !datasRuins.length, datasRuins.slice(0, 6));
 
   // ---------------------------------------------------------------- mapa do site
