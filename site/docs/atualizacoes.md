@@ -29,7 +29,7 @@ Em 06/12/2026, cada página foi conferida, afirmação por afirmação, contra a
 | [Uso da linha oficial](oficial.md) | 06/12/2026 | Faixa do conversor corrigida. O FM começa em 64 MHz quando o sintonizador é da versão 205. |
 | [Recursos ocultos do Mod17](mod17.md) | 06/12/2026 | Nada. |
 | [Backup e gravação](backup.md) | 06/12/2026 | Lista completa das bibliotecas para compilar a linha oficial. |
-| [Comparação com outros rádios](comparacao.md) | 06/12/2026 | Headless TEF Lite: sintonizador TEF668X versão 205, com o TEF6687 recomendado. Uma fonte fora do ar foi trocada. |
+| [Comparação com outros rádios](comparacao.md) | 06/12/2026 | Headless TEF Lite: sintonizador TEF668X versão 205, com o TEF6687 recomendado. Uma fonte fora do ar foi trocada. Entram a tabela lado a lado e os preços vistos em anúncios. |
 | [Laboratório](laboratorio.md) | 06/12/2026 | O Web Serial também funciona nas versões novas do Firefox e do Chrome do Android. |
 | [Glossário](glossario.md) | 06/12/2026 | Página nova: as definições repetem o que as outras páginas já dizem, com as mesmas fontes. |
 | [Fontes](fontes.md) | 06/12/2026 | Links quebrados trocados ou marcados como fora do ar. |
@@ -40,7 +40,7 @@ Estes pontos continuam no guia com a origem marcada, mas não foram reabertos ne
 
 - Os textos internos, os comandos e o changelog do pacote do Mod17: o arquivo do pacote não abre aqui.
 - As fotos de desmontagem do wijnants.info e o manual da Raddy citado em Problemas comuns.
-- A chave de antena do DX-286 e a sensibilidade dele a interferência dentro de casa.
+- A sensibilidade do DX-286 a interferência dentro de casa. A chave de antena dele foi confirmada depois, no anúncio da Newegg.
 - A homologação da Anatel: a última consulta foi até 16/11/2026.
 
 ## Links das fontes
@@ -55,7 +55,7 @@ A cada mês, uma verificação automática abre os links de novo e avisa quando 
 
 ## Histórico
 
-- **06/12/2026:** diretrizes da Apple revistas: teclas do simulador com 44 × 44, área segura de cima no guia interativo, texto até 310% sem cortes e um retorno visual ao toque. Filtro "Seu rádio" em Códigos da tela, Problemas comuns e Ajustes, que mostra só o que vale para o firmware do seu rádio; "Encontrou um erro?" no fim de cada página; selo de testado nas seções de backup e gravação; botão de imprimir e o [guia completo em PDF](guia-completo/). Primeiros passos, com um atalho no alto do Início; glossário com 32 termos, ligado à primeira vez que cada um aparece nas outras páginas; imagens fixas no lugar do 3D quando o navegador não tem WebGL. Páginas conferidas contra as fontes; esta página. Títulos, descrições e dados para buscadores em cada página. Inventário do site. Uma só barra no alto, a mesma em todas as páginas.
+- **06/12/2026:** Comparação com os rádios lado a lado e os preços vistos em anúncios nesse dia; vídeos de outras pessoas em Uso do rádio; o CI agora reprova um PR com link quebrado sem aviso e roda um teste de fumaça antes dos demais. Diretrizes da Apple revistas: teclas do simulador com 44 × 44, área segura de cima no guia interativo, texto até 310% sem cortes e um retorno visual ao toque. Filtro "Seu rádio" em Códigos da tela, Problemas comuns e Ajustes, que mostra só o que vale para o firmware do seu rádio; "Encontrou um erro?" no fim de cada página; selo de testado nas seções de backup e gravação; botão de imprimir e o [guia completo em PDF](guia-completo/). Primeiros passos, com um atalho no alto do Início; glossário com 32 termos, ligado à primeira vez que cada um aparece nas outras páginas; imagens fixas no lugar do 3D quando o navegador não tem WebGL. Páginas conferidas contra as fontes; esta página. Títulos, descrições e dados para buscadores em cada página. Inventário do site. Uma só barra no alto, a mesma em todas as páginas.
 - **04 e 05/12/2026:** diretrizes de design da Apple (áreas de toque, texto, área segura), ajustes para Mac e iPad e os temas do rádio no guia.
 - **28/11/2026:** verificação mensal automática dos links e das versões de firmware.
 - **21/11/2026:** página de códigos da tela; guia instalável que funciona sem internet; páginas de leitura com endereço próprio; testes automáticos e publicação.

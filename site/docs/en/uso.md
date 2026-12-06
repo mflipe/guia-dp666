@@ -89,6 +89,16 @@ Controls, tuning, memory channels and searches on Megatron Mod17. When a behavio
 - **Correct PI** stops when it decodes the PI. **Signal** stops when it finds a clean signal.
 - The scan doesn’t save anything. Any key or tap cancels it.
 
+## Videos by other people
+
+Third-party videos about DEEPELEC's DP-666, on YouTube. The descriptions sum up each video's title and introduction; the guide hasn't checked what they say. Elsewhere, watch out for videos of the "SPARKELEC DP-666", a clone (see [Clones](#ajuda--clones)).
+
+- [Todd's DEEPELEC DP-666 AM FM LW Shortwave Radio Review](https://www.youtube.com/watch?v=P-dcdCEa1BA): a review of the radio, with the TEF6686 tuner, the ESP32 and the colour screen.
+- [Deepelec DP666 Receiver — A first look](https://www.youtube.com/watch?v=r7rmpDmFxEU): a first look, asking how the radio does on long, medium and shortwave.
+- [Deepelec DP-666 on Radio Slovakia via WRMI 15770 kHz](https://www.youtube.com/watch?v=ve8aAQPNfEA): shortwave reception with only the telescopic antenna, changing the bandwidth on the touch screen.
+- [DEEPELEC DP-666 — paket ve ilk test ve inceleme](https://www.youtube.com/watch?v=4HY1XAEil6E) (in Turkish, January 30, 2026): what comes in the box and a first test.
+- [Raising The Dead — Deepelec DP-666 Unboxing, part A](https://www.youtube.com/watch?v=FSFjKtT7MNU) and [part B](https://www.youtube.com/watch?v=xUI-a51YPWs): the radio coming out of the box, presented as a rival to the Qodosen DX-286.
+
 ## Sources
 
 - [DP-666 Megatron Mod17 manual](https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf)

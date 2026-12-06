@@ -258,8 +258,8 @@ v2.20.12); Megatron 2.0.15mod17 (o guia documenta 2.0.15mod17).
 | 4b | Safe-area superior | Feito (Fase 4b): o corpo do guia interativo desvia da ilha da câmera; nas páginas de leitura, a barra já desviava, e o deslocamento dobrado no celular foi corrigido. |
 | 4b | Texto no maior tamanho (Dynamic Type) | Feito (Fase 4b): 200% e 310% em todas as páginas, sem cortes nem rolagem lateral (opções e detalhes dos ajustes quebram a linha). |
 | 4b | Realce de toque | Decidido (Fase 4b): sem o retângulo cinza do iOS; links e botões ficam mais claros enquanto o dedo está neles. |
-| 5 | Preços datados, tabela lado a lado, vídeos | Faltam. |
-| 5 | CI com links e teste de fumaça em cada PR | Testes em cada envio e PR; links em cada PR desde esta fase. |
+| 5 | Preços datados, tabela lado a lado, vídeos | Feito (Fase 5): Comparação com a tabela lado a lado (o que a fonte não diz fica "—") e os preços vistos em anúncios na busca de 06/12/2026, com o aviso de que mudam; o preço do Headless TEF Lite ficou "a verificar". Vídeos de terceiros em Uso do rádio, com a descrição tirada do título. |
+| 5 | CI com links e teste de fumaça em cada PR | Feito (Fase 5): o job de links reprova o PR com link quebrado de verdade e sem aviso (`verificar.py --falhar`); o teste de fumaça (`fumaca.mjs`) roda antes da bateria inteira. |
 
 ## A verificar
 

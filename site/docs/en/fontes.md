@@ -1,6 +1,6 @@
 # Sources
 
-Every source cited in the guide, without repeats (129 in total). Each page also lists its own at the end.
+Every source cited in the guide, without repeats (137 in total). Each page also lists its own at the end.
 
 ## Component datasheets
 
@@ -78,6 +78,7 @@ Every source cited in the guide, without repeats (129 in total). Each page also 
 - [fm-dx-console](https://github.com/bkram/fm-dx-console)
 - [FMDX.org — FM-DX Webserver](https://fmdx.org/projects/webserver.php)
 - [FMDX.org — Headless TEF Lite](https://fmdx.org/articles/headless-tef-lite-release.php)
+- [FMDX.org — where to buy the Headless TEF Lite](https://fmdx.org/articles/newsletter-jul-aug-2025.php)
 - [FMDX.org — XDR-GTK](https://fmdx.org/projects/xdr-gtk.php)
 - [FMDX.org — xdrd](https://fmdx.org/projects/xdrd.php)
 - [FMDX.pl — XDR-GTK and RDS Spy Link](https://pl.fmdx.org/?p=100)
@@ -92,11 +93,14 @@ Every source cited in the guide, without repeats (129 in total). Each page also 
 - [ATS125](https://www.fruugo.ie/upgrade-ats125-esp32-65-108mhz-portable-radio-receiver-fmswmwlw-with-nxp-tef6686-chip-dual-mode/p-417769892-881101664)
 - [Blog or Die — comparison of two TEF6686 radios](https://www.blogordie.com/?p=7748)
 - [Blog or Die — DX-286 vs. DP-666](https://www.blogordie.com/?p=7848)
+- [Fruugo Canada — ATS125 (ESP32-WROOM-32U, 2.4" screen and antenna input)](https://www.fruugo.ca/ats125-esp32-65-108mhz-portable-radio-receiver-fmswmwlw-with-nxp-tef6686-chip-dual-mode-bluetooth-stereo/p-447603985)
+- [Fruugo Canada — DP-666](https://www.fruugo.ca/dp-666-radio-high-sensitivity-tef6686-full-band-fm-am-lw-mw-sw-shortwave-esp32-rds-28-inch-ips-tou/p-418383175)
 - [HamGeek NXP-NANO](https://www.passion-radio.com/emergency-radio/97430-3115.html)
 - [MediaSpy — The TEF Gang](https://forums.mediaspy.org/t/the-tef-gang/24674?page=13)
 - [MediaSpy — The TEF Gang, on the LNA version](https://forums.mediaspy.org/t/the-tef-gang/24674?page=8)
 - [Qodosen DX-286](https://thewearify.com/?p=166272)
 - [Radiomuseum — DEEPELEC DP-666](https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html)
+- [SWLing Post — first impressions of the Qodosen DX-286 (18650 battery)](https://swling.com/blog/tag/qodosen-dx-286/)
 - [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
 
 ## Standards and references in Brazil
@@ -153,6 +157,10 @@ Every source cited in the guide, without repeats (129 in total). Each page also 
 - [Hirose U.FL — 30 mating cycles (DigiKey)](https://www.digikey.co.nz/en/ptm/h/hirose-electric/u_fl-and-w_fl-series-connectors/tutorial?slide=8)
 - [SBrT 2017 — Radio Data System em Rádio Definido por Software, with Anatel's RDS specification (in Portuguese)](https://biblioteca.sbrt.org.br/articlefile/573.pdf)
 - [FMDX.org — Headless TEF Lite on GitHub (STM32F072, version 205 TEF668X)](https://github.com/FMDX-org/headless-tef-lite)
+- [Newegg — Qodosen DX-286 (antenna switch, attenuator and amplifier switch)](https://www.newegg.com/p/0X6-0FA2-00651)
+- [Desertcart — Qodosen DX-286 (LCD screen)](https://www.desertcart.us/products/727954196-dx-286-portable-short-wave-radio-am-fm-lw-sw)
+- [eBay — DP-666](https://www.ebay.de/itm/156900542345)
+- [eBay — TEF6686 in a metal case](https://www.ebay.de/itm/267382832238)
 - [Can I use — Web Serial (checked December 6, 2026)](https://caniuse.com/web-serial)
 
 ## How to cite this guide

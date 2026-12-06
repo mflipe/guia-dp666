@@ -12,6 +12,35 @@ O DP-666 não é o melhor em tudo. Para FM e RDS, está entre os melhores portá
 | TEF6686 em caixa metálica (vários vendedores) | robusto | usuários relatam que a versão "com LNA" não compensa o preço extra |
 | Headless TEF Lite (FMDX.org) | STM32 com sintonizador TEF668X versão 205 numa placa de 55×25 mm, para DX de FM pelo computador ou pelo fm-dx-webserver; o projeto recomenda o TEF6687, que tem FMSI e busca completa de RDS | não é portátil, precisa de computador |
 
+## Lado a lado
+
+| Característica | DP-666 | Qodosen DX-286 | ATS125 | HamGeek NXP-NANO | Headless TEF Lite |
+| --- | --- | --- | --- | --- | --- |
+| Sintonizador | TEF6686 | TEF6686 | TEF6686 | TEF6686 | TEF668X versão 205 (TEF6687 recomendado) |
+| Processador | ESP32-WROOM-32U | — | ESP32-WROOM-32U | ESP32 | STM32F072 |
+| Tela | 2,8", 320×240, IPS, toque resistivo | LCD | 2,4", 320×240, IPS, toque resistivo | 2,4", IPS, toque | sem tela: usa o computador |
+| Bateria | 5000 mAh, interna | 18650, trocável | 2500 mAh | 2000 mAh | sem bateria: liga na USB |
+| Antena interna para MW | não | sim | — | — | não: uma entrada de antena AM/FM |
+| Antena externa | SMA | sim | entrada de 3,5 mm | — | uma entrada AM/FM |
+| Bluetooth de áudio | não | — | sim, nos dois sentidos | — | não |
+| SSB | não | não | — | — | — |
+
+"—": a fonte consultada não informa.
+
+## Preços
+
+Faixas vistas em anúncios na busca de 06/12/2026. Os preços mudam com frequência, variam muito entre lojas e podem estar desatualizados no buscador. Confira na loja antes de comprar.
+
+| Rádio | Preços vistos | Onde |
+| --- | --- | --- |
+| DP-666 | cerca de US$ 78 a 85, € 74 a 79 e £ 64 | eBay |
+| DP-666 | C$ 149, mais C$ 14 de frete | Fruugo Canadá |
+| Qodosen DX-286 | US$ 166 a 179 | Desertcart e Newegg |
+| ATS125 | € 129, mais € 7,49 de frete | Fruugo Irlanda |
+| HamGeek NXP-NANO | € 112,18 | Passion Radio |
+| TEF6686 em caixa metálica | cerca de US$ 60 | eBay |
+| Headless TEF Lite | a verificar | DXC.cz, a loja indicada pelo FMDX.org |
+
 ## Resumo por uso
 
 - **FM e RDS no dia a dia e em DX:** DP-666.
@@ -34,3 +63,11 @@ O DP-666 não é o melhor em tudo. Para FM e RDS, está entre os melhores portá
 - [FMDX.org — Headless TEF Lite no GitHub (STM32F072, TEF668X versão 205)](https://github.com/FMDX-org/headless-tef-lite)
 - [PE5PVB — FMSI e busca completa de RDS só no TEF6687 e no TEF6689 (language.h)](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/language.h)
 - [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
+- [SWLing Post — primeiras impressões do Qodosen DX-286 (bateria 18650)](https://swling.com/blog/tag/qodosen-dx-286/)
+- [Newegg — Qodosen DX-286 (chave de antena, atenuador e chave de amplificador)](https://www.newegg.com/p/0X6-0FA2-00651)
+- [Desertcart — Qodosen DX-286 (tela LCD)](https://www.desertcart.us/products/727954196-dx-286-portable-short-wave-radio-am-fm-lw-sw)
+- [Fruugo Canadá — ATS125 (ESP32-WROOM-32U, tela de 2,4" e entrada de antena)](https://www.fruugo.ca/ats125-esp32-65-108mhz-portable-radio-receiver-fmswmwlw-with-nxp-tef6686-chip-dual-mode-bluetooth-stereo/p-447603985)
+- [Fruugo Canadá — DP-666](https://www.fruugo.ca/dp-666-radio-high-sensitivity-tef6686-full-band-fm-am-lw-mw-sw-shortwave-esp32-rds-28-inch-ips-tou/p-418383175)
+- [eBay — DP-666](https://www.ebay.de/itm/156900542345)
+- [eBay — TEF6686 em caixa metálica](https://www.ebay.de/itm/267382832238)
+- [FMDX.org — onde comprar o Headless TEF Lite](https://fmdx.org/articles/newsletter-jul-aug-2025.php)
