@@ -1354,10 +1354,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .opt-row .opt input { margin-top: 0; }
 .dlg-link { font-size: 0.85rem; }
 .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; }
-@media (max-width: 560px) {
-  .profile-chip { order: 2; }
-}
-.tt-topo .profile-chip, .topo-conta .profile-chip { margin-left: 0; }
+.topo-conta .profile-chip { margin-left: 0; }
 .pausa-conta .profile-chip { margin-left: 0; }
 .lang { display: inline-flex; flex: none; height: 40px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--surface); }
 .lang > * { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; padding: 0 9px; font: 600 0.8rem var(--font-display); letter-spacing: 0.04em; color: var(--muted); text-decoration: none; }
@@ -1375,8 +1372,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .vidro-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .tema-btn .tema-meia { fill: currentColor; stroke: none; }
 /* na tela de título e no alto das páginas, só o ícone, como a lupa da tela de título */
-.tt-topo .tema-btn, .topo-conta .tema-btn { width: 44px; height: 44px; min-height: 0; justify-content: center; padding: 0; border: 0; background: none; color: var(--text); }
-.tt-topo .tema-btn-t, .topo-conta .tema-btn-t { display: none; }
+.topo-conta .tema-btn { width: 44px; height: 44px; min-height: 0; justify-content: center; padding: 0; border: 0; background: none; color: var(--text); }
+.topo-conta .tema-btn-t { display: none; }
 .tema-nota { margin: -8px 0 0; font-size: 0.85rem; color: var(--muted); }
 .tema-lista { gap: 8px; }
 .opt-tema { align-items: center; }
@@ -1401,8 +1398,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .radio-btn { position: relative; display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.85rem var(--font-sans); cursor: pointer; }
 .radio-btn .ico { width: 18px; height: 18px; }
 /* na tela de título e no alto das páginas, só o ícone, como o do tema */
-.tt-topo .radio-btn, .topo-conta .radio-btn { width: 44px; height: 44px; min-height: 0; justify-content: center; padding: 0; border: 0; background: none; color: var(--text); }
-.tt-topo .radio-btn-t, .topo-conta .radio-btn-t { display: none; }
+.topo-conta .radio-btn { width: 44px; height: 44px; min-height: 0; justify-content: center; padding: 0; border: 0; background: none; color: var(--text); }
+.topo-conta .radio-btn-t { display: none; }
 /* com o rádio aberto ou minimizado, um ponto aceso, como o do Seu rádio */
 .radio-btn[data-estado="aberto"]::after, .radio-btn[data-estado="minimizado"]::after { content: ""; position: absolute; top: 8px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-mark); box-shadow: 0 0 0 2px var(--bg), 0 0 8px var(--accent-mark); }
 .pausa-conta .radio-btn[data-estado]::after { top: 5px; right: 5px; box-shadow: 0 0 0 2px var(--surface), 0 0 8px var(--accent-mark); }
@@ -1953,9 +1950,11 @@ html.sem-rolagem { overflow: hidden; }
 body.pausado .app { transform: scale(0.96); }
 .main { max-width: calc(var(--wrap) + 64px); margin: 0 auto; padding: 44px 32px 120px; }
 #main { min-width: 0; }
-/* perfil, idioma e tema no alto de cada página, como na tela de título (no Início, fica só o dela) */
+/* a barra do alto, a mesma em todas as páginas, também no Início (barra.py): o idioma, o rádio virtual, a busca e
+   "Seu rádio", nessa ordem, em qualquer tamanho de tela */
 .topo-conta { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 0 0 14px; }
-body.no-titulo .topo-conta { display: none; }
+.topo-busca { width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
+.topo-busca svg, .search svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 .site-foot { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.82rem; }
 .site-foot p { margin: 4px 0; max-width: 72ch; }
 .site-foot .side-foot { margin: 4px 0; }
@@ -1968,10 +1967,7 @@ body.no-titulo .topo-conta { display: none; }
   .app, body.pausado .app { transform: none; }
 }
 /* ---------- layout/titulo.css ---------- */
-/* tela de título: a busca, o nome do guia, o menu e o item em foco */
-.tt-topo { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 6px; }
-.tt-busca { width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
-.tt-busca svg, .search svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+/* tela de título: o nome do guia, o menu e o item em foco (a barra do alto é a de todas as páginas, em app.css) */
 .tt-grade { display: grid; gap: 6px 48px; }
 .tt-nome { text-align: center; }
 #page-inicio .page-head .tt-h1 { margin: 4px 0 0; display: grid; gap: 8px; font: 700 clamp(2.6rem, 10vw, 4.5rem)/1 var(--font-display); letter-spacing: 0.08em; color: var(--ink); text-shadow: 0 0 22px var(--glow-amber-soft); }
@@ -2081,12 +2077,10 @@ body.no-titulo.titulo-visivel .sintonia, body.pausado .sintonia { opacity: 0; tr
 .le-topo-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: calc(var(--wrap) + 64px); margin: 0 auto; padding: 10px 32px; }
 .le-marca { font: 600 0.9375rem var(--font-display); letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
 .le-acoes { display: flex; align-items: center; gap: 8px; }
-.le-lingua, .le-abrir { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 8px; font: 600 0.875rem var(--font-sans); text-decoration: none; }
-.le-lingua { min-width: 44px; border: 1px solid var(--rule); color: var(--ink); }
+.le-abrir { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 8px; font: 600 0.875rem var(--font-sans); text-decoration: none; }
 .le-abrir { padding: 0 14px; background: var(--accent); color: var(--accent-ink); }
-.le-lingua:focus-visible, .le-abrir:focus-visible, .le-marca:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+.le-abrir:focus-visible, .le-marca:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
 @media (hover: hover) {
-  .le-lingua:hover { border-color: var(--accent); color: var(--accent); }
   .le-abrir:hover { filter: brightness(1.08); }
 }
 body.leitura { --topbar-h: 64px; }   /* os títulos levados por um link param abaixo da barra fixa */
@@ -2110,7 +2104,7 @@ body.leitura .main { padding-bottom: 64px; }
   .le-topo-in { flex-wrap: nowrap; padding: 8px 16px; }
   .le-marca { font-size: 0.875rem; }
   .le-marca-resto { display: none; }
-  .le-lingua, .le-abrir { min-height: 40px; }
+  .le-abrir { min-height: 40px; }
   .le-abrir { padding: 0 12px; font-size: 0.84375rem; }
 }
 @media print {
@@ -2171,7 +2165,7 @@ body.leitura .main { padding-bottom: 64px; }
 /* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
 .le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
 .le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
-.le-topo :is(.le-lingua, .le-abrir) { border-radius: 20px; }
+.le-topo :is(.lang, .le-abrir) { border-radius: 20px; }
 
 /* ---------------------------------------------------------------- o toque: luz onde o dedo encosta e um leve pulo, com mola */
 :root :is(.sintonia, .f3-girar) { transition: padding 0.25s ease, gap 0.25s ease, opacity 0.25s ease, transform 0.5s var(--vidro-mola), background-color 0.25s ease; }
