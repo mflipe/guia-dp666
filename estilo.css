@@ -2211,7 +2211,7 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
 
 @media (pointer: coarse) {
   li.so-link > a { padding-block: 12.5px; }
-  td.so-link > a { padding-block: 13.5px; margin-block: -13.5px; }
+  td.so-link > a { padding-block: 13.5px; margin-block: -13.5px; min-inline-size: 44px; }   /* nomes curtos, como "Início" */
   .refs .ref-title { padding-block: 8.5px; }
 
   .profile-chip, .tema-btn, .vidro-btn, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,

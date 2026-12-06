@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1f5" data-auto="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e131d" data-auto="#0e131d" media="(prefers-color-scheme: dark)">
+<script>
+// tema do guia (tema.py): aplica a escolha guardada antes de a página aparecer; sem escolha, segue o aparelho
+(function () {
+  var T = {"claro": "#eef1f5", "escuro": "#0e131d", "radio-essence": "#000000", "radio-cyan": "#000000", "radio-crimson": "#000000", "radio-monochrome": "#000000", "radio-volcano": "#080031", "radio-dendro": "#000000", "radio-sakura": "#000000", "radio-whiteout": "#deffe6", "radio-tangerine": "#000000", "radio-ocean": "#000000", "radio-indigo": "#000000", "radio-queer": "#210008", "radio-goldbrite": "#000000", "radio-bubblegum": "#190429", "radio-aurora": "#000000", "radio-ember": "#000000", "radio-glacier": "#000000"};
+  window.dp666Tema = function (t) {
+    var ok = Object.prototype.hasOwnProperty.call(T, t), r = document.documentElement;
+    if (ok) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < m.length; i++) m[i].setAttribute("content", ok ? T[t] : m[i].getAttribute("data-auto"));
+  };
+  try { window.dp666Tema(JSON.parse(window.localStorage.getItem("dp666.tema"))); } catch (e) { /* sem armazenamento: segue o aparelho */ }
+})();
+</script>
+<script>(function () { var r = document.documentElement;
+  try { if (window.localStorage.getItem("dp666.semVidro") === "true") r.classList.add("sem-vidro"); } catch (e) { /* sem armazenamento */ }
+  var m = navigator.userAgentData && navigator.userAgentData.brands;
+  if (m && m.some(function (x) { return /Chromium/.test(x.brand); })) r.classList.add("lente");
+})();</script>
+<title>Updates — DP-666: the definitive guide</title>
+<meta name="description" content="What changed in the DP-666 guide and when each page was checked against its sources: corrections, replaced links and firmware versions covered.">
+<meta name="author" content="mflipe">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" hreflang="pt-BR" href="https://mflipe.github.io/guia-dp666/atualizacoes/">
+<link rel="alternate" hreflang="en" href="https://mflipe.github.io/guia-dp666/en/atualizacoes/">
+<link rel="canonical" href="https://mflipe.github.io/guia-dp666/en/atualizacoes/">
+<link rel="manifest" href="../../en/manifest.webmanifest">
+<link rel="icon" href="../../icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../icones/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../icones/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DP-666: the definitive guide">
+<meta property="og:title" content="Updates">
+<meta property="og:description" content="What changed in the DP-666 guide and when each page was checked against its sources: corrections, replaced links and firmware versions covered.">
+<meta property="og:url" content="https://mflipe.github.io/guia-dp666/en/atualizacoes/">
+<meta property="og:image" content="https://mflipe.github.io/guia-dp666/img/compartilhar-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The guide’s title, what it covers and its address, next to the tuning knob from the guide’s menu.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../estilo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mflipe.github.io/guia-dp666/en/#site","name":"DP-666: the definitive guide","url":"https://mflipe.github.io/guia-dp666/en/","inLanguage":"en","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"TechArticle","headline":"Updates","name":"Updates","description":"What changed in the DP-666 guide and when each page was checked against its sources: corrections, replaced links and firmware versions covered.","url":"https://mflipe.github.io/guia-dp666/en/atualizacoes/","mainEntityOfPage":"https://mflipe.github.io/guia-dp666/en/atualizacoes/","inLanguage":"en","image":"https://mflipe.github.io/guia-dp666/img/compartilhar-en.png","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/","creditText":"DP-666: the definitive guide, by mflipe. Available at https://mflipe.github.io/guia-dp666/en/. License: CC BY 4.0.","isAccessibleForFree":true,"isPartOf":{"@id":"https://mflipe.github.io/guia-dp666/en/#site"},"about":{"@type":"Thing","name":"DEEPELEC DP-666 radio (NXP TEF6686 + ESP32)"},"dateModified":"2026-12-06"}]}</script>
+</head>
+<body class="leitura">
+<svg class="vidro-filtros" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="lente" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28255%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="h"/><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%280%2C255%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="v"/><feComposite in="h" in2="v" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mapa"/><feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="le-topo"><div class="le-topo-in">
+  <a class="le-marca" href="../">DP-666<span class="le-marca-resto">: the definitive guide</span></a>
+  <nav class="le-acoes" aria-label="Language and interactive guide">
+    <div class="lang" role="group" aria-label="Language"><a class="lang-link" href="../../atualizacoes/" hreflang="pt-BR" lang="pt-BR" title="Ler este guia em português">PT</a><span class="lang-on" aria-current="true" lang="en">EN</span></div>
+    <a class="le-abrir" href="../#atualizacoes">Open in the interactive guide</a>
+  </nav>
+</div></header>
+<div class="app"><div class="main">
+<main id="main">
+<article class="page" id="page-atualizacoes">
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>More</p><h1>Updates</h1><p class="meta">Updated December 6, 2026</p></header>
+<p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
+<div class="prose"><p>What changed in the guide and when each page was checked against the sources it cites. The full history, with every change, is in the <a href="https://github.com/mflipe/guia-dp666/commits/main" target="_blank" rel="noopener noreferrer">guide's repository</a>.</p>
+<h2 id="atualizacoes--firmware-versions-covered">Firmware versions covered</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Version</th>
+<th>Release date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Megatron</td>
+<td>2.00.15 Mod17</td>
+<td>April 5, 2025</td>
+</tr>
+<tr>
+<td>Official, DEEPELEC package</td>
+<td>v2.20.8</td>
+<td>February 21, 2026</td>
+</tr>
+<tr>
+<td>Official, code on GitHub</td>
+<td>v2.20.12</td>
+<td>November 13, 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="atualizacoes--page-checks">Page checks</h2>
+<p>On December 6, 2026, each page was checked, claim by claim, against the sources it cites: DEEPELEC's manuals and pages, the PE5PVB code, the schematics, Anatel's rules and each page's other sources. Anything wrong or imprecise was corrected, always with the source.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Checked</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="so-link"><a href="../">Home</a></td>
+<td>December 6, 2026</td>
+<td>The battery life now says it is DEEPELEC's figure.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../brasil/">Setup for Brazil</a></td>
+<td>December 6, 2026</td>
+<td>Resolution 721 moved to the past tense: since 2023, the bands are set in the Plan for Allocation, Assignment and Distribution of Bands (PDFF). The Anatel type approval search now has a date. Two links were replaced or marked as offline.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../hardware/">Hardware</a></td>
+<td>December 6, 2026</td>
+<td>Clones described the way DEEPELEC describes them. Battery marked as the maker's figure.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../uso/">Using the radio</a></td>
+<td>December 6, 2026</td>
+<td>Nothing.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../ajustes/">Radio settings</a></td>
+<td>December 6, 2026</td>
+<td>Converter offset: 0 (no converter) or 200 to 2400 MHz on the official line; on Mod17, the same range as the base code, with the wiki’s difference noted.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../computador/">Computer and connectivity</a></td>
+<td>December 6, 2026</td>
+<td>FM-DX Webserver also runs on macOS.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../problemas/">Common problems</a></td>
+<td>December 6, 2026</td>
+<td>Clones: the 1:1 copy and the SPARKELEC DP-666 told apart, with only what DEEPELEC states.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../codigos/">Screen messages and codes</a></td>
+<td>December 6, 2026</td>
+<td>"Release button when ready" left the official line in 2025 and is still in Mod17.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../firmwares/">Megatron vs. official</a></td>
+<td>December 6, 2026</td>
+<td>Nothing.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../oficial/">Using the official firmware</a></td>
+<td>December 6, 2026</td>
+<td>Converter range corrected. FM starts at 64 MHz when the tuner is version 205.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../mod17/">Hidden features of Mod17</a></td>
+<td>December 6, 2026</td>
+<td>Nothing.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../backup/">Backup and flashing</a></td>
+<td>December 6, 2026</td>
+<td>Full list of the libraries needed to build the official line.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../comparacao/">Comparison with other radios</a></td>
+<td>December 6, 2026</td>
+<td>Headless TEF Lite: version 205 TEF668X tuner, with the TEF6687 recommended. One offline source was replaced.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../laboratorio/">Lab</a></td>
+<td>December 6, 2026</td>
+<td>Web Serial also works in recent Firefox and Chrome for Android.</td>
+</tr>
+<tr>
+<td class="so-link"><a href="../fontes/">Sources</a></td>
+<td>December 6, 2026</td>
+<td>Broken links replaced or marked as offline.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="atualizacoes--what-could-not-be-checked-again">What could not be checked again</h3>
+<p>These points stay in the guide with their origin marked, but were not reopened in this check:</p>
+<ul>
+<li>The internal strings, commands and changelog of the Mod17 package: the package file does not open here.</li>
+<li>The teardown photos on wijnants.info and the Raddy manual cited in Common problems.</li>
+<li>The DX-286 antenna switch and how sensitive it is to indoor interference.</li>
+<li>Anatel type approval: the last search was up to November 16, 2026.</li>
+</ul>
+<h2 id="atualizacoes--source-links">Source links</h2>
+<p>On December 6, 2026, the checker opened the 130 links the pages had. Eight were broken:</p>
+<ul>
+<li><strong>Replaced:</strong> MC Ordinance 290/2010 (now on Anatel's portal), the FMDX.org note on FMSI (now the PE5PVB code) and both NXP pages (TEF668X and PCA9555), which moved.</li>
+<li><strong>Marked as offline:</strong> the 2024 Ministry of Communications answer and the RDS Forum glossary. The source stays listed, with the notice.</li>
+<li><strong>No answer in time:</strong> both Analog Devices links (MAX97220). The addresses exist; the site was just slow to answer the checker.</li>
+</ul>
+<p>Every month, an automatic check opens the links again and flags any new firmware version.</p>
+<h2 id="atualizacoes--history">History</h2>
+<ul>
+<li><strong>December 6, 2026:</strong> pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.</li>
+<li><strong>December 4 and 5, 2026:</strong> Apple's design guidelines (touch targets, text, safe area), adjustments for Mac and iPad and the radio's themes in the guide.</li>
+<li><strong>November 28, 2026:</strong> monthly automatic check of links and firmware versions.</li>
+<li><strong>November 21, 2026:</strong> screen codes page; installable guide that works offline; reading pages with their own address; automated tests and publishing.</li>
+<li><strong>November 20, 2026:</strong> virtual radio.</li>
+<li><strong>November 19, 2026:</strong> light and dark themes and component catalog.</li>
+<li><strong>November 18, 2026:</strong> hardware checked against the V2.5.3 schematic; menu navigation; menu explorer.</li>
+<li><strong>November 17, 2026:</strong> radio photos and 3D view.</li>
+<li><strong>November 16, 2026:</strong> first release, with the CC BY 4.0 license and the English version.</li>
+</ul></div>
+<nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Updates</p><h2 class="mi-grupo">Related reading</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../fontes/"><span class="mi-nome">Sources<span class="mi-sub">Every source cited</span></span></a></li><li class="mi-item"><a class="mi" href="../firmwares/"><span class="mi-nome">Megatron vs. official<span class="mi-sub">The firmware versions</span></span></a></li></ul><p class="prox-volta"><a href="../fontes/">Previous page: Sources</a><a href="../">Back to the menu</a></p></nav>
+</article>
+<nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/">Common problems</a></li><li><a href="../codigos/">Screen messages and codes</a></li><li><a href="../firmwares/">Megatron vs. official</a></li><li><a href="../oficial/">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/">Lab</a></li><li><a href="../fontes/">Sources</a></li><li><a href="../atualizacoes/" aria-current="page">Updates</a></li></ul></nav>
+</main>
+<footer class="site-foot">
+      <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
+      <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
+      <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
+      <p>16 pages · 129 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a></p>
+    </footer>
+</div></div>
+<script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>
+</body>
+</html>
