@@ -1,6 +1,6 @@
-// Navegação do guia interativo, nos dois idiomas: cada página abre pelo endereço, o menu abre e fecha, a busca
-// geral leva ao lugar certo, os endereços antigos ainda funcionam, a troca de idioma mantém a página e o fim de
-// cada página leva à próxima.
+// Navegação do guia interativo, nos dois idiomas: cada página abre pelo endereço, o menu abre e fecha, o ponteiro do
+// botão segue o anel de leitura, a busca geral leva ao lugar certo, os endereços antigos ainda funcionam, a troca de
+// idioma mantém a página e o fim de cada página leva à próxima.
 import { navegador, isolar, relatorio, sleep, sozinho, esperar, CELULAR, COMPUTADOR } from './comum.mjs';
 
 export async function rodar(url) {
@@ -33,6 +33,24 @@ export async function rodar(url) {
     r.ok(`${nome}: o botão de sintonia abre o menu`, await p.evaluate(() => !document.getElementById('menu').hidden && document.body.classList.contains('pausado')));
     await p.keyboard.press('Escape'); await sleep(450);
     r.ok(`${nome}: Esc fecha o menu`, await p.evaluate(() => document.getElementById('menu').hidden && !document.body.classList.contains('pausado')));
+
+    // o ponteiro do botão aponta para a ponta do anel verde, que mostra quanto da página foi lido: os dois partem do
+    // alto e giram no mesmo sentido, na mesma hora
+    const ponteiro = [];
+    for (const fracao of [0.1, 0.35, 0.6, 0.85]) {
+      await p.evaluate((f) => { const a = document.querySelector('article.page:not([hidden])'); const ini = a.getBoundingClientRect().top + scrollY;
+        window.scrollTo(0, ini + f * (a.offsetHeight - innerHeight)); }, fracao);
+      await sleep(250);
+      ponteiro.push(await p.evaluate(() => {
+        const k = document.getElementById('sintonia'), pr = parseFloat(k.style.getPropertyValue('--p'));
+        const m = new DOMMatrix(getComputedStyle(k.querySelector('.sk-ponteiro')).transform);
+        const ang = (Math.atan2(m.b, m.a) * 180 / Math.PI + 360) % 360;   // 0 = para o alto, em sentido horário
+        const anel = (pr * 360) % 360;
+        return { progresso: +pr.toFixed(3), ponteiro: +ang.toFixed(1), anel: +anel.toFixed(1), diferenca: Math.min(Math.abs(ang - anel), 360 - Math.abs(ang - anel)) };
+      }));
+    }
+    r.ok(`${nome}: o ponteiro do botão acompanha a ponta do anel de leitura`, ponteiro.every((x) => x.diferenca < 1) && ponteiro.some((x) => x.progresso > 0.2), ponteiro);
+    await p.evaluate(() => window.scrollTo(0, 0)); await sleep(200);
 
     // a busca geral
     await p.click('#sintonia'); await sleep(450);
