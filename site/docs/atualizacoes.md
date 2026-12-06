@@ -17,6 +17,7 @@ Em 06/12/2026, cada página foi conferida, afirmação por afirmação, contra a
 | Página | Conferida em | O que mudou |
 | --- | --- | --- |
 | [Início](index.md) | 06/12/2026 | A duração da bateria passou a dizer que é dado da DEEPELEC. |
+| [Primeiros passos](primeiros-passos.md) | 06/12/2026 | Página nova, com os passos do manual do Mod17. |
 | [Configuração para o Brasil](brasil.md) | 06/12/2026 | A Resolução 721 passou para o passado: desde 2023, as faixas ficam no Plano de Atribuição, Destinação e Distribuição de Faixas (PDFF). A consulta à homologação da Anatel ganhou data. Dois links foram trocados ou marcados como fora do ar. |
 | [Hardware](hardware.md) | 06/12/2026 | Clones descritos como a DEEPELEC descreve. Bateria marcada como dado do fabricante. |
 | [Uso do rádio](uso.md) | 06/12/2026 | Nada. |
@@ -30,6 +31,7 @@ Em 06/12/2026, cada página foi conferida, afirmação por afirmação, contra a
 | [Backup e gravação](backup.md) | 06/12/2026 | Lista completa das bibliotecas para compilar a linha oficial. |
 | [Comparação com outros rádios](comparacao.md) | 06/12/2026 | Headless TEF Lite: sintonizador TEF668X versão 205, com o TEF6687 recomendado. Uma fonte fora do ar foi trocada. |
 | [Laboratório](laboratorio.md) | 06/12/2026 | O Web Serial também funciona nas versões novas do Firefox e do Chrome do Android. |
+| [Glossário](glossario.md) | 06/12/2026 | Página nova: as definições repetem o que as outras páginas já dizem, com as mesmas fontes. |
 | [Fontes](fontes.md) | 06/12/2026 | Links quebrados trocados ou marcados como fora do ar. |
 
 ### O que não deu para conferir de novo
@@ -53,7 +55,7 @@ A cada mês, uma verificação automática abre os links de novo e avisa quando 
 
 ## Histórico
 
-- **06/12/2026:** páginas conferidas contra as fontes; esta página. Títulos, descrições e dados para buscadores em cada página. Inventário do site. Uma só barra no alto, a mesma em todas as páginas.
+- **06/12/2026:** Primeiros passos, com um atalho no alto do Início; glossário com 32 termos, ligado à primeira vez que cada um aparece nas outras páginas; imagens fixas no lugar do 3D quando o navegador não tem WebGL. Páginas conferidas contra as fontes; esta página. Títulos, descrições e dados para buscadores em cada página. Inventário do site. Uma só barra no alto, a mesma em todas as páginas.
 - **04 e 05/12/2026:** diretrizes de design da Apple (áreas de toque, texto, área segura), ajustes para Mac e iPad e os temas do rádio no guia.
 - **28/11/2026:** verificação mensal automática dos links e das versões de firmware.
 - **21/11/2026:** página de códigos da tela; guia instalável que funciona sem internet; páginas de leitura com endereço próprio; testes automáticos e publicação.

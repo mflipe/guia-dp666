@@ -57,3 +57,9 @@
 @media (min-width: 760px) {
   .tela-titulo .f3-home { height: clamp(220px, 26vw, 330px); }
 }
+
+/* sem WebGL: a imagem fixa da visão 3D, no lugar dela (app.js) */
+.sem3d { margin: 0; }
+.sem3d img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.sem3d figcaption { margin-top: 8px; font-size: 0.86rem; color: var(--muted); }
+.sem-3d .f3-home .f3-capa { cursor: default; }

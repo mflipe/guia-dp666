@@ -29,6 +29,7 @@ import tema  # noqa: E402
 import vidro  # noqa: E402
 import barra  # noqa: E402
 import datas  # noqa: E402
+import glossario  # noqa: E402
 import radio_guia  # noqa: E402
 import web  # noqa: E402
 from componentes import botao, item_menu, nota, selo  # noqa: E402
@@ -285,7 +286,8 @@ def tela_titulo(title):
             '<div class="tt-grade">'
             f'<div class="tt-render">{home_radio()}</div>'
             f'<div class="tt-nome"><h1 tabindex="-1" class="tt-h1">{titulo_inicio(title)}</h1>'
-            f'<p class="lead">{html.escape(HOME_LEAD)}</p></div>'
+            f'<p class="lead">{html.escape(HOME_LEAD)}</p>'
+            f'<p class="tt-comecar"><a class="btn-solid" href="#primeiros-passos">{esc(L["tt_comecar"])}</a></p></div>'
             f'<nav class="tt-menu" aria-label="{esc(L["menu_aria"])}">{menu_html(True)}</nav>'
             f'<aside class="tt-foco" id="tt-foco" aria-label="{esc(L["focus_panel"])}">'
             '<p class="tf-titulo"></p><p class="tf-desc"></p><ol class="tf-secoes"></ol></aside>'
@@ -359,6 +361,8 @@ def escrever_leitura(rendered, page, app):
             base = alvo.split("--", 1)[0]
             if alvo in ("", "inicio"):
                 return 'href="../"'
+            if base == "inicio":   # uma seção do Início: o Início é o guia interativo, na raiz
+                return f'href="../#{alvo}"'
             if alvo in ajuda:
                 return f'href="../problemas/#{ajuda[alvo]}"'
             if base == "ajuda":
@@ -373,7 +377,7 @@ def escrever_leitura(rendered, page, app):
     for i, (f, route, nav_title, group, title, body, toc, n_src) in enumerate(rendered):
         if route == "inicio":
             continue
-        corpo = render(doc(f), route)[1] if route == "problemas" else body   # Problemas: as categorias em texto
+        corpo = glossario.ligar(render(doc(f), route)[1], route, LANG) if route == "problemas" else body   # Problemas: as categorias em texto
 
         def ferramenta(m):
             nota_ = (f'<div class="le-ferramenta"><p>{esc(L["le_ferramenta"])} '
@@ -442,8 +446,9 @@ def app_data():
     board = appdata.build_board(inline)
     checklist = appdata.build_checklist(menus, inline)
     cods = codigos()
+    sem3d = json.loads((ROOT / "img" / "sem3d.json").read_text(encoding="utf-8"))   # as imagens sem WebGL (app.js)
     return {"botoes": btn, "painel": appdata.build_panel(inline), "ajustes": menus, "checklist": checklist,
-            "ajuda": {"cats": problems}, "placa": board, "codigos": cods}, \
+            "ajuda": {"cats": problems}, "placa": board, "codigos": cods, "sem3d": sem3d}, \
         appdata.search_entries(menus, problems) + appdata.code_entries(cods)
 
 
@@ -526,6 +531,7 @@ def render(md_text, route):
     body = re.sub(r"<!--VIEWER3D-->", lambda m: numbered(viewer3d_html()), body)
     body = re.sub(r"<!--FOTOS3D-->", lambda m: numbered(fotos3d_html()), body)
     body = body.replace("<!--HOME-->", home_html())
+    body = body.replace("<!--GLOSSARIO-->", glossario.html_glossario(LANG, lambda h: h))
     body = body.replace("<!--COMPONENTS-->", components_html())
     body = re.sub(r"<!--REFS:(\w+)-->", lambda m: refs_html(m.group(1)), body)
     body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
@@ -624,6 +630,7 @@ def build():
         if route == "codigos":
             body = marcar_codigos(body, codigos())
         body = marcar_links_soltos(body)
+        body = glossario.ligar(body, route, LANG)   # a primeira vez de cada termo leva ao glossário
         n_src = n_sources if f == "fontes" else count_sources(md_text)
         rendered.append((f, route, nav_title, group, title, body, toc, n_src))
         index += search_sections(route, title, re.sub(r'<div class="tool tool-embed".*?</div>', " ", body, flags=re.S))

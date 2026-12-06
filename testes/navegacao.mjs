@@ -16,7 +16,7 @@ export async function rodar(url) {
     await p.setViewport(tela);
     await p.goto(url + lingua, { waitUntil: 'networkidle0' });
     const rotas = await p.$$eval('article.page', (a) => a.map((x) => x.dataset.route));
-    r.ok(`${nome}: 16 páginas no documento`, rotas.length === 16, rotas);
+    r.ok(`${nome}: 18 páginas no documento`, rotas.length === 18, rotas);
     let todas = true;
     const titulos = [];   // o título da aba de cada página: "Seção — DP-666: o guia definitivo"; no Início, o do guia
     const inicial = await p.title(), site = await p.$eval('meta[property="og:site_name"]', (m) => m.content);

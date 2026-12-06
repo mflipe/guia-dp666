@@ -247,9 +247,9 @@ v2.20.12); Megatron 2.0.15mod17 (o guia documenta 2.0.15mod17).
 | 2 | Bateria "cerca de 15 h" como dado do fabricante | Feito (Fase 2): "segundo a DEEPELEC", com o post de lançamento como fonte. |
 | 2 | Data da consulta à Anatel | Feito (Fase 2): "consulta feita até 16/11/2026 e não refeita depois; a verificar". |
 | 2 | Verificador de links | Feito (Fase 2): dos 8 links sem resposta, 4 trocados, 2 marcados como fora do ar e 2 (Analog Devices) mantidos porque existem; o verificador separa os já marcados. |
-| 3 | Fotos reais | Há fotos do rádio de fora (texturas e vistas em `img/`); faltam fotos das telas, menus e portas. |
-| 3 | Primeiros passos, glossário | Faltam. |
-| 3 | Imagem quando não há WebGL | A verificar o que aparece hoje. |
+| 3 | Fotos reais | Há fotos do rádio de fora, com crédito (Uso do rádio). Fotos das telas, dos menus e das portas dependem de fotos tiradas pelo Marcos, sem dados pessoais: a verificar. |
+| 3 | Primeiros passos, glossário | Feito (Fase 3): Primeiros passos em PT e EN, no grupo Começar e num atalho logo abaixo do título do Início; glossário com 32 termos, ligado à primeira vez de cada termo nas outras páginas. |
+| 3 | Imagem quando não há WebGL | Feito (Fase 3): sem WebGL, a placa e o ESP32 viram imagens fixas (`site/img/sem3d-*`), o rádio vira a foto montada e os controles abrem na visualização simples; nada do 3D é baixado. |
 | 4 | Testes a 360 e 430 px | Os testes usam 390 px (celular) e 1366 px (computador). |
 | 4 | Filtro do "Seu rádio" nas tabelas | Só no simulador e no explorador de ajustes. |
 | 4 | "Encontrou um erro?", selo "Testado na versão" | Faltam. |

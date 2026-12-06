@@ -17,6 +17,7 @@ On December 6, 2026, each page was checked, claim by claim, against the sources 
 | Page | Checked | What changed |
 | --- | --- | --- |
 | [Home](index.md) | December 6, 2026 | The battery life now says it is DEEPELEC's figure. |
+| [First steps](primeiros-passos.md) | December 6, 2026 | New page, with the steps from the Mod17 manual. |
 | [Setup for Brazil](brasil.md) | December 6, 2026 | Resolution 721 moved to the past tense: since 2023, the bands are set in the Plan for Allocation, Assignment and Distribution of Bands (PDFF). The Anatel type approval search now has a date. Two links were replaced or marked as offline. |
 | [Hardware](hardware.md) | December 6, 2026 | Clones described the way DEEPELEC describes them. Battery marked as the maker's figure. |
 | [Using the radio](uso.md) | December 6, 2026 | Nothing. |
@@ -30,6 +31,7 @@ On December 6, 2026, each page was checked, claim by claim, against the sources 
 | [Backup and flashing](backup.md) | December 6, 2026 | Full list of the libraries needed to build the official line. |
 | [Comparison with other radios](comparacao.md) | December 6, 2026 | Headless TEF Lite: version 205 TEF668X tuner, with the TEF6687 recommended. One offline source was replaced. |
 | [Lab](laboratorio.md) | December 6, 2026 | Web Serial also works in recent Firefox and Chrome for Android. |
+| [Glossary](glossario.md) | December 6, 2026 | New page: the definitions repeat what the other pages already say, with the same sources. |
 | [Sources](fontes.md) | December 6, 2026 | Broken links replaced or marked as offline. |
 
 ### What could not be checked again
@@ -53,7 +55,7 @@ Every month, an automatic check opens the links again and flags any new firmware
 
 ## History
 
-- **December 6, 2026:** pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.
+- **December 6, 2026:** First steps, with a shortcut at the top of the Home page; a glossary of 32 terms, linked from the first time each one appears on the other pages; still images in place of the 3D views when the browser has no WebGL. Pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.
 - **December 4 and 5, 2026:** Apple's design guidelines (touch targets, text, safe area), adjustments for Mac and iPad and the radio's themes in the guide.
 - **November 28, 2026:** monthly automatic check of links and firmware versions.
 - **November 21, 2026:** screen codes page; installable guide that works offline; reading pages with their own address; automated tests and publishing.

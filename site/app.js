@@ -4,6 +4,23 @@
   var DECIMAL = /^pt/.test(document.documentElement.lang) ? "," : ".";   // separador decimal do idioma da página
   var APP = JSON.parse(document.getElementById("app-data").textContent);
 
+  // sem WebGL (navegador antigo, aceleração gráfica desligada): nada de 3D. No lugar de cada visão entra a imagem fixa
+  // da mesma visão (testes/gerar-sem-3d.mjs), e os controles do rádio abrem na visualização simples
+  var SEM_3D = (function () {
+    try { var c = document.createElement("canvas"); return !(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
+    catch (e) { return true; }
+  })();
+  if (SEM_3D) document.documentElement.classList.add("sem-3d");
+  var CAPA = document.querySelector(".f3-capa");
+  var PASTA_IMG = CAPA ? CAPA.getAttribute("src").replace(/[^\/]*$/, "") : "img/";
+  function imagemFixa(arquivo, alt, nota) {
+    var t = APP.sem3d[arquivo.replace(/\.webp$/, "")] ||
+      (CAPA && /3d-capa/.test(arquivo) ? [CAPA.getAttribute("width"), CAPA.getAttribute("height")] : [0, 0]);
+    return '<figure class="sem3d"><img src="' + PASTA_IMG + arquivo + '" width="' + t[0] + '" height="' + t[1] + '" alt="' + esc(alt) + '" loading="lazy">' +
+      '<figcaption>' + nota + "</figcaption></figure>";
+  }
+  var EN = /^en/.test(document.documentElement.lang);
+
   // ---------------------------------------------------------------- utilidades
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -203,7 +220,7 @@
   var HW_ORDER = ["volume", "sql", "chave", "fone", "falante", "usbc", "antena", "tela", "teclado", "power"];
   function Sim(root) {
     var D = APP.botoes, HW = APP.painel;
-    var st = { fw: curFw(), mode: "uso", combo: {}, rot: 0, view: store.get(VKEY, "3d") === "2d" ? "2d" : "3d" };
+    var st = { fw: curFw(), mode: "uso", combo: {}, rot: 0, view: SEM_3D || store.get(VKEY, "3d") === "2d" ? "2d" : "3d" };
     var shown = false, p3 = null, p3loading = false;
     root.innerHTML =
       '<div class="tool-bar">' + C.seletor("Firmware") + C.seletor("Situação") + C.seletor("Visualização") + "</div>" +
@@ -225,7 +242,8 @@
       var box = $(".sim-onde", root);
       box.hidden = false;
       if (onde3d) { onde3d.show(id); return; }
-      if (st.view === "3d") carregarOnde();
+      if (SEM_3D) $(".sim-onde-box", box).innerHTML = C.nota('Não foi possível abrir o rádio em 3D. As fotos estão em <a href="#uso--onde-fica-cada-coisa">Onde fica cada coisa</a>.', { classe: "sim-hint" });
+      else if (st.view === "3d") carregarOnde();
       else if (!ondeCarregando && !$(".sim-onde-btn", box)) {
         $(".sim-onde-box", box).innerHTML = C.botao("Ver onde fica no rádio", { variante: "fantasma", classe: "sim-onde-btn" });
       }
@@ -247,6 +265,7 @@
     var fwSeg = seg(segs[0], FW_OPTS, st.fw, function (v) { st.fw = v; st.combo = {}; render(); });
     seg(segs[1], [["uso", "Com o rádio ligado"], ["ligar", "Ao ligar segurando"]], st.mode, function (v) { st.mode = v; st.combo = {}; render(); });
     seg(segs[2], [["3d", "3D"], ["2d", "Simples"]], st.view, function (v) { st.view = v; store.set(VKEY, v); render(); });
+    if (SEM_3D) segs[2].hidden = true;   // sem WebGL, só a visualização simples
 
     function ctrl(id) { return D[st.fw].controles.filter(function (c) { return c.id === id; })[0]; }
     function act(c, kind) { return c.acoes.filter(function (a) { return a[0] === kind; })[0]; }
@@ -1138,6 +1157,12 @@
     var started = false;
     function load() {
       started = true;
+      if (SEM_3D) {
+        $(".pl-stage", root).innerHTML = imagemFixa(EN ? "sem3d-placa-en.webp" : "sem3d-placa-pt.webp",
+          "Os blocos da placa do DP-666 e as ligações entre eles: antena, TEF6686, amplificadores do alto-falante e do fone, ESP32, tela, teclado, CH340N, USB-C, carregador, chave geral e bateria.",
+          "Este navegador não abre a visão 3D. Esta é uma imagem fixa da mesma placa.");
+        return;
+      }
       import("./js/viewer3d.js").then(function (m) {
         m.mountPlaca(root, APP.placa, { rtc: function () { return profile.rtc || "?"; }, onProfile: onProfile });
       }).catch(function () {
@@ -1150,7 +1175,19 @@
   }
 
   // visões 3D do ESP32 (Laboratório) e das fotos (Uso do rádio, Início): só baixam quando a pessoa pede
+  if (SEM_3D) $$("[data-viewer3d-open]").forEach(function (b) {
+    var qual = b.getAttribute("data-viewer3d-open") || "";
+    if (qual === "fotos-home") { b.hidden = true; return; }   // no Início, a foto já está lá
+    var ui = b.closest(".v3-ui");
+    if (!ui) return;
+    ui.innerHTML = qual === "fotos"
+      ? imagemFixa("dp666-3d-capa.webp", "O rádio DP-666 visto de frente e um pouco de lado, montado com as fotos de cada lado.",
+          'Este navegador não abre a visão 3D. As fotos de cada lado estão em <a href="#uso--onde-fica-cada-coisa">Onde fica cada coisa</a>.')
+      : imagemFixa("sem3d-esp32.webp", "O módulo ESP32-WROOM-32U em escala, com os pinos coloridos pela função no DP-666.",
+          "Este navegador não abre a visão 3D. Esta é uma imagem fixa do módulo atual; a tabela abaixo tem os mesmos dados.");
+  });
   document.addEventListener("click", function (e) {
+    if (SEM_3D) return;
     var b = e.target.closest && e.target.closest("[data-viewer3d-open]");
     // no Início, tocar na imagem do rádio também abre o 3D
     if (!b && e.target.closest && e.target.closest(".f3-home .f3-capa")) b = $(".f3-girar", e.target.closest(".f3-home"));
