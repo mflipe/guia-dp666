@@ -1369,6 +1369,10 @@ tbody tr:last-child td { border-bottom: 0; }
    janela do perfil (perfil.css). As amostras são o componente paleta, com as cores de cada tema. */
 .tema-btn { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.85rem var(--font-sans); cursor: pointer; }
 .tema-btn .ico { width: 18px; height: 18px; }
+/* "Reduzir transparência" (vidro.py), ao lado do tema, no mesmo desenho */
+.vidro-btn { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.85rem var(--font-sans); cursor: pointer; }
+.vidro-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.vidro-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .tema-btn .tema-meia { fill: currentColor; stroke: none; }
 /* na tela de título e no alto das páginas, só o ícone, como a lupa da tela de título */
 .tt-topo .tema-btn, .topo-conta .tema-btn { width: 44px; height: 44px; min-height: 0; justify-content: center; padding: 0; border: 0; background: none; color: var(--text); }
@@ -2101,7 +2105,7 @@ body.leitura .main { padding-bottom: 64px; }
 /* no celular a barra rola com a página, numa linha só: o nome encolhe para DP-666 */
 @media (max-width: 640px) {
   body.leitura { --topbar-h: 0px; }
-  .le-topo { position: static; }
+  .le-topo { position: relative; top: auto; }
   .le-topo-in { flex-wrap: nowrap; padding: 8px 16px; }
   .le-marca { font-size: 0.875rem; }
   .le-marca-resto { display: none; }
@@ -2111,6 +2115,93 @@ body.leitura .main { padding-bottom: 64px; }
 @media print {
   .le-topo, .le-aviso, .le-paginas { display: none; }
 }
+/* ---------- layout/vidro.css ---------- */
+/* O vidro (Liquid Glass), nos controles que flutuam sobre o conteúdo: o botão Menu, o cartão da seção, a barra das
+   páginas de leitura e os botões sobre o 3D (o rádio minimizado está em radio/painel.css). O porquê, os números e o
+   que fica sólido estão em vidro.py. Esta folha vem por último na camada layout, para valer por cima das outras dela. */
+
+:root {
+  --vidro-base: var(--surface);
+  --vidro-alfa: 80%;
+  --vidro-texto: var(--ink);
+  --vidro-texto-2: color-mix(in srgb, var(--ink) 78%, var(--surface));
+  --vidro-luz: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.30));
+  --vidro-luz-fraca: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.07));
+  --vidro-fio: light-dark(rgb(15 20 28 / 0.10), rgb(255 255 255 / 0.10));
+  --vidro-sombra: 0 10px 30px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.12);
+  --vidro-desfoque: blur(14px) saturate(180%);
+  --vidro-brilho: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));
+  /* mola: passa um pouco do ponto e volta, como o vidro que flexiona ao toque */
+  --vidro-mola: linear(0, 0.22 7%, 0.62 17%, 0.98 29%, 1.07 37%, 1.06 45%, 1.01 58%, 0.99 72%, 1);
+}
+/* o botão de destaque sobre o 3D: vidro na cor de destaque, mais denso, para o texto claro continuar legível */
+.f3-girar { --vidro-base: var(--accent); --vidro-alfa: 92%; --vidro-texto: var(--accent-ink); --vidro-brilho: rgb(255 255 255 / 0.35); }
+
+/* ---------------------------------------------------------------- o vidro */
+:root :is(.sintonia:not(.compacto), .sintonia.solta, .cartao, .le-topo, .f3-girar, .p3-hold) {
+  background: color-mix(in srgb, var(--vidro-base) var(--vidro-alfa), transparent);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+  color: var(--vidro-texto);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--vidro-fio), var(--vidro-sombra);
+}
+/* o fio de luz da borda, mais forte no alto à esquerda, de onde vem a luz */
+:root :is(.sintonia:not(.compacto), .sintonia.solta, .cartao, .le-topo, .f3-girar, .p3-hold)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, var(--vidro-luz), transparent 34%, transparent 66%, var(--vidro-luz-fraca));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+:root :is(.cartao-n, .p3-hold > span) { color: var(--vidro-texto-2); }
+
+/* a lente: no Chrome e no Edge, o fundo se curva nas bordas do vidro */
+:root.lente :is(.sintonia:not(.compacto), .sintonia.solta, .cartao, .le-topo, .f3-girar) {
+  -webkit-backdrop-filter: url(#lente) blur(10px) saturate(180%);
+  backdrop-filter: url(#lente) blur(10px) saturate(180%);
+}
+
+/* ---------------------------------------------------------------- formas: cápsulas e cantos concêntricos */
+/* o canto de dentro acompanha o de fora: raio de dentro = raio de fora − a margem entre os dois */
+.profile-dlg { border-radius: 30px; }                          /* 22 de margem + 8 das opções por dentro */
+.profile-dlg :is(.btn-solid, .btn-ghost) { border-radius: 999px; }
+.pausa-folha { border-radius: 28px 28px 0 0; }                 /* a folha do menu no celular */
+.f3-girar { border-radius: 999px; }
+/* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
+.le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
+.le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
+.le-topo :is(.le-lingua, .le-abrir) { border-radius: 20px; }
+
+/* ---------------------------------------------------------------- o toque: luz onde o dedo encosta e um leve pulo, com mola */
+:root :is(.sintonia, .f3-girar) { transition: padding 0.25s ease, gap 0.25s ease, opacity 0.25s ease, transform 0.5s var(--vidro-mola), background-color 0.25s ease; }
+:root :is(.sintonia:not(.compacto), .sintonia.solta, .f3-girar)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--toque-x, 50%) var(--toque-y, 50%), var(--vidro-brilho), transparent 65%);
+  opacity: 0; transition: opacity 0.6s ease;
+}
+:root .toque::after { opacity: 1; transition-duration: 0.06s; }
+:root .toque { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  :root .toque { transform: none; }
+  :root :is(.sintonia, .f3-girar) { transition: none; }
+}
+
+/* ---------------------------------------------------------------- o botão Menu encolhe ao descer e volta inteiro ao subir */
+.sintonia.compacto.solta { gap: 12px; padding-left: 18px; border-radius: 28px; }
+.sintonia.compacto.solta .sin-rot { max-width: 170px; opacity: 1; }
+
+/* ---------------------------------------------------------------- a borda de rolagem: o texto esmaece ao passar por baixo dos controles */
+.borda-rolagem { display: none; }
+@media (max-width: 1279px), (pointer: coarse) {
+  .borda-rolagem {
+    display: block; position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; height: calc(84px + env(safe-area-inset-bottom, 0px)); pointer-events: none;
+    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 72%, transparent), transparent);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask: linear-gradient(to top, #000 30%, transparent); mask: linear-gradient(to top, #000 30%, transparent);
+  }
+  body.no-titulo .borda-rolagem, body.pausado .borda-rolagem { display: none; }
+}
+@media print { .borda-rolagem, .vidro-filtros { display: none !important; } }
 }
 @layer acesso {
 /* ---------- acesso/toque.css ---------- */
@@ -2128,7 +2219,7 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
   td.so-link > a { padding-block: 13.5px; margin-block: -13.5px; }
   .refs .ref-title { padding-block: 8.5px; }
 
-  .profile-chip, .tema-btn, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
+  .profile-chip, .tema-btn, .vidro-btn, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
   .aj-more, .sec-mais, .prox-volta a, .aj-chips a { min-height: 44px; }
   .aj-chips a { align-items: center; }
   .lang { height: auto; }
@@ -2144,9 +2235,10 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
 }
 /* ---------- acesso/preferencias.css ---------- */
 /* Preferências do sistema (HIG da Apple: accessibility.md › Vision e dark-mode.md › Best practices).
-   Com "Aumentar contraste", os textos secundários e as linhas ficam mais fortes nos dois temas: o texto secundário
-   passa de 7:1 contra o fundo, e as linhas, de 3:1. "Reduzir transparência" não precisa de regra: nada sob texto é
-   translúcido nem desfocado, porque o Safari não informa essa escolha. O tema e o "Reduzir movimento" seguem o sistema. */
+   Com "Aumentar contraste", os textos secundários e as linhas ficam mais fortes em todos os temas: o texto secundário
+   passa de 7:1 contra o fundo, e as linhas, de 3:1. Com "Reduzir transparência", o vidro (vidro.py) fica sólido e a
+   borda de rolagem some: vale a preferência do aparelho, onde o navegador a informa (Chrome e Edge), e o botão do menu,
+   porque o Safari não a informa. O "Reduzir movimento" segue o sistema. */
 @media (prefers-contrast: more) {
   :root {
     --muted: color-mix(in srgb, var(--text) 85%, var(--bg));
@@ -2154,5 +2246,16 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
     --tick: color-mix(in srgb, var(--text) 60%, var(--bg));
   }
   a { text-decoration-thickness: 2px; }
+}
+
+:root.sem-vidro :is(.sintonia:not(.compacto), .sintonia.solta, .cartao, .le-topo, .f3-girar, .p3-hold) {
+  background: var(--vidro-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:root.sem-vidro .borda-rolagem { display: none; }
+@media (prefers-reduced-transparency: reduce) {
+  :root :is(.sintonia:not(.compacto), .sintonia.solta, .cartao, .le-topo, .f3-girar, .p3-hold) {
+    background: var(--vidro-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  :root .borda-rolagem { display: none; }
 }
 }

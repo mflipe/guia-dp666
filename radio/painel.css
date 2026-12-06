@@ -58,21 +58,31 @@
 .rv-doca[data-estado="aberto"] .rv { max-height: 88vh; max-height: 88dvh; border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; box-shadow: 0 -10px 36px rgb(0 0 0 / 0.22); padding-bottom: env(safe-area-inset-bottom); animation: rv-sobe 0.22s ease-out; }
 /* minimizado: a barra escura, acima do botão Menu */
 .rv-doca[data-estado="minimizado"] { left: calc(16px + env(safe-area-inset-left, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
-.rv-doca[data-estado="minimizado"] .rv { background: none; }
+.rv-doca[data-estado="minimizado"] .rv { overflow: visible; background: none; }   /* sem o corte, o vidro do mini player vê o que está atrás */
 .rv-doca[data-estado="minimizado"] .rv-topo, .rv-doca[data-estado="minimizado"] .rv-fixo, .rv-doca[data-estado="minimizado"] .rv-corpo { display: none; }
-.rv-mini { display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 16px; background: var(--knob, #121824); box-shadow: inset 0 0 0 1px var(--hud-edge, rgb(255 255 255 / 0.08)), var(--hud-shadow, 0 8px 24px rgb(0 0 0 / 0.4)); color: var(--hud-ink, #e6ebf3); animation: rv-sobe 0.2s ease-out; }
+/* o mini player é vidro (vidro.py): 80% da cor do tema, com o texto do tema por cima; cápsula com cantos concêntricos */
+.rv-mini { position: relative; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 24px; background: color-mix(in srgb, var(--surface, #ffffff) 80%, transparent); -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%); box-shadow: inset 0 0 0 1px var(--vidro-fio, rgb(15 20 28 / 0.1)), var(--vidro-sombra, 0 10px 30px rgb(0 0 0 / 0.16)); color: var(--ink, #0f141c); animation: rv-sobe 0.2s ease-out; transition: transform 0.5s var(--vidro-mola, ease); }
+.rv-mini::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(155deg, var(--vidro-luz, rgb(255 255 255 / 0.9)), transparent 34%, transparent 66%, var(--vidro-luz-fraca, rgb(255 255 255 / 0.3))); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.rv-mini::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--toque-x, 50%) var(--toque-y, 50%), var(--vidro-brilho, rgb(255 255 255 / 0.6)), transparent 65%); opacity: 0; transition: opacity 0.6s ease; }
+.rv-mini.toque::after { opacity: 1; transition-duration: 0.06s; }
+.rv-mini.toque { transform: scale(1.04); }
 .rv-mini[hidden] { display: none; }
-.rv-mini-abrir { display: flex; flex: 1; min-width: 0; align-items: center; gap: 10px; padding: 2px; border: 0; border-radius: 10px; background: none; text-align: left; }
-.rv-mini-tela { flex: none; width: 80px; padding: 3px; border-radius: 6px; background: #05070a; }
-.rv-mini-tela .rv-tela { border-radius: 2px; }
+.rv-mini-abrir { display: flex; flex: 1; min-width: 0; align-items: center; gap: 10px; padding: 2px; border: 0; border-radius: 18px; background: none; color: inherit; text-align: left; }
+.rv-mini-tela { flex: none; width: 80px; padding: 4px; border-radius: 16px; background: #05070a; }
+.rv-mini-tela .rv-tela { border-radius: 12px; }
+.rv-mini .rv-ico { border-radius: 18px; color: inherit; }
 .rv-mini-t { min-width: 0; line-height: 1.25; }
 .rv-mini-t strong { display: block; overflow: hidden; font-size: 0.9rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
-.rv-mini-t span { display: block; overflow: hidden; font-size: 0.76rem; color: var(--hud-muted, #9aa6b8); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.rv-mini .rv-ico:hover { background: rgb(255 255 255 / 0.08); }
-.rv-mini-som[aria-pressed="true"] { color: var(--hud-pointer, #f2b14c); }
+.rv-mini-t span { display: block; overflow: hidden; font-size: 0.76rem; color: var(--vidro-texto-2, #4b5668); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.rv-mini .rv-ico:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.rv-mini-som[aria-pressed="true"] { color: var(--accent, #8a5a00); }
 .rv-mini-som[aria-pressed="true"] .rv-mudo, .rv-mini-som[aria-pressed="false"] .rv-onda { display: none; }
 @keyframes rv-sobe { from { opacity: 0; transform: translateY(14px); } }
-@media (prefers-reduced-motion: reduce) { .rv-doca .rv, .rv-doca .rv-mini { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .rv-doca .rv, .rv-doca .rv-mini { animation: none; transition: none; } .rv-mini.toque { transform: none; } }
+/* a lente no Chrome e no Edge; e o vidro sólido com "Reduzir transparência", no menu ou no aparelho (vidro.py) */
+html.lente .rv-mini { -webkit-backdrop-filter: url(#lente) blur(10px) saturate(180%); backdrop-filter: url(#lente) blur(10px) saturate(180%); }
+html.sem-vidro .rv-mini { background: var(--surface, #ffffff); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-transparency: reduce) { html.lente .rv-mini, html .rv-mini { background: var(--surface, #ffffff); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 /* em telas maiores, o painel flutua no canto direito, acima do botão Menu, e para 96 px abaixo do alto da janela,
    para não cobrir o idioma, o tema e o próprio botão do rádio */
 @media (min-width: 760px) {
