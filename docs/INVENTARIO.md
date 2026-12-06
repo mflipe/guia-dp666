@@ -235,12 +235,12 @@ v2.20.12); Megatron 2.0.15mod17 (o guia documenta 2.0.15mod17).
 
 | Fase | Item | Hoje |
 |---|---|---|
-| 1 | Página por seção, title, description, canonical, OG, Twitter | Feito nas páginas de leitura. Falta o título da aba dentro do guia interativo. |
-| 1 | Formato "Nome da seção — DP-666: o guia definitivo" | Hoje com " \| ". |
-| 1 | Description de 120 a 155 caracteres | A verificar página a página (a de Problemas tem 116). |
+| 1 | Página por seção, title, description, canonical, OG, Twitter | Feito nas páginas de leitura; o título da aba acompanha a seção também no guia interativo (Fase 1). |
+| 1 | Formato "Nome da seção — DP-666: o guia definitivo" | Feito (Fase 1). |
+| 1 | Description de 120 a 155 caracteres | Feito (Fase 1): `L["seo"]` em `i18n.py`; a frase curta do menu continua em `L["desc"]`. |
 | 1 | Hashes antigos | Funcionam dentro do guia interativo; não redirecionam para as páginas de leitura, que não têm as ferramentas. |
 | 1 | Sitemap e robots.txt | Sitemap feito (30 URLs); robots.txt não se aplica (ver acima). |
-| 1 | JSON-LD (TechArticle, FAQPage) | Só um `TechArticle` no guia interativo; faltam as páginas de leitura e o FAQPage. |
+| 1 | JSON-LD (TechArticle, FAQPage) | Feito (Fase 1): `WebSite` e `TechArticle` em todas as 30 páginas, `FAQPage` no Início, gerados por `web.py`. |
 | 2 | Rodapé sem "Prévia", data por seção, página Atualizações | Falta. |
 | 2 | Bateria "cerca de 15 h" como dado do fabricante | Hoje sem marca de origem (`index.md`, `hardware.md`). |
 | 2 | Data da consulta à Anatel | Hoje sem data (`brasil.md`). |

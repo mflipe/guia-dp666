@@ -113,6 +113,9 @@ UI = {
         "search_official": "Ajustes · linha oficial", "search_mod17": "Ajustes · Mod17", "search_help": "Assistente de problemas", "search_codes": "Códigos da tela",
         # o app instalado, o compartilhamento e as páginas de leitura (web.py)
         "html_lang": "pt-BR", "app_nome": "DP-666: o guia definitivo", "app_curto": "Guia DP-666",
+        # nos dados estruturados (schema.org): o crédito pedido pela licença e o assunto do guia
+        "credito": "DP-666: o guia definitivo, por mflipe. Disponível em https://mflipe.github.io/guia-dp666/. Licença CC BY 4.0.",
+        "sobre": "Rádio DEEPELEC DP-666 (NXP TEF6686 + ESP32)",
         "app_desc": "O guia definitivo e independente do rádio DEEPELEC DP-666: botões, menus, ajustes para o Brasil, códigos da tela e solução de problemas.",
         "og_locale": "pt_BR", "og_locale_alt": "en_US",
         "og_alt": "O título do guia, o que ele cobre e o endereço, ao lado do botão de sintonia do menu do guia.",
@@ -122,6 +125,24 @@ UI = {
         "le_paginas": "Páginas do guia", "le_padrao": "Padrão", "le_br": "No Brasil", "le_valores": "Valores",
         "le_fw": {"oficial": "Linha oficial", "mod17": "Megatron Mod17"},
         # menu de jogo: o que cada página tem, mostrado quando o cursor está nela
+        # descrição para buscadores e compartilhamento (meta description): de 120 a 155 caracteres, o que a página
+        # resolve. A "desc", logo abaixo, é a frase curta que aparece no menu e no fim da página anterior
+        "seo": {
+            "brasil": "Os ajustes do DP-666 que fazem diferença no Brasil: áudio e faixa de FM, AM e ondas médias, RDS, relógio e fuso, com as normas que justificam cada um.",
+            "hardware": "Por dentro do DP-666: arquitetura, faixas, alimentação, caminho do som, antena, pinos, revisões da placa e o datasheet de cada componente.",
+            "uso": "Como usar o DP-666 com o Megatron Mod17: onde fica cada controle, teclado, tela de toque, sintonia, memórias, busca automática e DX scan.",
+            "ajustes": "Cada opção do menu dos dois firmwares do DP-666, com os valores possíveis, o padrão de fábrica, o recomendado para o Brasil e a fonte.",
+            "computador": "Ligado ao computador ou ao celular, o DP-666 ganha tela grande: sintonia pelo mouse, RDS em detalhe, registros e atualização do firmware.",
+            "problemas": "Problemas do DP-666 reconhecidos pela DEEPELEC, relatados pela comunidade ou previstos no código, como Tuner: !None!, com os passos para resolver.",
+            "codigos": "O que quer dizer cada marca, código e mensagem da tela do DP-666, nos dois firmwares, com um campo para digitar o que aparece no rádio.",
+            "firmwares": "Megatron Mod17 ou linha oficial do PE5PVB: o que muda entre os firmwares do DP-666, como testar sem risco e por que a troca zera os ajustes.",
+            "oficial": "Como usar a linha oficial do PE5PVB no DP-666: botões, combinações ao ligar, memórias, scanner de DX, logbook e o menu completo.",
+            "mod17": "O que existe no Megatron Mod17 e não aparece no manual do DP-666: opções e telas escondidas, arquivos internos, protocolos e comandos seriais.",
+            "backup": "Backup completo do flash do DP-666 (firmware, configurações, memórias e arquivos), como restaurar e como gravar o Mod17 ou a linha oficial.",
+            "comparacao": "Onde o DP-666 se sai melhor e pior que outros rádios portáteis com o chip TEF6686, com um resumo de qual escolher para cada uso.",
+            "laboratorio": "Ideias de projeto em torno do DP-666, como controle por IA, configurador no computador e troca do ESP32, com o que já se sabe de cada uma.",
+            "fontes": "Todas as fontes citadas no guia do DP-666, sem repetição: datasheets, manuais, código dos firmwares, normas brasileiras e comunidade de DX.",
+        },
         "desc": {
             "inicio": "A tela de título, com todas as páginas do guia.",
             "brasil": "Ajustes que fazem diferença para quem usa o DP-666 no Brasil, com as normas que justificam cada um.",
@@ -253,6 +274,8 @@ UI = {
         "decimal": ".",
         "search_official": "Settings · official firmware", "search_mod17": "Settings · Mod17", "search_help": "Troubleshooting assistant", "search_codes": "Screen codes",
         "html_lang": "en", "app_nome": "DP-666: the definitive guide", "app_curto": "DP-666 guide",
+        "credito": "DP-666: the definitive guide, by mflipe. Available at https://mflipe.github.io/guia-dp666/en/. License: CC BY 4.0.",
+        "sobre": "DEEPELEC DP-666 radio (NXP TEF6686 + ESP32)",
         "app_desc": "The definitive, independent guide to the DEEPELEC DP-666 radio: buttons, menus, settings, screen codes and troubleshooting.",
         "og_locale": "en_US", "og_locale_alt": "pt_BR",
         "og_alt": "The guide’s title, what it covers and its address, next to the tuning knob from the guide’s menu.",
@@ -261,6 +284,24 @@ UI = {
         "le_ferramenta": "This tool works in the interactive guide:", "le_ferramenta_link": "open the tool",
         "le_paginas": "Guide pages", "le_padrao": "Default", "le_br": "In Brazil", "le_valores": "Values",
         "le_fw": {"oficial": "Official firmware", "mod17": "Megatron Mod17"},
+        # descrição para buscadores e compartilhamento (meta description): de 120 a 155 caracteres, o que a página
+        # resolve. A "desc", logo abaixo, é a frase curta que aparece no menu e no fim da página anterior
+        "seo": {
+            "brasil": "DP-666 settings that make a difference in Brazil: FM audio and band, AM and medium wave, RDS, clock and time zone, with the standards behind each one.",
+            "hardware": "Inside the DP-666: architecture, bands, power, audio path, antenna, pins, board revisions and the datasheet for each component.",
+            "uso": "How to use the DP-666 with the Megatron Mod17: where each control is, keypad, touch screen, tuning, memory channels, auto search and DX scan.",
+            "ajustes": "Every menu option on both DP-666 firmwares, with its possible values, the factory default, the value recommended for Brazil and its source.",
+            "computador": "Connected to a computer or a phone, the DP-666 gets a big screen: tuning with the mouse, detailed RDS, logs and firmware updates.",
+            "problemas": "DP-666 problems acknowledged by DEEPELEC, reported by the community or anticipated in the code, such as Tuner: !None!, with the steps to fix them.",
+            "codigos": "What each mark, code and message on the DP-666 screen means on both firmwares, with a field to type what shows on the radio.",
+            "firmwares": "Megatron Mod17 or PE5PVB’s official line: what changes between the DP-666 firmwares, how to test safely and why switching resets the settings.",
+            "oficial": "How to use PE5PVB’s official firmware on the DP-666: buttons, power-on combinations, memory channels, DX scanner, logbook and the full menu.",
+            "mod17": "What exists in the Megatron Mod17 that the DP-666 manual leaves out: hidden options and screens, internal files, protocols and serial commands.",
+            "backup": "Full flash backup of the DP-666 (firmware, settings, memory channels and files), how to restore it and how to flash the Mod17 or the official line.",
+            "comparacao": "Where the DP-666 does better and worse than other portable radios with the TEF6686 chip, with a summary of which to choose for each use.",
+            "laboratorio": "Project ideas around the DP-666, such as AI control, a configurator on the computer and swapping the ESP32, with what is known about each one.",
+            "fontes": "Every source cited in the DP-666 guide, without repeats: datasheets, manuals, firmware code, Brazilian standards and the DX community.",
+        },
         "desc": {
             "inicio": "The title screen, with every page of the guide.",
             "brasil": "Settings that make a difference for DP-666 users in Brazil, with the standards behind each one.",
@@ -314,10 +355,6 @@ TEMPLATE_EN = [
     ('<title>DP-666: o guia definitivo do rádio DEEPELEC</title>', '<title>DP-666: the definitive guide to the DEEPELEC radio</title>'),
     ('content="O guia definitivo e independente do rádio DEEPELEC DP-666, com chip NXP TEF6686: botões, menus, ajustes para o Brasil e solução de problemas."',
      'content="The definitive, independent guide to the DEEPELEC DP-666 radio, with the NXP TEF6686 chip: buttons, menus, settings and troubleshooting."'),
-    ('"name":"DP-666: o guia definitivo","about":"Rádio DEEPELEC DP-666 (NXP TEF6686 + ESP32)","url":"https://mflipe.github.io/guia-dp666/","inLanguage":"pt-BR"',
-     '"name":"DP-666: the definitive guide","about":"DEEPELEC DP-666 radio (NXP TEF6686 + ESP32)","url":"https://mflipe.github.io/guia-dp666/en/","inLanguage":"en"'),
-    ('"creditText":"DP-666: o guia definitivo, por mflipe. Disponível em https://mflipe.github.io/guia-dp666/. Licença CC BY 4.0."',
-     '"creditText":"DP-666: the definitive guide, by mflipe. Available at https://mflipe.github.io/guia-dp666/en/. License: CC BY 4.0."'),
     ('<p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>',
      '<p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>'),
     ('<p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>',

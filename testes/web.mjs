@@ -110,6 +110,42 @@ export async function rodar(url) {
     return fs.existsSync(f);
   }), locs.length);
 
+  // as 30 páginas como um buscador as lê (sem JavaScript): título, descrição, canônico, Open Graph, Twitter Card e
+  // dados estruturados próprios de cada uma
+  const texto = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+  const meta = (h, re) => { const m = h.match(re); return m ? texto(m[1]) : null; };
+  const ruins = [];
+  for (const loc of locs) {
+    const h = fs.readFileSync(path.join(SITE, loc.replace(PUBLICO, ''), 'index.html'), 'utf8');
+    const inicio = loc === PUBLICO || loc === PUBLICO + 'en/';
+    const app = meta(h, /<meta property="og:site_name" content="([^"]*)"/);
+    const titulo = meta(h, /<title>([^<]*)<\/title>/), h1 = meta(h, /<h1[^>]*>([\s\S]*?)<\/h1>/);
+    const desc = meta(h, /<meta name="description" content="([^"]*)"/);
+    const falta = [];
+    if (!inicio && titulo !== `${h1} — ${app}`) falta.push('título ' + titulo);
+    if (!desc || desc.length < 120 || desc.length > 155) falta.push('descrição com ' + (desc || '').length);
+    if (meta(h, /<link rel="canonical" href="([^"]*)"/) !== loc || meta(h, /<meta property="og:url" content="([^"]*)"/) !== loc) falta.push('canônico');
+    if (!meta(h, /<meta property="og:title" content="([^"]*)"/) || meta(h, /<meta property="og:description" content="([^"]*)"/) !== desc) falta.push('og');
+    if (!/^https:\/\//.test(meta(h, /<meta property="og:image" content="([^"]*)"/) || '')) falta.push('og:image');
+    if (meta(h, /<meta name="twitter:card" content="([^"]*)"/) !== 'summary_large_image') falta.push('twitter');
+    const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    let g = [];
+    try { g = ld.length === 1 ? (JSON.parse(ld[0][1]))['@graph'] || [JSON.parse(ld[0][1])] : []; } catch (e) { falta.push('JSON-LD inválido'); }
+    const tipos = g.map((x) => x['@type']), art = g.find((x) => x['@type'] === 'TechArticle') || {};
+    const lingua = meta(h, /<html lang="([^"]*)"/);
+    if (ld.length !== 1) falta.push(ld.length + ' blocos JSON-LD');
+    if (!tipos.includes('WebSite') || !tipos.includes('TechArticle')) falta.push('tipos ' + tipos.join(','));
+    if (art.url !== loc || art.inLanguage !== lingua || (!inicio && art.headline !== h1) || art.description !== desc) falta.push('TechArticle');
+    if (art.dateModified !== undefined && !/^\d{4}-\d\d-\d\d$/.test(art.dateModified)) falta.push('data ' + art.dateModified);
+    if (inicio) {
+      const faq = g.find((x) => x['@type'] === 'FAQPage');
+      if (!faq || !faq.mainEntity.length || !faq.mainEntity.every((q) => texto(h).includes(q.name))) falta.push('FAQPage');
+    }
+    if (falta.length) ruins.push(loc.replace(PUBLICO, '/') + ': ' + falta.join(', '));
+  }
+  r.ok('as 30 páginas, como um buscador lê: título, descrição de 120 a 155 caracteres, canônico, Open Graph, Twitter Card e dados estruturados', !ruins.length, ruins.slice(0, 5));
+
   // ---------------------------------------------------------------- offline: um servidor só para esta parte, que depois é
   // desligado (o modo offline do navegador não vale para o service worker, que tem a própria rede)
   const { servidor: srv, url: u } = await servir();

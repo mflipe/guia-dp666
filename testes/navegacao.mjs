@@ -18,14 +18,20 @@ export async function rodar(url) {
     const rotas = await p.$$eval('article.page', (a) => a.map((x) => x.dataset.route));
     r.ok(`${nome}: 15 páginas no documento`, rotas.length === 15, rotas);
     let todas = true;
+    const titulos = [];   // o título da aba de cada página: "Seção — DP-666: o guia definitivo"; no Início, o do guia
+    const inicial = await p.title(), site = await p.$eval('meta[property="og:site_name"]', (m) => m.content);
     for (const rota of rotas) {
       await p.goto(url + lingua + '#' + rota, { waitUntil: 'domcontentloaded' });
       // sem placa de vídeo (como no GitHub Actions), o 3D da página hardware ocupa o navegador por vários segundos,
       // e a página seguinte só abre depois; por isso a espera é longa
       const ok = await esperar(p, (x) => { const a = document.getElementById('page-' + x); return a && !a.hidden && a.querySelector('h1, .tt'); }, rota, 20000);
       if (!ok) { todas = false; r.ok(`${nome}: a página ${rota} abre pelo endereço`, false); }
+      const t = await p.evaluate((x) => ({ aba: document.title, h1: (document.querySelector('#page-' + x + ' h1') || {}).textContent || '' }), rota);
+      const esperado = rota === 'inicio' ? inicial : t.h1.replace(/\s+/g, ' ').trim() + ' — ' + site;
+      if (t.aba !== esperado) titulos.push(`${rota}: "${t.aba}"`);
     }
     r.ok(`${nome}: cada página abre pelo endereço`, todas);
+    r.ok(`${nome}: o título da aba acompanha a página`, !titulos.length, titulos.slice(0, 4));
 
     // o menu: o botão de sintonia abre, Esc fecha
     await p.goto(url + lingua + '#uso', { waitUntil: 'networkidle0' }); await sleep(300);
