@@ -94,6 +94,7 @@
     secs = toc.map(function (it) { return { id: it[0], t: it[1], el: document.getElementById(it[0]) }; })
       .filter(function (s) { return s.el && page.contains(s.el); });
   }
+  var ultimoY = 0, rumo = 0;
   function agendar() { if (!raf) raf = requestAnimationFrame(atualizar); }
   function atualizar() {
     raf = 0;
@@ -104,6 +105,12 @@
     progresso = fim > ini ? Math.min(1, Math.max(0, (y - ini) / (fim - ini))) : 1;
     knob.style.setProperty("--p", progresso.toFixed(3));
     knob.classList.toggle("compacto", y > 48);
+    // como a barra de abas do iOS 26: encolhe ao descer e volta inteiro ao subir (vidro.py)
+    var dy = y - ultimoY;
+    ultimoY = y;
+    rumo = (dy > 0) === (rumo > 0) ? rumo + dy : dy;
+    if (y <= 48 || rumo > 12) knob.classList.remove("solta");
+    else if (rumo < -24) knob.classList.add("solta");
     var at = -1;
     for (var i = 0; i < secs.length; i++) { if (secs[i].el.getBoundingClientRect().top <= 150) at = i; else break; }
     if (at !== secAtual) { var antes = secAtual; secAtual = at; if (at >= 0 && antes !== -2) mostrarCartao(at); }
@@ -168,6 +175,21 @@
     rotulo.firstChild.textContent = secs[i] ? secs[i].t : "";
     rotulo.lastChild.textContent = (i + 1) + " de " + secs.length;
   }
+
+  /* a luz do toque nos controles de vidro (vidro.py): nasce onde o dedo ou o ponteiro encosta e se apaga devagar, com
+     um leve pulo; quem pede menos movimento fica só com a luz (o CSS cuida disso) */
+  var VIDROS = ".sintonia, .rv-mini, .f3-girar";
+  document.addEventListener("pointerdown", function (e) {
+    var v = e.target.closest && e.target.closest(VIDROS);
+    if (!v) return;
+    var q = v.getBoundingClientRect();
+    v.style.setProperty("--toque-x", Math.round(e.clientX - q.left) + "px");
+    v.style.setProperty("--toque-y", Math.round(e.clientY - q.top) + "px");
+    v.classList.add("toque");
+  }, { passive: true });
+  function soltarToque() { $$(".toque").forEach(function (v) { v.classList.remove("toque"); }); }
+  ["pointerup", "pointercancel", "blur"].forEach(function (t) { window.addEventListener(t, soltarToque, { passive: true }); });
+  window.addEventListener("scroll", function () { if (document.querySelector(".toque")) soltarToque(); }, { passive: true });
 
   /* a lista das seções ao lado do texto, nas janelas largas (HIG para macOS e iPadOS: sidebar): a seção em leitura fica
      marcada (aria-current), e o toque numa seção rola até ela sem recarregar a página. O CSS decide quando ela aparece */

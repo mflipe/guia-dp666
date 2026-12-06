@@ -1,10 +1,10 @@
 // Diretrizes de design da Apple (o HIG), nas partes que valem para um site: áreas de toque, tamanho mínimo de texto
-// (também nos desenhos), texto que acompanha o tamanho escolhido no sistema, área segura, contraste aumentado, nada
-// translúcido sob texto, tema padrão que segue o aparelho, dicas (title) nos botões só de ícone, desenhos sem texto cortado
-// ou encavalado, as seções ao lado do texto nas janelas largas, animações que terminam e poucos controles no alto das
-// páginas. Os números vêm de accessibility.md e typography.md do HIG: no toque, 44 × 44 pt por controle (28 de
-// mínimo); com mouse, 28 × 28 (20 de mínimo); texto de pelo menos 11 pt no celular e 10 no computador. No navegador,
-// 1 pt do iOS e do macOS vale 1 px.
+// (também nos desenhos), texto que acompanha o tamanho escolhido no sistema, área segura, contraste aumentado, vidro
+// legível só nos controles que flutuam, tema padrão que segue o aparelho, dicas (title) nos botões só de ícone,
+// desenhos sem texto cortado ou encavalado, as seções ao lado do texto nas janelas largas, animações que terminam e
+// poucos controles no alto das páginas. Os números vêm de accessibility.md e typography.md do HIG: no toque, 44 × 44 pt
+// por controle (28 de mínimo); com mouse, 28 × 28 (20 de mínimo); texto de pelo menos 11 pt no celular e 10 no
+// computador. No navegador, 1 pt do iOS e do macOS vale 1 px.
 import { navegador, isolar, relatorio, sleep, sozinho, esperar, CELULAR, COMPUTADOR } from './comum.mjs';
 
 const aberta = (x) => { const a = document.getElementById('page-' + x); return a && !a.hidden; };
@@ -279,26 +279,87 @@ export async function rodar(url) {
   r.ok(`com "Aumentar contraste", texto secundário passa de 7:1 e linhas de 3:1, em todos os temas (${mais.length} medidas)`,
     escolhas.length >= 19 && !fracos.length, (fracos.length ? fracos : medidas.filter((m) => m.t.startsWith('automático'))).map((m) => `${m.t}/${m.modo}: texto ${m.mudo.toFixed(1)}:1, linha ${m.linha.toFixed(1)}:1`));
 
-  // nada translúcido nem desfocado sob texto, mesmo sem "Reduzir transparência": o Safari não informa essa escolha
-  // (prefers-reduced-transparency), então o fundo do menu, a barra das páginas de leitura e o cartão da seção já são
-  // sólidos para todo mundo
+  // o vidro (vidro.py) fica só nos controles que flutuam sobre o conteúdo. Nele, o texto passa de 4,5:1 mesmo com preto
+  // ou branco puro atrás, em todos os temas, porque o Safari não informa "Reduzir transparência". O resto não tem
+  // desfoque. Com "Reduzir transparência", no menu ou no aparelho, o vidro fica sólido, e a escolha do menu é lembrada
   await p.setViewport(COMPUTADOR);
-  const opaco = (c) => !/rgba|\/ 0?\.\d/.test(c.fundo) && c.desfoque === 'none';
-  const sup = (sel) => p.$eval(sel, (f) => ({ fundo: getComputedStyle(f).backgroundColor, desfoque: getComputedStyle(f).backdropFilter }));
-  const borrados = async () => p.evaluate(() => [...document.querySelectorAll('*')].filter((e) => { const v = getComputedStyle(e).backdropFilter; return v && v !== 'none'; })
-    .map((e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '')));
-  await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000);
+  const VIDRO = ['.sintonia', '.cartao', '.rv-mini', '.le-topo', '.f3-girar', '.p3-hold', '.borda-rolagem'];
+  const TEXTOS = { '.sintonia': ['.sin-rot'], '.cartao': ['.cartao-t', '.cartao-n'], '.rv-mini': ['.rv-mini-t strong', '.rv-mini-t span', '.rv-ico'],
+    '.f3-girar': [''], '.p3-hold': ['.p3-hold > span'], '.le-topo': ['.le-marca', '.le-lingua'] };
+  const borrados = async () => p.evaluate((ok) => [...document.querySelectorAll('*')]
+    .filter((e) => { const v = getComputedStyle(e).backdropFilter; return v && v !== 'none' && !ok.some((x) => e.matches(x)); })
+    .map((e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '')), VIDRO);
+  // o fundo do vidro (com a transparência), o desfoque e as cores do texto que fica direto sobre ele
+  const vidros = async (quais) => p.evaluate((quais, TEXTOS) => quais.map((sel) => {
+    const v = document.querySelector(sel); if (!v) return null;
+    const cs = getComputedStyle(v);
+    const cores = TEXTOS[sel].map((t) => { const e = t ? v.querySelector(t) || document.querySelector(t) : v; return e ? getComputedStyle(e).color : null; }).filter(Boolean);
+    return { sel, fundo: cs.backgroundColor, desfoque: cs.backdropFilter, cores };
+  }).filter(Boolean), quais, TEXTOS);
+  const cor = (c) => {   // [r, g, b] de 0 a 1 e a transparência
+    const n = c.match(/[\d.]+/g).map(Number), srgb = /^color\(srgb/.test(c);
+    const rgb = srgb ? n.slice(0, 3) : n.slice(0, 3).map((x) => x / 255);
+    return { rgb, a: n.length > 3 ? n[3] : 1 };
+  };
+  const lumL = (rgb) => { const [r, g, b] = rgb.map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const pior = (v) => {   // o pior contraste do texto com o vidro sobre preto e sobre branco
+    const f = cor(v.fundo); let m = 99;
+    for (const atras of [0, 1]) {
+      const ef = f.rgb.map((x) => f.a * x + (1 - f.a) * atras);
+      for (const c of v.cores) { const [x, y] = [lumL(cor(c).rgb), lumL(ef)].sort((a, b) => b - a); m = Math.min(m, (x + 0.05) / (y + 0.05)); }
+    }
+    return { alfa: f.a, contraste: m };
+  };
+  // sem transições durante as medidas: no meio de uma, a cor ainda é a do tema anterior
+  const parado = () => p.evaluate(() => { const st = document.createElement('style'); st.id = 'sem-transicao'; st.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }'; document.head.append(st); });
+  await p.goto(url + '#uso', { waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000); await sleep(300);
+  await parado();
+  const vidroFraco = [];
+  let medidos = 0;
+  for (const t of ['', ...escolhas]) {
+    await p.evaluate((x) => window.dp666Tema(x), t);
+    for (const v of await vidros(['.sintonia', '.cartao', '.rv-mini', '.f3-girar', '.p3-hold'])) {
+      const q = pior(v); medidos++;
+      if (q.alfa < 0.79 || q.contraste < 4.5 || v.desfoque === 'none') vidroFraco.push(`${t || 'automático'} ${v.sel}: ${Math.round(q.alfa * 100)}% de tinta, ${q.contraste.toFixed(2)}:1, desfoque ${v.desfoque}`);
+    }
+  }
+  await p.evaluate(() => window.dp666Tema(''));
   const desfoques = await borrados();
-  const cartao = await sup('.cartao');
   await p.click('#sintonia'); await sleep(500);
-  const veu = await sup('.pausa-fundo');
   desfoques.push(...await borrados());
+  // "Reduzir transparência" no menu: o vidro fica sólido, a escolha é lembrada e some quando desligada
+  await p.click('.pausa-conta .vidro-btn'); await sleep(200);
+  const menu = await p.evaluate(() => ({ classe: document.documentElement.classList.contains('sem-vidro'), botao: document.querySelector('.pausa-conta .vidro-btn').getAttribute('aria-pressed') }));
   await p.keyboard.press('Escape'); await sleep(300);
-  await p.goto(url + 'uso/', { waitUntil: 'networkidle0' });
-  const barra = await sup('.le-topo');
-  desfoques.push(...await borrados());
-  r.ok('sem "Reduzir transparência", o menu, a barra das páginas de leitura e o cartão da seção já são sólidos, e nada é desfocado',
-    opaco(veu) && opaco(barra) && opaco(cartao) && !desfoques.length, { veu, barra, cartao, desfoques: [...new Set(desfoques)] });
+  await p.reload({ waitUntil: 'domcontentloaded' }); await esperar(p, aberta, 'uso', 20000); await sleep(200);
+  await parado();
+  const solido = (lista) => lista.every((v) => cor(v.fundo).a === 1 && v.desfoque === 'none');
+  const semVidro = { lembrado: await p.evaluate(() => document.documentElement.classList.contains('sem-vidro')),
+    botao: await p.$eval('.pausa-conta .vidro-btn', (b) => b.getAttribute('aria-pressed')), solidos: solido(await vidros(['.sintonia', '.cartao', '.rv-mini', '.f3-girar'])) };
+  await p.click('#sintonia'); await sleep(400);
+  await p.click('.pausa-conta .vidro-btn'); await sleep(200);
+  semVidro.desligado = await p.evaluate(() => !document.documentElement.classList.contains('sem-vidro') && localStorage.getItem('dp666.semVidro') === 'false');
+  await p.keyboard.press('Escape'); await sleep(300);
+  // "Reduzir transparência" no aparelho, onde o navegador informa (Chrome e Edge)
+  await midia([{ name: 'prefers-reduced-transparency', value: 'reduce' }]);
+  const aparelho = solido(await vidros(['.sintonia', '.cartao', '.rv-mini', '.f3-girar']));
+  await midia([]);
+  // a barra das páginas de leitura, no Claro, no Escuro e num tema do rádio
+  for (const t of ['"claro"', '"escuro"', JSON.stringify(escolhas.find((x) => x.startsWith('radio-')))]) {
+    await p.evaluate((x) => localStorage.setItem('dp666.tema', x), t);
+    await p.goto(url + 'uso/', { waitUntil: 'networkidle0' });
+    for (const v of await vidros(['.le-topo'])) {
+      const q = pior(v); medidos++;
+      if (q.alfa < 0.79 || q.contraste < 4.5 || v.desfoque === 'none') vidroFraco.push(`leitura ${t} ${v.sel}: ${Math.round(q.alfa * 100)}% de tinta, ${q.contraste.toFixed(2)}:1`);
+    }
+    desfoques.push(...await borrados());
+  }
+  await p.evaluate(() => localStorage.removeItem('dp666.tema'));
+  const lente = await p.evaluate(() => document.documentElement.classList.contains('lente') && !!document.getElementById('lente'));
+  r.ok(`vidro só nos controles que flutuam, com o texto acima de 4,5:1 sobre preto ou branco em todos os temas (${medidos} medidas), e lente no Chrome`,
+    medidos >= 80 && !vidroFraco.length && !desfoques.length && lente, { vidroFraco: vidroFraco.slice(0, 6), desfoques: [...new Set(desfoques)], lente });
+  r.ok('"Reduzir transparência", no menu ou no aparelho, deixa o vidro sólido; a escolha do menu é lembrada',
+    menu.classe && menu.botao === 'true' && semVidro.lembrado && semVidro.botao === 'true' && semVidro.solidos && semVidro.desligado && aparelho, { menu, semVidro, aparelho });
 
   // sem escolha, o tema é o Automático, que segue o claro e o escuro do aparelho (HIG: dark-mode.md). O botão do tema
   // fica só no rodapé do menu; o tema escolhido ali vale na hora, é lembrado e já vem aplicado na próxima visita

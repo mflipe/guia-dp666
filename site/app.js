@@ -133,6 +133,29 @@
     pintarTema();
   }
 
+  // ---------------------------------------------------------------- reduzir transparência (vidro.py)
+  // deixa o vidro sólido. O Safari não informa ao site essa escolha do aparelho, então ela também mora no menu, ao lado
+  // do tema, e vale para este navegador. O script do <head> já aplicou a escolha guardada antes de a página aparecer.
+  var VIDRO_KEY = "dp666.semVidro", docRaiz = document.documentElement;
+  function pintarVidro() {
+    var sem = docRaiz.classList.contains("sem-vidro");
+    $$(".vidro-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(sem)); });
+  }
+  $$(".vidro-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sem = !docRaiz.classList.contains("sem-vidro");
+      docRaiz.classList.toggle("sem-vidro", sem);
+      store.set(VIDRO_KEY, sem);
+      pintarVidro();
+    });
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key !== VIDRO_KEY) return;
+    docRaiz.classList.toggle("sem-vidro", store.get(VIDRO_KEY, false) === true);
+    pintarVidro();
+  });
+  pintarVidro();
+
   // ---------------------------------------------------------------- rádio virtual (radio/, radio_guia.py)
   // o botão fica ao lado do tema, no alto de cada página, na tela de título e no rodapé do menu. O rádio só carrega
   // no primeiro toque (painel.css, radio.js, painel.js e dados.json) e abre por cima de qualquer página. Tocar no

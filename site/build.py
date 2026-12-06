@@ -26,6 +26,7 @@ import layout  # noqa: E402
 import componentes  # noqa: E402
 import catalogo  # noqa: E402
 import tema  # noqa: E402
+import vidro  # noqa: E402
 import radio_guia  # noqa: E402
 import web  # noqa: E402
 from componentes import botao, item_menu, nota, selo  # noqa: E402
@@ -387,7 +388,7 @@ def escrever_leitura(rendered, page, app):
         src_txt = L["src_n"].format(n=n_src) if n_src != 1 else L["src_1"]
         texto = web.pagina_leitura(L, LANG, route, title, group, L["desc"].get(route, ""),
                                    L["meta"].format(d=UPDATED, s=src_txt), corpo, links(proximo_html(i, rendered)),
-                                   paginas, rodape, tema.cabeca())
+                                   paginas, rodape, tema.cabeca() + vidro.cabeca())
         destino = OUT.parent / route / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(texto.replace("{{RAIZ}}", raiz), encoding="utf-8")
@@ -622,7 +623,7 @@ def build():
     # controles no alto é o que pede o HIG da Apple (designing-for-ios.md › Best practices). No alto, o rádio é só o
     # ícone, e o nome vira a dica (title)
     conta = (re.search(r"<!--CONTA-->(.*?)<!--/CONTA-->", template, re.S).group(1)
-             .replace("{{TEMA_BOTAO}}", "").replace("{{RADIO_BOTAO}}", "{{RADIO_ICONE}}"))
+             .replace("{{TEMA_BOTAO}}", "").replace("{{VIDRO_BOTAO}}", "").replace("{{RADIO_BOTAO}}", "{{RADIO_ICONE}}"))
     conta_pagina = '<header class="topo-conta">' + re.sub(r'<div class="lang"[^>]*>.*?</div>', "", conta, count=1, flags=re.S) + "</header>"   # header: a faixa do alto vira um marco (banner) para leitores de tela
     conta_titulo = (conta.replace('class="profile-chip"', 'class="profile-chip" id="profile-btn"', 1)
                     .replace('class="lang-link"', 'class="lang-link" id="lang-switch"', 1))
@@ -640,6 +641,7 @@ def build():
                    .replace("{{NPAGES}}", str(len(PAGES))) \
                    .replace("{{NSOURCES}}", str(n_sources)) \
                    .replace("{{TEMA_BOTAO}}", tema.botao(LANG, L)).replace("{{JANELA_TEMA}}", tema.janela(LANG, L)) \
+                   .replace("{{VIDRO_BOTAO}}", vidro.botao(L)).replace("{{VIDRO_FILTRO}}", vidro.filtro()) \
                    .replace("{{RADIO_BOTAO}}", radio_guia.botao(L)).replace("{{RADIO_ICONE}}", radio_guia.botao(L, icone=True)) \
                    .replace("{{RADIO_DOCA}}", radio_guia.doca(L))
     page = page.replace("<!--CONTA-->", "").replace("<!--/CONTA-->", "")

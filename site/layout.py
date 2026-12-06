@@ -22,6 +22,7 @@ O build preenche os marcadores {{PAGES}}, {{MENU}}, {{APPDATA}}, {{APPJS}}, {{SE
 import pathlib
 
 import tema
+import vidro
 
 UI = pathlib.Path(__file__).parent / "ui"
 
@@ -32,7 +33,7 @@ CAMADAS = {
     "conteudo": ["cabecalho", "prosa", "figuras", "tabelas", "blocos", "diagramas", "inicio"],
     "componentes": ["icones", "perfil", "tema", "radio", "botoes", "busca"],
     "ferramentas": ["visualizador-3d", "ferramentas", "simulador", "explorador", "assistente", "placa", "checklist", "codigos"],
-    "layout": ["menu", "app", "titulo", "sintonia", "cartao", "mapa", "lado", "proximo", "leitura"],
+    "layout": ["menu", "app", "titulo", "sintonia", "cartao", "mapa", "lado", "proximo", "leitura", "vidro"],
     "acesso": ["toque", "preferencias"],        # áreas de toque e preferências do sistema; vence todas as anteriores
 }
 
@@ -60,4 +61,4 @@ def montar():
               '\n<script type="application/json" id="app-data">{{APPDATA}}</script>\n<script>\n' + ler("componentes.js") + '{{APPJS}}\n</script>\n'
               '<script type="application/json" id="search-data">{{SEARCH}}</script>\n<script>\n' +
               ler("navegacao.js") + "</script>\n{{REGISTRO_SW}}\n</body>\n</html>\n")
-    return ler("cabeca.html").replace("<!--TEMA-->\n", tema.cabeca()) + "\n<style>\n" + css() + "\n</style>\n</head>\n" + ler("corpo.html") + rodape
+    return ler("cabeca.html").replace("<!--TEMA-->\n", tema.cabeca() + vidro.cabeca()) + "\n<style>\n" + css() + "\n</style>\n</head>\n" + ler("corpo.html") + rodape

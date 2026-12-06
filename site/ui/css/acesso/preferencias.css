@@ -1,7 +1,8 @@
 /* Preferências do sistema (HIG da Apple: accessibility.md › Vision e dark-mode.md › Best practices).
-   Com "Aumentar contraste", os textos secundários e as linhas ficam mais fortes nos dois temas: o texto secundário
-   passa de 7:1 contra o fundo, e as linhas, de 3:1. "Reduzir transparência" não precisa de regra: nada sob texto é
-   translúcido nem desfocado, porque o Safari não informa essa escolha. O tema e o "Reduzir movimento" seguem o sistema. */
+   Com "Aumentar contraste", os textos secundários e as linhas ficam mais fortes em todos os temas: o texto secundário
+   passa de 7:1 contra o fundo, e as linhas, de 3:1. Com "Reduzir transparência", o vidro (vidro.py) fica sólido e a
+   borda de rolagem some: vale a preferência do aparelho, onde o navegador a informa (Chrome e Edge), e o botão do menu,
+   porque o Safari não a informa. O "Reduzir movimento" segue o sistema. */
 @media (prefers-contrast: more) {
   :root {
     --muted: color-mix(in srgb, var(--text) 85%, var(--bg));
@@ -9,4 +10,15 @@
     --tick: color-mix(in srgb, var(--text) 60%, var(--bg));
   }
   a { text-decoration-thickness: 2px; }
+}
+
+:root.sem-vidro :is(.sintonia:not(.compacto), .sintonia.solta, .cartao, .le-topo, .f3-girar, .p3-hold) {
+  background: var(--vidro-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:root.sem-vidro .borda-rolagem { display: none; }
+@media (prefers-reduced-transparency: reduce) {
+  :root :is(.sintonia:not(.compacto), .sintonia.solta, .cartao, .le-topo, .f3-girar, .p3-hold) {
+    background: var(--vidro-base); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  :root .borda-rolagem { display: none; }
 }

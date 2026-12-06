@@ -1,5 +1,5 @@
 <body>
-<div class="fundo" aria-hidden="true"><svg class="f-esq" viewBox="0 0 16 1000" preserveAspectRatio="none"><path class="tr" d="M8 30 V970"></path><path class="pu" pathLength="1000" d="M8 30 V970"></path></svg><svg class="f-dir" viewBox="0 0 16 1000" preserveAspectRatio="none"><path class="tr" d="M8 30 V970"></path><path class="pu" pathLength="1000" d="M8 970 V30"></path></svg></div>
+{{VIDRO_FILTRO}}<div class="fundo" aria-hidden="true"><svg class="f-esq" viewBox="0 0 16 1000" preserveAspectRatio="none"><path class="tr" d="M8 30 V970"></path><path class="pu" pathLength="1000" d="M8 30 V970"></path></svg><svg class="f-dir" viewBox="0 0 16 1000" preserveAspectRatio="none"><path class="tr" d="M8 30 V970"></path><path class="pu" pathLength="1000" d="M8 970 V30"></path></svg></div>
 <div class="app" id="app">
   <div class="main">
     {{CONTA_PAGINA}}
@@ -15,6 +15,7 @@
 <nav class="mapa" id="mapa" aria-label="Mapa da página" hidden></nav>
 <nav class="lado" id="lado" aria-labelledby="lado-t" hidden><h2 class="lado-t" id="lado-t">Nesta página</h2><ol class="lado-lista" id="lado-lista"></ol></nav>
 <div class="cartao" id="cartao" aria-hidden="true"><span class="cartao-t"></span><span class="cartao-n"></span></div>
+<div class="borda-rolagem" aria-hidden="true"></div>
 <button class="sintonia" id="sintonia" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu" data-abrir="Abrir o menu" data-rotulo="Menu" data-fechar="Voltar à leitura"><span class="sin-rot">Menu</span><span class="sin-anel" aria-hidden="true"><svg class="sin-knob" viewBox="0 0 46 46"><circle class="sk-disco" cx="23" cy="23" r="22.5"></circle><path class="sk-ponteiro" d="M23 23 V6"></path><circle class="sk-eixo" cx="23" cy="23" r="3"></circle></svg></span></button>
 <div class="pausa" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="pausa-fundo" data-fechar></div>
@@ -39,7 +40,7 @@
         </section>
         {{MENU}}
         <div class="pausa-pe">
-          <div class="pausa-conta"><!--CONTA--><button class="profile-chip" type="button" aria-haspopup="dialog" data-set="no"><i aria-hidden="true"></i><span>Seu rádio</span></button><div class="lang" role="group" aria-label="Idioma"><span class="lang-on" aria-current="true" lang="pt-BR">PT</span><a class="lang-link" href="en/" data-base="en/" hreflang="en" lang="en" title="Read this guide in English">EN</a></div>{{TEMA_BOTAO}}{{RADIO_BOTAO}}<!--/CONTA--></div>
+          <div class="pausa-conta"><!--CONTA--><button class="profile-chip" type="button" aria-haspopup="dialog" data-set="no"><i aria-hidden="true"></i><span>Seu rádio</span></button><div class="lang" role="group" aria-label="Idioma"><span class="lang-on" aria-current="true" lang="pt-BR">PT</span><a class="lang-link" href="en/" data-base="en/" hreflang="en" lang="en" title="Read this guide in English">EN</a></div>{{TEMA_BOTAO}}{{VIDRO_BOTAO}}{{RADIO_BOTAO}}<!--/CONTA--></div>
           <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
           <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
         </div>

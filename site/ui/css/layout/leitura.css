@@ -29,7 +29,7 @@ body.leitura .main { padding-bottom: 64px; }
 /* no celular a barra rola com a página, numa linha só: o nome encolhe para DP-666 */
 @media (max-width: 640px) {
   body.leitura { --topbar-h: 0px; }
-  .le-topo { position: static; }
+  .le-topo { position: relative; top: auto; }
   .le-topo-in { flex-wrap: nowrap; padding: 8px 16px; }
   .le-marca { font-size: 0.875rem; }
   .le-marca-resto { display: none; }
