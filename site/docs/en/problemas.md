@@ -80,7 +80,7 @@ To prevent it, set Wi-Fi auto disconnect to After time sync or leave Wi-Fi off w
 
 According to DEEPELEC, the 1:1 copy of the DP-666 uses the older board (V2.5, versus V2.5.3 on the original), is often poorly made, has touch that doesn’t work and ships without a Wi-Fi antenna. The SPARKELEC DP-666 copies the design and the name, has no RTC, seems to use older hardware and is advertised with screenshots copied from the original DP-666. Clones come with no after-sales guarantee. The logo on the startup screen doesn’t prove originality, because it is drawn by the firmware.
 
-The V2.0 manual distributed by Raddy is the same as the one in SPARKELEC’s GitHub repository, so treat that material as belonging to a clone.
+The [V2.0 manual distributed by Raddy](https://raddy-download.s3.amazonaws.com/Raddy_DP-666_User_Manual_EN-V2.0.pdf) is the same as the one in SPARKELEC’s GitHub repository, so treat that material as belonging to a clone.
 
 ## Sources
 

@@ -6,7 +6,7 @@ O DP-666 não é o melhor em tudo. Para FM e RDS, está entre os melhores portá
 
 | Rádio | Ponto forte | Atenção |
 | --- | --- | --- |
-| Qodosen DX-286 | referência para AM e MW portátil, com antena de ferrite interna, chave de LNA, atenuador e chave de antena | sem SSB; muito sensível a interferência dentro de casa |
+| Qodosen DX-286 | referência para AM e MW portátil, com antena de ferrite interna, chave de LNA, atenuador e chave de antena | sem SSB; muito sensível a interferência dentro de casa; segundo um usuário, a própria tela gera um chiado, que some quando ela é apagada |
 | ATS125 | TEF6686 com ESP32 em caixa de alumínio, teclado e Bluetooth nos dois sentidos (caixa do celular e envio do áudio para fones) | bateria de 2500 mAh |
 | HamGeek NXP-NANO | TEF6686 com ESP32 em formato de bolso, com tela de toque IPS | pouca informação independente disponível |
 | TEF6686 em caixa metálica (vários vendedores) | robusto | usuários relatam que a versão "com LNA" não compensa o preço extra |
@@ -39,7 +39,7 @@ Faixas vistas em anúncios na busca de 06/12/2026. Os preços mudam com frequên
 | ATS125 | € 129, mais € 7,49 de frete | Fruugo Irlanda |
 | HamGeek NXP-NANO | € 112,18 | Passion Radio |
 | TEF6686 em caixa metálica | cerca de US$ 60 | eBay |
-| Headless TEF Lite | a verificar | DXC.cz, a loja indicada pelo FMDX.org |
+| Headless TEF Lite | cerca de € 50, mais frete: preço previsto no lançamento, em 21/05/2025; o atual não foi conferido | DXC.cz, a loja indicada pelo FMDX.org |
 
 ## Resumo por uso
 
@@ -59,11 +59,12 @@ Faixas vistas em anúncios na busca de 06/12/2026. Os preços mudam com frequên
 - [HamGeek NXP-NANO](https://www.passion-radio.com/emergency-radio/97430-3115.html)
 - [MediaSpy — The TEF Gang](https://forums.mediaspy.org/t/the-tef-gang/24674?page=13)
 - [MediaSpy — The TEF Gang, sobre a versão com LNA](https://forums.mediaspy.org/t/the-tef-gang/24674?page=8)
-- [FMDX.org — Headless TEF Lite](https://fmdx.org/articles/headless-tef-lite-release.php)
+- [FMDX.org — Headless TEF Lite (lançamento, 21/05/2025, com o preço previsto)](https://fmdx.org/articles/headless-tef-lite-release.php)
 - [FMDX.org — Headless TEF Lite no GitHub (STM32F072, TEF668X versão 205)](https://github.com/FMDX-org/headless-tef-lite)
 - [PE5PVB — FMSI e busca completa de RDS só no TEF6687 e no TEF6689 (language.h)](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/language.h)
 - [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
 - [SWLing Post — primeiras impressões do Qodosen DX-286 (bateria 18650)](https://swling.com/blog/tag/qodosen-dx-286/)
+- [SWLing Post — o DX-286 com programas falados; nos comentários, um usuário relata ruído de aparelhos da casa na antena telescópica em MW e o chiado da tela](https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio)
 - [Newegg — Qodosen DX-286 (chave de antena, atenuador e chave de amplificador)](https://www.newegg.com/p/0X6-0FA2-00651)
 - [Desertcart — Qodosen DX-286 (tela LCD)](https://www.desertcart.us/products/727954196-dx-286-portable-short-wave-radio-am-fm-lw-sw)
 - [Fruugo Canadá — ATS125 (ESP32-WROOM-32U, tela de 2,4" e entrada de antena)](https://www.fruugo.ca/ats125-esp32-65-108mhz-portable-radio-receiver-fmswmwlw-with-nxp-tef6686-chip-dual-mode-bluetooth-stereo/p-447603985)
