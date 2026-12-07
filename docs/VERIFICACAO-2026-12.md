@@ -166,3 +166,4 @@ Fonte: manual Megatron Mod17 V1.1 (o PDF é uma imagem; o texto foi lido por OCR
 - CONFIRMADO: a chave de antena do DX-286 (título do anúncio da Newegg), que antes não tinha sido reconferida.
 - Preços: vistos nos resultados de busca e nas páginas das lojas em 06/12/2026; algumas páginas vieram de cópia do buscador, sem data, por isso a página avisa que podem estar desatualizados. O do Headless TEF Lite ficou "a verificar".
 - Vídeos: título, idioma e, quando havia, a data vieram do resultado de busca; o conteúdo dos vídeos não foi conferido, e a página diz isso.
+- Links da NXP: os endereços novos abriram num navegador em 06/12/2026, mas o verificador no CI recebeu 404 na mesma noite. O site da NXP responde 404 a programas; o verificador passou a contar o 404 de nxp.com como recusa a robôs (`ROBO_404` em `scripts/verificar.py`).

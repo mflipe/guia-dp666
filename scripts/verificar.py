@@ -30,12 +30,17 @@ import re
 import socket
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 DOCS = RAIZ / "site" / "docs"
 AGENTE = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 guia-dp666-verificacao"
 RECUSA_ROBO = {401, 403, 429}
+# Sites que respondem 404 a programas mesmo quando a página existe: o 404 deles conta como recusa a robôs. Só entra
+# aqui o que foi conferido à mão. nxp.com: as páginas do TEF668X e do PCA9555 abriram num navegador em 06/12/2026 e
+# deram 404 ao verificador no CI na mesma noite.
+ROBO_404 = {"www.nxp.com"}
 DEEPELEC = "https://www.deepelec.com/en/dp-666/"
 OFICIAL_API = "https://api.github.com/repos/PE5PVB/TEF6686_ESP32/releases/latest"
 OFICIAL_CODIGO = "https://raw.githubusercontent.com/PE5PVB/TEF6686_ESP32/main/src/constants.h"
@@ -78,7 +83,7 @@ def conferir(url):
         except urllib.error.HTTPError as e:
             if metodo == "HEAD" and e.code in (400, 403, 405, 501):
                 continue
-            if e.code in RECUSA_ROBO:
+            if e.code in RECUSA_ROBO or (e.code == 404 and urllib.parse.urlparse(url).hostname in ROBO_404):
                 return url, "robo", str(e.code)
             if e.code >= 500:
                 return url, "sem_resposta", str(e.code)
