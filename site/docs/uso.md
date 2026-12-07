@@ -37,6 +37,12 @@ Controles, sintonia, memórias e buscas no Megatron Mod17. Quando o comportament
 
 ## Tela e toque
 
+<div class="fotos">
+<figure class="foto foto-larga"><img src="img/dp666-tela-mod17.webp" width="960" height="720" loading="lazy" alt="Tela principal do Megatron Mod17 em FM, sintonizada em 103,50 MHz. Na linha de cima, da esquerda para a direita: indicador de desvio, estéreo, mudo, RDS, largura de banda de 236 kHz, Wi-Fi e bateria em 73%. À esquerda da frequência, MAN, AUTO e MEM; à direita, AUTO BW, iMS e EQ. No meio, os medidores S e M e o sinal de 53,9 dBµV, com C/N de 34 dB. Embaixo, PTY Pop Music, PS, o relógio e RT. O nome e o texto da emissora estão borrados."><figcaption>Tela principal no Megatron Mod17, em FM</figcaption></figure>
+</div>
+
+<p class="fotos-credito">Foto: mflipe, sob a licença CC BY 4.0. O nome e o texto da emissora foram borrados.</p>
+
 - **Áreas de toque:** a metade esquerda da área de sinal abre os atalhos e a metade direita abre o menu. O volume se ajusta tocando nas metades da área de volume.
 - **Abrem o teclado na tela:** a frequência, a barra de passo e o rótulo da faixa.
 - **Ícones tocáveis:** MAN/AUTO/MEM, estéreo, mudo, RDS (abre a vista avançada), largura de banda (inclui AUTO BW), iMS, EQ, indicador de desvio, bateria e sono.

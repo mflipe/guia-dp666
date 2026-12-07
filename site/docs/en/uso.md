@@ -37,6 +37,12 @@ Controls, tuning, memory channels and searches on Megatron Mod17. When a behavio
 
 ## Screen and touch
 
+<div class="fotos">
+<figure class="foto foto-larga"><img src="img/dp666-tela-mod17.webp" width="960" height="720" loading="lazy" alt="Megatron Mod17 main screen on FM, tuned to 103.50 MHz. Top row, left to right: tuning offset indicator, stereo, mute, RDS, 236 kHz bandwidth, Wi-Fi and battery at 73%. Left of the frequency, MAN, AUTO and MEM; right of it, AUTO BW, iMS and EQ. In the middle, the S and M meters and a 53.9 dBµV signal, with C/N of 34 dB. At the bottom, PTY Pop Music, PS, the clock and RT. The station name and text are blurred."><figcaption>Main screen on Megatron Mod17, on FM</figcaption></figure>
+</div>
+
+<p class="fotos-credito">Photo: mflipe, under the CC BY 4.0 license. The station name and text are blurred.</p>
+
 - **Touch areas:** the left half of the signal area opens the shortcuts and the right half opens the menu. The volume adjusts by tapping the halves of the volume area.
 - **These open the on-screen keypad:** the frequency, the step bar and the band label.
 - **Tappable icons:** MAN/AUTO/MEM, stereo, mute, RDS (opens the advanced view), bandwidth (includes AUTO BW), iMS, EQ, deviation indicator, battery and sleep.
