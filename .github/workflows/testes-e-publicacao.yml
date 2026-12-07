@@ -1,4 +1,4 @@
-# A cada envio: gera o guia e roda os testes (navegação, ferramentas, rádio virtual, app offline, páginas de leitura
+# A cada envio: gera o guia, faz o PDF, roda o teste de fumaça e depois os testes (navegação, ferramentas, rádio virtual, app offline, páginas de leitura
 # e acessibilidade). No main, se tudo passar, publica na branch gh-pages, que o GitHub Pages serve, sem apagar as
 # prévias (prototipo-*). A regressão visual fica de fora: as fotos de referência valem para a máquina onde foram feitas.
 name: Testes e publicação
@@ -53,6 +53,12 @@ jobs:
           CHROME: /usr/bin/google-chrome
         run: node gerar-pdf.mjs
 
+      - name: Fumaça
+        working-directory: testes
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: node fumaca.mjs
+
       - name: Testes
         working-directory: testes
         env:
@@ -68,7 +74,8 @@ jobs:
 
   links:
     # Os links das fontes ainda abrem? Saiu firmware novo? Roda em cada PR e quando alguém pedir, com o relatório no
-    # resumo da execução. Só informa: um site fora do ar não impede a publicação do guia.
+    # resumo da execução. Reprova o PR quando um link está quebrado de verdade (404, 410 ou endereço que não existe
+    # mais) e o texto não avisa que saiu do ar; sem resposta passageira e recusa de robôs só aparecem no relatório.
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -82,7 +89,7 @@ jobs:
       - name: Links e firmware
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/verificar.py --relatorio relatorio.md
+        run: python3 scripts/verificar.py --relatorio relatorio.md --falhar
 
       - name: Resumo
         if: always()

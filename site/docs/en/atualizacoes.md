@@ -29,7 +29,7 @@ On December 6, 2026, each page was checked, claim by claim, against the sources 
 | [Using the official firmware](oficial.md) | December 6, 2026 | Converter range corrected. FM starts at 64 MHz when the tuner is version 205. |
 | [Hidden features of Mod17](mod17.md) | December 6, 2026 | Nothing. |
 | [Backup and flashing](backup.md) | December 6, 2026 | Full list of the libraries needed to build the official line. |
-| [Comparison with other radios](comparacao.md) | December 6, 2026 | Headless TEF Lite: version 205 TEF668X tuner, with the TEF6687 recommended. One offline source was replaced. |
+| [Comparison with other radios](comparacao.md) | December 6, 2026 | Headless TEF Lite: version 205 TEF668X tuner, with the TEF6687 recommended. One offline source was replaced. The side-by-side table and the prices seen in listings were added. |
 | [Lab](laboratorio.md) | December 6, 2026 | Web Serial also works in recent Firefox and Chrome for Android. |
 | [Glossary](glossario.md) | December 6, 2026 | New page: the definitions repeat what the other pages already say, with the same sources. |
 | [Sources](fontes.md) | December 6, 2026 | Broken links replaced or marked as offline. |
@@ -40,7 +40,7 @@ These points stay in the guide with their origin marked, but were not reopened i
 
 - The internal strings, commands and changelog of the Mod17 package: the package file does not open here.
 - The teardown photos on wijnants.info and the Raddy manual cited in Common problems.
-- The DX-286 antenna switch and how sensitive it is to indoor interference.
+- How sensitive the DX-286 is to indoor interference. Its antenna switch was confirmed later, in the Newegg listing.
 - Anatel type approval: the last search was up to November 16, 2026.
 
 ## Source links
@@ -55,7 +55,7 @@ Every month, an automatic check opens the links again and flags any new firmware
 
 ## History
 
-- **December 6, 2026:** Apple's design guidelines revisited: 44 × 44 simulator keys, the top safe area in the interactive guide, text up to 310% without clipping and visual feedback on touch. The "Your radio" filter on Screen messages and codes, Common problems and Radio settings, which shows only what applies to your radio's firmware; "Found a mistake?" at the end of every page; a tested badge on the backup and flashing sections; a print button and the [complete guide as a PDF](guia-completo/). First steps, with a shortcut at the top of the Home page; a glossary of 32 terms, linked from the first time each one appears on the other pages; still images in place of the 3D views when the browser has no WebGL. Pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.
+- **December 6, 2026:** the radios side by side in Comparison, with the prices seen in listings that day; videos by other people in Using the radio; CI now fails a pull request with a broken link that has no notice, and runs a smoke test before the rest. Apple's design guidelines revisited: 44 × 44 simulator keys, the top safe area in the interactive guide, text up to 310% without clipping and visual feedback on touch. The "Your radio" filter on Screen messages and codes, Common problems and Radio settings, which shows only what applies to your radio's firmware; "Found a mistake?" at the end of every page; a tested badge on the backup and flashing sections; a print button and the [complete guide as a PDF](guia-completo/). First steps, with a shortcut at the top of the Home page; a glossary of 32 terms, linked from the first time each one appears on the other pages; still images in place of the 3D views when the browser has no WebGL. Pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.
 - **December 4 and 5, 2026:** Apple's design guidelines (touch targets, text, safe area), adjustments for Mac and iPad and the radio's themes in the guide.
 - **November 28, 2026:** monthly automatic check of links and firmware versions.
 - **November 21, 2026:** screen codes page; installable guide that works offline; reading pages with their own address; automated tests and publishing.
