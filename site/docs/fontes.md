@@ -1,6 +1,6 @@
 # Fontes
 
-Todas as fontes citadas no guia, sem repetição (137 no total). Cada página também lista as suas no fim.
+Todas as fontes citadas no guia, sem repetição (138 no total). Cada página também lista as suas no fim.
 
 ## Datasheets dos componentes
 
@@ -77,7 +77,7 @@ Todas as fontes citadas no guia, sem repetição (137 no total). Cada página ta
 - [FM-DX Webserver no GitHub](https://github.com/NoobishSVK/fm-dx-webserver)
 - [fm-dx-console](https://github.com/bkram/fm-dx-console)
 - [FMDX.org — FM-DX Webserver](https://fmdx.org/projects/webserver.php)
-- [FMDX.org — Headless TEF Lite](https://fmdx.org/articles/headless-tef-lite-release.php)
+- [FMDX.org — Headless TEF Lite (lançamento, 21/05/2025, com o preço previsto)](https://fmdx.org/articles/headless-tef-lite-release.php)
 - [FMDX.org — onde comprar o Headless TEF Lite](https://fmdx.org/articles/newsletter-jul-aug-2025.php)
 - [FMDX.org — XDR-GTK](https://fmdx.org/projects/xdr-gtk.php)
 - [FMDX.org — xdrd](https://fmdx.org/projects/xdrd.php)
@@ -100,6 +100,7 @@ Todas as fontes citadas no guia, sem repetição (137 no total). Cada página ta
 - [MediaSpy — The TEF Gang, sobre a versão com LNA](https://forums.mediaspy.org/t/the-tef-gang/24674?page=8)
 - [Qodosen DX-286](https://thewearify.com/?p=166272)
 - [Radiomuseum — DEEPELEC DP-666](https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html)
+- [SWLing Post — o DX-286 com programas falados; nos comentários, um usuário relata ruído de aparelhos da casa na antena telescópica em MW e o chiado da tela](https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio)
 - [SWLing Post — primeiras impressões do Qodosen DX-286 (bateria 18650)](https://swling.com/blog/tag/qodosen-dx-286/)
 - [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
 

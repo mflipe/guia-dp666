@@ -167,3 +167,13 @@ Fonte: manual Megatron Mod17 V1.1 (o PDF é uma imagem; o texto foi lido por OCR
 - Preços: vistos nos resultados de busca e nas páginas das lojas em 06/12/2026; algumas páginas vieram de cópia do buscador, sem data, por isso a página avisa que podem estar desatualizados. O do Headless TEF Lite ficou "a verificar".
 - Vídeos: título, idioma e, quando havia, a data vieram do resultado de busca; o conteúdo dos vídeos não foi conferido, e a página diz isso.
 - Links da NXP: os endereços novos abriram num navegador em 06/12/2026, mas o verificador no CI recebeu 404 na mesma noite. O site da NXP responde 404 a programas; o verificador passou a contar o 404 de nxp.com como recusa a robôs (`ROBO_404` em `scripts/verificar.py`).
+
+## Fase 6 — pendências reabertas (07/12/2026)
+
+Fontes reabertas: SWLing Post (post de 19/03/2025 sobre o DX-286 e os comentários), fórum RadioReference (dois tópicos sobre o DX-286), Blog or Die (DX-286 e ruído local), artigo de lançamento do Headless TEF Lite e newsletter de julho e agosto de 2025 do FMDX.org, post de Guido Schotmans no wijnants.info (04/08/2025), manual V2.0 da Raddy (PDF).
+
+- CONFIRMADO (relato de usuário): DX-286 sensível a interferência dentro de casa. Comentário de 23/09/2026 no SWLing Post: em MW, a antena telescópica pega muito ruído de aparelhos da casa, e a tela gera um chiado que some ao apagá-la. Um usuário do RadioReference também relata MW melhor ao ar livre. Acrescentado à tabela de Comparação, com a fonte.
+- DATADO: Headless TEF Lite, cerca de € 50 mais frete, preço previsto no artigo de lançamento (21/05/2025). A newsletter de 21/09/2025 confirma a venda pela DXC.cz, com IVA incluído. A página da loja não foi aberta (link de outro site, fora do que esta sessão abre), então o preço atual continua sem conferência.
+- CONFIRMADO: post do wijnants.info: autor, data (04/08/2025, atualizado em 12/08/2025), quatro fotos do rádio aberto, erro do encoder ao ligar e a solução com uma peça de plástico isolante. A revisão Mini6686-V2.5.3 não aparece no texto, só pode vir das fotos, que não foram reabertas.
+- PARCIAL: manual V2.0 da Raddy: o PDF é o "Product Manual V2.0", para o firmware 2.20 do PE5PVB, sem nome de fabricante, com links para os repositórios do PE5PVB e do flyoob. A busca não achou o repositório da SPARKELEC, então a afirmação de que os dois são iguais continua sem reconferência. O link do PDF entrou em Problemas comuns.
+- Sem mudança: pacote do Mod17 (o .rar não abre daqui) e homologação da Anatel (a base da Anatel não abre daqui).

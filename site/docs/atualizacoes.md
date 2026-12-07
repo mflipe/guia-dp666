@@ -39,9 +39,16 @@ Em 06/12/2026, cada página foi conferida, afirmação por afirmação, contra a
 Estes pontos continuam no guia com a origem marcada, mas não foram reabertos nesta verificação:
 
 - Os textos internos, os comandos e o changelog do pacote do Mod17: o arquivo do pacote não abre aqui.
-- As fotos de desmontagem do wijnants.info e o manual da Raddy citado em Problemas comuns.
-- A sensibilidade do DX-286 a interferência dentro de casa. A chave de antena dele foi confirmada depois, no anúncio da Newegg.
+- Que o manual da Raddy é o mesmo do repositório da SPARKELEC: a busca não achou o repositório. O PDF da Raddy foi reaberto em 07/12/2026: é o V2.0, para o firmware 2.20 do PE5PVB, e não diz quem fabrica o rádio.
+- A revisão da placa nas fotos de desmontagem do wijnants.info: ela não aparece no texto do post, só nas fotos. O resto do post foi reaberto em 07/12/2026.
+- O preço atual do Headless TEF Lite: a loja não abre daqui. Fica o preço previsto no lançamento.
 - A homologação da Anatel: a última consulta foi até 16/11/2026.
+
+### Reaberto em 07/12/2026
+
+- **DX-286 e interferência dentro de casa:** confirmado por relatos de usuários. Num comentário no SWLing Post, um dono de três unidades conta que, em MW, a antena telescópica pega muito ruído dos aparelhos da casa e que a própria tela gera um chiado, que some quando ela é apagada. A chave de antena já tinha sido confirmada no anúncio da Newegg.
+- **Fotos de desmontagem (wijnants.info):** Guido Schotmans, 04/08/2025, atualizado em 12/08/2025; quatro fotos do rádio aberto. O erro do encoder e a solução, uma pecinha de plástico entre as soldas do encoder e os contatos atrás da tela, conferem com o que o guia diz.
+- **Headless TEF Lite:** o artigo de lançamento do FMDX.org (21/05/2025) previa cerca de € 50, mais frete, com variação entre vendedores. A newsletter de julho e agosto de 2025 confirma a venda pela DXC.cz, com o imposto europeu já no preço.
 
 ## Links das fontes
 
@@ -55,6 +62,7 @@ A cada mês, uma verificação automática abre os links de novo e avisa quando 
 
 ## Histórico
 
+- **07/12/2026:** pendências da verificação reabertas: o DX-286 e a interferência dentro de casa, o preço previsto do Headless TEF Lite e as fotos de desmontagem do wijnants.info; link para o manual da Raddy em Problemas comuns.
 - **06/12/2026:** Comparação com os rádios lado a lado e os preços vistos em anúncios nesse dia; vídeos de outras pessoas em Uso do rádio; o CI agora reprova um PR com link quebrado sem aviso e roda um teste de fumaça antes dos demais. Diretrizes da Apple revistas: teclas do simulador com 44 × 44, área segura de cima no guia interativo, texto até 310% sem cortes e um retorno visual ao toque. Filtro "Seu rádio" em Códigos da tela, Problemas comuns e Ajustes, que mostra só o que vale para o firmware do seu rádio; "Encontrou um erro?" no fim de cada página; selo de testado nas seções de backup e gravação; botão de imprimir e o [guia completo em PDF](guia-completo/). Primeiros passos, com um atalho no alto do Início; glossário com 32 termos, ligado à primeira vez que cada um aparece nas outras páginas; imagens fixas no lugar do 3D quando o navegador não tem WebGL. Páginas conferidas contra as fontes; esta página. Títulos, descrições e dados para buscadores em cada página. Inventário do site. Uma só barra no alto, a mesma em todas as páginas.
 - **04 e 05/12/2026:** diretrizes de design da Apple (áreas de toque, texto, área segura), ajustes para Mac e iPad e os temas do rádio no guia.
 - **28/11/2026:** verificação mensal automática dos links e das versões de firmware.
