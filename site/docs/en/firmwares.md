@@ -50,6 +50,15 @@ The DP-666 accepts two firmware lines. Switching from one to the other is not an
 
 ## Firmware screens
 
+Two photos of the screen of a DP-666 running Megatron Mod17, taken for this guide:
+
+<div class="fotos">
+<figure class="foto foto-larga"><img src="img/dp666-tela-mod17.webp" width="960" height="720" loading="lazy" alt="Megatron Mod17 main screen on FM, tuned to 103.50 MHz. Top row, left to right: tuning offset indicator, stereo, mute, RDS, 236 kHz bandwidth, Wi-Fi and battery at 73%. Left of the frequency, MAN, AUTO and MEM; right of it, AUTO BW, iMS and EQ. In the middle, the S and M meters and a 53.9 dBµV signal, with C/N of 34 dB. At the bottom, PTY Pop Music, PS, the clock and RT. The station name and text are blurred."><figcaption>Main screen on Megatron Mod17, on FM</figcaption></figure>
+<figure class="foto foto-larga"><img src="img/dp666-tela-mod17-rds.webp" width="960" height="720" loading="lazy" alt="Megatron Mod17 advanced RDS view. At the top, 254 kHz bandwidth. Then ERRORS with blocks A, B, C and D in green and the TP, TA, AF-B, TMC, RT+, EON and S/M flags; on the right, 103.50 MHz and 54.0 dBµV. Next, PS, an empty PI, PTY Pop Music and PTYN N/A; a row of dots; RT+, EON and AF with no data; Dynamic PTY, Artif. head and Compressed in red and Has stereo in green; ECC, LIC and PIN N/A; and RT. The station name and text are blurred."><figcaption>Advanced RDS view on Megatron Mod17</figcaption></figure>
+</div>
+
+<p class="fotos-credito">Photos: mflipe, under the CC BY 4.0 license. The station name and text are blurred.</p>
+
 The screenshots published by DEEPELEC are copyrighted, and the license of the images on PE5PVB’s wiki isn’t explicit. So the guide doesn’t copy them: each item below opens the image on the original site. There are no published screenshots of v2.20.12.
 
 <!--REFS:telas-->

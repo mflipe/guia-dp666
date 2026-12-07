@@ -50,6 +50,15 @@ O DP-666 aceita duas linhas de firmware. Trocar de uma para a outra não é uma 
 
 ## Telas dos firmwares
 
+Duas fotos da tela de um DP-666 com o Megatron Mod17, tiradas para este guia:
+
+<div class="fotos">
+<figure class="foto foto-larga"><img src="img/dp666-tela-mod17.webp" width="960" height="720" loading="lazy" alt="Tela principal do Megatron Mod17 em FM, sintonizada em 103,50 MHz. Na linha de cima, da esquerda para a direita: indicador de desvio, estéreo, mudo, RDS, largura de banda de 236 kHz, Wi-Fi e bateria em 73%. À esquerda da frequência, MAN, AUTO e MEM; à direita, AUTO BW, iMS e EQ. No meio, os medidores S e M e o sinal de 53,9 dBµV, com C/N de 34 dB. Embaixo, PTY Pop Music, PS, o relógio e RT. O nome e o texto da emissora estão borrados."><figcaption>Tela principal no Megatron Mod17, em FM</figcaption></figure>
+<figure class="foto foto-larga"><img src="img/dp666-tela-mod17-rds.webp" width="960" height="720" loading="lazy" alt="Vista avançada de RDS no Megatron Mod17. No alto, largura de banda de 254 kHz. Depois, ERRORS com os blocos A, B, C e D em verde e as marcas TP, TA, AF-B, TMC, RT+, EON e S/M; à direita, 103,50 MHz e 54,0 dBµV. Em seguida, PS, PI vazio, PTY Pop Music e PTYN N/A; uma fileira de pontos; RT+, EON e AF sem dados; Dynamic PTY, Artif. head e Compressed em vermelho e Has stereo em verde; ECC, LIC e PIN N/A; e RT. O nome e o texto da emissora estão borrados."><figcaption>Vista avançada de RDS no Megatron Mod17</figcaption></figure>
+</div>
+
+<p class="fotos-credito">Fotos: mflipe, sob a licença CC BY 4.0. O nome e o texto da emissora foram borrados.</p>
+
 As capturas publicadas pela DEEPELEC têm direitos reservados, e a licença das imagens da wiki do PE5PVB não é explícita. Por isso o guia não as copia: cada item abaixo abre a imagem no site de origem. Não há capturas publicadas da v2.20.12.
 
 <!--REFS:telas-->

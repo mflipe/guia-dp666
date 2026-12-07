@@ -240,14 +240,14 @@ v2.20.12); Megatron 2.0.15mod17 (o guia documenta 2.0.15mod17).
 | 1 | Página por seção, title, description, canonical, OG, Twitter | Feito nas páginas de leitura; o título da aba acompanha a seção também no guia interativo (Fase 1). |
 | 1 | Formato "Nome da seção — DP-666: o guia definitivo" | Feito (Fase 1). |
 | 1 | Description de 120 a 155 caracteres | Feito (Fase 1): `L["seo"]` em `i18n.py`; a frase curta do menu continua em `L["desc"]`. |
-| 1 | Hashes antigos | Funcionam dentro do guia interativo; não redirecionam para as páginas de leitura, que não têm as ferramentas. |
+| 1 | Hashes antigos | Funcionam dentro do guia interativo; não redirecionam para as páginas de leitura, que não têm as ferramentas. Decisão do Marcos em 07/12/2026: manter assim. |
 | 1 | Sitemap e robots.txt | Sitemap feito (32 URLs desde a Fase 2, com Atualizações); robots.txt não se aplica (ver acima). |
 | 1 | JSON-LD (TechArticle, FAQPage) | Feito (Fase 1): `WebSite` e `TechArticle` em todas as páginas, `FAQPage` no Início, gerados por `web.py`. |
 | 2 | Rodapé sem "Prévia", data por seção, página Atualizações | Feito (Fase 2): as 15 páginas conferidas em 06/12/2026, afirmação por afirmação (registro em `docs/VERIFICACAO-2026-12.md`); "Verificado em" abaixo de cada título; página Atualizações (PT e EN). |
 | 2 | Bateria "cerca de 15 h" como dado do fabricante | Feito (Fase 2): "segundo a DEEPELEC", com o post de lançamento como fonte. |
 | 2 | Data da consulta à Anatel | Feito (Fase 2): "consulta feita até 16/11/2026 e não refeita depois; a verificar". |
 | 2 | Verificador de links | Feito (Fase 2): dos 8 links sem resposta, 4 trocados, 2 marcados como fora do ar e 2 (Analog Devices) mantidos porque existem; o verificador separa os já marcados. |
-| 3 | Fotos reais | Há fotos do rádio de fora, com crédito (Uso do rádio). Fotos das telas, dos menus e das portas dependem de fotos tiradas pelo Marcos, sem dados pessoais: a verificar. |
+| 3 | Fotos reais | Há fotos do rádio de fora, com crédito (Uso do rádio). Fase 7 (07/12/2026): duas fotos da tela no Megatron Mod17, a principal e a vista avançada de RDS, com o nome e o texto da emissora borrados, em Uso do rádio e em Megatron × oficial. Faltam fotos de dentro do rádio (Hardware), dos menus e das portas: dependem de fotos novas do Marcos. |
 | 3 | Primeiros passos, glossário | Feito (Fase 3): Primeiros passos em PT e EN, no grupo Começar e num atalho logo abaixo do título do Início; glossário com 32 termos, ligado à primeira vez de cada termo nas outras páginas. |
 | 3 | Imagem quando não há WebGL | Feito (Fase 3): sem WebGL, a placa e o ESP32 viram imagens fixas (`site/img/sem3d-*`), o rádio vira a foto montada e os controles abrem na visualização simples; nada do 3D é baixado. |
 | 4 | Testes a 360 e 430 px | Feito (Fase 4): em cada página, nos dois idiomas, nada rola de lado nem sai da tela, e a barra do alto não se encavala (`navegacao.mjs`). |
