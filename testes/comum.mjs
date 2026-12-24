@@ -21,7 +21,8 @@ export function chrome() {
 }
 
 export function navegador(extra = []) {   // extra: mais opções do Chrome, como --disable-3d-apis (sem WebGL)
-  return puppeteer.launch({ executablePath: chrome(), headless: true, args: ['--no-sandbox', ...extra] });
+  // --enable-unsafe-swiftshader: sem placa de vídeo, como no CI, o Chrome novo só desenha WebGL por software com esta opção
+  return puppeteer.launch({ executablePath: chrome(), headless: true, args: ['--no-sandbox', '--enable-unsafe-swiftshader', ...extra] });
 }
 
 // um servidor só para a pasta do site gerado, com os tipos que o GitHub Pages manda
