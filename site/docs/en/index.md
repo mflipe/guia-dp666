@@ -8,7 +8,7 @@ An independent guide that brings together what is scattered across the manufactu
 <div><dt>Tuner</dt><dd>NXP TEF6686</dd></div>
 <div><dt>Processor</dt><dd>ESP32-WROOM-32U</dd></div>
 <div><dt>Screen</dt><dd>2.8" IPS · 320×240 · touch</dd></div>
-<div><dt>Bands</dt><dd>FM 65–108 MHz · LW · MW · SW</dd></div>
+<div><dt>Bands</dt><dd>FM 65–108 MHz · LW · MW · SW · VHF with v3.0</dd></div>
 <div><dt>Battery</dt><dd>5000 mAh · about 15 h, according to DEEPELEC</dd></div>
 <div><dt>Connections</dt><dd>USB-C · SMA · Wi-Fi</dd></div>
 </dl>
@@ -18,8 +18,8 @@ An independent guide that brings together what is scattered across the manufactu
 
 ## Which firmware is on my radio?
 
-- **On the startup screen:** Megatron shows the DEEPELEC logo and the line "Software Ver2.00.15-Mod17 by Megatron" (the mod number changes with the version). The official firmware shows its own version, such as v2.20.
-- **In the menu:** Other settings → System information shows the version, build date, tuner and patch.
+- **On the startup screen:** Megatron shows the DEEPELEC logo and the line "Software Ver2.00.15-Mod17 by Megatron" (the mod number changes with the version). The official firmware shows its own version, such as v2.20 or v3.0.
+- **In the menu:** on Megatron, Other settings → System information shows the version, build date, tuner and patch. On the official firmware, see About: in v3.0, in Device settings; before that, at the end of the menu.
 - **By its features:** if the radio accepts touch on the screen and only has Chinese and English, it is Megatron. If the menu offers 23 languages, Portuguese among them, it is the official firmware.
 
 ## Versions covered
@@ -28,7 +28,7 @@ An independent guide that brings together what is scattered across the manufactu
 | --- | --- | --- |
 | Megatron | 2.00.15 Mod17 | Apr 5, 2025 |
 | Official, DEEPELEC package | v2.20.8 | Feb 21, 2026 |
-| Official, code on GitHub | v2.20.12 | Nov 13, 2026 |
+| Official, code on GitHub | v3.0.0 | Dec 23, 2026 |
 
 The official firmware changes often, so check the date of each page.
 

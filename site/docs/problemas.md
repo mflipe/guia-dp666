@@ -27,17 +27,20 @@ Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi des
 - **Atualização não grava pelo USB:** entre no modo de gravação segurando BOOT ao ligar e instale o driver CH340 no Windows. Há relato, não confirmado, de que a porta USB de unidades antigas não serve para atualizar.
 - **Configurações sumiram depois de atualizar:** é esperado. As atualizações zeram as configurações, pedem nova calibração do toque e, em algumas versões, nova configuração do Wi-Fi.
 - <!--SO:mod17-->**Rádio em chinês ou sem as opções avançadas:** troque o idioma em 显示设置 → 语言 → English. Para o modo avançado, com o idioma em chinês, ative 高级模式 em 主要设置 → 系统使用模式 e volte para English.
+- <!--SO:oficial-->**Tela virada, cores trocadas ou knob ao contrário depois de gravar:** o firmware foi compilado sem os padrões do DP-66X. Desligue e ligue segurando MODE, para girar a tela; BW + BAND, para as cores; BW, para o sentido do knob; ou BW + MODE, para calibrar o toque. Faça um de cada vez e confira se o modelo está em Toque portátil.
+- <!--SO:oficial-->**Travou na abertura ou se comporta mal depois de passar para a v3.0:** o mapa da memória mudou, e o autor avisa que gravar só o arquivo do firmware não basta. Grave o pacote completo, com bootloader, partições e firmware (veja [Backup e gravação](backup.md)).
 - **Erro do encoder ao ligar, de vez em quando:** num caso relatado, as soldas do encoder encostavam nos contatos atrás da tela. O dono resolveu pondo uma pecinha de plástico isolante entre os dois ([relato com fotos](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)); abrir o gabinete pede uma chave Allen de 0,7 mm. Na garantia, fale antes com o vendedor ou a DEEPELEC.
 
 ## Áudio
 
 - **Alto-falante mudo depois de usar fone:** em alguns lotes, falha o contato interno do conector de fone (PJ-3270) que religa o alto-falante. A DEEPELEC indica abrir o rádio e limpar os contatos PIN6 e PIN2 ([por que esses dois](#hardware--caminho-do-som)). Na garantia, prefira acionar o suporte. Se o fone funciona e o alto-falante não, a causa provável é essa.
-- **Sem som mesmo com sinal:** confira o squelch (Use squelch em Off para testar), o mudo (ícone na tela ou tecla 0), o VOLUME e o Set volume em 0 dB.
+- **Sem som mesmo com sinal:** confira o squelch (Use squelch em Off para testar), o mudo (ícone na tela e, no Megatron, a tecla 0), o VOLUME e o Set volume em 0 dB.
+- <!--SO:mod17-->**Mudo pela tecla 0 falhando no Mod17:** há o relato de um dono de um clone SPARKELEC, que voltou para o Mod16 por isso ([Blog or Die, 07/09/2025](https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/)). O guia não achou outro caso.
 - **Chiado agudo no lugar do áudio:** Audio output está em MPX, que entrega o sinal multiplex bruto. Volte para Stereo.
 
 ## Squelch
 
-- **Instável ou sem resposta no botão SQL:** o potenciômetro pode ter mau contato. Use o knob: Audio settings → Use squelch em On; Operation settings → Rotary adjust squelch em On; toque em SQ na tela e gire até o chiado sumir.
+- **Instável ou sem resposta no botão SQL:** o potenciômetro pode ter mau contato. Use o knob: Audio settings → Use squelch em On; Operation settings → Rotary adjust squelch em On; toque em SQ na tela e gire até o chiado sumir. Na linha oficial v3.0, escolha Fixo em Usar squelch: o nível fica no menu, sem depender do botão.
 
 ## Recepção
 
@@ -46,20 +49,22 @@ Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi des
 - **Apitos ou ruído em algumas frequências de FM:** interferência da tela. Use Dynamic SPI speed em Auto, tela estática, tela apagada nas buscas e brilho menor. A linha oficial chegou a fixar o SPI em 27 MHz para reduzir esse ruído. Nela, desligar o Medidor de modulação também ajuda com sinal fraco, e quem compila pode diminuir o `SPI_FREQUENCY` se o ruído aparecer perto de 90 MHz.
 - **Estações fantasmas perto de emissoras fortes:** reduza FM AGC para 87 ou 84 dBµV. Em AM, use AM ATT.
 - **Rádio pula sozinho para outra frequência:** é o AF. Desligue Use AF em DX e buscas.
+- <!--SO:oficial-->**Voz embolada em SSB (v3.0):** ou o lado está trocado, e basta mudar entre USB e LSB no BW, ou a frequência está fora por algumas dezenas de hertz. Aperte o encoder até o passo de 10 Hz e gire devagar até a voz ficar natural.
 - **PS ou RT com caracteres errados:** use Fast PS em Initial ou Off e RDS filter em On.
 
 ## Tela e toque
 
 - <!--SO:mod17-->**Toque desalinhado ou falhando:** refaça a calibração em Operation settings → Touch calibration, obrigatória depois de instalar o firmware de toque. Se continuar, teste outro Touch Type (Int33, Int27 ou Polling).
 - **Tela de cabeça para baixo ou com cores invertidas:** ligar segurando MODE gira a tela; Invert screen color inverte as cores.
-- <!--SO:oficial-->**Na linha oficial:** calibre o toque ligando o rádio com BW + MODE ou em Definições do ecrã. Ligar com BW + BAND inverte as cores, e MODE + encoder troca o tipo de painel quando o menu fica ilegível (veja [Uso da linha oficial](oficial.md)).
+- <!--SO:oficial-->**Na linha oficial:** calibre o toque ligando o rádio com BW + MODE ou em Definições do aparelho (até a v2.20, Definições do ecrã). Ligar com BW + BAND inverte as cores, e MODE + encoder troca o tipo de painel quando o menu fica ilegível (veja [Uso da linha oficial](oficial.md)).
+- <!--SO:oficial-->**Nada responde e a tela mostra LOCK (v3.0):** os controles estão travados. Segure MODE + BAND por 1,5 s.
 
 ## Relógio, Wi-Fi e bateria
 
 - <!--SO:mod17-->**Hora adiantada 8 horas:** é o fuso padrão chinês. Ajuste Set local time zone para o seu fuso (Brasília: GMT−03:00) e, com o NTP funcionando, deixe RDS time sync em Off.
 - **Indicador de bateria some:** limitação do ESP32 com o Wi-Fi ligado. Use Wi-Fi auto disconnect em After time sync.
 - **Hora se perde com a chave geral desligada:** indica que o aparelho não tem RTC. Sleep clock correction compensa em parte.
-- **Carga:** carregador de 5 V e 1 A ou mais, no máximo 5 W, sem carga rápida, de preferência com o rádio desligado. LED vermelho carregando; no fim, ele muda de cor (azul no esquema V2.5.3). A carga leva mais de 5 horas e funciona com a chave geral em OFF.
+- **Carga:** carregador de 5 V e 1 A ou mais, no máximo 5 W, sem carga rápida, de preferência com o rádio desligado. LED vermelho carregando; no fim, ele muda de cor (verde, segundo o manual; azul, no esquema V2.5.3). A carga leva mais de 5 horas e funciona com a chave geral em OFF.
 
 ## Configurações e memórias
 
@@ -80,7 +85,7 @@ Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi des
 
 Segundo a DEEPELEC, a cópia 1:1 do DP-666 usa a placa antiga (V2.5, contra V2.5.3 do original), costuma ser mal-acabada, tem toque que não funciona e chega sem antena de Wi-Fi. O SPARKELEC DP-666 copia o desenho e o nome, não tem RTC, parece usar hardware antigo e é anunciado com capturas de tela copiadas do DP-666 original. Clones não têm garantia de pós-venda. O logo na abertura não prova originalidade, porque é desenhado pelo firmware.
 
-O [manual V2.0 distribuído pela Raddy](https://raddy-download.s3.amazonaws.com/Raddy_DP-666_User_Manual_EN-V2.0.pdf) é o mesmo do repositório da SPARKELEC no GitHub, então trate esse material como sendo de um clone.
+O [manual V2.0 distribuído pela Raddy](https://raddy-download.s3.amazonaws.com/Raddy_DP-666_User_Manual_EN-V2.0.pdf) é o mesmo do [repositório da SPARKELEC no GitHub](https://github.com/SDRRADIO001/TEF6686_DP666), então trate esse material como sendo de um clone.
 
 ## Fontes
 
@@ -92,5 +97,7 @@ O [manual V2.0 distribuído pela Raddy](https://raddy-download.s3.amazonaws.com/
 - [Manual DP-666 Megatron Mod17](https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf)
 - [PE5PVB — correção de detecção do sintonizador](https://github.com/PE5PVB/TEF6686_ESP32/commit/6d90a22cefae3f7c9a248cad9f77dc0592b3555d)
 - [PE5PVB — discussão #885](https://github.com/PE5PVB/TEF6686_ESP32/discussions/885)
+- [PE5PVB — v3.0, notas do lançamento (23/12/2026)](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)
+- [Blog or Die — troca de firmware num SPARKELEC DP-666 e o mudo do Mod17 (07/09/2025)](https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/)
 - [Blog or Die — DX-286 × DP-666](https://www.blogordie.com/?p=7848)
 - [Guido Schotmans — DP-666 desmontado e o erro do encoder (wijnants.info, 04/08/2025)](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)

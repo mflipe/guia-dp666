@@ -19,3 +19,5 @@
   .pausa-topo .search { flex: 0 1 420px; }
   .results { max-width: 760px; }
 }
+/* o x que limpa o campo, na cor do tema: o do navegador é azul e se confunde com o de fechar */
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-left: 8px; background: var(--muted); cursor: pointer; -webkit-mask: var(--x-limpar) center / 12px no-repeat; mask: var(--x-limpar) center / 12px no-repeat; }

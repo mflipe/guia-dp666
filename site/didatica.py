@@ -55,11 +55,14 @@ def modelo(portatil_toque, outros):
 
 
 def squelch(on, off, auto, oficial=False):
+    fixo = [U("Use Fixo se", "quer um limiar exato, que não muda quando o botão SQL se mexe. Foi feito também para rádios "
+                             "sem esse botão.")] if oficial else []
     return D(f"O squelch cala o áudio quando não há sinal útil, para você não ouvir chiado entre as emissoras. "
-             f"{on} usa o botão SQL do rádio. {auto} decide sozinho pela qualidade do sinal.",
+             f"{on} usa o botão SQL do rádio. {auto} decide sozinho pela qualidade do sinal."
+             + (" Fixo usa o nível escolhido aqui, no próprio menu." if oficial else ""),
              "Deixa a busca e a troca de emissoras mais confortáveis: o som só abre quando há emissora.",
              U(f"Use {on} se", "quer escolher o limiar girando o botão SQL."),
-             U(f"Use {auto} se", "quer silêncio entre as emissoras sem ajustar nada."),
+             U(f"Use {auto} se", "quer silêncio entre as emissoras sem ajustar nada."), *fixo,
              U(f"Use {off} se", "procura emissoras fracas: qualquer squelch pode calar um sinal que você ainda entenderia."),
              tag="dx",
              obs="No Auto, o critério é o mesmo da Sensibilidade da varredura do FM e do AM." if oficial else "")
@@ -122,12 +125,14 @@ def mpx(stereo):
              tag="especial")
 
 
-def estereo(off):
+def estereo(off, oficial=False):
+    extra = [U("Na v3.0,", "só age com a FMSI melhoria do som estéreo desligada, em Configurações FM. Ela vem ligada de "
+                           "fábrica e já reduz o estéreo por conta própria.")] if oficial else []
     return D("Abaixo desta força de sinal, o rádio reduz a separação estéreo e caminha para o mono.",
              "O estéreo precisa de bem mais sinal que o mono para soar limpo. Com sinal fraco, o mono tira boa parte "
              "do chiado.",
              U("Use perto de 40 dBµV se", "ouve emissoras fracas ou distantes e o chiado incomoda."),
-             U(f"Deixe em {off} se", "só ouve emissoras fortes da sua cidade."),
+             U(f"Deixe em {off} se", "só ouve emissoras fortes da sua cidade."), *extra,
              tag="ajuste")
 
 
@@ -174,9 +179,13 @@ def protecao(tempos):
              tag="gosto")
 
 
-def tema(n):
-    return D(f"Esquema de cores da interface. São {n} temas.", "", U("Dica:", "temas escuros cansam menos a vista à noite."),
-             tag="gosto")
+def tema(n, editor=False):
+    q = [U("Dica:", "temas escuros cansam menos a vista à noite.")]
+    if editor:
+        q.append(U("Para criar o seu:", "o último item da lista, Editar tema, guarda até 3 temas próprios. Escolha um tema "
+                                        "de base, mude a cor de cada parte da tela e dê um nome. A reposição de fábrica "
+                                        "apaga esses temas."))
+    return D(f"Esquema de cores da interface. São {n} temas" + (" de fábrica." if editor else "."), "", *q, tag="gosto")
 
 
 def fonte():
@@ -256,15 +265,51 @@ def rt_buffer():
              tag="padrao")
 
 
+def rt_bruto():
+    return D("Mostra o RadioText assim que as letras chegam, sem esperar o texto completo e sem cortar o que vem depois do "
+             "fim. Os códigos de controle aparecem entre sinais, como <0D>.",
+             "Serve para estudar o que a emissora transmite. O logbook e os programas no computador continuam recebendo o "
+             "texto limpo.",
+             U("Deixe desligado", "no dia a dia: o texto só aparece quando chega completo."),
+             U("Ligue se", "quer ver o texto o mais cedo possível em sinal fraco ou conferir os códigos."), tag="dx")
+
+
+def squelch_pi():
+    return D("Numa memória que guardou o código PI da emissora, o som só abre depois que o rádio confirma esse PI. Outro PI "
+             "cala o som na hora; sem RDS, ele cala depois de 3 segundos.",
+             "Quando a propagação abre, outra emissora pode ocupar a frequência de uma memória. Com isto, você só ouve a que "
+             "gravou.",
+             S("você vigia emissoras específicas pelas memórias."),
+             N("a emissora não transmite RDS ou chega fraca demais para o RDS: a memória fica muda."), tag="dx")
+
+
+def eon_ta():
+    return D("Quando outra emissora da mesma rede começa um boletim de trânsito, o rádio vai para ela e volta no fim.",
+             "Usa os dados de EON e TA do RDS, comuns em redes europeias.",
+             U("Deixe desligado", "se faz DX: o rádio troca de emissora sem você pedir."),
+             U("Saiba que", "sem esses dados na transmissão, a opção não faz nada."), tag="especial")
+
+
+def baixar_eibi():
+    return D("Baixa a tabela de horários do EiBi, lista pública das emissoras de ondas longas, médias e curtas, e guarda no "
+             "rádio.",
+             "Com ela, o rádio mostra qual emissora está no ar na frequência sintonizada, com horário, país, idioma e "
+             "região de destino.",
+             U("Precisa de", "Wi-Fi conectado, para baixar, e de hora certa, para saber o que está no ar."),
+             U("Baixe de novo", "quando a temporada mudar: as emissoras trocam de horário no fim de março e no fim de outubro."),
+             S("você ouve ondas curtas."), tag="dx")
+
+
 def af_sort():
     return D("Ordena a lista de frequências alternativas (AF) da menor para a maior.",
              "Fica mais fácil ler a lista na tela de AF.", tag="gosto")
 
 
-def ps_longo():
+def ps_longo(junto=False):
+    extra = [U("Use PS + LPS se", "quer ver o nome curto e o longo, um depois do outro.")] if junto else []
     return D("Mostra o nome longo da emissora (Long PS), com até 32 caracteres, quando ela transmite.",
              "Aparece o nome completo, em vez das 8 letras do nome comum.",
-             U("Deixe ligado:", "só aparece quando a emissora manda, e são poucas que mandam."),
+             U("Deixe ligado:", "só aparece quando a emissora manda, e são poucas que mandam."), *extra,
              tag="gosto")
 
 
@@ -360,7 +405,14 @@ def passo_fm(c200, c100, c50):
              tag="ajuste")
 
 
-def fmsi():
+def fmsi(oficial=False):
+    if oficial:
+        return D("Reduz o estéreo em quatro partes do som, uma de cada vez, em vez de passar tudo para mono quando o sinal "
+                 "enfraquece.", "Tira o chiado, que mora nos agudos, e conserva parte do estéreo nos graves e médios.",
+                 U("Na v3.0, deixe ligado", "e compare de ouvido numa emissora média."),
+                 U("Até a v2.20, não faz nada no DP-666:", "só funcionava nos sintonizadores TEF6687 e TEF6689, e o dele é o "
+                                                          "TEF6686. A v3.0 passou a ligá-lo em todos."),
+                 U("Saiba que", "ligado, o Limiar de separação estéreo deixa de agir."), tag="dx")
     return D("Liga um processamento que melhora o estéreo em sinais fracos. Só existe nos sintonizadores TEF6687 e "
              "TEF6689.", "",
              U("No DP-666 não faz nada:", "o sintonizador dele é o TEF6686."),
@@ -537,10 +589,11 @@ OFICIAL = {
     "AM AGC": am_agc(),
     "Selecionar faixa FM": bandas_fm("FM", "OIRT", "A OIRT, de 65,8 a 74 MHz, é uma faixa do Leste Europeu e não tem "
                                                    "emissoras no Brasil."),
-    "Selecionar faixa AM": D("Escolhe quais faixas de AM o botão BAND percorre: LW (ondas longas), AM (ondas médias) e "
-                             "SW (ondas curtas).",
+    "Selecionar faixa AM": D("Escolhe quais destas faixas o botão BAND percorre: LW (ondas longas), AM (ondas médias), "
+                             "SW (ondas curtas) e, na v3.0, VHF (de 108 a 327 MHz).",
                              "Tirar do ciclo uma faixa que você não usa economiza toques no BAND.",
-                             U("No Brasil, AM e SW bastam:", "não há emissoras de ondas longas nas Américas."),
+                             U("No Brasil, AM e SW bastam para emissoras:", "não há ondas longas nas Américas."),
+                             U("Inclua VHF se", "quer ouvir a aviação, os radioamadores e outros serviços."),
                              U("Deixe só AM se", "você não ouve ondas curtas."), tag="gosto"),
     "Pressione o botão banda por 5 seg.": D(
         "Define o que acontece ao segurar o BAND: pôr o rádio em espera (Desligar), apagar só a tela (Tela "
@@ -557,7 +610,7 @@ OFICIAL = {
                         S("você usa o rádio sem olhar a tela ou quer confirmação sonora."),
                         N("você ouve em silêncio ou grava o áudio: os bipes entram na gravação."), tag="gosto"),
     "Saída de áudio": mpx("Stereo"),
-    "Limiar de separação estéreo": estereo("Desligado"),
+    "Limiar de separação estéreo": estereo("Desligado", oficial=True),
     "Frequência do canto de corte alto": highcut_freq(),
     "Definir limiar de corte alto": highcut_lim("Desligado"),
     "Desênfase FM": desenfase("50 µs", "75 µs", "Desligado"),
@@ -590,14 +643,15 @@ OFICIAL = {
                                                   "ouvintes."), tag="padrao"),
     "Mostrar relógio": D("Mostra a hora na tela quando o rádio tem a hora certa, recebida pelo RDS ou pela internet.",
                          "", U("Fica escondido", "até o rádio receber a hora."), tag="gosto"),
-    "Tema": tema(17),
+    "Tema": tema(17, editor=True),
     "Fonte de frequência": fonte(),
     "Rodar ecrã 180°": D("Gira a imagem da tela de cabeça para baixo.",
                          "Serve para montagens com a tela instalada ao contrário. A compilação para o DP-666 já vem "
                          "girada do jeito certo.",
                          U("Deixe ligado no DP-666:", "desligado, a imagem fica de cabeça para baixo. Segurar o MODE "
                                                        "ao ligar faz o mesmo."), tag="padrao"),
-    "Teclado frequência": D("Liga o teclado numérico na tela, para digitar a frequência.",
+    "Teclado frequência": D("Liga o teclado numérico na tela, para digitar a frequência. Na v3.0, ele está sempre "
+                            "ligado, e a opção saiu do menu.",
                             "É o jeito mais rápido de ir a uma frequência distante, sem girar o knob.",
                             N("você toca na tela sem querer e o teclado atrapalha."), tag="gosto"),
     "Calibração da tela de toque": calibrar_toque(),
@@ -607,10 +661,12 @@ OFICIAL = {
     "Filtro RDS": rds_filtro("Ligado"),
     "Mostrar erros PI": pi_erros(),
     "Usar AF": af("Desligado", "REG ligado"),
+    "Comutação EON TA": eon_ta(),
+    "Mostrar RT bruto": rt_bruto(),
     "Buffering RT": rt_buffer(),
     "Classificar AF automaticamente": af_sort(),
     "PS rápido": fast_ps("Desligado", "Inicial", "Sempre"),
-    "Mostrar PS longo": ps_longo(),
+    "Mostrar PS longo": ps_longo(junto=True),
     "Definir deslocamento do conversor": conversor(),
     "Definir borda da faixa baixa": borda_baixa(True),
     "Definir borda da faixa alta": borda_alta(),
@@ -619,7 +675,7 @@ OFICIAL = {
     "Silenciamento suave FM": softmute_fm("Ligado", "Desligado"),
     "Supressor de ruído FM": noise_blanker("fm"),
     "Passo padrão FM": passo_fm("200 kHz", "100 kHz", "50 kHz"),
-    "FMSI melhoria do som estéreo": fmsi(),
+    "FMSI melhoria do som estéreo": fmsi(oficial=True),
     "Sensibilidade da varredura@Configurações FM": sens_busca("FM", ", de 1 a 30"),
     "Silenciamento suave AM": softmute_am("Ligado", "Desligado"),
     "Supressor de ruído AM": noise_blanker("am"),
@@ -708,7 +764,14 @@ OFICIAL = {
         "memória automática gravar.", "", U("Suba se", "a memória automática deixa de fora emissoras que você ouve."),
         U("Baixe se", "ela grava frequências vazias."), tag="dx"),
     "Limpar canais de memória": D("Apaga as memórias.", "", U("Antes,", "anote as que quer guardar."), tag="especial"),
-    "Sobre o software": D("Mostra os créditos de quem desenvolveu o firmware."),
+    "Squelch PI": squelch_pi(),
+    "Baixar horário EiBi": baixar_eibi(),
+    "Jogos": D("Seis jogos simples, com placar guardado no rádio. Gire o knob para escolher e aperte para jogar; MODE sai.",
+               "Passa o tempo quando não há nada no ar. No RDS Quiz, o rádio sintoniza uma emissora com RDS e pergunta a "
+               "frequência ou o código PI dela.",
+               U("Saiba que", "a reposição de fábrica zera os placares."), tag="gosto"),
+    "Sobre o software": D("Mostra a versão do firmware e os créditos de quem o desenvolveu.", "",
+                          U("Use quando", "alguém pedir a versão exata, por exemplo para relatar um defeito.")),
 }
 
 # ---------------------------------------------------------------- Megatron Mod17 (nome no rádio)

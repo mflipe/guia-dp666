@@ -8,7 +8,7 @@ Guia independente, em português. Ele junta o que está espalhado entre os manua
 <div><dt>Sintonizador</dt><dd>NXP TEF6686</dd></div>
 <div><dt>Processador</dt><dd>ESP32-WROOM-32U</dd></div>
 <div><dt>Tela</dt><dd>IPS 2,8" · 320×240 · toque</dd></div>
-<div><dt>Faixas</dt><dd>FM 65–108 MHz · LW · MW · SW</dd></div>
+<div><dt>Faixas</dt><dd>FM 65–108 MHz · LW · MW · SW · VHF com a v3.0</dd></div>
 <div><dt>Bateria</dt><dd>5000 mAh · cerca de 15 h, segundo a DEEPELEC</dd></div>
 <div><dt>Conexões</dt><dd>USB-C · SMA · Wi-Fi</dd></div>
 </dl>
@@ -18,8 +18,8 @@ Guia independente, em português. Ele junta o que está espalhado entre os manua
 
 ## Qual firmware está no meu rádio?
 
-- **Na abertura:** o Megatron mostra o logo da DEEPELEC e a linha "Software Ver2.00.15-Mod17 by Megatron" (o número do mod muda conforme a versão). A linha oficial mostra a própria versão, como v2.20.
-- **No menu:** Other settings → System information mostra versão, data de compilação, sintonizador e patch.
+- **Na abertura:** o Megatron mostra o logo da DEEPELEC e a linha "Software Ver2.00.15-Mod17 by Megatron" (o número do mod muda conforme a versão). A linha oficial mostra a própria versão, como v2.20 ou v3.0.
+- **No menu:** no Megatron, Other settings → System information mostra versão, data de compilação, sintonizador e patch. Na linha oficial, veja Sobre: na v3.0, em Definições do aparelho; antes, no fim do menu.
 - **Pelos recursos:** se o rádio aceita toque na tela e só tem chinês e inglês, é o Megatron. Se o menu tem português, é a linha oficial.
 
 ## Versões cobertas
@@ -28,7 +28,7 @@ Guia independente, em português. Ele junta o que está espalhado entre os manua
 | --- | --- | --- |
 | Megatron | 2.00.15 Mod17 | 05/04/2025 |
 | Oficial, pacote da DEEPELEC | v2.20.8 | 21/02/2026 |
-| Oficial, código no GitHub | v2.20.12 | 13/11/2026 |
+| Oficial, código no GitHub | v3.0.0 | 23/12/2026 |
 
 O firmware oficial muda com frequência, então confira a data de cada página.
 

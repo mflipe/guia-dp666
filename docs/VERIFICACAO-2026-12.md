@@ -177,3 +177,23 @@ Fontes reabertas: SWLing Post (post de 19/03/2025 sobre o DX-286 e os comentári
 - CONFIRMADO: post do wijnants.info: autor, data (04/08/2025, atualizado em 12/08/2025), quatro fotos do rádio aberto, erro do encoder ao ligar e a solução com uma peça de plástico isolante. A revisão Mini6686-V2.5.3 não aparece no texto, só pode vir das fotos, que não foram reabertas.
 - PARCIAL: manual V2.0 da Raddy: o PDF é o "Product Manual V2.0", para o firmware 2.20 do PE5PVB, sem nome de fabricante, com links para os repositórios do PE5PVB e do flyoob. A busca não achou o repositório da SPARKELEC, então a afirmação de que os dois são iguais continua sem reconferência. O link do PDF entrou em Problemas comuns.
 - Sem mudança: pacote do Mod17 (o .rar não abre daqui) e homologação da Anatel (a base da Anatel não abre daqui).
+
+## 24/12/2026: a v3.0.0 da linha oficial
+
+Fonte: código PE5PVB/TEF6686_ESP32 na tag v300 (commit b44eed0, `VERSION "v3.0.0"`), comparado com a v2.20.12 (544ce43);
+notas do lançamento (página da release v300, 23/12/2026); Radio World (23/12/2026); SWLing Post (dezembro de 2026).
+
+- CORRIGIDO: SSB. O guia dizia que nenhum rádio TEF faz; a v3.0 recebe USB, LSB, CW, RTTY, PSK31, SAM e NFM (TEF668X.cpp,
+  DemodNames; SAM e o filtro de tom existem nos sintonizadores V102 e V205, e o do DP-666 é V102).
+- CORRIGIDO: faixas (constants.h: LW desde 5 kHz, SW até 32766 kHz, VHF de 108 a 327,1 MHz, FM de 46 a 327,1 MHz).
+- CORRIGIDO: FMSI. A v3.0 liga a melhoria em todos os chips (notas do lançamento; `ShowTunerInfo`), e com ela ligada o
+  limiar de separação estéreo não age (`setStereoLevel`). A busca completa de RDS continua só na versão 205.
+- CORRIGIDO: menus (gui.cpp): Região, Rodar ecrã, Calibração do toque, Velocidade SPI, Sobre e Jogos mudaram de lugar;
+  entraram Squelch PI, Comutação EON TA, Mostrar RT bruto, Baixar horário EiBi, squelch fixo e editor de temas.
+- CORRIGIDO: partições (partitions.csv: nvs 16 KB, app 3776 KB em 0x10000, spiffs 256 KB em 0x3C0000, sem coredump).
+- NOVO: teclado físico na linha oficial, que o guia não descrevia (`BandChoice` e a leitura do XL9555 no .ino).
+- NOVO: compilação pronta para o DP-66X (notas do lançamento; ambiente `dp666` no platformio.ini).
+- OK: combinações ao ligar, toque longo de 1 s, BAND por 2,5 s, comandos do cabo e portas de rede: iguais aos da v2.20.12.
+- SEM CONFERÊNCIA: o nome dos arquivos da release (a página não os mostrou), a gravação e a recepção num DP-666.
+- Brasil: faixas de radioamador na Resolução Anatel 697/2018; canais PX na antiga Resolução 444/2006 (revogada); faixa aérea
+  na Wikipedia; PDFF em vigor: Resolução 789/2026, publicada em 13/07/2026 (Teletime).

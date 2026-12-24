@@ -10,7 +10,7 @@ import types
 import i18n
 import menuspec as PT
 
-BANDS = re.compile(r"^(LW|AM|SW|FM|OIRT|AIR)(, (LW|AM|SW|FM|OIRT|AIR))*$")
+BANDS = re.compile(r"^(LW|AM|SW|FM|OIRT|VHF)(, (LW|AM|SW|FM|OIRT|VHF))*$")
 
 
 def spec():
@@ -31,12 +31,15 @@ def spec():
 
     def item(it, oficial):
         new = dict(it)
-        new["idnome"] = it["nome"]
+        new["idnome"] = it.get("idnome") or it["nome"]
         am = oficial and it["en"] == "Select AM Band"
         if oficial:
             new["nome"], new["en"] = it["en"] or lab(it["nome"]), ""
         new["padrao"], new["br"], new["sub"] = lab(it["padrao"], am), lab(it["br"], am), lab(it["sub"])
         new["desc"] = txt(it["desc"])
+        for k in ("antes", "v220"):
+            if it.get(k):
+                new[k] = " → ".join(lab(x) for x in it[k].split(" → "))
         sp = dict(it["spec"])
         if "opcoes" in sp:
             sp["opcoes"] = [lab(o, am) for o in sp["opcoes"]]

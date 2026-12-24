@@ -84,22 +84,22 @@ BUTTONS = {
         "controles": [
             {"id": "band", "rotulo": "BAND", "acoes": [
                 ["curto", "Toque curto", "Troca de faixa. Nas telas de AF e de estatísticas, volta ao RDS avançado; no RDS avançado, sai dele."],
-                ["longo", "Toque longo (1 s)", "No FM, abre o RDS avançado e, de dentro dele, a tela de AF. No AM, ativa na hora a proteção de tela."],
+                ["longo", "Toque longo (1 s)", "No FM, abre o RDS avançado e, de dentro dele, a tela de AF. Nas outras faixas, ativa na hora a proteção de tela."],
                 ["segurar", "Segurar 2,5 s", "Executa a ação escolhida em “Pressione o botão banda por 5 seg.”: nada, desligar ou apagar a tela. Apesar do nome, o código usa 2,5 s.", 2500],
             ]},
             {"id": "bw", "rotulo": "BW", "acoes": [
-                ["curto", "Toque curto", "Abre o seletor de largura de banda."],
-                ["longo", "Toque longo (1 s)", "No FM, alterna entre mono forçado e estéreo automático. No AM, abre o seletor de largura."],
+                ["curto", "Toque curto", "Abre o seletor de largura de banda e, na v3.0, também de modo: AM, SSB, CW e outros."],
+                ["longo", "Toque longo (1 s)", "No FM, alterna entre mono forçado e estéreo automático. Nas outras faixas, abre o seletor."],
             ]},
             {"id": "mode", "rotulo": "MODE", "acoes": [
-                ["curto", "Toque curto", "Alterna entre MAN, AUTO e MEM. No menu, sai."],
+                ["curto", "Toque curto", "Alterna entre MAN, AUTO e MEM. No menu, sai. Na tela de AF, passa as páginas."],
                 ["longo", "Toque longo (1 s)", "Abre o menu."],
-                ["segurar", "Segurar 3 s, no menu", "Abre os jogos escondidos no firmware.", 3000],
+                ["segurar", "Segurar 3 s, no menu", "Até a v2.20, abre os jogos escondidos. Na v3.0, eles são o último item do menu.", 3000],
             ]},
             {"id": "enc", "rotulo": "Encoder", "knob": True, "acoes": [
                 ["girar", "Girar", "Sintoniza e, no menu, percorre as opções. Com a proteção de tela ativa, só acende a tela."],
                 ["curto", "Toque curto", "Em MAN, troca o passo. Em MEM, entra no modo de gravação."],
-                ["longo", "Toque longo (1 s)", "No FM, grava a estação no logbook. No SW, liga e desliga a busca por bandas métricas."],
+                ["longo", "Toque longo (1 s)", "No FM, grava a estação no logbook. No SW, liga e desliga a busca por bandas métricas. No VHF da v3.0, troca entre canais de 25 e de 8,33 kHz."],
             ]},
             {"id": "boot", "rotulo": "BOOT", "acoes": [
                 ["curto", "Sozinho", "Não faz nada com o rádio ligado. Segure ao ligar para entrar no modo de gravação."],
@@ -118,6 +118,8 @@ BUTTONS = {
         ],
         "notas": [
             "Com a proteção de tela ativa, apertar BAND ou girar o encoder só acende a tela.",
+            "Dois botões juntos, na v3.0: MODE + BAND por 1,5 s trava e destrava os controles; BW + MODE abre o espectro; BW + BAND abre o sinal MPX no FM e a grade de bandas no SW. Veja [Dois botões juntos](#oficial--dois-botões-juntos-v30).",
+            "O teclado físico digita frequências e memórias. Veja [Teclado físico](#oficial--teclado-físico).",
             "iMS e EQ alternam com um toque na tela.",
             CHAVE,
         ],
@@ -155,14 +157,15 @@ CHECKLIST = {
         ("desenfase", ("FM deemphasis",), "Desênfase FM", "", "50 µs",
          "O Brasil usa 50 µs, como manda o Ato Anatel nº 8.104/2022, ao contrário do resto das Américas."),
         ("squelch", ("Use squelch",), "Usar squelch", "", "Desligado", "Para caçar emissoras fracas. Em Auto, o rádio pode esconder sinais distantes."),
-        ("estereo", ("Stereo separation threshold",), "Limiar de separação estéreo", "", "≈ 40 dBµV", "Com sinal fraco, força o mono e reduz o chiado."),
+        ("estereo", ("Stereo separation threshold",), "Limiar de separação estéreo", "", "≈ 40 dBµV",
+         "Com sinal fraco, força o mono e reduz o chiado. Na v3.0, só age com a FMSI melhoria do som estéreo desligada."),
         ("bordas", ("Low band edge", "High band edge"), "Definir borda da faixa baixa e alta", "", "76,1 e 108,0 MHz",
          "A faixa passa a cobrir o FM estendido, de 76,1 a 87,3 MHz."),
         ("passo", ("FM default stepsize",), "Passo padrão FM", "", "200 kHz",
          "Com a borda em 76,1 MHz, a sintonia anda pelos canais brasileiros, que terminam em decimal ímpar. "
          "Em DX, use 100 kHz para parar também nos decimais pares."),
         ("agc", ("FM AGC",), "FM AGC", "", "92 dBµV", "É o mais sensível. Se aparecerem estações fantasmas perto de emissoras fortes, teste 87 ou 84."),
-        ("am", ("MW default stepsize",), "Tamanho padrão da etapa AM", "", "10 kHz", "É a grade de ondas médias das Américas, de 520 a 1720 kHz."),
+        ("am", ("LW/MW default stepsize",), "Tamanho padrão da etapa LW/MW", "", "10 kHz", "É a grade de ondas médias das Américas, de 520 a 1720 kHz."),
         ("regiao", ("Region",), "Região", "", "Europa", "O RDS brasileiro segue o modelo europeu, com PI distribuído pela Anatel."),
         ("af", ("Use AF",), "Usar AF", "", "Desligado", "Em DX e buscas, evita que o rádio pule sozinho para outra frequência."),
         ("ntp", ("Set NTP time offset",), "Definir deslocamento de tempo NTP", "", "GMT −3", "Horário de Brasília."),
@@ -190,6 +193,8 @@ def build_checklist(menus, inline):
                 raise SystemExit(f"checklist {fw}/{cid}: opção não encontrada em {keys}")
             g, first = hits[0]
             onde = where or (g["titulo"] + (f" → {first['sub']}" if first.get("sub") else ""))
+            if first.get("antes"):   # a opção mudou de menu na v3.0, e muita gente ainda usa a v2.20
+                onde += T["onde_antes"].format(m=first["antes"])
             entry = {"id": cid, "nome": name, "onde": onde, "valor": value, "porque": inline(why), "item": first["id"]}
             for _, it in hits:
                 it["motivo"] = entry["porque"]
@@ -331,7 +336,8 @@ def build_menus(oficial_md, inline):
                 it = {"id": iid, "nome": raw["nome"], "en": raw["en"], "sub": raw["sub"], "html": html,
                       "fora": bool(guide and guide["fora"]), "padrao": raw["padrao"], "br": raw["br"],
                       "adv": raw["adv"], "fontes": fontes, "spec": s, "valores": s.pop("valores"),
-                      "did": did, "tag": d["tag"] or ""}
+                      "did": did, "tag": d["tag"] or "",
+                      "versao": raw.get("versao", ""), "antes": raw.get("antes", ""), "v220": raw.get("v220", "")}
                 g["itens"].append({k: v for k, v in it.items() if v not in ("", False)})
             groups.append(g)
         res[fw] = {"grupos": groups}
@@ -416,7 +422,7 @@ BLOCKS = [
     {"id": "xpt", "tipo": "chip", "rotulo": "XPT2046", "pos": [2, 28], "tam": [5, 5], "pn": "XPT2046"},
     {"id": "xl", "tipo": "chip", "rotulo": "XL9555", "pos": [-38, 28], "tam": [6, 6], "pn": "XL9555"},
     {"id": "teclado", "tipo": "teclado", "rotulo": "Teclado", "pos": [-66, 28], "tam": [12, 12],
-     "titulo": "Teclado numérico", "texto": "Teclas de 0 a 9, Enter e DX, lidas pelo expansor XL9555. Na linha Megatron, digitam frequências e memórias."},
+     "titulo": "Teclado numérico", "texto": "Teclas de 0 a 9, Enter e DX, lidas pelo expansor XL9555. Digitam frequências e memórias nos dois firmwares."},
     {"id": "rtc", "tipo": "chip", "rotulo": "RTC", "pos": [-18, 28], "tam": [4, 4], "pn": "RS4C8010", "rtc": True},
     {"id": "ch340", "tipo": "chip", "rotulo": "CH340N", "pos": [34, 2], "tam": [5, 4], "pn": "CH340N"},
     {"id": "usbc", "tipo": "usb", "rotulo": "USB-C", "pos": [60, 2], "tam": [9, 4],

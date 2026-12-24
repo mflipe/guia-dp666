@@ -55,11 +55,14 @@ def modelo(portatil_toque, outros):
 
 
 def squelch(on, off, auto, oficial=False):
+    fixo = [U("Use Fixed if", "you want an exact threshold that doesn’t change when the SQL knob moves. It was also made for "
+                              "radios without that knob.")] if oficial else []
     return D(f"The squelch mutes the audio when there is no useful signal, so you don’t hear hiss between stations. "
-             f"{on} uses the radio’s SQL knob. {auto} decides on its own from the signal quality.",
+             f"{on} uses the radio’s SQL knob. {auto} decides on its own from the signal quality."
+             + (" Fixed uses the level chosen here, in the menu itself." if oficial else ""),
              "It makes scanning and switching stations more comfortable: the sound only opens when there is a station.",
              U(f"Use {on} if", "you want to set the threshold by turning the SQL knob."),
-             U(f"Use {auto} if", "you want silence between stations without adjusting anything."),
+             U(f"Use {auto} if", "you want silence between stations without adjusting anything."), *fixo,
              U(f"Use {off} if", "you are looking for weak stations: any squelch can mute a signal you could still understand."),
              tag="dx",
              obs="On Auto, the criterion is the same as the FM and AM Scan sensitivity." if oficial else "")
@@ -122,12 +125,14 @@ def mpx(stereo):
              tag="especial")
 
 
-def estereo(off):
+def estereo(off, oficial=False):
+    extra = [U("In v3.0,", "it only acts with FMSI stereo improvement turned off, in FM settings. That option comes on from the "
+                           "factory and already reduces the stereo on its own.")] if oficial else []
     return D("Below this signal strength, the radio reduces stereo separation and moves toward mono.",
              "Stereo needs much more signal than mono to sound clean. With a weak signal, mono removes a good part "
              "of the hiss.",
              U("Use around 40 dBµV if", "you listen to weak or distant stations and the hiss bothers you."),
-             U(f"Leave it at {off} if", "you only listen to strong local stations."),
+             U(f"Leave it at {off} if", "you only listen to strong local stations."), *extra,
              tag="ajuste")
 
 
@@ -174,9 +179,13 @@ def protecao(tempos):
              tag="gosto")
 
 
-def tema(n):
-    return D(f"Color scheme of the interface. There are {n} themes.", "", U("Tip:", "dark themes are easier on the eyes at night."),
-             tag="gosto")
+def tema(n, editor=False):
+    q = [U("Tip:", "dark themes are easier on the eyes at night.")]
+    if editor:
+        q.append(U("To make your own:", "the last item on the list, Theme editor, keeps up to 3 themes of yours. Pick a base "
+                                        "theme, change the color of each part of the screen and give it a name. The factory "
+                                        "reset erases these themes."))
+    return D(f"Color scheme of the interface. There are {n} " + ("factory themes." if editor else "themes."), "", *q, tag="gosto")
 
 
 def fonte():
@@ -256,15 +265,52 @@ def rt_buffer():
              tag="padrao")
 
 
+def rt_bruto():
+    return D("Shows the RadioText as the letters arrive, without waiting for the full text and without cutting what comes "
+             "after its end. Control codes show up between signs, like <0D>.",
+             "It is meant for studying what the station transmits. The logbook and the computer programs still get the clean "
+             "text.",
+             U("Leave it off", "day to day: the text only appears once it arrives complete."),
+             U("Turn it on if", "you want to see the text as early as possible on a weak signal or check the codes."), tag="dx")
+
+
+def squelch_pi():
+    return D("On a memory channel that stored the station’s PI code, the sound only opens once the radio confirms that PI. "
+             "Another PI mutes it at once; without RDS, it mutes after 3 seconds.",
+             "When propagation opens up, another station can take over the frequency of a memory channel. With this on, you "
+             "only hear the one you saved.",
+             S("you watch specific stations through the memory channels."),
+             N("the station sends no RDS or is too weak for RDS: the channel stays silent."), tag="dx")
+
+
+def eon_ta():
+    return D("When another station of the same network starts a traffic announcement, the radio goes there and comes back at "
+             "the end.",
+             "It uses the EON and TA data in RDS, common on European networks.",
+             U("Leave it off", "if you do DX: the radio changes station without being asked."),
+             U("Note that", "without this data in the broadcast, the option does nothing."), tag="especial")
+
+
+def baixar_eibi():
+    return D("Downloads the EiBi schedule, a public list of longwave, medium wave and shortwave stations, and keeps it in the "
+             "radio.",
+             "With it, the radio shows which station is on the air on the tuned frequency, with time, country, language and "
+             "target area.",
+             U("It needs", "Wi-Fi connected, to download, and the right time, to know what is on the air."),
+             U("Download it again", "when the season changes: stations switch schedules at the end of March and of October."),
+             S("you listen to shortwave."), tag="dx")
+
+
 def af_sort():
     return D("Sorts the list of alternative frequencies (AF) from lowest to highest.",
              "It makes the list easier to read on the AF screen.", tag="gosto")
 
 
-def ps_longo():
+def ps_longo(junto=False):
+    extra = [U("Use PS + LPS if", "you want to see the short and the long name, one after the other.")] if junto else []
     return D("Shows the station’s long name (Long PS), up to 32 characters, when it broadcasts one.",
              "The full name appears, instead of the 8 letters of the regular name.",
-             U("Leave it on:", "it only appears when the station sends it, and few stations do."),
+             U("Leave it on:", "it only appears when the station sends it, and few stations do."), *extra,
              tag="gosto")
 
 
@@ -361,7 +407,15 @@ def passo_fm(c200, c100, c50):
              tag="ajuste")
 
 
-def fmsi():
+def fmsi(oficial=False):
+    if oficial:
+        return D("Reduces the stereo in four separate parts of the sound, one at a time, instead of turning everything to mono "
+                 "when the signal weakens.", "It removes the hiss, which lives in the treble, and keeps part of the stereo in "
+                 "the bass and midrange.",
+                 U("In v3.0, leave it on", "and compare by ear on a middling station."),
+                 U("Up to v2.20, it does nothing on the DP-666:", "it only worked on the TEF6687 and TEF6689 tuners, and this "
+                                                                 "radio has a TEF6686. v3.0 turns it on in all of them."),
+                 U("Note that", "while it is on, the Stereo separation threshold has no effect."), tag="dx")
     return D("Turns on processing that improves stereo on weak signals. It only exists on the TEF6687 and TEF6689 "
              "tuners.", "",
              U("On the DP-666 it does nothing:", "its tuner is the TEF6686."),
@@ -539,10 +593,11 @@ OFICIAL = {
     "AM AGC": am_agc(),
     "Selecionar faixa FM": bandas_fm("FM", "OIRT", "OIRT, from 65.8 to 74 MHz, is an Eastern European band and has "
                                                    "no stations in Brazil."),
-    "Selecionar faixa AM": D("Chooses which AM bands the BAND button cycles through: LW (long wave), MW (medium wave) and "
-                             "SW (shortwave).",
+    "Selecionar faixa AM": D("Chooses which of these bands the BAND button cycles through: LW (long wave), MW (medium wave), "
+                             "SW (shortwave) and, in v3.0, VHF (108 to 327 MHz).",
                              "Taking a band you don’t use out of the cycle saves presses of BAND.",
-                             U("In Brazil, MW and SW are enough:", "there are no long wave stations in the Americas."),
+                             U("In Brazil, MW and SW are enough for stations:", "there is no long wave in the Americas."),
+                             U("Add VHF if", "you want to hear aviation, amateur radio and other services."),
                              U("Leave only MW if", "you don’t listen to shortwave."), tag="gosto"),
     "Pressione o botão banda por 5 seg.": D(
         "Sets what happens when you hold BAND: put the radio on standby (Power off), turn off only the screen "
@@ -559,7 +614,7 @@ OFICIAL = {
                         S("you use the radio without looking at the screen or want audible confirmation."),
                         N("you listen in silence or record the audio: the beeps end up in the recording."), tag="gosto"),
     "Saída de áudio": mpx("Stereo"),
-    "Limiar de separação estéreo": estereo("Off"),
+    "Limiar de separação estéreo": estereo("Off", oficial=True),
     "Frequência do canto de corte alto": highcut_freq(),
     "Definir limiar de corte alto": highcut_lim("Off"),
     "Desênfase FM": desenfase("50 µs", "75 µs", "Off"),
@@ -594,14 +649,15 @@ OFICIAL = {
     "Mostrar relógio": D("Shows the time on the screen when the radio has the right time, received through RDS or the "
                          "internet.",
                          "", U("It stays hidden", "until the radio receives the time."), tag="gosto"),
-    "Tema": tema(17),
+    "Tema": tema(17, editor=True),
     "Fonte de frequência": fonte(),
     "Rodar ecrã 180°": D("Turns the screen image upside down.",
                          "It is meant for builds with the screen mounted the other way around. The DP-666 build already "
                          "comes rotated the right way.",
                          U("Leave it on on the DP-666:", "when off, the image is upside down. Holding MODE while "
                                                           "powering on does the same."), tag="padrao"),
-    "Teclado frequência": D("Turns on the on-screen numeric keypad, to enter the frequency.",
+    "Teclado frequência": D("Turns on the on-screen numeric keypad, to enter the frequency. In v3.0 it is always on, and the "
+                            "option left the menu.",
                             "It is the fastest way to reach a distant frequency, without turning the knob.",
                             N("you touch the screen by accident and the keypad gets in the way."), tag="gosto"),
     "Calibração da tela de toque": calibrar_toque(),
@@ -611,10 +667,12 @@ OFICIAL = {
     "Filtro RDS": rds_filtro("On"),
     "Mostrar erros PI": pi_erros(),
     "Usar AF": af("Off", "REG on"),
+    "Comutação EON TA": eon_ta(),
+    "Mostrar RT bruto": rt_bruto(),
     "Buffering RT": rt_buffer(),
     "Classificar AF automaticamente": af_sort(),
     "PS rápido": fast_ps("Off", "Initial", "Always"),
-    "Mostrar PS longo": ps_longo(),
+    "Mostrar PS longo": ps_longo(junto=True),
     "Definir deslocamento do conversor": conversor(),
     "Definir borda da faixa baixa": borda_baixa(True),
     "Definir borda da faixa alta": borda_alta(),
@@ -623,7 +681,7 @@ OFICIAL = {
     "Silenciamento suave FM": softmute_fm("On", "Off"),
     "Supressor de ruído FM": noise_blanker("fm"),
     "Passo padrão FM": passo_fm("200 kHz", "100 kHz", "50 kHz"),
-    "FMSI melhoria do som estéreo": fmsi(),
+    "FMSI melhoria do som estéreo": fmsi(oficial=True),
     "Sensibilidade da varredura@Configurações FM": sens_busca("FM", ", from 1 to 30"),
     "Silenciamento suave AM": softmute_am("On", "Off"),
     "Supressor de ruído AM": noise_blanker("am"),
@@ -713,7 +771,15 @@ OFICIAL = {
         "memory to save it.", "", U("Raise it if", "auto memory leaves out stations you can hear."),
         U("Lower it if", "it saves empty frequencies."), tag="dx"),
     "Limpar canais de memória": D("Erases the memory channels.", "", U("Before that,", "write down the ones you want to keep."), tag="especial"),
-    "Sobre o software": D("Shows the credits of who developed the firmware."),
+    "Squelch PI": squelch_pi(),
+    "Baixar horário EiBi": baixar_eibi(),
+    "Jogos": D("Six simple games, with the high scores kept in the radio. Turn the knob to choose and press it to play; MODE "
+               "exits.",
+               "They pass the time when nothing is on the air. In the RDS Quiz, the radio tunes a station with RDS and asks "
+               "for its frequency or its PI code.",
+               U("Note that", "the factory reset clears the high scores."), tag="gosto"),
+    "Sobre o software": D("Shows the firmware version and the credits of who developed it.", "",
+                          U("Use it when", "someone asks for the exact version, for example to report a bug.")),
 }
 
 # ---------------------------------------------------------------- Megatron Mod17 (name on the radio)

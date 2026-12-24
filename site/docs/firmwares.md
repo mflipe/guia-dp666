@@ -5,7 +5,28 @@ O DP-666 aceita duas linhas de firmware. Trocar de uma para a outra não é uma 
 ## As duas linhas
 
 - **Megatron:** firmware de terceiros, com código fechado, focado no toque. Segundo a DEEPELEC, suporta o teclado físico, reduz a interferência da tela, melhora MW e SW e só tem chinês e inglês. Versões publicadas: mod15 (22/10 e 03/11/2024), mod16 (18/02/2025) e mod17 (05/04/2025, com suporte a RTC). Pelos textos internos, foi construído sobre o código do PE5PVB da época da v2.00, de dezembro de 2023.
-- **Linha oficial (PE5PVB):** código aberto (GPLv3), com 23 idiomas, entre eles o português. Os pacotes da DEEPELEC vão da v2.11.3 (agosto de 2024) até a v2.20.8 (fevereiro de 2026, com RTC). No GitHub, o código está na v2.20.12, de 13/11/2026.
+- **Linha oficial (PE5PVB):** código aberto (GPLv3), com 23 idiomas, entre eles o português. Os pacotes da DEEPELEC vão da v2.11.3 (agosto de 2024) até a v2.20.8 (fevereiro de 2026, com RTC). A versão mais nova é a v3.0, que o PE5PVB lançou no GitHub em 23/12/2026, com uma compilação pronta para o DP-66X.
+
+## Qual escolher
+
+| Você quer | Firmware |
+| --- | --- |
+| Ouvir radioamadores (SSB e CW), aviação e outros serviços, ou ver o espectro da faixa | linha oficial v3.0 |
+| O pacote da linha oficial que o fabricante publica no site dele, com meses de uso | linha oficial v2.20.8 |
+| Planos de recepção com hora marcada, memórias por horário e os outros [recursos exclusivos](mod17.md) | Megatron Mod17 |
+
+Em qualquer troca, faça antes o [backup completo](backup.md). Com ele, voltar atrás leva poucos minutos.
+
+## O que a v3.0 trouxe
+
+- **SSB, CW, SAM e FM estreito:** o rádio passa a receber radioamadores e serviços, com Morse, RTTY e PSK31 em texto na tela. Antes, nenhuma versão fazia isso.
+- **VHF de 108 a 327 MHz:** aviação, radioamadores e serviços de VHF.
+- **Espectro na tela:** da faixa inteira ou do sinal de uma emissora de FM.
+- **AM com 14 filtros,** de 1,8 a 17 kHz, e redução de ruído. Na v2.20 são quatro filtros.
+- **FMSI no DP-666:** a melhoria de estéreo que antes só existia em outros chips.
+- **RDS refeito,** com logos por RDS2, e a tabela do EiBi, que dá o nome da emissora em ondas curtas.
+
+**O que pesar:** a versão tem poucos dias, e ainda não há testes publicados de SSB e VHF num DP-666. O primeiro relato de um dono do rádio, no SWLing Post, elogia os novos filtros de AM e diz que o resto ainda seria testado. Os controles novos estão em [Uso da linha oficial](oficial.md).
 
 ## Megatron Mod17
 
@@ -21,32 +42,33 @@ O DP-666 aceita duas linhas de firmware. Trocar de uma para a outra não é uma 
 - **Sem recuperação do sintonizador travado:** a linha oficial ganhou essa correção em 13/11/2026 (veja "Tuner: !None!" em [Problemas comuns](problemas.md)).
 - **Integrações incertas:** a compatibilidade com o fm-dx-webserver entrou na linha oficial na v2.10, depois da base do Megatron. O Mod17 tem parte desses comandos, mas o uso com XDR-GTK e fm-dx-webserver não foi confirmado.
 
-## Linha oficial (v2.20.x)
+## Linha oficial
 
 ### Prós
 
 - **Código aberto e desenvolvimento ativo,** com menu em português.
-- **Suporte ao DP-666:** o firmware detecta o teclado sozinho ao ligar, o pacote v2.20.8 trouxe o RTC e em novembro de 2026 entraram várias correções para o teclado.
-- **Recursos que o Megatron não tem:** registro de estações (logbook), gravação das memórias pelo PC e suporte declarado a XDR-GTK e fm-dx-webserver.
-- **Recuperação do sintonizador travado:** está no código desde 13/11/2026.
+- **Suporte ao DP-666:** o firmware detecta o teclado sozinho ao ligar, o pacote v2.20.8 trouxe o RTC, em novembro de 2026 entraram várias correções para o teclado e a v3.0 tem uma compilação própria para o DP-66X.
+- **Recursos que o Megatron não tem:** SSB, VHF e espectro (v3.0), registro de estações (logbook), gravação das memórias pelo PC e suporte declarado a XDR-GTK e fm-dx-webserver.
+- **Recuperação do sintonizador travado:** está no código desde 13/11/2026, portanto na v3.0.
 
 ### Contras
 
 - **Perde os recursos exclusivos do Megatron.**
 - **Outra interface:** telas, menus e áreas de toque mudam, e o toque precisa ser calibrado de novo.
 - **Nada migra:** configurações e memórias não passam de um firmware para o outro. Se o Mod17 responder ao comando `s` pelo USB, dá para exportar a lista de memórias antes.
-- **Pacote pronto só até a v2.20.8,** de 21/02/2026. As correções posteriores só chegam compilando o código (Arduino IDE ou PlatformIO) ou com um novo pacote.
+- **O site da DEEPELEC parou na v2.20.8,** de 21/02/2026. A v3.0 vem direto do PE5PVB, e o fabricante ainda não a publicou (conferido em 24/12/2026).
 
 !!! note "Compilando para o DP-666"
-    No código oficial, os padrões do DP-666 (modelo Portable touch, tela girada, sentido do encoder e cores) só vêm se a compilação definir a opção `DEEPELEC_DP_66X`. Sem ela, esses itens precisam ser ajustados à mão depois da gravação. O passo a passo está em [Backup e gravação](backup.md), e o uso no dia a dia em [Uso da linha oficial](oficial.md).
+    No código oficial, os padrões do DP-666 (modelo Portable touch, tela girada, sentido do encoder e cores) só vêm se a compilação definir a opção `DEEPELEC_DP_66X`. A compilação DP-66X da v3.0 já a define. Sem ela, esses itens precisam ser ajustados à mão depois da gravação: veja [Tela de cabeça para baixo](#problemas--inicialização-e-firmware). O passo a passo está em [Backup e gravação](backup.md), e o uso no dia a dia em [Uso da linha oficial](oficial.md).
 
 ## Como testar sem risco
 
 1. Carregue a bateria e faça o [backup completo do flash](backup.md).
 2. Exporte as memórias com o comando `s` pelo USB ou fotografe a lista.
-3. Grave o pacote da linha oficial do site da DEEPELEC: chave geral em ON, segure BOOT, aperte POWER e rode o `flash.bat`.
-4. Confira se o modelo está em Portable touch (Definições do aparelho), calibre o toque (ligue segurando BW + MODE) e reconfigure o Wi-Fi.
-5. Para voltar, grave o backup. O rádio volta exatamente como estava, com o firmware, os ajustes e as memórias de antes.
+3. Baixe a linha oficial: a v2.20.8, no site da DEEPELEC, ou a v3.0, na página de releases do PE5PVB. Na v3.0, escolha a compilação para o DP-66X e o pacote completo, porque o mapa da memória mudou. O autor avisa que gravar só o firmware não basta.
+4. Grave: chave geral em ON, segure BOOT, aperte POWER e rode o `flash.bat` ou o arquivo de gravação que vier no pacote.
+5. Confira se o modelo está em Portable touch (Definições do aparelho), calibre o toque (ligue segurando BW + MODE) e reconfigure o Wi-Fi.
+6. Para voltar, grave o backup. O rádio volta exatamente como estava, com o firmware, os ajustes e as memórias de antes.
 
 ## Telas dos firmwares
 
@@ -59,7 +81,7 @@ Duas fotos da tela de um DP-666 com o Megatron Mod17, tiradas para este guia:
 
 <p class="fotos-credito">Fotos: mflipe, sob a licença CC BY 4.0. O nome e o texto da emissora foram borrados.</p>
 
-As capturas publicadas pela DEEPELEC têm direitos reservados, e a licença das imagens da wiki do PE5PVB não é explícita. Por isso o guia não as copia: cada item abaixo abre a imagem no site de origem. Não há capturas publicadas da v2.20.12.
+As capturas publicadas pela DEEPELEC têm direitos reservados, e a licença das imagens da wiki do PE5PVB não é explícita. Por isso o guia não as copia: cada item abaixo abre a imagem no site de origem. A Radio World mostra uma foto de um DP-666 com a v3.0 na notícia do lançamento.
 
 <!--REFS:telas-->
 
@@ -67,6 +89,9 @@ As capturas publicadas pela DEEPELEC têm direitos reservados, e a licença das 
 
 - [DEEPELEC DP-666 — firmwares e capturas](https://www.deepelec.com/en/dp-666/)
 - [PE5PVB/TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)
+- [PE5PVB — v3.0, notas do lançamento (23/12/2026)](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)
+- [Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (23/12/2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
+- [SWLing Post — Major firmware update for DP-666 radios (dezembro de 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
 - [Wiki do TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32/wiki)
 - [PE5PVB — discussão #885](https://github.com/PE5PVB/TEF6686_ESP32/discussions/885)
 - [PE5PVB — teclado do DP-666 mais robusto (11/11/2026)](https://github.com/PE5PVB/TEF6686_ESP32/commit/9fadf460892f28f15f4c542a1d6129735b5f1d0d)

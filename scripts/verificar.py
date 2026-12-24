@@ -105,7 +105,10 @@ def maior_mod(texto):
 
 def numeros(versao):
     """'v2.20.12' vira (2, 20, 12); o que não for versão vira None. Tuplas se comparam número a número, e uma tag
-    mais curta, como v2.20, fica abaixo de v2.20.12."""
+    mais curta, como v2.20, fica abaixo de v2.20.12. A tag da v3.0 veio sem pontos (v300): cada algarismo é um número."""
+    m = re.fullmatch(r"v?(\d)(\d)(\d)", (versao or "").strip())
+    if m:
+        return tuple(int(x) for x in m.groups())
     m = re.fullmatch(r"v?(\d+(?:\.\d+)*)", (versao or "").strip())
     return tuple(int(x) for x in m.group(1).split(".")) if m else None
 

@@ -74,7 +74,7 @@ A figura abaixo mostra os módulos em escala. Toque num pino para ver o que ele 
 
 ### O que daria para ganhar
 
-- **Mais flash (WROOM-32UE N8 ou N16):** o programa já ocupa quase toda a área reservada. O pacote v2.20 usava 3.064 dos 3.072 KB, e a v2.20.12 aumentou essa área para 3.776 KB, deixando 192 KB para os arquivos, onde fica o registro de estações. Com 8 ou 16 MB, caberiam um registro maior e duas cópias do programa, o que permite atualizar pelo Wi-Fi. Para usar o espaço, é preciso compilar com outra tabela de partições, e a linha oficial não tem atualização pelo Wi-Fi.
+- **Mais flash (WROOM-32UE N8 ou N16):** o programa já ocupa quase toda a área reservada. O pacote v2.20 usava 3.064 dos 3.072 KB, e as versões seguintes aumentaram essa área para 3.776 KB. Na v3.0, sobram 256 KB para os arquivos, onde ficam o registro de estações e a tabela do EiBi. Com 8 ou 16 MB, caberiam um registro maior e duas cópias do programa, o que permite atualizar pelo Wi-Fi. Para usar o espaço, é preciso compilar com outra tabela de partições, e a linha oficial não tem atualização pelo Wi-Fi.
 - **PSRAM:** daria memória para montar a tela inteira antes de mostrar, sem piscar. Hoje o código desenha em pedaços pequenos (o maior, o da frequência, tem 200 × 50 pontos), porque a tela inteira, de 320 × 240 pontos em 16 bits, ocupa 150 KB e disputaria a RAM interna com o Wi-Fi.
 - **USB nativo (S3):** o rádio apareceria no computador como porta serial sem o CH340. Daria até para funcionar como placa de som, se a placa nova levasse o áudio até o ESP32.
 - **Mais entradas analógicas (S3):** o ADC1 do S3 tem 10 canais, então a bateria poderia ficar num canal que funciona com o Wi-Fi ligado. No DP-666, ela está no GPIO 13, do ADC2, e por isso a leitura some com o Wi-Fi.
