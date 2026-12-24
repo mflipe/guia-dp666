@@ -10,6 +10,7 @@ html.sem-rolagem { overflow: hidden; }
 .mi-item.foco { background: var(--accent-soft); }
 .mi-item.foco > .mi { color: var(--accent); font-weight: 600; }
 .mi-item.foco > .mi::before { opacity: 1; animation: cursor 1.1s ease-in-out 3; }
+.mi:focus-visible { outline-offset: -2px; }   /* por dentro: o contorno de fora cobria a descrição, logo abaixo */
 .mi-nome { flex: 1 1 auto; min-width: 0; }
 .mi-sub { display: block; margin-top: 2px; font: 400 0.82rem/1.4 var(--font-sans); letter-spacing: 0; color: var(--muted); }
 .mi-continuar .mi-sub { flex: none; margin: 0; }

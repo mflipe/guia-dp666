@@ -255,6 +255,48 @@ TERMOS = [
                "Espressif's tool that reads and writes the ESP32's flash: used for the full backup and for flashing "
                "firmware. See [Backup and flashing](backup.md)."),
     }),
+    ("ssb", {
+        "pt": ("SSB (USB e LSB)", r"(?<![\w-])SSB(?![\w-])",
+               "Um jeito econômico de transmitir voz, usado por radioamadores, navios e aviões em ondas curtas: vai só um lado do sinal. USB é o lado de cima, LSB o de baixo. Num rádio comum, a voz sai embolada. No DP-666, precisa da linha oficial v3.0."),
+        "en": ("SSB (USB and LSB)", r"(?<![\w-])SSB(?![\w-])",
+               "An economical way to transmit voice, used by amateur radio, ships and aircraft on shortwave: only one side of the signal is sent. USB is the upper side, LSB the lower one. On an ordinary radio the voice comes out garbled. On the DP-666, it needs the official firmware v3.0."),
+    }),
+    ("sam", {
+        "pt": ("SAM (AM síncrono)", r"(?<![\w-])SAM(?![\w-])",
+               "Recepção de AM em que o rádio acompanha a portadora da emissora. Distorce menos quando o sinal sobe e desce, comum à noite em ondas curtas."),
+        "en": ("SAM (synchronous AM)", r"(?<![\w-])SAM(?![\w-])",
+               "AM reception in which the radio follows the station’s carrier. It distorts less when the signal rises and falls, which is common at night on shortwave."),
+    }),
+    ("cw", {
+        "pt": ("CW", r"(?<![\w-])CW(?![\w-])",
+               "O código Morse no rádio: a portadora liga e desliga. É um dos modos dos radioamadores."),
+        "en": ("CW", r"(?<![\w-])CW(?![\w-])",
+               "Morse code on the radio: the carrier turns on and off. It is one of the amateur radio modes."),
+    }),
+    ("nfm", {
+        "pt": ("NFM (FM estreito)", r"(?<![\w-])NFM(?![\w-])",
+               "FM com canal estreito, para voz: radioamadores em VHF, serviços e parte da faixa do cidadão. O FM das emissoras é o largo."),
+        "en": ("NFM (narrow FM)", r"(?<![\w-])NFM(?![\w-])",
+               "FM with a narrow channel, for voice: amateur radio on VHF, services and part of the citizens band. Broadcast stations use wide FM."),
+    }),
+    ("rds2", {
+        "pt": ("RDS2", r"(?<![\w-])RDS2(?![\w-])",
+               "A evolução do RDS, com mais dados. Permite mandar o logo da emissora, que a linha oficial v3.0 mostra na tela."),
+        "en": ("RDS2", r"(?<![\w-])RDS2(?![\w-])",
+               "The evolution of RDS, with more data. It can carry the station’s logo, which the official firmware v3.0 shows on the screen."),
+    }),
+    ("eibi", {
+        "pt": ("EiBi", r"(?<![\w-])EiBi(?![\w-])",
+               "Tabela pública de horários das emissoras de ondas longas, médias e curtas, mantida por Eike Bierwirth. A linha oficial v3.0 baixa essa tabela e mostra quem está no ar."),
+        "en": ("EiBi", r"(?<![\w-])EiBi(?![\w-])",
+               "A public schedule of longwave, medium wave and shortwave stations, kept by Eike Bierwirth. The official firmware v3.0 downloads it and shows who is on the air."),
+    }),
+    ("fmsi", {
+        "pt": ("FMSI", r"(?<![\w-])FMSI(?![\w-])",
+               "Recurso do sintonizador que reduz o estéreo por partes do som quando o sinal enfraquece, em vez de passar tudo para mono. No DP-666, funciona a partir da linha oficial v3.0."),
+        "en": ("FMSI", r"(?<![\w-])FMSI(?![\w-])",
+               "A tuner feature that reduces stereo in parts of the sound when the signal weakens, instead of turning everything to mono. On the DP-666, it works from the official firmware v3.0 on."),
+    }),
 ]
 
 ROTA = "glossario"

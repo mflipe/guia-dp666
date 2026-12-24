@@ -552,7 +552,8 @@
     var viewSeg = seg(segs[1], [["todos", "Todos os ajustes"], ["brasil", "Para o Brasil"]], st.view, function (v) { st.view = v; showView(); });
 
     var INTRO = {
-      oficial: "Valores, ordem e padrões de fábrica conferidos no código-fonte da v2.20.12, na compilação para o DP-66X. " +
+      oficial: "Valores, ordem e padrões de fábrica conferidos no código-fonte da v3.0.0, na compilação para o DP-66X. " +
+        "O pacote do site da DEEPELEC ainda é o v2.20.8: a etiqueta “Novo na 3.0” marca o que ele não tem, e cada opção diz o que era diferente. " +
         "Nas listas, girar o encoder segue a ordem mostrada e, depois da última opção, volta à primeira.",
       mod17: "Valores do manual oficial V1.1, do changelog da DEEPELEC e das strings do firmware, que não são oficiais. " +
         "O padrão de fábrica só aparece quando o manual informa. As listas seguem a ordem do ciclo quando a fonte a mostra."
@@ -573,10 +574,13 @@
       if (d.obs) h += '<p class="aj-obs">' + d.obs + "</p>";
       return h;
     }
+    function passa(it, t) { return !t || (t === "v3" ? it.versao === "3.0" : it.tag === t); }
     function paintFiltro() {
       var all = [].concat.apply([], D[st.fw].grupos.map(function (g) { return g.itens; }));
-      var n = function (t) { return all.filter(function (it) { return !t || it.tag === t; }).length; };
-      filtro.innerHTML = [["", "Todas"], ["ajuste", TAGS.ajuste || "Vale ajustar"], ["dx", TAGS.dx || "Para DX"]].map(function (o) {
+      var n = function (t) { return all.filter(function (it) { return passa(it, t); }).length; };
+      filtro.innerHTML = [["", "Todas"], ["ajuste", TAGS.ajuste || "Vale ajustar"], ["dx", TAGS.dx || "Para DX"], ["v3", "Novo na 3.0"]].filter(function (o) {
+        return n(o[0]);   // o Megatron não tem nada da v3.0
+      }).map(function (o) {
         return C.opcao_seletor(esc(o[1]) + "<span>" + n(o[0]) + "</span>", { valor: o[0], marcado: st.tag === o[0], chave: "t" });
       }).join("");
     }
@@ -591,7 +595,7 @@
         var s = it.spec || {};
         var d = it.did || {};
         it.busca = norm([it.nome, it.en, it.sub, it.valores, s.nota, s.resumo, (it.html || "").replace(/<[^>]+>/g, " "), g.titulo, s.tl,
-          it.adv ? "modo avancado" : "", TAGS[it.tag] || "", it.tag === "dx" ? "dx" : "", d.util || "",
+          it.adv ? "modo avancado" : "", it.versao === "3.0" ? "novo na v3.0" : "", it.antes, it.v220, TAGS[it.tag] || "", it.tag === "dx" ? "dx" : "", d.util || "",
           (d.quando || []).map(function (q) { return q.join(" "); }).join(" ").replace(/<[^>]+>/g, " ")].join(" "));
       }
       return it.busca;
@@ -808,6 +812,7 @@
       if (it.padrao && !inList) h += kv("Padrão", esc(it.padrao));
       else if (!it.padrao && settable && fw === "mod17") h += kv("Padrão", '<span class="aj-muted">Não documentado</span>');
       if (it.br) h += kv("No Brasil", "<strong>" + esc(it.br) + "</strong>" + (it.motivo ? ". " + it.motivo : ""), "is-br");
+      if (it.antes || it.v220) h += kv("Até a v2.20", esc([it.antes, it.v220].filter(Boolean).join(". ")));
       if (it.fontes) h += kv("Fonte", esc(it.fontes));
       return h ? '<dl class="aj-spec">' + h + "</dl>" : "";
     }
@@ -818,6 +823,7 @@
       var en = it.en && it.en.toLowerCase() !== it.nome.toLowerCase() ? it.en : "";
       var second = en || it.sub ? [en, it.sub ? "em " + it.sub : ""].filter(Boolean).join(", ") : it.adv ? "Só no modo avançado" : "";
       var tag = it.tag && TAGS[it.tag] ? '<span class="aj-tag t-' + it.tag + '">' + esc(TAGS[it.tag]) + "</span>" : "";
+      if (it.versao) tag = '<span class="aj-tag t-versao">' + (it.versao === "3.0" ? "Novo na 3.0" : "Só até a 2.20") + "</span>" + tag;
       return '<li class="aj-item" id="' + it.id + '"><button type="button" class="aj-row" aria-expanded="false" aria-controls="' + it.id + '-d">' +
         '<span class="aj-name"><span class="aj-n">' + highlight(it.nome, ws) + "</span>" +
         (second || tag ? '<span class="aj-en">' + tag + (second ? "<span>" + esc(second) + "</span>" : "") + "</span>" : "") + "</span>" +
@@ -829,9 +835,10 @@
     }
     function renderAll() {
       fwSeg.set(st.fw);
+      if (st.tag === "v3" && st.fw !== "oficial") st.tag = "";   // só a linha oficial tem a v3.0
       var ws = words(st.q), groups = D[st.fw].grupos, total = 0, nav = [];
       var html = groups.map(function (g, gi) {
-        var items = g.itens.filter(function (it) { return (!st.tag || it.tag === st.tag) && (!ws.length || matches(busca(it, g), ws)); });
+        var items = g.itens.filter(function (it) { return passa(it, st.tag) && (!ws.length || matches(busca(it, g), ws)); });
         total += items.length;
         if (!items.length) return "";
         nav.push([gi, g, items.length]);
@@ -847,7 +854,7 @@
       chips.innerHTML = links;
       side.innerHTML = links;
       $(".aj-count", root).textContent = ws.length || st.tag ? (total === 1 ? "1 ajuste" : total + " ajustes") +
-        (st.tag ? " em " + (TAGS[st.tag] || "") : "") : "";
+        (st.tag ? " em " + (st.tag === "v3" ? "Novo na 3.0" : TAGS[st.tag] || "") : "") : "";
       spy();
       if (st.view === "brasil") renderBrasil();
     }

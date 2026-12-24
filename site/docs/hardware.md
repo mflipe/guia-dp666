@@ -15,14 +15,16 @@ O sintonizador, o teclado e o relógio dividem o mesmo barramento I²C do ESP32,
 | Sensibilidade em FM | ≤0,5 µV (S/N 30 dB) |
 | Sensibilidade em SW, MW e LW | ≤10 µV (S/N 20 dB) |
 | Seletividade | ≥60 dB |
-| FM | 65 a 108 MHz, bordas configuráveis |
+| FM | 65 a 108 MHz, bordas configuráveis; na v3.0, de 46 a 327 MHz |
 | OIRT | passo de 30 kHz |
-| SW | 1700 a 27000 kHz, passo de 5 kHz |
+| SW | 1700 a 27000 kHz, passo de 5 kHz; na v3.0, até 32766 kHz |
 | MW | 522 a 1791 kHz (9 kHz) ou 520 a 1720 kHz (10 kHz) |
-| LW | 144 a 513 kHz, passo de 9 kHz |
-| AIR | só com conversor externo |
+| LW | 144 a 513 kHz, passo de 9 kHz; na v3.0, desde 5 kHz |
+| VHF e faixa aérea | 108 a 327 MHz, só com a linha oficial v3.0; no Megatron, só com conversor externo |
 | Bateria | 3,7 V, 5000 mAh (18,5 Wh); cerca de 350 mA e 15 h de uso, dados da DEEPELEC, não medidos pelo guia |
 | Medidas | 142×30×80 mm, 300 g |
+
+O que passa de 144 kHz a 27 MHz no AM e de 65 a 108 MHz no FM é recurso do firmware v3.0, fora do que a NXP especifica para o TEF6686: recebe, mas sem sensibilidade declarada.
 
 ## Por dentro do rádio
 
@@ -50,7 +52,7 @@ Depois do transistor, três reguladores de 3,3 V dividem as cargas: o U5 aliment
 - **Carga:** o TP4056 (U20) carrega a bateria com cerca de 0,9 A, valor definido pelo resistor R104, de 1,3 kΩ. Por isso o carregador de 1 A basta, e uma carga completa leva mais de 5 horas. Como o carregador fica antes do transistor, a bateria carrega com a chave em OFF.
 - **USB-C:** a porta tem os resistores de 5,1 kΩ que os carregadores USB-C exigem, então funciona também com cabo USB-C nas duas pontas. A ponte USB-serial (CH340N) é alimentada pelo cabo, e não pela bateria.
 - **Temperatura:** o sensor de temperatura do TP4056 não é usado, então a carga não para se a bateria esquentar. Carregue longe do sol e de fontes de calor.
-- **LED de carga:** duplo, atrás de um guia de luz. Pelo esquema V2.5.3, fica vermelho enquanto carrega e azul quando termina.
+- **LED de carga:** duplo, atrás de um guia de luz. Fica vermelho enquanto carrega. Quando termina, fica azul, pelo esquema V2.5.3, ou verde, segundo o manual.
 - **Leitura da bateria:** dois resistores de 100 kΩ entregam metade da tensão ao GPIO 13.
 
 ## Caminho do som

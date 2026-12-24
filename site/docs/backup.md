@@ -14,7 +14,7 @@ Um backup completo do flash guarda tudo: firmware, configurações, memórias e 
 | spiffs | 0x310000 | 896 KB | logos, esquemas, planos, nomes e My settings |
 | coredump | 0x3F0000 | 64 KB | registro de falhas |
 
-Os pacotes analisados do Mod17 e da v2.20 usam o mesmo mapa.
+Os pacotes analisados do Mod17 e da v2.20 usam o mesmo mapa. A v3.0 da linha oficial usa outro, descrito em [Compilar o código](#backup--compilar-o-código).
 
 ## Modo de gravação
 
@@ -55,23 +55,29 @@ O script do pacote usa o esptool a 921600 baud, modo DIO, 80 MHz e 4 MB. Ele gra
 
 ### Pacote pronto
 
-O GitHub do PE5PVB tem uma página de Releases, com as versões mais estáveis, que nem sempre são as mais novas. Os pacotes com ARS no nome são dos kits da AmateurRadioShop. Para o DP-666, prefira o pacote da DEEPELEC, já preparado para ele.
+Há dois lugares confiáveis:
+
+- **v3.0, na [página de releases do PE5PVB](https://github.com/PE5PVB/TEF6686_ESP32/releases):** traz uma compilação pronta para o DP-66X. Baixe essa, e o pacote completo (bootloader, partições e firmware): o mapa da memória mudou, e gravar só o firmware não basta. Pacotes com ARS no nome são dos kits da AmateurRadioShop.
+- **v2.20.8, no [site da DEEPELEC](https://www.deepelec.com/en/dp-666/):** o pacote que o fabricante publica para o DP-666.
+
+O guia ainda não gravou a v3.0 num DP-666. Os passos abaixo são os da v2.20 e do Megatron; se o pacote trouxer instruções próprias, siga as dele.
 
 1. Coloque o rádio no modo de gravação (veja acima). A wiki descreve o jeito genérico: segurar BOOT ao ligar o cabo USB, com o rádio ligado e a tela apagada.
-2. Descompacte o pacote e rode o `flash.bat`.
+2. Descompacte o pacote e rode o `flash.bat` (ou o arquivo de gravação que vier nele).
 3. Informe a porta COM. Se o script não listar as portas, abra o Gerenciador de Dispositivos (Win+R e `devmgmt.msc`) e veja em Portas.
 4. Espere a mensagem "Leaving... Hard resetting via RTS pin...". Desligue o rádio, tire o cabo e ligue de novo.
 
 ### Compilar o código
 
-É o caminho para ter as correções que saíram depois do último pacote, como as do teclado e do sintonizador de novembro de 2026.
+É o caminho para quem quer mudar o firmware ou ter as correções que saírem depois da v3.0. Quem só quer usar o rádio pode ficar com o pacote pronto.
 
 1. Baixe o código com `git clone https://github.com/PE5PVB/TEF6686_ESP32` ou pelo ZIP do repositório.
 2. No Arduino IDE, em Preferences, acrescente o endereço de placas `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`. Depois instale o pacote esp32 da Espressif, na versão 3.x, pelo Boards Manager e escolha a placa ESP32 Dev Module.
-3. Instale as bibliotecas listadas no começo do arquivo TEF6686_ESP32.ino, cada uma pelo link que está lá: ESP32Time, Time (TimeLib), TFT_eSPI na versão do PE5PVB (TFT_eSPI_DynamicSpeed), Hash e RX8010SJ. Use Sketch → Include Library → Add .ZIP Library, sem descompactar os ZIPs.
+3. Instale as bibliotecas listadas no começo do arquivo TEF6686_ESP32.ino, cada uma pelo link que está lá: ESP32Time, Time (TimeLib), TFT_eSPI na versão do PE5PVB (TFT_eSPI_DynamicSpeed), Hash e RX8010SJ. A v3.0 também pede a PNGdec, 1.1.6 ou mais nova, que está no Library Manager. Use Sketch → Include Library → Add .ZIP Library, sem descompactar os ZIPs.
 4. Em Partition scheme, escolha Custom.
+5. Abra `src/config.h` e tire o `//` da frente de `#define DEEPELEC_DP_66X`. Isso ativa os padrões do DP-666 na v3.0. No PlatformIO, basta compilar o ambiente `dp666`.
 
-No arquivo `User_Setup.h` da biblioteca TFT_eSPI (em Documents/Arduino/libraries/TFT_eSPI), deixe ativas só as linhas abaixo e comente todo o resto. A primeira linha ativa os padrões do DP-666.
+No arquivo `User_Setup.h` da biblioteca TFT_eSPI (em Documents/Arduino/libraries/TFT_eSPI), deixe ativas só as linhas abaixo e comente todo o resto. A primeira só é necessária até a v2.20, que lia dali os padrões do DP-666.
 
 ```
 #define DEEPELEC_DP_66X
@@ -90,13 +96,13 @@ No arquivo `User_Setup.h` da biblioteca TFT_eSPI (em Documents/Arduino/libraries
 Se aparecer ruído perto de 90 MHz, diminua o `SPI_FREQUENCY`. Para gravar, clique em Verify, escolha a porta em Tools → Port, coloque o rádio no modo de gravação e clique em Upload. No fim aparece "Done uploading".
 
 !!! warning "O código atual usa outro mapa de partições"
-    Desde 16/02/2026, o `partitions.csv` do repositório dá mais espaço ao firmware e menos aos arquivos. Na v2.20.12, são nvs de 16 KB, firmware de 3.776 KB, coredump de 64 KB e área de arquivos de 192 KB, sem OTA. O mapa dos pacotes analisados acima tem firmware de 3.072 KB e área de arquivos de 896 KB. Ao trocar de mapa, a área de arquivos é recriada e o logbook começa vazio; as configurações também podem voltar ao padrão. Faça o backup completo antes e, para voltar, restaure o backup inteiro.
+    Desde 16/02/2026, o `partitions.csv` do repositório dá mais espaço ao firmware e menos aos arquivos. Na v3.0.0, são nvs de 16 KB, firmware de 3.776 KB e área de arquivos de 256 KB, a partir de 0x3C0000, sem coredump e sem OTA. Na v2.20.12, o coredump ocupava 64 KB, e a área de arquivos, 192 KB. O mapa dos pacotes analisados acima tem firmware de 3.072 KB e área de arquivos de 896 KB. Ao trocar de mapa, a área de arquivos é recriada e o logbook começa vazio; as configurações também podem voltar ao padrão. Faça o backup completo antes e, para voltar, restaure o backup inteiro.
 
 ## Depois de gravar
 
 - Calibre o toque e reconfigure o Wi-Fi.
 - Confira o fuso, o servidor NTP e os ajustes da [Configuração para o Brasil](brasil.md).
-- Baixe firmwares só do site da DEEPELEC, que alerta para a existência de clones. Pacotes de repositórios de clones podem ser de outra placa.
+- Baixe firmwares só do site da DEEPELEC, que alerta para a existência de clones, ou do GitHub do PE5PVB. Pacotes de repositórios de clones podem ser de outra placa.
 
 ## Fontes
 
@@ -106,6 +112,7 @@ Se aparecer ruído perto de 90 MHz, diminua o `SPI_FREQUENCY`. Para gravar, cliq
 - [SparkFun — como instalar o driver CH340, com os links da WCH](https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers)
 - [Wiki do TEF6686_ESP32 — Installing the software](https://github.com/PE5PVB/TEF6686_ESP32/wiki/Installing-the-software)
 - [PE5PVB — Releases](https://github.com/PE5PVB/TEF6686_ESP32/releases/)
+- [PE5PVB — v3.0, notas do lançamento (23/12/2026)](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)
 - [PE5PVB — partitions.csv atual](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/partitions.csv)
 - [PE5PVB — histórico do partitions.csv](https://github.com/PE5PVB/TEF6686_ESP32/commits/main/partitions.csv)
 - [Random Nerd Tutorials — ESP32 no Arduino IDE](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/)

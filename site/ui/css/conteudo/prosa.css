@@ -20,6 +20,11 @@
 .admonition.tip .admonition-title::before { content: "Dica"; color: var(--ok); }
 .admonition.warning .admonition-title::before { content: "Cuidado"; color: var(--warn); }
 .admonition.danger .admonition-title::before { content: "Perigo"; color: var(--danger); }
+/* o rótulo do aviso no idioma da página */
+:lang(en) .admonition-title::before { content: "Note"; }
+:lang(en) .admonition.tip .admonition-title::before { content: "Tip"; }
+:lang(en) .admonition.warning .admonition-title::before { content: "Caution"; }
+:lang(en) .admonition.danger .admonition-title::before { content: "Danger"; }
 .src { font: 500 0.72rem var(--font-mono); color: var(--muted); padding: 1px 6px; white-space: nowrap; vertical-align: 0.06em; background: var(--surface-2); border-radius: 3px; }
 /* referências externas */
 .prose .refs { list-style: none; padding: 0; margin: 12px 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }

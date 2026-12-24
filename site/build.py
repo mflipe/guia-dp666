@@ -338,6 +338,8 @@ def ajustes_leitura(D):
             out.append('<dl class="le-ajustes">')
             for it in g["itens"]:
                 nome = esc(it["nome"]) + (f' <span class="aj-muted">({esc(it["en"])})</span>' if it.get("en") and it["en"] != it["nome"] else "")
+                if it.get("versao"):
+                    nome += f' <span class="aj-muted">· {esc(L["le_versao"][it["versao"]])}</span>'
                 kv = []
                 if it.get("padrao"):
                     kv.append(f'{esc(L["le_padrao"])}: {esc(it["padrao"])}')
@@ -345,6 +347,8 @@ def ajustes_leitura(D):
                     kv.append(f'{esc(L["le_br"])}: <strong>{esc(it["br"])}</strong>' + (f'. {it["motivo"]}' if it.get("motivo") else ""))
                 if it.get("valores"):
                     kv.append(f'{esc(L["le_valores"])}: {esc(it["valores"])}')
+                if it.get("antes") or it.get("v220"):
+                    kv.append(f'{esc(L["le_v220"])}: {esc(". ".join(x for x in (it.get("antes"), it.get("v220")) if x))}')
                 out.append(f'<dt id="{it["id"]}">{nome}</dt><dd>' + (f'<p>{it["html"]}</p>' if it.get("html") else "")
                            + (f'<p>{"<br>".join(kv)}</p>' if kv else "") + "</dd>")
             out.append("</dl>")
@@ -400,7 +404,7 @@ def escrever_leitura(rendered, page, app):
     for i, (f, route, nav_title, group, title, body, toc, n_src) in enumerate(rendered):
         if route == "inicio":
             continue
-        corpo = glossario.ligar(render(doc(f), route)[1], route, LANG) if route == "problemas" else body   # Problemas: as categorias em texto
+        corpo = empilhar_tabelas(glossario.ligar(render(doc(f), route)[1], route, LANG)) if route == "problemas" else body   # Problemas: as categorias em texto
 
         def ferramenta(m):
             nota_ = (f'<div class="le-ferramenta"><p>{esc(L["le_ferramenta"])} '
@@ -446,6 +450,37 @@ def marcar_links_soltos(body):
     """Marca com .so-link os itens de lista e as células de tabela que só têm um link (as listas de fontes, por
     exemplo). Esses links ganham área de toque de 44 px de altura no celular (ui/css/acesso/toque.css)."""
     return re.sub(r"<(li|td)>(<a\b[^>]*>(?:(?!</a>).)*?</a>)</\1>", r'<\1 class="so-link">\2</\1>', body, flags=re.S)
+
+
+def empilhar_tabelas(body):
+    """Tabelas de três ou mais colunas: no celular, cada linha vira um bloco, com a primeira célula de título e as
+    outras com o nome da coluna ao lado (data-l; ui/css/conteudo/tabelas.css). Os papéis ARIA vão escritos porque
+    display: block tira a semântica de tabela em alguns navegadores. Na página de códigos já é assim (cod-tabela)."""
+    def tabela(m):
+        t = m.group(0)
+        cab = [re.sub(r"<[^>]+>", "", x).strip() for x in re.findall(r"<th\b[^>]*>(.*?)</th>", t, re.S)]
+        if len(cab) < 3:
+            return t
+
+        def linha(lm):
+            n = -1
+
+            def celula(cm):
+                nonlocal n
+                n += 1
+                classe, dentro = cm.group(1) or "", cm.group(2)
+                if n == 0:
+                    return f'<td role="cell"{classe}>{dentro}</td>'
+                if "so-link" not in classe:   # o texto num elemento só, para a grade ter duas partes: o nome e o valor
+                    dentro = f'<div class="tb-v">{dentro}</div>'
+                return f'<td role="cell" data-l="{html.escape(html.unescape(cab[n]), quote=True)}"{classe}>{dentro}</td>'
+            return re.sub(r'<td( class="[^"]*")?>(.*?)</td>', celula, lm.group(0), flags=re.S)
+        t = re.sub(r"<tbody>.*?</tbody>", lambda b: re.sub(r"<tr[^>]*>.*?</tr>", linha, b.group(0), flags=re.S), t, flags=re.S)
+        t = t.replace("<table>", '<table role="table">').replace("<thead>", '<thead role="rowgroup">') \
+             .replace("<tbody>", '<tbody role="rowgroup">').replace("<tr>", '<tr role="row">')
+        t = re.sub(r"<th\b", '<th role="columnheader" scope="col"', t)
+        return t.replace('<div class="table-wrap">', '<div class="table-wrap tb-pilha">', 1)
+    return re.sub(r'<div class="table-wrap"><table>.*?</table></div>', tabela, body, flags=re.S)
 
 
 def marcar_codigos(body, cods):
@@ -656,9 +691,11 @@ def linha_meta(route, n_src):
         quando = L["meta_hist"].format(d=datas.escrever(rev, LANG)) if rev else ""
     elif v:
         quando = f'<a href="#atualizacoes">{L["meta_ok"].format(d=datas.escrever(v, LANG))}</a>'
+        if rev and rev > v:   # o texto mudou depois da conferência completa: as duas datas aparecem
+            quando += ", " + L["meta_atual"].format(d=datas.escrever(rev, LANG))
     else:
         quando = L["meta_rev"].format(d=datas.escrever(rev, LANG)) if rev else L["meta_sem"]
-    fontes = (L["src_n"].format(n=n_src) if n_src != 1 else L["src_1"]) if n_src else ""
+    fontes = f'<span class="nw">{L["src_n"].format(n=n_src) if n_src != 1 else L["src_1"]}</span>' if n_src else ""
     return " · ".join(x for x in (quando, fontes) if x)
 
 
@@ -676,6 +713,7 @@ def build():
             body = marcar_codigos(body, codigos())
         body = marcar_links_soltos(body)
         body = glossario.ligar(body, route, LANG)   # a primeira vez de cada termo leva ao glossário
+        body = empilhar_tabelas(body)
         n_src = n_sources if f == "fontes" else count_sources(md_text)
         rendered.append((f, route, nav_title, group, title, body, toc, n_src))
         index += search_sections(route, title, re.sub(r'<div class="tool tool-embed".*?</div>', " ", body, flags=re.S))

@@ -1,7 +1,9 @@
 """Todas as opções de menu dos dois firmwares, com tipo, valores possíveis, padrão e recomendação para o Brasil.
 
-Linha oficial: lida no código-fonte da v2.20.12 (gui.cpp: MenuUpDown e os submenus de Definições;
-TEF6686_ESP32.ino: DefaultSettings, compilação DEEPELEC_DP_66X, com DYNAMIC_SPI_SPEED e sem HAS_AIR_BAND).
+Linha oficial: lida no código-fonte da v3.0.0 (gui.cpp: MenuUpDown e os submenus de Definições;
+TEF6686_ESP32.ino: DefaultSettings, compilação DEEPELEC_DP_66X, com DYNAMIC_SPI_SPEED e HAS_AIR_BAND). O pacote
+do site da DEEPELEC ainda é o v2.20.8, então o que mudou entre as duas fica marcado: versao "3.0" (só existe a partir
+dela) ou "2.20" (só existe até ela), antes (onde a opção ficava) e v220 (o que era diferente).
 Megatron Mod17: manual oficial V1.1 (M), changelog da DEEPELEC (C), strings do firmware (F, não oficial),
 wiki da linha oficial (W) e opção vista num aparelho (O). As listas estão na ordem em que o rádio as percorre.
 
@@ -41,9 +43,10 @@ def V(resumo, nota=""):
     return {"tipo": "leitura", "resumo": resumo, "nota": nota}
 
 
-def o(nome, en, spec, padrao="", desc="", sub="", br="", guia=""):
+def o(nome, en, spec, padrao="", desc="", sub="", br="", guia="", versao="", antes="", v220="", idnome=""):
+    # idnome: o nome antigo de uma opção que mudou de nome, para o endereço (id) dela continuar o mesmo
     return {"nome": nome, "en": en, "spec": spec, "padrao": padrao, "desc": desc, "sub": sub, "br": br,
-            "guia": guia or en, "fontes": "", "adv": False}
+            "guia": guia or en, "fontes": "", "adv": False, "versao": versao, "antes": antes, "v220": v220, "idnome": idnome}
 
 
 def m(nome, spec, fontes, padrao="", desc="", br="", adv=False, guia=""):
@@ -57,7 +60,7 @@ LANGS = ["English", "Nederlands", "Polski", "Hrvatski", "Ελληνικά", "Rom
 THEMES = ["Essence", "Cyan", "Crimson", "Monochrome", "Volcano", "Dendro", "Sakura", "Whiteout", "Tangerine",
           "Ocean", "Indigo", "Queer", "GoldBrite", "Bubblegum", "Aurora", "Ember", "Glacier"]
 # cores de cada tema, geradas por scripts/temas.py a partir do código do firmware: para cada papel
-# (fundo, moldura, frequência...), o hex, o nome da cor no firmware e o valor RGB565. Linha oficial: v2.20.12.
+# (fundo, moldura, frequência...), o hex, o nome da cor no firmware e o valor RGB565. Linha oficial: v3.0.0 (as cores são as mesmas da v2.20.12).
 # Megatron: o código é fechado, então vale a linha oficial em 532c4ef (01/09/2024), o estado mais novo com os
 # mesmos 13 temas em comum (ainda chama o Queer de Maroon e não tem o Bubblegum). Chinese Red e Retro ficam
 # sem prévia até termos fotos da tela.
@@ -87,6 +90,7 @@ EDGE_LOW = ("Girando para um lado, sobe 0,1 MHz; para o outro, desce 1 MHz. "
             "Para ir de 87,5 a 76,1 MHz, desça 12 vezes, até 75,5, e suba 6.")
 EDGE = "Girando para um lado, sobe 0,1 MHz; para o outro, desce 1 MHz."
 DA, DE = "Definições do aparelho", "Definições do ecrã"
+CP, CE = "Configurações principais", "Configurações de exibição"
 
 OFICIAL = [
     ("Configurações principais", [], [
@@ -98,25 +102,37 @@ OFICIAL = [
           desc="Para rádios com encoder óptico no lugar do mecânico."),
         o("Inverter cores", "Invert colors", T(), "Desligado", sub=DA,
           desc="Inverte as cores da tela, para painéis que precisam disso."),
+        o("Rodar ecrã 180°", "Flip screen 180°", T(), "Ligado", sub=DA, antes=f"{CE} → {DE}",
+          desc="Gira a imagem da tela. A compilação para o DP-66X já vem girada."),
         o("ARS display", "ARS display", T(), "Desligado", sub=DA,
           desc="Para rádios com a tela da versão ARS. Deixe desligado no DP-666."),
         o("Medidor analógico", "Analog meter", A("Põe o ponteiro em escala completa, para ajustar."), sub=DA,
           desc="Calibra um medidor analógico de sinal. O DP-666 não tem esse medidor."),
+        o("Calibração da tela de toque", "Touch calibration", A("Pede confirmação: “Iniciar calibração?”"), sub=DA,
+          antes=f"{CE} → {DE}", desc="Calibra o toque. Só aparece no modelo Toque portátil."),
         o("Reposição de fábrica", "Factory reset", A("Pede confirmação: “Apagar definições e estações guardadas?”"), sub=DA,
           desc="Volta todos os ajustes ao padrão e apaga as memórias."),
+        o("Velocidade dinâmica de SPI", "Dynamic SPI speed",
+          L("Predefinição", "10 MHz", "20 MHz", "30 MHz", "40 MHz", "50 MHz", "60 MHz", "Auto",
+            nota="Predefinição usa a velocidade fixa da compilação."), "Auto", sub=DA, antes=CP),
+        o("Sobre o software", "About", V("Versão e créditos dos desenvolvedores e colaboradores."), "", guia="-", sub=DA,
+          antes="último item do menu principal"),
         o("Parar tela de despertar ao sintonizar", "Stop screen wake on tune", T(), "Desligado"),
         o("Desligamento automático", "Auto Power off", L("Desligado", "15 min", "30 min", "60 min", "90 min"), "Desligado"),
-        o("Usar squelch", "Use squelch", L("Ligado", "Desligado", "Auto"), "Ligado", br="Desligado"),
+        o("Usar squelch", "Use squelch", L("Desligado", "Ligado", "Auto", "Fixo de −10 a 89 dBµV", "Fixo ST",
+            nota="Fixo ST só abre o som em emissoras recebidas em estéreo."), "Ligado", br="Desligado",
+          v220="só Ligado, Desligado e Auto."),
         o("FM AGC", "FM AGC", R(84, 92, 1, "dBµV"), "92 dBµV", br="92 dBµV"),
         o("AM AGC", "AM AGC", R(94, 102, 1, "dBµV"), "100 dBµV"),
         o("Selecionar faixa FM", "Select FM Band", L("FM, OIRT", "OIRT", "FM", "Nenhum"), "FM, OIRT"),
         o("Selecionar faixa AM", "Select AM Band",
-          L("LW, AM, SW", "LW, AM", "LW, SW", "AM, SW", "LW", "AM", "SW", "Nenhum",
-            nota="Com o menu em português, a faixa MW (ondas médias) aparece como AM."), "LW, AM, SW"),
+          L("LW, AM, SW, VHF", "LW, AM", "LW, SW", "AM, SW", "LW", "AM", "SW", "Nenhum", "LW, AM, SW", "LW, AM, VHF",
+            "LW, SW, VHF", "AM, SW, VHF", "LW, VHF", "AM, VHF", "SW, VHF", "VHF",
+            nota="Com o menu em português, a faixa MW (ondas médias) aparece como AM."), "LW, AM, SW, VHF",
+          v220="sem a faixa VHF, que chegou na v3.0. As outras combinações são as mesmas."),
         o("Pressione o botão banda por 5 seg.", "5 sec. bandbutton press", L("Desligar", "Tela desligada", "Inativo"), "Desligar"),
-        o("Velocidade dinâmica de SPI", "Dynamic SPI speed",
-          L("Predefinição", "10 MHz", "20 MHz", "30 MHz", "40 MHz", "50 MHz", "60 MHz", "Auto",
-            nota="Predefinição usa a velocidade fixa da compilação."), "Auto"),
+        o("Região", "Region", L("Europa", "Estados Unidos DB", "Estados Unidos", "Canadá"), "Europa", br="Europa",
+          antes="Configurações RDS"),
     ]),
     ("Configurações de áudio", [], [
         o("Definir volume", "Set volume", R(-10, 10, 1, "dB", nota="Para nas pontas, sem voltar ao início."), "0 dB"),
@@ -126,6 +142,7 @@ OFICIAL = [
         o("Frequência do canto de corte alto", "High cut corner frequency", R(1500, 7000, 100, "Hz"), "7000 Hz"),
         o("Definir limiar de corte alto", "High cut threshold", R(20, 60, 1, "dBµV", off=True), "Desligado"),
         o("Desênfase FM", "FM deemphasis", L("Desligado", "50 µs", "75 µs"), "50 µs", br="50 µs"),
+        o("Squelch PI", "PI squelch", T(), "Desligado", versao="3.0"),
     ]),
     ("Configurações de exibição", [], [
         o("Idioma", "Language", L(*LANGS), "English"),
@@ -136,43 +153,42 @@ OFICIAL = [
         o("Opções de bateria", "Battery options", L("Desligado", "Mostrar voltagem", "Mostrar porcentagem"), "Mostrar voltagem"),
         o("Unidade de medidor de sinal", "Signalmeter unit", L("dBµV", "dBf", "dBm"), "dBµV"),
         o("Mostrar relógio", "Show clock", T(), "Ligado"),
-        o("Tema", "Theme", dict(L(*THEMES, nota="Aurora, Ember e Glacier só existem no código da v2.20.12; o pacote "
-                                "v2.20.8 da DEEPELEC tem os outros 14. Nos pacotes v2.11.x, o Queer se chama Maroon, com "
+        o("Tema", "Theme", dict(L(*THEMES, nota="Depois dos 17 temas de fábrica vêm até 3 temas seus e o item Editar tema, que chegou "
+                                "na v3.0. Aurora, Ember e Glacier existem a partir da v2.20.12; o pacote v2.20.8 da "
+                                "DEEPELEC tem os outros 14. Nos pacotes v2.11.x, o Queer se chama Maroon, com "
                                 "as mesmas cores, e o Bubblegum aparece a partir da v2.11.5. O Whiteout é o único tema "
                                 "claro."), paleta=THEME_PALETTE, nomes=THEME_NAMES, previa="tema"), "Essence"),
         o("Fonte de frequência", "Frequency font",
           dict(L(*FONTS, nota="Essas fontes só têm os algarismos e o ponto. A Comic saiu do código em dezembro de 2025, "
                               "para liberar espaço no flash; os pacotes da DEEPELEC até a v2.20 ainda a trazem."),
                previa="fonte"),
-          "Aura2", sub=DE, desc="Fonte dos números da frequência."),
-        o("Rodar ecrã 180°", "Flip screen 180°", T(), "Ligado", sub=DE,
-          desc="Gira a imagem da tela. A compilação para o DP-66X já vem girada."),
-        o("Teclado frequência", "Frequency keypad", T(), "Ligado", sub=DE,
+          "Aura2", antes=f"{CE} → {DE}", desc="Fonte dos números da frequência."),
+        o("Teclado frequência", "Frequency keypad", T(), "Ligado", sub=DE, versao="2.20",
           desc="Teclado numérico na tela, para digitar a frequência."),
-        o("Calibração da tela de toque", "Touch calibration", A("Pede confirmação: “Iniciar calibração?”"), sub=DE,
-          desc="Calibra o toque. Só aparece no modelo Toque portátil."),
     ]),
     ("Configurações RDS", [], [
         o("Mostrar erros RDS", "Show RDS errors", L("Desligado", "Pequeno", "Grande"), "Pequeno"),
-        o("Região", "Region", L("Europa", "Estados Unidos DB", "Estados Unidos", "Canadá"), "Europa", br="Europa"),
+        o("Comutação EON TA", "EON TA switch", T(), "Desligado", versao="3.0"),
         o("Mostrar sublinhado no RDS", "Show underscore in RDS", L("Desligado", "PS apenas", "Ligado"), "Desligado"),
         o("Filtro RDS", "RDS filter", T(), "Ligado"),
         o("Mostrar erros PI", "Show PI errors", T(), "Desligado"),
         o("Usar AF", "Use AF", L("Desligado", "Ligado / REG ligado", "Ligado / REG desligado",
                                  nota="Fica desligado quando há um conversor configurado."), "Desligado", br="Desligado"),
-        o("Buffering RT", "RT buffering", T(), "Ligado", desc="Mostra o RadioText completo, em vez de letra por letra."),
+        o("Mostrar RT bruto", "Show raw RT", T(), "Desligado", versao="3.0"),
+        o("Buffering RT", "RT buffering", T(), "Ligado", versao="2.20", desc="Mostra o RadioText completo, em vez de letra por letra."),
         o("Classificar AF automaticamente", "Auto sort AF", T(), "Ligado"),
         o("PS rápido", "Fast PS", L("Desligado", "Inicial", "Sempre"), "Inicial",
           desc="Mostra o nome da emissora mais rápido, com risco de lixo na tela."),
-        o("Mostrar PS longo", "Show long PS", T(), "Ligado",
+        o("Mostrar PS longo", "Show long PS", L("Desligado", "Ligado", "PS + LPS"), "Ligado",
+          v220="só Ligado e Desligado.",
           desc="Mostra o nome longo da emissora (Long PS), quando ela transmite."),
     ]),
     ("Configurações FM", [], [
         o("Definir deslocamento do conversor", "Converter offset", R(200, 2400, 1, "MHz", off="0"), "0"),
-        o("Definir borda da faixa baixa", "Low band edge", R(65, 107.9, None, "MHz", nota=EDGE_LOW), "87,5 MHz",
-          br="76,1 MHz", desc="Limite inferior da faixa de FM. Em 76,1 MHz, a faixa cobre o FM estendido."),
-        o("Definir borda da faixa alta", "High band edge", R(66, 108, None, "MHz", nota=EDGE), "108,0 MHz",
-          br="108,0 MHz", desc="Limite superior da faixa de FM."),
+        o("Definir borda da faixa baixa", "Low band edge", R(46, 326.1, None, "MHz", nota=EDGE_LOW), "87,5 MHz",
+          br="76,1 MHz", v220="de 65 a 107,9 MHz.", desc="Limite inferior da faixa de FM. Em 76,1 MHz, a faixa cobre o FM estendido."),
+        o("Definir borda da faixa alta", "High band edge", R(47, 327.1, None, "MHz", nota=EDGE), "108,0 MHz",
+          br="108,0 MHz", v220="de 66 a 108 MHz.", desc="Limite superior da faixa de FM."),
         o("Definir deslocamento de nível", "Level offset", R(-25, 15, 1, "dB"), "0 dB"),
         o("Definir limiar de nível baixo", "Low level threshold", R(-15, 30, 1, "dBµV"), "−15 dBµV",
           desc="Abaixo desse nível, o rádio trata o sinal como fraco e acinzenta o RDS e a modulação."),
@@ -180,13 +196,14 @@ OFICIAL = [
         o("Supressor de ruído FM", "FM Noise blanker", R(50, 150, 1, "%", off=True), "Desligado"),
         o("Passo padrão FM", "FM default stepsize", L("50 kHz", "100 kHz", "200 kHz"), "100 kHz", br="200 kHz",
           desc="Passo do encoder no FM. O código soma o passo a partir da borda da faixa, por isso a borda decide em que decimais a sintonia para."),
-        o("FMSI melhoria do som estéreo", "FMSI stereo improvement", T(), "Ligado"),
+        o("FMSI melhoria do som estéreo", "FMSI stereo improvement", T(), "Ligado",
+          v220="não age no DP-666."),
         o("Sensibilidade da varredura", "Scan sensitivity", R(1, 30, 1), "4"),
     ]),
     ("Configurações AM", [], [
         o("Silenciamento suave AM", "Softmute AM", T(), "Ligado"),
         o("Supressor de ruído AM", "AM Noise blanker", R(50, 150, 1, "%", off=True), "Desligado"),
-        o("Deslocamento de nível de RF AM", "AM RF Level offset", R(-50, 15, 1, "dB"), "0 dB",
+        o("Deslocamento de nível de RF AM", "AM RF Level offset", R(-41, 15, 1, "dB"), "0 dB", v220="de −50 a +15 dB.",
           desc="Compensa perda ou ganho de sinal antes do rádio, no AM."),
         o("Mostrar comprimento de onda SW", "Show SW wavelength", T(), "Ligado",
           desc="Mostra a faixa de ondas curtas em metros, como 49 m, junto da frequência."),
@@ -195,8 +212,11 @@ OFICIAL = [
         o("Limiar do CoChannel Det", "CoChannel Detector threshold", R(1, 15, 1), "3", guia="CoChannel Detector",
           desc="Contagem que o detector de co-canal precisa atingir para avisar."),
         o("AM Ganho da antena", "AM Antenna gain", R(6, 36, 6, "dB", off=True), "Desligado"),
-        o("Tamanho padrão da etapa AM", "MW default stepsize", L("9 kHz", "10 kHz"), "9 kHz", br="10 kHz"),
+        o("Tamanho padrão da etapa LW/MW", "LW/MW default stepsize", L("9 kHz", "10 kHz"), "9 kHz", br="10 kHz",
+          idnome="Tamanho padrão da etapa AM", v220="o nome é Tamanho padrão da etapa AM (MW default stepsize)."),
         o("Sensibilidade da varredura", "Scan sensitivity", R(1, 30, 1), "4"),
+        o("Baixar horário EiBi", "Download EiBi schedule", A("Baixa a tabela pelo Wi-Fi, que precisa estar conectado."), "",
+          versao="3.0"),
     ]),
     ("Conectividade e relógio", [], [
         o("Modo USB", "USB mode", L("XDRGTK", "RDS Spy"), "XDRGTK"),
@@ -239,8 +259,8 @@ OFICIAL = [
     ("Memória automática", [], [
         o("Iniciar memória automática", "Start auto memory", A("Busca as estações e grava nas memórias."), "",
           desc="Preenche as memórias numa faixa de frequências e num intervalo de posições."),
-        o("Iniciar frequência", "Start frequency", R(65, 107.9, None, "MHz", nota=EDGE), "87,5 MHz", desc="Início da busca."),
-        o("Parar frequência", "Stop frequency", R(66, 108, None, "MHz", nota=EDGE), "108,0 MHz", desc="Fim da busca."),
+        o("Iniciar frequência", "Start frequency", R(46, 326.1, None, "MHz", nota=EDGE), "87,5 MHz", v220="de 65 a 107,9 MHz.", desc="Início da busca."),
+        o("Parar frequência", "Stop frequency", R(47, 327.1, None, "MHz", nota=EDGE), "108,0 MHz", v220="de 66 a 108 MHz.", desc="Fim da busca."),
         o("Iniciar canal de memória", "Start memory channel", R(1, 98, 1), "2", desc="Primeira posição a gravar."),
         o("Parar canal de memória", "Stop memory channel", R(2, 99, 1), "11", desc="Última posição a gravar."),
         o("Somente armazenar com RDS", "Only store with RDS", T(), "Ligado", desc="Só grava estações com RDS."),
@@ -250,8 +270,9 @@ OFICIAL = [
           desc="É o mesmo ajuste de Configurações FM → Sensibilidade da varredura."),
         o("Limpar canais de memória", "Clear memory channels", A("Apaga as memórias."), "", desc="Faça backup antes, se quiser guardá-las."),
     ]),
-    ("Sobre o software", [], [
-        o("Sobre o software", "About", V("Créditos dos desenvolvedores e colaboradores."), "", guia="-"),
+    ("Jogos", [], [
+        o("Jogos", "Games", A("Abre a lista: Snake, TEFris, TEF-Man, Invaders, TEF Bros e RDS Quiz."), "", guia="-",
+          antes="escondidos: segurar MODE por 3 s dentro do menu"),
     ]),
 ]
 

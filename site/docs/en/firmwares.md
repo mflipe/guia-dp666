@@ -5,7 +5,28 @@ The DP-666 accepts two firmware lines. Switching from one to the other is not an
 ## The two lines
 
 - **Megatron:** third-party firmware, closed source, focused on touch. According to DEEPELEC, it supports the physical keypad, reduces screen interference, improves MW and SW and only has Chinese and English. Published versions: mod15 (Oct 22 and Nov 3, 2024), mod16 (Feb 18, 2025) and mod17 (Apr 5, 2025, with RTC support). Judging by its internal strings, it was built on PE5PVB’s code from the v2.00 era, from December 2023.
-- **Official firmware (PE5PVB):** open source (GPLv3), with 23 languages, Portuguese and English among them. DEEPELEC’s packages range from v2.11.3 (August 2024) to v2.20.8 (February 2026, with RTC). On GitHub, the code is at v2.20.12, from Nov 13, 2026.
+- **Official firmware (PE5PVB):** open source (GPLv3), with 23 languages, Portuguese and English among them. DEEPELEC’s packages range from v2.11.3 (August 2024) to v2.20.8 (February 2026, with RTC). The newest version is v3.0, which PE5PVB released on GitHub on Dec 23, 2026, with a ready-made build for the DP-66X.
+
+## Which one to choose
+
+| You want | Firmware |
+| --- | --- |
+| To hear amateur radio (SSB and CW), aviation and other services, or to see the spectrum of the band | official firmware v3.0 |
+| The official firmware package the manufacturer publishes on its site, with months of use | official firmware v2.20.8 |
+| Scheduled reception plans, time-based memory channels and the other [exclusive features](mod17.md) | Megatron Mod17 |
+
+Whichever you pick, make a [full backup](backup.md) first. With it, going back takes a few minutes.
+
+## What v3.0 brought
+
+- **SSB, CW, SAM and narrow FM:** the radio now receives amateur radio and other services, with Morse, RTTY and PSK31 as text on the screen. No version did this before.
+- **VHF from 108 to 327 MHz:** aviation, amateur radio and VHF services.
+- **Spectrum on the screen:** of the whole band or of an FM station’s signal.
+- **AM with 14 filters,** from 1.8 to 17 kHz, and noise reduction. v2.20 has four filters.
+- **FMSI on the DP-666:** the stereo improvement that used to exist only on other chips.
+- **Rebuilt RDS,** with RDS2 logos, and the EiBi schedule, which names the station on shortwave.
+
+**What to weigh:** the version is only days old, and there are no published tests of SSB and VHF on a DP-666 yet. The first report from an owner, on the SWLing Post, praises the new AM filters and says the rest was still to be tested. The new controls are in [Using the official firmware](oficial.md).
 
 ## Megatron Mod17
 
@@ -21,32 +42,33 @@ The DP-666 accepts two firmware lines. Switching from one to the other is not an
 - **No recovery for a stuck tuner:** the official firmware got that fix on Nov 13, 2026 (see "Tuner: !None!" in [Common problems](problemas.md)).
 - **Uncertain integrations:** fm-dx-webserver compatibility arrived in the official firmware in v2.10, after Megatron’s base. Mod17 has some of those commands, but use with XDR-GTK and fm-dx-webserver has not been confirmed.
 
-## Official firmware (v2.20.x)
+## Official firmware
 
 ### Pros
 
 - **Open source and active development,** with menus in 23 languages.
-- **DP-666 support:** the firmware detects the keypad on its own at power-on, package v2.20.8 brought the RTC and several keypad fixes arrived in November 2026.
-- **Features Megatron doesn’t have:** a station log (logbook), saving memory channels from a PC and declared support for XDR-GTK and fm-dx-webserver.
-- **Recovery for a stuck tuner:** in the code since Nov 13, 2026.
+- **DP-666 support:** the firmware detects the keypad on its own at power-on, package v2.20.8 brought the RTC, several keypad fixes arrived in November 2026 and v3.0 has its own build for the DP-66X.
+- **Features Megatron doesn’t have:** SSB, VHF and spectrum (v3.0), a station log (logbook), saving memory channels from a PC and declared support for XDR-GTK and fm-dx-webserver.
+- **Recovery for a stuck tuner:** in the code since Nov 13, 2026, so v3.0 has it.
 
 ### Cons
 
 - **You lose Megatron’s exclusive features.**
 - **A different interface:** screens, menus and touch areas change, and touch has to be calibrated again.
 - **Nothing carries over:** settings and memory channels don’t move from one firmware to the other. If Mod17 answers the `s` command over USB, you can export the list of memory channels first.
-- **Ready-made package only up to v2.20.8,** from Feb 21, 2026. Later fixes only arrive by compiling the code (Arduino IDE or PlatformIO) or with a new package.
+- **DEEPELEC’s site stopped at v2.20.8,** from Feb 21, 2026. v3.0 comes straight from PE5PVB, and the manufacturer hasn’t published it yet (checked on Dec 24, 2026).
 
 !!! note "Compiling for the DP-666"
-    In the official code, the DP-666 defaults (Portable touch model, rotated screen, encoder direction and colors) only come if the build defines the `DEEPELEC_DP_66X` option. Without it, those items have to be set by hand after flashing. The step-by-step is in [Backup and flashing](backup.md), and everyday use in [Using the official firmware](oficial.md).
+    In the official code, the DP-666 defaults (Portable touch model, rotated screen, encoder direction and colors) only come if the build defines the `DEEPELEC_DP_66X` option. The DP-66X build of v3.0 already defines it. Without it, those items have to be set by hand after flashing: see [Upside-down screen](#problemas--startup-and-firmware). The step-by-step is in [Backup and flashing](backup.md), and everyday use in [Using the official firmware](oficial.md).
 
 ## How to test without risk
 
 1. Charge the battery and make a [full flash backup](backup.md).
 2. Export the memory channels with the `s` command over USB or take a photo of the list.
-3. Flash the official firmware package from DEEPELEC’s site: main switch ON, hold BOOT, press POWER and run `flash.bat`.
-4. Check that the model is set to Portable touch (Device settings), calibrate touch (power on holding BW + MODE) and set up Wi-Fi again.
-5. To go back, flash the backup. The radio returns exactly as it was, with the previous firmware, settings and memory channels.
+3. Download the official firmware: v2.20.8, from DEEPELEC’s site, or v3.0, from PE5PVB’s releases page. For v3.0, choose the DP-66X build and the complete package, because the memory map changed. The author warns that flashing only the firmware file isn’t enough.
+4. Flash it: main switch ON, hold BOOT, press POWER and run `flash.bat` or the flashing file that comes in the package.
+5. Check that the model is set to Portable touch (Device settings), calibrate touch (power on holding BW + MODE) and set up Wi-Fi again.
+6. To go back, flash the backup. The radio returns exactly as it was, with the previous firmware, settings and memory channels.
 
 ## Firmware screens
 
@@ -59,7 +81,7 @@ Two photos of the screen of a DP-666 running Megatron Mod17, taken for this guid
 
 <p class="fotos-credito">Photos: mflipe, under the CC BY 4.0 license. The station name and text are blurred.</p>
 
-The screenshots published by DEEPELEC are copyrighted, and the license of the images on PE5PVB’s wiki isn’t explicit. So the guide doesn’t copy them: each item below opens the image on the original site. There are no published screenshots of v2.20.12.
+The screenshots published by DEEPELEC are copyrighted, and the license of the images on PE5PVB’s wiki isn’t explicit. So the guide doesn’t copy them: each item below opens the image on the original site. Radio World shows a photo of a DP-666 running v3.0 in its launch story.
 
 <!--REFS:telas-->
 
@@ -67,6 +89,9 @@ The screenshots published by DEEPELEC are copyrighted, and the license of the im
 
 - [DEEPELEC DP-666 — firmware and screenshots](https://www.deepelec.com/en/dp-666/)
 - [PE5PVB/TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)
+- [PE5PVB — v3.0, release notes (Dec 23, 2026)](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)
+- [Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (Dec 23, 2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
+- [SWLing Post — Major firmware update for DP-666 radios (December 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
 - [TEF6686_ESP32 wiki](https://github.com/PE5PVB/TEF6686_ESP32/wiki)
 - [PE5PVB — discussion #885](https://github.com/PE5PVB/TEF6686_ESP32/discussions/885)
 - [PE5PVB — sturdier DP-666 keypad (Nov 11, 2026)](https://github.com/PE5PVB/TEF6686_ESP32/commit/9fadf460892f28f15f4c542a1d6129735b5f1d0d)

@@ -24,7 +24,7 @@ Ajustes que fazem diferença para quem usa o DP-666 no Brasil, com as normas que
 ## AM e ondas médias
 
 - **MW default stepsize em 10 kHz**, a grade de ondas médias do Brasil e das Américas.
-- **AIR band Conversion:** a opção existe, mas a faixa aérea só funciona com um conversor externo vendido à parte.
+- **AIR band Conversion (Megatron):** a opção existe, mas a faixa aérea só funciona com um conversor externo vendido à parte. Na linha oficial, a v3.0 recebe a faixa aérea sem conversor.
 
 ## RDS
 
@@ -46,10 +46,29 @@ Os mesmos ajustes, com os nomes do menu em português da linha oficial (veja [Us
 - **Configurações de áudio → Desênfase FM:** 50 µs.
 - **Configurações FM → Definir borda da faixa baixa e alta:** 76,1 e 108,0 MHz, para incluir o FM estendido. A borda baixa sobe 0,1 MHz e desce 1 MHz por clique: de 87,5, desça 12 vezes, até 75,5, e suba 6.
 - **Configurações FM → Passo padrão FM:** 200 kHz.
-- **Configurações AM → Tamanho padrão da etapa AM:** 10 kHz. O padrão de fábrica é 9 kHz, o da Europa.
-- **Configurações RDS → Região:** Europa. Deixe **Usar AF** desligado em DX e buscas.
+- **Configurações AM → Tamanho padrão da etapa LW/MW** (até a v2.20, etapa AM): 10 kHz. O padrão de fábrica é 9 kHz, o da Europa.
+- **Configurações principais → Região** (até a v2.20, em Configurações RDS): Europa. Deixe **Usar AF** desligado em DX e buscas.
 - **Conectividade e relógio → Definir deslocamento de tempo NTP:** GMT −3 para o horário de Brasília. O padrão de fábrica é GMT +1.
 - **DST automático no horário NTP:** desligado, porque o Brasil não tem horário de verão desde o Decreto nº 9.772, de 2019. O padrão de fábrica é ligado.
+
+## Ondas curtas, aviação e radioamadores
+<!--SO:oficial-->
+
+A linha oficial v3.0 abriu faixas que nenhum firmware do DP-666 recebia. Este é um ponto de partida para o Brasil:
+
+| O que ouvir | Onde | Modo |
+| --- | --- | --- |
+| Radioamadores, 80 e 40 metros | 3500 a 4000 e 7000 a 7300 kHz | LSB na voz, CW no começo da faixa |
+| Radioamadores, 20, 15 e 10 metros | 14000 a 14350, 21000 a 21450 e 28000 a 29700 kHz | USB na voz, CW no começo da faixa |
+| Faixa do cidadão (PX) | 26,960 a 27,860 MHz; canal 19, das estradas, em 27,185, e canal 9, de emergência, em 27,065 | AM, USB ou LSB |
+| Aviação | 118 a 136,975 MHz, de 25 em 25 kHz; emergência em 121,5 | AM |
+| Radioamadores, 2 metros | 144 a 148 MHz | NFM |
+
+- **Antena:** nas ondas curtas, um fio de alguns metros longe de eletrônicos rende muito mais que a telescópica. No VHF, a telescópica serve, com cerca de 60 cm para a aviação.
+- **Alcance do VHF:** é de linha de visada. O avião se ouve de longe; a torre, só perto do aeroporto.
+- **Em 40 metros, saia da grade:** a grade de bandas do rádio para em 7199 kHz, limite da Europa. No Brasil, a faixa vai até 7300: sintonize à mão.
+- **O que a lei permite:** ouvir radioamadores é livre. Com a aviação há limites; leia [Escuta](#brasil--escuta) antes.
+- **Ainda sem testes daqui:** as frequências vêm das normas, e os modos, do código da v3.0. Se testar no seu DP-666, conte no link Encontrou um erro?, no fim da página.
 
 ## Normas e padrões
 
@@ -57,7 +76,7 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 
 ### FM: faixa, canais e pré-ênfase
 
-- **Faixa.** A Resolução Anatel nº 721/2020, em vigor desde 3 de novembro de 2020, destinou 76 a 108 MHz ao FM e manteve 87,4 a 88 MHz para a radiodifusão comunitária (RadCom). Desde 2023, as destinações de faixas ficam no Plano de Atribuição, Destinação e Distribuição de Faixas (PDFF) da Anatel, que revogou esses artigos da Resolução 721; o regulamento de canalização dela continua em vigor.
+- **Faixa.** A Resolução Anatel nº 721/2020, em vigor desde 3 de novembro de 2020, destinou 76 a 108 MHz ao FM e manteve 87,4 a 88 MHz para a radiodifusão comunitária (RadCom). Desde 2023, as destinações de faixas ficam no Plano de Atribuição, Destinação e Distribuição de Faixas (PDFF) da Anatel, que revogou esses artigos da Resolução 721; o regulamento de canalização dela continua em vigor. A edição atual do PDFF é a da Resolução nº 789/2026, publicada em 13 de julho de 2026.
 - **Canais.** O Ato Anatel nº 8.104/2022 numera os canais de 200 kHz: 76,1 MHz é o canal 141, 87,3 MHz é o 197 e 107,9 MHz é o 300. Por isso as frequências terminam em decimal ímpar.
 - **Pré-ênfase de 50 µs.** O mesmo Ato, em vigor desde 1º de agosto de 2022, diz que a pré-ênfase de 50 µs deve ser usada "preferencialmente". O texto do Ato escreve "ms", um erro de digitação herdado das versões anteriores. A regra vem da Resolução nº 67/1998, já revogada. "Preferencialmente" deixa margem para alguma emissora em 75 µs, que soaria um pouco mais aguda no rádio.
 - **A UIT confirma.** A Recomendação UIT-R BS.450-3 lista o Brasil com canais de 200 kHz, pré-ênfase de 50 µs e desvio máximo de ±75 kHz. Os 75 µs que aparecem em outras normas da Anatel valem para o áudio da TV analógica, não para o FM.
@@ -74,6 +93,11 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 - A Resolução nº 721/2020 manteve as ondas médias de 525 a 1705 kHz e a onda tropical de 120 m de 2300 a 2495 kHz, destinações que desde 2023 também ficam no PDFF.
 - O Ato nº 8.104/2022 usa espaçamento de 10 kHz nas ondas médias, e o Ato nº 3.116/2020 define as classes A, B e C das emissoras de OM.
 - Com a migração, muitas rádios AM locais saíram do ar. Não há número oficial de quantas ainda transmitem.
+
+### Radioamador e faixa do cidadão
+
+- **Radioamador.** A Resolução Anatel nº 697/2018 destina ao serviço, entre outras, as faixas de 1800 a 2000, 3500 a 4000, 7000 a 7300, 14000 a 14350, 18068 a 18168, 21000 a 21450, 24890 a 24990 e 28000 a 29700 kHz, e as de 50 a 54, 144 a 148 e 220 a 225 MHz.
+- **Faixa do cidadão.** A canalização da antiga Resolução nº 444/2006, já revogada, ia de 26,960 a 27,860 MHz, com 80 canais. Os números de canal continuam em uso.
 
 ### Escuta
 
@@ -117,5 +141,10 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 - [NTP.br](https://ntp.br/)
 - [Anatel — Resolução nº 680/2017, radiação restrita](https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680)
 - [Anatel — Ato nº 14.448/2017, requisitos de radiação restrita](https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448)
+- [Teletime — PDFF publicado pela Anatel em 13/07/2026](https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/)
+- [Anatel — Resolução nº 697/2018, faixas de radioamador (cópia no radioamador.com)](https://www.radioamador.com/anatel/resolucao697.pdf)
+- [Direto Legaliza — Rádio do Cidadão: canais e regras na Anatel](https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/)
+- [Airband (Wikipedia) — faixa aérea, canais e modulação](https://en.wikipedia.org/wiki/Airband)
+- [PE5PVB — v3.0, notas do lançamento](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)
 - [FM extended band in Brazil (Wikipedia)](https://en.wikipedia.org/wiki/FM_extended_band_in_Brazil)
 - [DEEPELEC DP-666](https://www.deepelec.com/en/dp-666/)

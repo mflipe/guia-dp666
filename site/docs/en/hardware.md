@@ -15,14 +15,16 @@ The tuner, the keypad and the clock share the ESP32’s I²C bus, each at its ow
 | FM sensitivity | ≤0.5 µV (S/N 30 dB) |
 | SW, MW and LW sensitivity | ≤10 µV (S/N 20 dB) |
 | Selectivity | ≥60 dB |
-| FM | 65 to 108 MHz, configurable edges |
+| FM | 65 to 108 MHz, configurable edges; in v3.0, 46 to 327 MHz |
 | OIRT | 30 kHz step |
-| SW | 1700 to 27000 kHz, 5 kHz step |
+| SW | 1700 to 27000 kHz, 5 kHz step; in v3.0, up to 32766 kHz |
 | MW | 522 to 1791 kHz (9 kHz) or 520 to 1720 kHz (10 kHz) |
-| LW | 144 to 513 kHz, 9 kHz step |
-| AIR | only with an external converter |
+| LW | 144 to 513 kHz, 9 kHz step; in v3.0, from 5 kHz |
+| VHF and air band | 108 to 327 MHz, only with the official firmware v3.0; on Megatron, only with an external converter |
 | Battery | 3.7 V, 5000 mAh (18.5 Wh); about 350 mA and 15 h of use, DEEPELEC figures, not measured by the guide |
 | Dimensions | 142×30×80 mm, 300 g |
+
+What goes beyond 144 kHz to 27 MHz on AM and 65 to 108 MHz on FM is a firmware v3.0 feature, outside what NXP specifies for the TEF6686: it receives, but with no declared sensitivity.
 
 ## Inside the radio
 
@@ -50,7 +52,7 @@ After the transistor, three 3.3 V regulators split the load: U5 powers the proce
 - **Charging:** the TP4056 (U20) charges the battery at about 0.9 A, a value set by resistor R104, 1.3 kΩ. That is why a 1 A charger is enough, and a full charge takes more than 5 hours. Since the charger sits before the transistor, the battery charges with the switch at OFF.
 - **USB-C:** the port has the 5.1 kΩ resistors that USB-C chargers require, so a USB-C to USB-C cable also works. The USB-serial bridge (CH340N) is powered by the cable, not by the battery.
 - **Temperature:** the TP4056’s temperature sensing isn’t used, so charging doesn’t stop if the battery heats up. Charge it away from the sun and from heat sources.
-- **Charge LED:** a dual LED behind a light guide. According to schematic V2.5.3, it is red while charging and blue when done.
+- **Charge LED:** a dual LED behind a light guide. It is red while charging. When done, it is blue, by schematic V2.5.3, or green, according to the manual.
 - **Battery reading:** two 100 kΩ resistors deliver half the voltage to GPIO 13.
 
 ## Sound path

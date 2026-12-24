@@ -24,7 +24,7 @@ Settings that make a difference when you use the DP-666 in Brazil, with the rule
 ## AM and medium wave
 
 - **MW default stepsize at 10 kHz**, the medium wave grid of Brazil and the Americas.
-- **AIR band Conversion:** the option exists, but the air band only works with an external converter sold separately.
+- **AIR band Conversion (Megatron):** the option exists, but the air band only works with an external converter sold separately. On the official firmware, v3.0 receives the air band without a converter.
 
 ## RDS
 
@@ -46,10 +46,29 @@ The same settings, with the official firmware’s English menu names (see [Using
 - **Audio settings → FM deemphasis:** 50 µs.
 - **FM settings → Low band edge and High band edge:** 76.1 and 108.0 MHz, to include extended FM. The low edge goes up 0.1 MHz and down 1 MHz per click: from 87.5, go down 12 times, to 75.5, and up 6.
 - **FM settings → FM default stepsize:** 200 kHz.
-- **AM settings → MW default stepsize:** 10 kHz. The factory default is 9 kHz, the European one.
-- **RDS settings → Region:** Europe. Leave **Use AF** off for DX and scanning.
+- **AM settings → LW/MW default stepsize** (up to v2.20, MW default stepsize): 10 kHz. The factory default is 9 kHz, the European one.
+- **Main settings → Region** (up to v2.20, in RDS settings): Europe. Leave **Use AF** off for DX and scanning.
 - **Connectivity & clock → Set NTP time offset:** GMT −3 for Brasília time. The factory default is GMT +1.
 - **Auto DST on NTP time:** off, because Brazil has had no daylight saving time since Decree No. 9,772 of 2019. The factory default is on.
+
+## Shortwave, aviation and amateur radio
+<!--SO:oficial-->
+
+The official firmware v3.0 opened bands that no DP-666 firmware used to receive. This is a starting point for Brazil:
+
+| What to hear | Where | Mode |
+| --- | --- | --- |
+| Amateur radio, 80 and 40 meters | 3500 to 4000 and 7000 to 7300 kHz | LSB for voice, CW at the start of the band |
+| Amateur radio, 20, 15 and 10 meters | 14000 to 14350, 21000 to 21450 and 28000 to 29700 kHz | USB for voice, CW at the start of the band |
+| Citizens band (PX) | 26.960 to 27.860 MHz; channel 19, for highways, at 27.185, and channel 9, for emergencies, at 27.065 | AM, USB or LSB |
+| Aviation | 118 to 136.975 MHz, every 25 kHz; emergency at 121.5 | AM |
+| Amateur radio, 2 meters | 144 to 148 MHz | NFM |
+
+- **Antenna:** on shortwave, a few meters of wire away from electronics works far better than the telescopic one. On VHF the telescopic antenna is fine, at about 60 cm for aviation.
+- **VHF range:** it is line of sight. You hear the plane from far away; the tower, only near the airport.
+- **On 40 meters, leave the grid:** the radio’s band grid stops at 7199 kHz, the European limit. In Brazil the band goes up to 7300: tune by hand.
+- **What the law allows:** listening to amateur radio is free. Aviation has limits; read [Listening](#brasil--listening) first.
+- **Not tested here yet:** the frequencies come from the rules, and the modes from the v3.0 code. If you try it on your DP-666, tell us through the Found a mistake? link at the end of the page.
 
 ## Standards and rules
 
@@ -57,7 +76,7 @@ The Brazilian rules that affect how you use the radio, with the official documen
 
 ### FM: band, channels and pre-emphasis
 
-- **Band.** Anatel Resolution No. 721/2020, in force since November 3, 2020, allocated 76 to 108 MHz to FM and kept 87.4 to 88 MHz for community broadcasting (RadCom). Since 2023, band allocations live in Anatel’s Plan for the Attribution, Allocation and Distribution of Frequency Bands (PDFF), which revoked those articles of Resolution 721; its channelling regulation is still in force.
+- **Band.** Anatel Resolution No. 721/2020, in force since November 3, 2020, allocated 76 to 108 MHz to FM and kept 87.4 to 88 MHz for community broadcasting (RadCom). Since 2023, band allocations live in Anatel’s Plan for the Attribution, Allocation and Distribution of Frequency Bands (PDFF), which revoked those articles of Resolution 721; its channelling regulation is still in force. The current edition of the PDFF is that of Resolution No. 789/2026, published on July 13, 2026.
 - **Channels.** Anatel Act No. 8,104/2022 numbers the 200 kHz channels: 76.1 MHz is channel 141, 87.3 MHz is 197 and 107.9 MHz is 300. That is why frequencies end in an odd decimal.
 - **50 µs pre-emphasis.** The same Act, in force since August 1, 2022, says 50 µs pre-emphasis should be used "preferably". The text of the Act writes "ms", a typo inherited from earlier versions. The rule comes from Resolution No. 67/1998, now repealed. "Preferably" leaves room for a station at 75 µs, which would sound a bit brighter on the radio.
 - **The ITU confirms it.** Recommendation ITU-R BS.450-3 lists Brazil with 200 kHz channels, 50 µs pre-emphasis and a maximum deviation of ±75 kHz. The 75 µs that appears in other Anatel rules applies to analog TV audio, not to FM.
@@ -74,6 +93,11 @@ The Brazilian rules that affect how you use the radio, with the official documen
 - Resolution No. 721/2020 kept medium wave from 525 to 1705 kHz and the 120 m tropical band from 2300 to 2495 kHz, allocations that since 2023 also live in the PDFF.
 - Act No. 8,104/2022 uses 10 kHz spacing on medium wave, and Act No. 3,116/2020 defines classes A, B and C of MW stations.
 - With the migration, many local AM stations went off the air. There is no official count of how many still broadcast.
+
+### Amateur radio and citizens band
+
+- **Amateur radio.** Anatel Resolution No. 697/2018 allocates to the service, among others, the bands from 1800 to 2000, 3500 to 4000, 7000 to 7300, 14000 to 14350, 18068 to 18168, 21000 to 21450, 24890 to 24990 and 28000 to 29700 kHz, and those from 50 to 54, 144 to 148 and 220 to 225 MHz.
+- **Citizens band.** The channel plan of the old Resolution No. 444/2006, now repealed, went from 26.960 to 27.860 MHz, with 80 channels. The channel numbers are still in use.
 
 ### Listening
 
@@ -117,5 +141,10 @@ The Brazilian rules that affect how you use the radio, with the official documen
 - [NTP.br](https://ntp.br/)
 - [Anatel — Resolution No. 680/2017, restricted radiation](https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680)
 - [Anatel — Act No. 14,448/2017, restricted radiation requirements](https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448)
+- [Teletime — PDFF published by Anatel on July 13, 2026](https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/)
+- [Anatel — Resolution No. 697/2018, amateur radio bands (copy at radioamador.com)](https://www.radioamador.com/anatel/resolucao697.pdf)
+- [Direto Legaliza — Citizens band: channels and rules at Anatel](https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/)
+- [Airband (Wikipedia) — air band, channels and modulation](https://en.wikipedia.org/wiki/Airband)
+- [PE5PVB — v3.0, release notes](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)
 - [FM extended band in Brazil (Wikipedia)](https://en.wikipedia.org/wiki/FM_extended_band_in_Brazil)
 - [DEEPELEC DP-666](https://www.deepelec.com/en/dp-666/)

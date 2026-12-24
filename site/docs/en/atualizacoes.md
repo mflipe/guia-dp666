@@ -8,11 +8,11 @@ What changed in the guide and when each page was checked against the sources it 
 | --- | --- | --- |
 | Megatron | 2.00.15 Mod17 | April 5, 2025 |
 | Official, DEEPELEC package | v2.20.8 | February 21, 2026 |
-| Official, code on GitHub | v2.20.12 | November 13, 2026 |
+| Official, code on GitHub | v3.0.0 | December 23, 2026 |
 
 ## Page checks
 
-On December 6, 2026, each page was checked, claim by claim, against the sources it cites: DEEPELEC's manuals and pages, the PE5PVB code, the schematics, Anatel's rules and each page's other sources. Anything wrong or imprecise was corrected, always with the source.
+On December 6, 2026, every page was checked; on December 24, 2026, Using the official firmware was checked again, against the v3.0.0 code. Each page was checked, claim by claim, against the sources it cites: DEEPELEC's manuals and pages, the PE5PVB code, the schematics, Anatel's rules and each page's other sources. Anything wrong or imprecise was corrected, always with the source.
 
 | Page | Checked | What changed |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ On December 6, 2026, each page was checked, claim by claim, against the sources 
 | [Common problems](problemas.md) | December 6, 2026 | Clones: the 1:1 copy and the SPARKELEC DP-666 told apart, with only what DEEPELEC states. |
 | [Screen messages and codes](codigos.md) | December 6, 2026 | "Release button when ready" left the official line in 2025 and is still in Mod17. |
 | [Megatron vs. official](firmwares.md) | December 6, 2026 | Nothing. |
-| [Using the official firmware](oficial.md) | December 6, 2026 | Converter range corrected. FM starts at 64 MHz when the tuner is version 205. |
+| [Using the official firmware](oficial.md) | December 24, 2026 | Rewritten for v3.0.0: SSB, VHF, spectrum, physical keypad, two-button shortcuts and the new menu. FMSI now applies to the DP-666. |
 | [Hidden features of Mod17](mod17.md) | December 6, 2026 | Nothing. |
 | [Backup and flashing](backup.md) | December 6, 2026 | Full list of the libraries needed to build the official line. |
 | [Comparison with other radios](comparacao.md) | December 6, 2026 | Headless TEF Lite: version 205 TEF668X tuner, with the TEF6687 recommended. One offline source was replaced. The side-by-side table and the prices seen in listings were added. |
@@ -39,10 +39,17 @@ On December 6, 2026, each page was checked, claim by claim, against the sources 
 These points stay in the guide with their origin marked, but were not reopened in this check:
 
 - The internal strings, commands and changelog of the Mod17 package: the package file does not open here.
-- That the Raddy manual is the same as the one in SPARKELEC’s repository: the search did not find the repository. The Raddy PDF was reopened on December 7, 2026: it is V2.0, for PE5PVB firmware 2.20, and it does not say who makes the radio.
+- That the Raddy manual is the same as the one in SPARKELEC’s repository: the [repository](https://github.com/SDRRADIO001/TEF6686_DP666) was found on December 24, 2026, with an instructions folder, but its files were not opened. The Raddy PDF was reopened on December 7, 2026: it is V2.0, for PE5PVB firmware 2.20, and it does not say who makes the radio.
 - The board revision in the teardown photos on wijnants.info: it is not in the text of the post, only in the photos. The rest of the post was reopened on December 7, 2026.
 - The current price of the Headless TEF Lite: the shop does not open from here. The price expected at launch stays.
 - Anatel type approval: the last search was up to November 16, 2026.
+
+### The official firmware v3.0, on December 24, 2026
+
+- **What was read:** the v3.0.0 code (buttons, keypad, menus, factory defaults, bands, modes, filters and partitions), the release notes, the Radio World story and the SWLing Post report.
+- **What has not been tested on a DP-666 yet:** flashing the package, SSB and VHF reception, and whether the settings and memory channels of v2.20 survive the switch. The guide says so where it matters.
+- **Pages updated, without a full check:** Home, First steps, Brazil, Hardware, Settings, Common problems, Messages and codes, Megatron vs. official, Backup, Comparison, Lab and Glossary. They show both dates.
+- **Fixed along the way:** the charge LED when charging ends, which the guide called green on one page and blue on others. The two sources differ, and now the three pages say so.
 
 ### Reopened on December 7, 2026
 
@@ -62,6 +69,7 @@ Every month, an automatic check opens the links again and flags any new firmware
 
 ## History
 
+- **December 24, 2026:** the guide now covers v3.0 of the official firmware, released the day before: SSB, VHF, spectrum, physical keypad, new shortcuts, menus and settings, with the "New in 3.0" tag. New section on Brazil, with amateur radio, citizens band and aviation. Table of which firmware to choose.
 - **December 7, 2026:** photos of the Megatron Mod17 screen in Using the radio and Megatron vs. official, with the station name and text blurred; open verification points reopened: the DX-286 and indoor interference, the expected price of the Headless TEF Lite and the teardown photos on wijnants.info; link to the Raddy manual in Common problems.
 - **December 6, 2026:** the radios side by side in Comparison, with the prices seen in listings that day; videos by other people in Using the radio; CI now fails a pull request with a broken link that has no notice, and runs a smoke test before the rest. Apple's design guidelines revisited: 44 × 44 simulator keys, the top safe area in the interactive guide, text up to 310% without clipping and visual feedback on touch. The "Your radio" filter on Screen messages and codes, Common problems and Radio settings, which shows only what applies to your radio's firmware; "Found a mistake?" at the end of every page; a tested badge on the backup and flashing sections; a print button and the [complete guide as a PDF](guia-completo/). First steps, with a shortcut at the top of the Home page; a glossary of 32 terms, linked from the first time each one appears on the other pages; still images in place of the 3D views when the browser has no WebGL. Pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.
 - **December 4 and 5, 2026:** Apple's design guidelines (touch targets, text, safe area), adjustments for Mac and iPad and the radio's themes in the guide.

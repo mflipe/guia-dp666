@@ -1,7 +1,7 @@
 /* visualizador 3D: o palco, as abas, os chips, a legenda e o painel em 3D */
 .viewer3d .f3-stage { background: var(--stage); }
 .viewer3d { --v3-h: 340px; }
-.v3-open { font: 600 0.92rem var(--font-sans); padding: 10px 16px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; border-radius: 6px; }
+.v3-open { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font: 600 0.92rem var(--font-sans); padding: 10px 16px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; border-radius: 6px; }
 .v3-open:disabled { opacity: 0.7; cursor: progress; }
 /* a margem vem de .prose p: a nota sempre fica dentro do texto da página */
 .v3-note { font-size: 0.82rem; color: var(--muted); }

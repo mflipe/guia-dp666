@@ -202,7 +202,6 @@
  "Uso geral; também define o modo na partida": "General use; also sets the mode at startup",
  "Vale ajustar": "Worth changing",
  "Valores do manual oficial V1.1, do changelog da DEEPELEC e das strings do firmware, que não são oficiais. ": "Values from the official V1.1 manual, DEEPELEC’s changelog and the firmware’s strings, which are not official. ",
- "Valores, ordem e padrões de fábrica conferidos no código-fonte da v2.20.12, na compilação para o DP-66X. ": "Values, order and factory defaults checked against the source code of v2.20.12, in the build for the DP-66X. ",
  "Ver as ": "See all ",
  "Verso": "Back",
  "Virar o módulo": "Flip the module",
@@ -321,5 +320,11 @@
  "Você está vendo só o que vale para o Megatron Mod17.": "You’re seeing only what applies to Megatron Mod17.",
  "Ver tudo": "Show everything",
  "Você está vendo tudo, dos dois firmwares.": "You’re seeing everything, for both firmwares.",
- "Só o meu rádio": "Only my radio"
+ "Só o meu rádio": "Only my radio",
+ "Valores, ordem e padrões de fábrica conferidos no código-fonte da v3.0.0, na compilação para o DP-66X. ": "Values, order and factory defaults checked against the source code of v3.0.0, in the build for the DP-66X. ",
+ "O pacote do site da DEEPELEC ainda é o v2.20.8: a etiqueta “Novo na 3.0” marca o que ele não tem, e cada opção diz o que era diferente. ": "The package on DEEPELEC’s site is still v2.20.8: the “New in 3.0” tag marks what it lacks, and each option says what was different. ",
+ "Novo na 3.0": "New in 3.0",
+ "Só até a 2.20": "Only up to 2.20",
+ "Até a v2.20": "Up to v2.20",
+ "novo na v3.0": "new in v3.0"
 }

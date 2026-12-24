@@ -1,6 +1,6 @@
 # Comparison with other TEF radios
 
-The DP-666 is not the best at everything. For FM and RDS, it is among the best portables with the TEF6686 and has the best firmware support: the official firmware supports the DP-666 keys, and there is Megatron, a keypad, touch, Wi-Fi and an RTC. Its weak spot is AM. With no internal antenna for LW and MW, it does well with an external wire, but falls well behind with the telescopic antenna.
+The DP-666 is not the best at everything. For FM and RDS, it is among the best portables with the TEF6686 and has the best firmware support: the official firmware supports the DP-666 keys and, since December 2026, receives SSB and VHF; and there is Megatron, a keypad, touch, Wi-Fi and an RTC. Its weak spot is AM. With no internal antenna for LW and MW, it does well with an external wire, but falls well behind with the telescopic antenna.
 
 ## Alternatives
 
@@ -10,7 +10,7 @@ The DP-666 is not the best at everything. For FM and RDS, it is among the best p
 | ATS125 | TEF6686 with ESP32 in an aluminum case, keypad and two-way Bluetooth (phone speaker and sending audio to headphones) | 2500 mAh battery |
 | HamGeek NXP-NANO | TEF6686 with ESP32 in a pocket format, with an IPS touchscreen | little independent information available |
 | TEF6686 in a metal case (several sellers) | sturdy | users report that the "with LNA" version isn’t worth the extra cost |
-| Headless TEF Lite (FMDX.org) | STM32 with a version 205 TEF668X tuner on a 55×25 mm board, for FM DX from a computer or with fm-dx-webserver; the project recommends the TEF6687, which has FMSI and full RDS scan | not portable, needs a computer |
+| Headless TEF Lite (FMDX.org) | STM32 with a version 205 TEF668X tuner on a 55×25 mm board, for FM DX from a computer or with fm-dx-webserver; the project recommends the TEF6687, which has the full RDS search | not portable, needs a computer |
 
 ## Side by side
 
@@ -23,7 +23,7 @@ The DP-666 is not the best at everything. For FM and RDS, it is among the best p
 | Internal MW antenna | no | yes | — | — | no: one AM/FM antenna input |
 | External antenna | SMA | yes | 3.5 mm input | — | one AM/FM input |
 | Bluetooth audio | no | — | yes, both ways | — | no |
-| SSB | no | no | — | — | — |
+| SSB | yes, with the official firmware v3.0 | no | — | — | — |
 
 "—": the source consulted doesn't say.
 
@@ -47,7 +47,7 @@ Ranges seen in listings in a search on December 6, 2026. Prices change often, va
 - **Portable AM without an external antenna:** DX-286.
 - **Bluetooth audio:** ATS125.
 - **Fixed FM-DX, from a computer or over the internet:** Headless TEF Lite with fm-dx-webserver.
-- **SSB (amateur and utility):** no TEF radio does it. Only radios of another type, such as the Tecsun PL-330.
+- **SSB (amateur and utility):** the DP-666, with the [official firmware v3.0](firmwares.md). According to the project, so do the TEF6686 radios that already ran PE5PVB’s firmware. There is no published comparison yet with radios built for SSB, such as the Tecsun PL-330.
 - **Avoid clones** such as the "Sparkelec DP-666" (see [Clones](#ajuda--clones), under Common problems).
 
 ## Sources
@@ -61,7 +61,8 @@ Ranges seen in listings in a search on December 6, 2026. Prices change often, va
 - [MediaSpy — The TEF Gang, on the LNA version](https://forums.mediaspy.org/t/the-tef-gang/24674?page=8)
 - [FMDX.org — Headless TEF Lite (launch, May 21, 2025, with the expected price)](https://fmdx.org/articles/headless-tef-lite-release.php)
 - [FMDX.org — Headless TEF Lite on GitHub (STM32F072, version 205 TEF668X)](https://github.com/FMDX-org/headless-tef-lite)
-- [PE5PVB — FMSI and full RDS search only on the TEF6687 and TEF6689 (language.h)](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/language.h)
+- [PE5PVB — v3.0, with SSB and FMSI on every chip (release notes)](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)
+- [Radio World — firmware 3.0 for TEF6686 receivers (Dec 23, 2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
 - [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
 - [SWLing Post — first impressions of the Qodosen DX-286 (18650 battery)](https://swling.com/blog/tag/qodosen-dx-286/)
 - [SWLing Post — the DX-286 with talk radio; in the comments, a user reports noise from household devices on the telescopic antenna on MW and the display whine](https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio)

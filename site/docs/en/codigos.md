@@ -22,11 +22,14 @@ As it appears on the Mod17. The official firmware has the same base, but positio
 | MAN, AUTO and MEM | Tuning mode, the lit one is current. MAN moves step by step, AUTO searches for the next station and MEM goes through the memory channels. |
 | Number next to MEM | Memory position, from 1 to 99. When storing, MEM turns red, and the number is red if the position is taken and green if it is free. |
 | FM, FML, OIRT, LW, MW, SW and AIR | Current band. FML (Mod17) and OIRT (official firmware) are the Eastern European low FM band, 65.8 to 74 MHz. AIR, on the Mod17, is the airband. |
+| VHF | On the official firmware v3.0, the band from 108 to 327 MHz, with aviation and other services. |
+| AM, SAM, USB, LSB, CW, RTTY, PSK and NFM | On the official firmware v3.0, the reception mode, chosen with BW. See [Modes and filters](#oficial--modes-and-filters). |
 | Bars above the frequency | Active tuning step. All off: default step. |
 | Green frequency | You are typing the frequency on the keypad. |
 | AUTO BW | Lit: automatic bandwidth. Off: fixed bandwidth. |
 | iMS | Lit: FM multipath suppression is on. |
 | EQ | Lit: FM channel equalization is on. |
+| NR | On the official firmware v3.0, in place of iMS when you are on AM. Lit: noise reduction is on. |
 | S | Signal meter, from S1 to S9 and above (+10, +30). |
 | M | FM modulation meter, from 10 to 100. The loose tick is the recent peak. |
 | dBμV, dBf and dBm | Unit of the signal level, the big number on the right. On the Mod17, it turns red from 60 dBμV up, green from 40 up and yellow below that. |
@@ -156,6 +159,11 @@ They open from the advanced RDS screen: tapping the bottom half switches pages.
 | Can't add entry! Logbook is full!<br>*Não é possível adicionar! O livro está cheio!* | The logbook is full. Download the CSV in the browser and clear the logbook. |
 | Clear failed<br>*Falha ao limpar* | The logbook couldn't be cleared. |
 | The logbook contains over 130 entries<br>*O diário de bordo contém mais de 130 entradas* | The logbook page in the browser doesn't show more than 130 entries. Download the CSV file. |
+| LOCK | v3.0: the controls are locked. Hold MODE + BAND for 1.5 s to unlock them. |
+| Battery almost empty<br>PRESS ANY BUTTON TO CLOSE | v3.0: the battery is nearly flat. Press any button to close the warning and charge the radio. |
+| Scanning spectrum<br>*Varrimento do espectro* | v3.0: the radio is sweeping the band to draw the [spectrum](#oficial--spectrum-v30). |
+| Downloading<br>*Baixando* | v3.0: the EiBi schedule is being downloaded over Wi-Fi. Wait until it reaches 100%. |
+| Download failed<br>*Falha no download* | v3.0: the EiBi schedule didn’t download. Check that Wi-Fi is connected to the internet and try again. |
 
 ## Sources
 
@@ -163,6 +171,7 @@ They open from the advanced RDS screen: tapping the bottom half switches pages.
 - [PE5PVB — language.h: firmware texts in each language](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/language.h)
 - [Wikipedia — Radio Data System](https://en.wikipedia.org/wiki/Radio_Data_System)
 - [RDS Forum — RDS glossary (offline since 2026)](https://rds.org.uk/2010/Glossary-Of-Terms.htm)
+- [PE5PVB — v3.0, release notes (Dec 23, 2026)](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)
 - [PE5PVB — TEF668X.cpp: RDS, PI and AF decoding](https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/TEF668X.cpp)
 - [DP-666 Megatron Mod17 manual](https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf)
 - [SBrT 2017 — Radio Data System em Rádio Definido por Software, with Anatel's RDS specification (in Portuguese)](https://biblioteca.sbrt.org.br/articlefile/573.pdf)

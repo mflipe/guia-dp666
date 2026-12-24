@@ -5,6 +5,7 @@
    Estes são os tokens do tema Claro, a base. Cada outro tema (tema.py) tem um arquivo nesta pasta só com o que muda;
    --grid-img, color-scheme e a cópia do Automático saem de lá. */
 :root {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");   /* o x dos campos de busca */
   --bg: #eef1f5;
   --grid: #e0e5eb;
   --surface: #ffffff;

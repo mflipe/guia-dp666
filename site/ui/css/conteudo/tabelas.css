@@ -5,3 +5,15 @@ th { text-align: left; padding: 0 16px 8px 0; color: var(--muted); border-bottom
 td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 td code { white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 0; }
+
+/* no celular, tabela de três ou mais colunas não cabe: cada linha vira um bloco, com a primeira célula de título e as
+   outras com o nome da coluna ao lado (build.empilhar_tabelas) */
+@media (max-width: 640px) {
+  .tb-pilha thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tb-pilha table, .tb-pilha tbody { display: block; }
+  .tb-pilha tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .tb-pilha tbody tr:last-child { border-bottom: 0; }
+  .tb-pilha td { display: grid; grid-template-columns: minmax(0, 6.6em) minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 3px 0; border: 0; overflow-wrap: anywhere; }
+  .tb-pilha td:first-child { display: block; padding: 0 0 4px; font-weight: 600; color: var(--ink); overflow-wrap: break-word; }
+  .tb-pilha td[data-l]::before { content: attr(data-l); font-size: 0.82rem; color: var(--muted); }
+}
