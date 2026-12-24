@@ -24,7 +24,7 @@
   if (m && m.some(function (x) { return /Chromium/.test(x.brand); })) r.classList.add("lente");
 })();</script>
 <title>Firmware: Megatron vs. official — DP-666: the definitive guide</title>
-<meta name="description" content="Megatron Mod17 or PE5PVB’s official line: what changes between the DP-666 firmwares, how to test safely and why switching resets the settings.">
+<meta name="description" content="Megatron Mod17 or the official firmware v3.0, with SSB and VHF: which one to choose for the DP-666, what changes and how to test it safely.">
 <meta name="author" content="mflipe">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <link rel="alternate" hreflang="pt-BR" href="https://mflipe.github.io/guia-dp666/firmwares/">
@@ -37,7 +37,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DP-666: the definitive guide">
 <meta property="og:title" content="Firmware: Megatron vs. official">
-<meta property="og:description" content="Megatron Mod17 or PE5PVB’s official line: what changes between the DP-666 firmwares, how to test safely and why switching resets the settings.">
+<meta property="og:description" content="Megatron Mod17 or the official firmware v3.0, with SSB and VHF: which one to choose for the DP-666, what changes and how to test it safely.">
 <meta property="og:url" content="https://mflipe.github.io/guia-dp666/en/firmwares/">
 <meta property="og:image" content="https://mflipe.github.io/guia-dp666/img/compartilhar-en.png">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../letras/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../estilo.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mflipe.github.io/guia-dp666/en/#site","name":"DP-666: the definitive guide","url":"https://mflipe.github.io/guia-dp666/en/","inLanguage":"en","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"TechArticle","headline":"Firmware: Megatron vs. official","name":"Firmware: Megatron vs. official","description":"Megatron Mod17 or PE5PVB’s official line: what changes between the DP-666 firmwares, how to test safely and why switching resets the settings.","url":"https://mflipe.github.io/guia-dp666/en/firmwares/","mainEntityOfPage":"https://mflipe.github.io/guia-dp666/en/firmwares/","inLanguage":"en","image":"https://mflipe.github.io/guia-dp666/img/compartilhar-en.png","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/","creditText":"DP-666: the definitive guide, by mflipe. Available at https://mflipe.github.io/guia-dp666/en/. License: CC BY 4.0.","isAccessibleForFree":true,"isPartOf":{"@id":"https://mflipe.github.io/guia-dp666/en/#site"},"about":{"@type":"Thing","name":"DEEPELEC DP-666 radio (NXP TEF6686 + ESP32)"},"dateModified":"2026-12-07"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mflipe.github.io/guia-dp666/en/#site","name":"DP-666: the definitive guide","url":"https://mflipe.github.io/guia-dp666/en/","inLanguage":"en","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"TechArticle","headline":"Firmware: Megatron vs. official","name":"Firmware: Megatron vs. official","description":"Megatron Mod17 or the official firmware v3.0, with SSB and VHF: which one to choose for the DP-666, what changes and how to test it safely.","url":"https://mflipe.github.io/guia-dp666/en/firmwares/","mainEntityOfPage":"https://mflipe.github.io/guia-dp666/en/firmwares/","inLanguage":"en","image":"https://mflipe.github.io/guia-dp666/img/compartilhar-en.png","author":{"@type":"Person","name":"mflipe","url":"https://github.com/mflipe"},"license":"https://creativecommons.org/licenses/by/4.0/","creditText":"DP-666: the definitive guide, by mflipe. Available at https://mflipe.github.io/guia-dp666/en/. License: CC BY 4.0.","isAccessibleForFree":true,"isPartOf":{"@id":"https://mflipe.github.io/guia-dp666/en/#site"},"about":{"@type":"Thing","name":"DEEPELEC DP-666 radio (NXP TEF6686 + ESP32)"},"dateModified":"2026-12-24"}]}</script>
 </head>
 <body class="leitura">
 <svg class="vidro-filtros" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="lente" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28255%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="h"/><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%280%2C255%2C0%29%22/%3E%3Cstop%20offset%3D%220.16%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="v"/><feComposite in="h" in2="v" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mapa"/><feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -62,15 +62,49 @@
 <div class="app"><div class="main">
 <main id="main">
 <article class="page" id="page-firmwares">
-<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Firmware: Megatron vs. official</h1><p class="meta"><a href="../atualizacoes/">Checked December 6, 2026</a> · 7 sources</p></header>
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Firmware: Megatron vs. official</h1><p class="meta"><a href="../atualizacoes/">Checked December 6, 2026</a>, updated December 24, 2026 · <span class="nw">10 sources</span></p></header>
 <p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
 <p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Print or save as PDF</button></p>
 <div class="prose"><p>The DP-666 accepts two <a class="gl" href="../glossario/#glossario--firmware">firmware</a> lines. Switching from one to the other is not an update: menus and features change and the settings are reset.</p>
 <h2 id="firmwares--the-two-lines">The two lines</h2>
 <ul>
 <li><strong>Megatron:</strong> third-party firmware, closed source, focused on touch. According to DEEPELEC, it supports the physical keypad, reduces screen interference, improves <a class="gl" href="../glossario/#glossario--mw">MW</a> and <a class="gl" href="../glossario/#glossario--sw">SW</a> and only has Chinese and English. Published versions: mod15 (Oct 22 and Nov 3, 2024), mod16 (Feb 18, 2025) and mod17 (Apr 5, 2025, with <a class="gl" href="../glossario/#glossario--rtc">RTC</a> support). Judging by its internal strings, it was built on PE5PVB’s code from the v2.00 era, from December 2023.</li>
-<li><strong>Official firmware (PE5PVB):</strong> open source (GPLv3), with 23 languages, Portuguese and English among them. DEEPELEC’s packages range from v2.11.3 (August 2024) to v2.20.8 (February 2026, with RTC). On GitHub, the code is at v2.20.12, from Nov 13, 2026.</li>
+<li><strong>Official firmware (PE5PVB):</strong> open source (GPLv3), with 23 languages, Portuguese and English among them. DEEPELEC’s packages range from v2.11.3 (August 2024) to v2.20.8 (February 2026, with RTC). The newest version is v3.0, which PE5PVB released on GitHub on Dec 23, 2026, with a ready-made build for the DP-66X.</li>
 </ul>
+<h2 id="firmwares--which-one-to-choose">Which one to choose</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Firmware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>To hear amateur radio (SSB and CW), aviation and other services, or to see the spectrum of the band</td>
+<td><a class="gl" href="../glossario/#glossario--linha-oficial">official firmware</a> v3.0</td>
+</tr>
+<tr>
+<td>The official firmware package the manufacturer publishes on its site, with months of use</td>
+<td>official firmware v2.20.8</td>
+</tr>
+<tr>
+<td>Scheduled reception plans, time-based memory channels and the other <a href="../mod17/">exclusive features</a></td>
+<td><a class="gl" href="../glossario/#glossario--megatron">Megatron</a> Mod17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whichever you pick, make a <a href="../backup/">full backup</a> first. With it, going back takes a few minutes.</p>
+<h2 id="firmwares--what-v30-brought">What v3.0 brought</h2>
+<ul>
+<li><strong>SSB, CW, SAM and narrow FM:</strong> the radio now receives amateur radio and other services, with Morse, RTTY and PSK31 as text on the screen. No version did this before.</li>
+<li><strong>VHF from 108 to 327 MHz:</strong> aviation, amateur radio and VHF services.</li>
+<li><strong>Spectrum on the screen:</strong> of the whole band or of an FM station’s signal.</li>
+<li><strong>AM with 14 filters,</strong> from 1.8 to 17 kHz, and noise reduction. v2.20 has four filters.</li>
+<li><strong>FMSI on the DP-666:</strong> the stereo improvement that used to exist only on other chips.</li>
+<li><strong>Rebuilt RDS,</strong> with <a class="gl" href="../glossario/#glossario--rds2">RDS2</a> logos, and the <a class="gl" href="../glossario/#glossario--eibi">EiBi</a> schedule, which names the station on shortwave.</li>
+</ul>
+<p><strong>What to weigh:</strong> the version is only days old, and there are no published tests of <a class="gl" href="../glossario/#glossario--ssb">SSB</a> and VHF on a DP-666 yet. The first report from an owner, on the SWLing Post, praises the new AM filters and says the rest was still to be tested. The new controls are in <a href="../oficial/">Using the official firmware</a>.</p>
 <h2 id="firmwares--megatron-mod17">Megatron Mod17</h2>
 <h3 id="firmwares--pros">Pros</h3>
 <ul>
@@ -79,35 +113,36 @@
 </ul>
 <h3 id="firmwares--cons">Cons</h3>
 <ul>
-<li><strong>Closed source and no updates:</strong> the newest published version is mod17, from Apr 5, 2025. On Oct 9, 2026, a DP-666 owner asked on GitHub where to find a newer <a class="gl" href="../glossario/#glossario--megatron">Megatron</a> and got no answer.</li>
+<li><strong>Closed source and no updates:</strong> the newest published version is mod17, from Apr 5, 2025. On Oct 9, 2026, a DP-666 owner asked on GitHub where to find a newer Megatron and got no answer.</li>
 <li><strong>Languages:</strong> only Chinese and English.</li>
-<li><strong>No recovery for a stuck tuner:</strong> the <a class="gl" href="../glossario/#glossario--linha-oficial">official firmware</a> got that fix on Nov 13, 2026 (see "Tuner: !None!" in <a href="../problemas/">Common problems</a>).</li>
+<li><strong>No recovery for a stuck tuner:</strong> the official firmware got that fix on Nov 13, 2026 (see "Tuner: !None!" in <a href="../problemas/">Common problems</a>).</li>
 <li><strong>Uncertain integrations:</strong> <a class="gl" href="../glossario/#glossario--fm-dx-webserver">fm-dx-webserver</a> compatibility arrived in the official firmware in v2.10, after Megatron’s base. Mod17 has some of those commands, but use with <a class="gl" href="../glossario/#glossario--xdr-gtk">XDR-GTK</a> and fm-dx-webserver has not been confirmed.</li>
 </ul>
-<h2 id="firmwares--official-firmware-v220x">Official firmware (v2.20.x)</h2>
+<h2 id="firmwares--official-firmware">Official firmware</h2>
 <h3 id="firmwares--pros_1">Pros</h3>
 <ul>
 <li><strong>Open source and active development,</strong> with menus in 23 languages.</li>
-<li><strong>DP-666 support:</strong> the firmware detects the keypad on its own at power-on, package v2.20.8 brought the RTC and several keypad fixes arrived in November 2026.</li>
-<li><strong>Features Megatron doesn’t have:</strong> a station log (logbook), saving memory channels from a PC and declared support for XDR-GTK and fm-dx-webserver.</li>
-<li><strong>Recovery for a stuck tuner:</strong> in the code since Nov 13, 2026.</li>
+<li><strong>DP-666 support:</strong> the firmware detects the keypad on its own at power-on, package v2.20.8 brought the RTC, several keypad fixes arrived in November 2026 and v3.0 has its own build for the DP-66X.</li>
+<li><strong>Features Megatron doesn’t have:</strong> SSB, VHF and spectrum (v3.0), a station log (logbook), saving memory channels from a PC and declared support for XDR-GTK and fm-dx-webserver.</li>
+<li><strong>Recovery for a stuck tuner:</strong> in the code since Nov 13, 2026, so v3.0 has it.</li>
 </ul>
 <h3 id="firmwares--cons_1">Cons</h3>
 <ul>
 <li><strong>You lose Megatron’s exclusive features.</strong></li>
 <li><strong>A different interface:</strong> screens, menus and touch areas change, and touch has to be calibrated again.</li>
 <li><strong>Nothing carries over:</strong> settings and memory channels don’t move from one firmware to the other. If Mod17 answers the <code>s</code> command over USB, you can export the list of memory channels first.</li>
-<li><strong>Ready-made package only up to v2.20.8,</strong> from Feb 21, 2026. Later fixes only arrive by compiling the code (Arduino IDE or PlatformIO) or with a new package.</li>
+<li><strong>DEEPELEC’s site stopped at v2.20.8,</strong> from Feb 21, 2026. v3.0 comes straight from PE5PVB, and the manufacturer hasn’t published it yet (checked on Dec 24, 2026).</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Compiling for the DP-666</p>
-<p>In the official code, the DP-666 defaults (Portable touch model, rotated screen, encoder direction and colors) only come if the build defines the <code>DEEPELEC_DP_66X</code> option. Without it, those items have to be set by hand after flashing. The step-by-step is in <a href="../backup/">Backup and flashing</a>, and everyday use in <a href="../oficial/">Using the official firmware</a>.</p>
+<p>In the official code, the DP-666 defaults (Portable touch model, rotated screen, encoder direction and colors) only come if the build defines the <code>DEEPELEC_DP_66X</code> option. The DP-66X build of v3.0 already defines it. Without it, those items have to be set by hand after flashing: see <a href="../problemas/#problemas--startup-and-firmware">Upside-down screen</a>. The step-by-step is in <a href="../backup/">Backup and flashing</a>, and everyday use in <a href="../oficial/">Using the official firmware</a>.</p>
 </div>
 <h2 id="firmwares--how-to-test-without-risk">How to test without risk</h2>
 <ol>
 <li>Charge the battery and make a <a href="../backup/">full flash backup</a>.</li>
 <li>Export the memory channels with the <code>s</code> command over USB or take a photo of the list.</li>
-<li>Flash the official firmware package from DEEPELEC’s site: main switch ON, hold BOOT, press POWER and run <code>flash.bat</code>.</li>
+<li>Download the official firmware: v2.20.8, from DEEPELEC’s site, or v3.0, from PE5PVB’s releases page. For v3.0, choose the DP-66X build and the complete package, because the memory map changed. The author warns that flashing only the firmware file isn’t enough.</li>
+<li>Flash it: main switch ON, hold BOOT, press POWER and run <code>flash.bat</code> or the flashing file that comes in the package.</li>
 <li>Check that the model is set to Portable touch (Device settings), calibrate touch (power on holding BW + MODE) and set up Wi-Fi again.</li>
 <li>To go back, flash the backup. The radio returns exactly as it was, with the previous firmware, settings and memory channels.</li>
 </ol>
@@ -120,20 +155,23 @@
 
 <p class="fotos-credito">Photos: mflipe, under the CC BY 4.0 license. The station name and text are blurred.</p>
 
-<p>The screenshots published by DEEPELEC are copyrighted, and the license of the images on PE5PVB’s wiki isn’t explicit. So the guide doesn’t copy them: each item below opens the image on the original site. There are no published screenshots of v2.20.12.</p>
+<p>The screenshots published by DEEPELEC are copyrighted, and the license of the images on PE5PVB’s wiki isn’t explicit. So the guide doesn’t copy them: each item below opens the image on the original site. Radio World shows a photo of a DP-666 running v3.0 in its launch story.</p>
 <ul class="refs"><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_wzt_1.JPG" target="_blank" rel="noopener noreferrer">Megatron, main screen</a><span class="ref-shows">Mod17 interface</span><span class="ref-meta">Image · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_wzt_2.JPG" target="_blank" rel="noopener noreferrer">Megatron, other screens</a><span class="ref-shows">Mod17 interface</span><span class="ref-meta">Image · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_wzt_menu_en.jpg" target="_blank" rel="noopener noreferrer">Megatron, menu in English</a><span class="ref-shows">Mod17 main menu</span><span class="ref-meta">Image · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_wzt_4.JPG" target="_blank" rel="noopener noreferrer">Megatron, additional screen</a><span class="ref-shows">Mod17 interface</span><span class="ref-meta">Image · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_touch_area2.jpg" target="_blank" rel="noopener noreferrer">Megatron, touch areas</a><span class="ref-shows">Map of the touch-sensitive areas</span><span class="ref-meta">Image · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_sjef_1_en.jpg" target="_blank" rel="noopener noreferrer">Official v2.20.x, screen 1</a><span class="ref-shows">Main screen of the official firmware</span><span class="ref-meta">Image · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_sjef_2_en.jpg" target="_blank" rel="noopener noreferrer">Official v2.20.x, screen 2</a><span class="ref-shows"><a class="gl" href="../glossario/#glossario--rds">RDS</a> or menu screen</span><span class="ref-meta">Image · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_sjef_3_en.jpg" target="_blank" rel="noopener noreferrer">Official v2.20.x, screen 3</a><span class="ref-shows">RDS or menu screen</span><span class="ref-meta">Image · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_sjef_4.JPG" target="_blank" rel="noopener noreferrer">Official v2.20.x, photo of the screen</a><span class="ref-shows">Photo of the radio with the official firmware</span><span class="ref-meta">Image · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">Mod17 manual</a><span class="ref-shows">Annotated screens, on-screen keypad and shortcuts (PDF)</span><span class="ref-meta">PDF · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/DP-666_Product_Manual_EN.pdf" target="_blank" rel="noopener noreferrer">Official firmware v2.11 manual</a><span class="ref-shows">v2.11 screens and menus (PDF)</span><span class="ref-meta">PDF · DEEPELEC · all rights reserved, opens on the original site</span></li><li><a class="ref-title" href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">PE5PVB wiki</a><span class="ref-shows">v2.x main screen and advanced RDS</span><span class="ref-meta">Page · PE5PVB/TEF6686_ESP32 · all rights reserved, opens on the original site</span></li></ul>
 
 <h2 id="firmwares--sources">Sources</h2>
 <ul>
 <li class="so-link"><a href="https://www.deepelec.com/en/dp-666/" target="_blank" rel="noopener noreferrer">DEEPELEC DP-666 — firmware and screenshots</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" rel="noopener noreferrer">PE5PVB/TEF6686_ESP32</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, release notes (Dec 23, 2026)</a></li>
+<li class="so-link"><a href="https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers" target="_blank" rel="noopener noreferrer">Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (Dec 23, 2026)</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/" target="_blank" rel="noopener noreferrer">SWLing Post — Major firmware update for DP-666 radios (December 2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">TEF6686_ESP32 wiki</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/discussions/885" target="_blank" rel="noopener noreferrer">PE5PVB — discussion #885</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commit/9fadf460892f28f15f4c542a1d6129735b5f1d0d" target="_blank" rel="noopener noreferrer">PE5PVB — sturdier DP-666 keypad (Nov 11, 2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commit/6d90a22cefae3f7c9a248cad9f77dc0592b3555d" target="_blank" rel="noopener noreferrer">PE5PVB — tuner detection fix (Nov 13, 2026)</a></li>
 <li class="so-link"><a href="https://newreleases.io/project/github/PE5PVB/TEF6686_ESP32/release/v2.10" target="_blank" rel="noopener noreferrer">PE5PVB v2.10 — fm-dx-webserver compatibility</a></li>
 </ul></div>
-<nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Megatron vs. official</p><a class="prox-next" href="../oficial/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Using the official firmware</span><span class="prox-desc">Buttons, power-on combinations, memory channels, DX scanner and logbook on PE5PVB’s official firmware.</span></span></a><h2 class="mi-grupo">Related reading</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../mod17/"><span class="mi-nome">Hidden features of Mod17<span class="mi-sub">What the Megatron hides</span></span></a></li><li class="mi-item"><a class="mi" href="../backup/"><span class="mi-nome">Backup and flashing<span class="mi-sub">How to switch lines without losing anything</span></span></a></li></ul><p class="prox-volta"><a class="prox-erro" href="https://github.com/mflipe/guia-dp666/issues/new?title=Mistake%20in%3A%20Megatron%20vs.%20official&amp;body=Page%3A%20https%3A//mflipe.github.io/guia-dp666/en/firmwares/%0A%0AWhat%20is%20wrong%3A%0A%0A%0AWhere%20the%20right%20information%20is%20%28link%20or%20source%29%3A%0A" target="_blank" rel="noopener noreferrer">Found a mistake? Tell us here</a><a href="../codigos/">Previous page: Screen messages and codes</a><a href="../">Back to the menu</a></p></nav>
+<nav class="proximo" aria-label="After this page"><p class="prox-fim">End of Megatron vs. official</p><a class="prox-next" href="../oficial/"><span class="prox-txt"><span class="prox-rot">Next page</span><span class="prox-nome">Using the official firmware</span><span class="prox-desc">Buttons, keypad, SSB, VHF, spectrum, memory channels, DX scanner and logbook on PE5PVB’s official firmware, now at v3.0.</span></span></a><h2 class="mi-grupo">Related reading</h2><ul class="mi-lista"><li class="mi-item"><a class="mi" href="../mod17/"><span class="mi-nome">Hidden features of Mod17<span class="mi-sub">What the Megatron hides</span></span></a></li><li class="mi-item"><a class="mi" href="../backup/"><span class="mi-nome">Backup and flashing<span class="mi-sub">How to switch lines without losing anything</span></span></a></li></ul><p class="prox-volta"><a class="prox-erro" href="https://github.com/mflipe/guia-dp666/issues/new?title=Mistake%20in%3A%20Megatron%20vs.%20official&amp;body=Page%3A%20https%3A//mflipe.github.io/guia-dp666/en/firmwares/%0A%0AWhat%20is%20wrong%3A%0A%0A%0AWhere%20the%20right%20information%20is%20%28link%20or%20source%29%3A%0A" target="_blank" rel="noopener noreferrer">Found a mistake? Tell us here</a><a href="../codigos/">Previous page: Screen messages and codes</a><a href="../">Back to the menu</a></p></nav>
 </article>
 <nav class="le-paginas" aria-labelledby="le-paginas-t"><h2 id="le-paginas-t">Guide pages</h2><ul><li><a href="../primeiros-passos/">First steps</a></li><li><a href="../brasil/">Setup for Brazil</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../uso/">Using the radio</a></li><li><a href="../ajustes/">Radio settings</a></li><li><a href="../computador/">Computer and connectivity</a></li><li><a href="../problemas/">Common problems</a></li><li><a href="../codigos/">Screen messages and codes</a></li><li><a href="../firmwares/" aria-current="page">Megatron vs. official</a></li><li><a href="../oficial/">Using the official firmware</a></li><li><a href="../mod17/">Hidden features of Mod17</a></li><li><a href="../backup/">Backup and flashing</a></li><li><a href="../comparacao/">Comparison with other radios</a></li><li><a href="../laboratorio/">Lab</a></li><li><a href="../glossario/">Glossary</a></li><li><a href="../fontes/">Sources</a></li><li><a href="../atualizacoes/">Updates</a></li></ul></nav>
 </main>
@@ -141,7 +179,7 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 138 sources cited · last checked December 6, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
+      <p>18 pages · 148 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>

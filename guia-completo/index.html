@@ -34,7 +34,7 @@
 <section class="gc-secao" id="primeiros-passos" aria-labelledby="primeiros-passos-t"><p class="kicker">Começar</p><h1 id="primeiros-passos-t">Primeiros passos em 5 minutos</h1><div class="prose"><p>Do carregador à primeira emissora guardada. Os botões e os menus são os do <a class="gl" href="#glossario--megatron">Megatron</a> Mod17, o <a class="gl" href="#glossario--firmware">firmware</a> descrito no manual da DEEPELEC. Na <a class="gl" href="#glossario--linha-oficial">linha oficial</a>, alguns botões mudam: veja <a href="#oficial">Uso da linha oficial</a>. Para saber qual firmware está no seu rádio, veja <a href="../#inicio--qual-firmware-está-no-meu-rádio">Qual firmware está no meu rádio?</a></p>
 <h2 id="primeiros-passos--os-sete-passos">Os sete passos</h2>
 <ol>
-<li><strong>Carregue a bateria.</strong> Use a porta USB-C com um carregador de 5 V e pelo menos 1 A. O rádio carrega com no máximo 5 W, sem carga rápida, e o manual recomenda carregar com ele desligado. O LED acima da porta fica vermelho enquanto carrega e verde quando termina. <span class="src">manual</span></li>
+<li><strong>Carregue a bateria.</strong> Use a porta USB-C com um carregador de 5 V e pelo menos 1 A. O rádio carrega com no máximo 5 W, sem carga rápida, e o manual recomenda carregar com ele desligado. O LED acima da porta fica vermelho enquanto carrega e muda de cor quando termina: verde, segundo o manual; azul, no esquema V2.5.3 da placa.</li>
 <li><strong>Coloque a antena.</strong> Rosqueie a antena telescópica no conector <a class="gl" href="#glossario--sma">SMA</a>, no topo do rádio. Para ondas longas e médias, uma antena externa faz mais diferença, porque o rádio não tem antena interna para essas faixas (veja <a href="#comparacao">Comparação com outros rádios</a>). <span class="src">manual</span></li>
 <li><strong>Ligue.</strong> Passe a chave geral, no fundo do rádio, para ON: em OFF, ela desliga a bateria, e o manual pede para deixá-la assim quando o rádio for ficar parado por muito tempo. Depois, um toque curto no POWER liga e desliga o rádio. <span class="src">manual</span></li>
 <li><strong>Escolha a faixa e sintonize.</strong> BAND, com toque curto, troca entre <a class="gl" href="#glossario--lw">LW</a>, <a class="gl" href="#glossario--mw">MW</a>, <a class="gl" href="#glossario--sw">SW</a>, FML (<a class="gl" href="#glossario--oirt">OIRT</a>) e FM. Gire o knob TUNING para mudar a frequência: um toque curto no knob troca o passo, e um toque longo trava ou destrava. Também dá para digitar a frequência no teclado e confirmar com Enter. <span class="src">manual</span></li>
@@ -74,7 +74,7 @@
 <h2 id="brasil--am-e-ondas-médias">AM e ondas médias</h2>
 <ul>
 <li><strong>MW default stepsize em 10 kHz</strong>, a grade de ondas médias do Brasil e das Américas.</li>
-<li><strong>AIR band Conversion:</strong> a opção existe, mas a faixa aérea só funciona com um conversor externo vendido à parte.</li>
+<li><strong>AIR band Conversion (Megatron):</strong> a opção existe, mas a faixa aérea só funciona com um conversor externo vendido à parte. Na linha oficial, a v3.0 recebe a faixa aérea sem conversor.</li>
 </ul>
 <h2 id="brasil--rds">RDS</h2>
 <ul>
@@ -95,16 +95,62 @@
 <li><strong>Configurações de áudio → Desênfase FM:</strong> 50 µs.</li>
 <li><strong>Configurações FM → Definir borda da faixa baixa e alta:</strong> 76,1 e 108,0 MHz, para incluir o FM estendido. A borda baixa sobe 0,1 MHz e desce 1 MHz por clique: de 87,5, desça 12 vezes, até 75,5, e suba 6.</li>
 <li><strong>Configurações FM → Passo padrão FM:</strong> 200 kHz.</li>
-<li><strong>Configurações AM → Tamanho padrão da etapa AM:</strong> 10 kHz. O padrão de fábrica é 9 kHz, o da Europa.</li>
-<li><strong>Configurações RDS → Região:</strong> Europa. Deixe <strong>Usar AF</strong> desligado em DX e buscas.</li>
+<li><strong>Configurações AM → Tamanho padrão da etapa LW/MW</strong> (até a v2.20, etapa AM): 10 kHz. O padrão de fábrica é 9 kHz, o da Europa.</li>
+<li><strong>Configurações principais → Região</strong> (até a v2.20, em Configurações RDS): Europa. Deixe <strong>Usar AF</strong> desligado em DX e buscas.</li>
 <li><strong>Conectividade e relógio → Definir deslocamento de tempo NTP:</strong> GMT −3 para o horário de Brasília. O padrão de fábrica é GMT +1.</li>
 <li><strong>DST automático no horário NTP:</strong> desligado, porque o Brasil não tem horário de verão desde o Decreto nº 9.772, de 2019. O padrão de fábrica é ligado.</li>
 </ul>
-<h2 id="brasil--normas-e-padrões">Normas e padrões</h2>
+<div class="so-fw" data-fw="oficial"><h2 id="brasil--ondas-curtas-aviação-e-radioamadores">Ondas curtas, aviação e radioamadores</h2>
+
+<p>A linha oficial v3.0 abriu faixas que nenhum <a class="gl" href="#glossario--firmware">firmware</a> do DP-666 recebia. Este é um ponto de partida para o Brasil:</p>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">O que ouvir</th>
+<th role="columnheader" scope="col">Onde</th>
+<th role="columnheader" scope="col">Modo</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">Radioamadores, 80 e 40 metros</td>
+<td role="cell" data-l="Onde"><div class="tb-v">3500 a 4000 e 7000 a 7300 kHz</div></td>
+<td role="cell" data-l="Modo"><div class="tb-v">LSB na voz, <a class="gl" href="#glossario--cw">CW</a> no começo da faixa</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Radioamadores, 20, 15 e 10 metros</td>
+<td role="cell" data-l="Onde"><div class="tb-v">14000 a 14350, 21000 a 21450 e 28000 a 29700 kHz</div></td>
+<td role="cell" data-l="Modo"><div class="tb-v">USB na voz, CW no começo da faixa</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Faixa do cidadão (PX)</td>
+<td role="cell" data-l="Onde"><div class="tb-v">26,960 a 27,860 MHz; canal 19, das estradas, em 27,185, e canal 9, de emergência, em 27,065</div></td>
+<td role="cell" data-l="Modo"><div class="tb-v">AM, USB ou LSB</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Aviação</td>
+<td role="cell" data-l="Onde"><div class="tb-v">118 a 136,975 MHz, de 25 em 25 kHz; emergência em 121,5</div></td>
+<td role="cell" data-l="Modo"><div class="tb-v">AM</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Radioamadores, 2 metros</td>
+<td role="cell" data-l="Onde"><div class="tb-v">144 a 148 MHz</div></td>
+<td role="cell" data-l="Modo"><div class="tb-v">NFM</div></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Antena:</strong> nas ondas curtas, um fio de alguns metros longe de eletrônicos rende muito mais que a telescópica. No VHF, a telescópica serve, com cerca de 60 cm para a aviação.</li>
+<li><strong>Alcance do VHF:</strong> é de linha de visada. O avião se ouve de longe; a torre, só perto do aeroporto.</li>
+<li><strong>Em 40 metros, saia da grade:</strong> a grade de bandas do rádio para em 7199 kHz, limite da Europa. No Brasil, a faixa vai até 7300: sintonize à mão.</li>
+<li><strong>O que a lei permite:</strong> ouvir radioamadores é livre. Com a aviação há limites; leia <a href="#brasil--escuta">Escuta</a> antes.</li>
+<li><strong>Ainda sem testes daqui:</strong> as frequências vêm das normas, e os modos, do código da v3.0. Se testar no seu DP-666, conte no link Encontrou um erro?, no fim da página.</li>
+</ul>
+</div><h2 id="brasil--normas-e-padrões">Normas e padrões</h2>
 <p>As regras brasileiras que mexem com o uso do rádio, com o documento oficial de cada uma. Isto é um resumo para quem usa o rádio, não um parecer jurídico.</p>
 <h3 id="brasil--fm-faixa-canais-e-pré-ênfase">FM: faixa, canais e pré-ênfase</h3>
 <ul>
-<li><strong>Faixa.</strong> A Resolução Anatel nº 721/2020, em vigor desde 3 de novembro de 2020, destinou 76 a 108 MHz ao FM e manteve 87,4 a 88 MHz para a radiodifusão comunitária (RadCom). Desde 2023, as destinações de faixas ficam no Plano de Atribuição, Destinação e Distribuição de Faixas (PDFF) da Anatel, que revogou esses artigos da Resolução 721; o regulamento de canalização dela continua em vigor.</li>
+<li><strong>Faixa.</strong> A Resolução Anatel nº 721/2020, em vigor desde 3 de novembro de 2020, destinou 76 a 108 MHz ao FM e manteve 87,4 a 88 MHz para a radiodifusão comunitária (RadCom). Desde 2023, as destinações de faixas ficam no Plano de Atribuição, Destinação e Distribuição de Faixas (PDFF) da Anatel, que revogou esses artigos da Resolução 721; o regulamento de canalização dela continua em vigor. A edição atual do PDFF é a da Resolução nº 789/2026, publicada em 13 de julho de 2026.</li>
 <li><strong>Canais.</strong> O Ato Anatel nº 8.104/2022 numera os canais de 200 kHz: 76,1 MHz é o canal 141, 87,3 MHz é o 197 e 107,9 MHz é o 300. Por isso as frequências terminam em decimal ímpar.</li>
 <li><strong>Pré-ênfase de 50 µs.</strong> O mesmo Ato, em vigor desde 1º de agosto de 2022, diz que a pré-ênfase de 50 µs deve ser usada "preferencialmente". O texto do Ato escreve "ms", um erro de digitação herdado das versões anteriores. A regra vem da Resolução nº 67/1998, já revogada. "Preferencialmente" deixa margem para alguma emissora em 75 µs, que soaria um pouco mais aguda no rádio.</li>
 <li><strong>A UIT confirma.</strong> A Recomendação UIT-R BS.450-3 lista o Brasil com canais de 200 kHz, pré-ênfase de 50 µs e desvio máximo de ±75 kHz. Os 75 µs que aparecem em outras normas da Anatel valem para o áudio da TV analógica, não para o FM.</li>
@@ -121,6 +167,11 @@
 <li>A Resolução nº 721/2020 manteve as ondas médias de 525 a 1705 kHz e a onda tropical de 120 m de 2300 a 2495 kHz, destinações que desde 2023 também ficam no PDFF.</li>
 <li>O Ato nº 8.104/2022 usa espaçamento de 10 kHz nas ondas médias, e o Ato nº 3.116/2020 define as classes A, B e C das emissoras de OM.</li>
 <li>Com a migração, muitas rádios AM locais saíram do ar. Não há número oficial de quantas ainda transmitem.</li>
+</ul>
+<h3 id="brasil--radioamador-e-faixa-do-cidadão">Radioamador e faixa do cidadão</h3>
+<ul>
+<li><strong>Radioamador.</strong> A Resolução Anatel nº 697/2018 destina ao serviço, entre outras, as faixas de 1800 a 2000, 3500 a 4000, 7000 a 7300, 14000 a 14350, 18068 a 18168, 21000 a 21450, 24890 a 24990 e 28000 a 29700 kHz, e as de 50 a 54, 144 a 148 e 220 a 225 MHz.</li>
+<li><strong>Faixa do cidadão.</strong> A canalização da antiga Resolução nº 444/2006, já revogada, ia de 26,960 a 27,860 MHz, com 80 canais. Os números de canal continuam em uso.</li>
 </ul>
 <h3 id="brasil--escuta">Escuta</h3>
 <ul>
@@ -164,6 +215,11 @@
 <li class="so-link"><a href="https://ntp.br/" target="_blank" rel="noopener noreferrer">NTP.br</a></li>
 <li class="so-link"><a href="https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680" target="_blank" rel="noopener noreferrer">Anatel — Resolução nº 680/2017, radiação restrita</a></li>
 <li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448" target="_blank" rel="noopener noreferrer">Anatel — Ato nº 14.448/2017, requisitos de radiação restrita</a></li>
+<li class="so-link"><a href="https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/" target="_blank" rel="noopener noreferrer">Teletime — PDFF publicado pela Anatel em 13/07/2026</a></li>
+<li class="so-link"><a href="https://www.radioamador.com/anatel/resolucao697.pdf" target="_blank" rel="noopener noreferrer">Anatel — Resolução nº 697/2018, faixas de radioamador (cópia no radioamador.com)</a></li>
+<li class="so-link"><a href="https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/" target="_blank" rel="noopener noreferrer">Direto Legaliza — Rádio do Cidadão: canais e regras na Anatel</a></li>
+<li class="so-link"><a href="https://en.wikipedia.org/wiki/Airband" target="_blank" rel="noopener noreferrer">Airband (Wikipedia) — faixa aérea, canais e modulação</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, notas do lançamento</a></li>
 <li class="so-link"><a href="https://en.wikipedia.org/wiki/FM_extended_band_in_Brazil" target="_blank" rel="noopener noreferrer">FM extended band in Brazil (Wikipedia)</a></li>
 <li class="so-link"><a href="https://www.deepelec.com/en/dp-666/" target="_blank" rel="noopener noreferrer">DEEPELEC DP-666</a></li>
 </ul></div></section><section class="gc-secao" id="hardware" aria-labelledby="hardware-t"><p class="kicker">O rádio</p><h1 id="hardware-t">Hardware</h1><div class="prose"><p>O DP-666 junta um sintonizador NXP <a class="gl" href="#glossario--tef6686">TEF6686</a>, que faz todo o trabalho de rádio, a um módulo <a class="gl" href="#glossario--esp32">ESP32</a>, que cuida da tela, dos botões e das conexões. Esta página mostra como as peças se ligam, por onde passam a energia e o som, e traz o datasheet de cada uma. A base são os esquemas elétricos da DEEPELEC: o V2.5.3, da placa das unidades originais (<a href="https://device.report/m/c8b05dfa698c6509bcbf880e0996877211eb1dd541aa5d5131874db1b65809c9" target="_blank" rel="noopener noreferrer">cópia no device.report</a>), e o V2.5.4, <a href="https://www.deepelec.com/files/dp-666/Schematic_DP-666_V2.5.4.pdf" target="_blank" rel="noopener noreferrer">publicado no site dela</a>.</p>
@@ -196,7 +252,7 @@
 </tr>
 <tr>
 <td>FM</td>
-<td>65 a 108 MHz, bordas configuráveis</td>
+<td>65 a 108 MHz, bordas configuráveis; na v3.0, de 46 a 327 MHz</td>
 </tr>
 <tr>
 <td>OIRT</td>
@@ -204,7 +260,7 @@
 </tr>
 <tr>
 <td>SW</td>
-<td>1700 a 27000 kHz, passo de 5 kHz</td>
+<td>1700 a 27000 kHz, passo de 5 kHz; na v3.0, até 32766 kHz</td>
 </tr>
 <tr>
 <td>MW</td>
@@ -212,11 +268,11 @@
 </tr>
 <tr>
 <td>LW</td>
-<td>144 a 513 kHz, passo de 9 kHz</td>
+<td>144 a 513 kHz, passo de 9 kHz; na v3.0, desde 5 kHz</td>
 </tr>
 <tr>
-<td>AIR</td>
-<td>só com conversor externo</td>
+<td>VHF e faixa aérea</td>
+<td>108 a 327 MHz, só com a <a class="gl" href="#glossario--linha-oficial">linha oficial</a> v3.0; no <a class="gl" href="#glossario--megatron">Megatron</a>, só com conversor externo</td>
 </tr>
 <tr>
 <td>Bateria</td>
@@ -228,6 +284,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>O que passa de 144 kHz a 27 MHz no AM e de 65 a 108 MHz no FM é recurso do firmware v3.0, fora do que a NXP especifica para o TEF6686: recebe, mas sem sensibilidade declarada.</p>
 <h2 id="hardware--por-dentro-do-rádio">Por dentro do rádio</h2>
 <p>As <a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">fotos de desmontagem de Guido Schotmans</a>, publicadas no blog FMDX de wijnants.info, mostram como o rádio é montado; a placa delas é a Mini6686-V2.5.3. Os links para cada foto estão em <a href="#hardware--imagens-de-referência">Imagens de referência</a>.</p>
 <ul>
@@ -251,7 +308,7 @@
 <li><strong>Carga:</strong> o TP4056 (U20) carrega a bateria com cerca de 0,9 A, valor definido pelo resistor R104, de 1,3 kΩ. Por isso o carregador de 1 A basta, e uma carga completa leva mais de 5 horas. Como o carregador fica antes do transistor, a bateria carrega com a chave em OFF.</li>
 <li><strong>USB-C:</strong> a porta tem os resistores de 5,1 kΩ que os carregadores USB-C exigem, então funciona também com cabo USB-C nas duas pontas. A ponte USB-serial (CH340N) é alimentada pelo cabo, e não pela bateria.</li>
 <li><strong>Temperatura:</strong> o sensor de temperatura do TP4056 não é usado, então a carga não para se a bateria esquentar. Carregue longe do sol e de fontes de calor.</li>
-<li><strong>LED de carga:</strong> duplo, atrás de um guia de luz. Pelo esquema V2.5.3, fica vermelho enquanto carrega e azul quando termina.</li>
+<li><strong>LED de carga:</strong> duplo, atrás de um guia de luz. Fica vermelho enquanto carrega. Quando termina, fica azul, pelo esquema V2.5.3, ou verde, segundo o manual.</li>
 <li><strong>Leitura da bateria:</strong> dois resistores de 100 kΩ entregam metade da tensão ao GPIO 13.</li>
 </ul>
 <h2 id="hardware--caminho-do-som">Caminho do som</h2>
@@ -386,7 +443,7 @@
 <h2 id="hardware--teste-de-rtc">Teste de RTC</h2>
 <p>Para saber se o seu aparelho tem relógio interno: acerte a hora, desligue a chave geral por 1 minuto e religue com o Wi-Fi desligado. Se a hora continuar certa, há RTC.</p>
 <p>O RTC é alimentado direto pela bateria, antes da chave geral, e não tem bateria própria. Por isso ele mantém a hora com a chave em OFF, mas a perde se a bateria for desconectada ou se esgotar por completo.</p>
-<p>Segundo a DEEPELEC, no <a class="gl" href="#glossario--megatron">Megatron</a> acertar a data e a hora do relógio pede o Mod17 de 05/04/2025 (pacote TEF6686_ESP32_2.0.15mod17-20250405). Na <a class="gl" href="#glossario--linha-oficial">linha oficial</a>, o suporte veio no pacote v2.20.8.</p>
+<p>Segundo a DEEPELEC, no Megatron acertar a data e a hora do relógio pede o Mod17 de 05/04/2025 (pacote TEF6686_ESP32_2.0.15mod17-20250405). Na linha oficial, o suporte veio no pacote v2.20.8.</p>
 <h2 id="hardware--imagens-de-referência">Imagens de referência</h2>
 <p>As fotos de terceiros têm direitos reservados, então o guia não as copia: cada item abaixo abre a imagem ou a página no site de origem.</p>
 <ul class="refs"><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/Schematic_DP-666_V2.5.4.pdf" target="_blank" rel="noopener noreferrer">Esquema elétrico V2.5.4</a><span class="ref-shows">Esquema completo: rádio, processador, áudio e energia (PDF)</span><span class="ref-meta">PDF · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://device.report/m/c8b05dfa698c6509bcbf880e0996877211eb1dd541aa5d5131874db1b65809c9" target="_blank" rel="noopener noreferrer">Esquema elétrico V2.5.3</a><span class="ref-shows">Placa das unidades originais, com as notas de v2.5.1 a v2.5.3 (PDF, cópia)</span><span class="ref-meta">Página · device.report · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://wijnants.info/fmdx/wp-content/uploads/2025/08/Deepelec_Guido_08-04-2025_4.webp" target="_blank" rel="noopener noreferrer">Unidade desmontada</a><span class="ref-shows">Placa, painéis, bateria e alto-falante, por Guido Schotmans</span><span class="ref-meta">Página · wijnants.info · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://wijnants.info/fmdx/wp-content/uploads/2025/08/Deepelec_Guido_08-04-2025_5.webp" target="_blank" rel="noopener noreferrer">Lado da tela</a><span class="ref-shows">A placa virada e a pecinha de plástico contra o erro do encoder</span><span class="ref-meta">Página · wijnants.info · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://wijnants.info/fmdx/wp-content/uploads/2025/08/Deepelec_Guido_08-04-2025_6.webp" target="_blank" rel="noopener noreferrer">Onde vai o isolante</a><span class="ref-shows">Ponto entre as soldas do encoder e os contatos da tela</span><span class="ref-meta">Página · wijnants.info · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_new_four_c3.JPG" target="_blank" rel="noopener noreferrer">Linha atual, quatro cores</a><span class="ref-shows">Aparência vendida desde julho de 2025</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_new_ship_list2.JPG" target="_blank" rel="noopener noreferrer">Conteúdo da caixa</a><span class="ref-shows">Itens que acompanham o rádio</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_old_new_sn.JPEG" target="_blank" rel="noopener noreferrer">Etiquetas de série</a><span class="ref-shows">Etiqueta antiga e nova, com QR code</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_dinggao_3.JPG" target="_blank" rel="noopener noreferrer">Gabinete de março de 2025</a><span class="ref-shows">Versão com cantos arredondados</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/four_dp666_1.JPG" target="_blank" rel="noopener noreferrer">Gabinete de lançamento</a><span class="ref-shows">Versão de setembro de 2024, com cantos retos</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html" target="_blank" rel="noopener noreferrer">Placa e exterior</a><span class="ref-shows">Galeria com a placa Mini6686 V2.5 e o esquema</span><span class="ref-meta">Página · Radiomuseum.org · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/" target="_blank" rel="noopener noreferrer">Review com fotos</a><span class="ref-shows">O rádio em uso, por Jock Elliott (KB2GOM)</span><span class="ref-meta">Página · SWLing Post · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://james.cridland.net/blog/2025/review-deepelec-dp-666/" target="_blank" rel="noopener noreferrer">Review com fotos</a><span class="ref-shows">O rádio em uso no FM, por James Cridland</span><span class="ref-meta">Página · james.cridland.net · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.blogordie.com/?p=7729" target="_blank" rel="noopener noreferrer">Clone SPARKELEC</a><span class="ref-shows">Caixa, laterais, topo e verso de um clone</span><span class="ref-meta">Página · Blog or Die! · direitos reservados, abre no site de origem</span></li></ul>
@@ -552,28 +609,33 @@
 <dt id="ajustes--oficial-inverter-rotacao">Inverter rotação <span class="aj-muted">(Reverse encoder)</span></dt><dd><p>Inverte o sentido do encoder: girar para a direita passa a descer a frequência, e vice-versa.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-codificador-optico">Codificador óptico <span class="aj-muted">(Optical encoder)</span></dt><dd><p>Muda a contagem de pulsos do encoder para o padrão dos encoders ópticos.</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-inverter-cores">Inverter cores <span class="aj-muted">(Invert colors)</span></dt><dd><p>Inverte as cores da tela, como um negativo de foto.</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado</p></dd>
+<dt id="ajustes--oficial-rodar-ecra-180">Rodar ecrã 180° <span class="aj-muted">(Flip screen 180°)</span></dt><dd><p>Gira a imagem da tela de cabeça para baixo.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado<br>Até a v2.20: Configurações de exibição → Definições do ecrã</p></dd>
 <dt id="ajustes--oficial-ars-display">ARS display</dt><dd><p>Muda o tamanho, a orientação e a ordem das cores da tela para o painel de outra montagem (ARS).</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-medidor-analogico">Medidor analógico <span class="aj-muted">(Analog meter)</span></dt><dd><p>Põe o ponteiro de um medidor de sinal analógico no fim da escala, para você ajustá-lo.</p><p>Valores: Põe o ponteiro em escala completa, para ajustar.</p></dd>
+<dt id="ajustes--oficial-calibracao-da-tela-de-toque">Calibração da tela de toque <span class="aj-muted">(Touch calibration)</span></dt><dd><p>Abre a calibração do toque: você toca nos pontos indicados na tela.</p><p>Valores: Pede confirmação: “Iniciar calibração?”<br>Até a v2.20: Configurações de exibição → Definições do ecrã</p></dd>
 <dt id="ajustes--oficial-reposicao-de-fabrica">Reposição de fábrica <span class="aj-muted">(Factory reset)</span></dt><dd><p>Volta todos os ajustes ao padrão de fábrica e apaga as 99 memórias. O rádio pede confirmação.</p><p>Valores: Pede confirmação: “Apagar definições e estações guardadas?”</p></dd>
+<dt id="ajustes--oficial-velocidade-dinamica-de-spi">Velocidade dinâmica de SPI <span class="aj-muted">(Dynamic SPI speed)</span></dt><dd><p>Muda a velocidade da comunicação entre o processador e a tela (10 a 60 MHz). Em Auto, o rádio escolhe a velocidade conforme a frequência sintonizada.</p><p>Padrão: Auto<br>Valores: Predefinição, 10 MHz, 20 MHz, 30 MHz, 40 MHz, 50 MHz, 60 MHz, Auto<br>Até a v2.20: Configurações principais</p></dd>
+<dt id="ajustes--oficial-sobre-o-software">Sobre o software <span class="aj-muted">(About)</span></dt><dd><p>Mostra a versão do firmware e os créditos de quem o desenvolveu.</p><p>Valores: Versão e créditos dos desenvolvedores e colaboradores.<br>Até a v2.20: último item do menu principal</p></dd>
 <dt id="ajustes--oficial-parar-tela-de-despertar-ao-sintonizar">Parar tela de despertar ao sintonizar <span class="aj-muted">(Stop screen wake on tune)</span></dt><dd><p>Com a proteção de tela ativa, girar o knob passa a sintonizar sem acender a tela. Desligado, o primeiro giro só acorda a tela.</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-desligamento-automatico">Desligamento automático <span class="aj-muted">(Auto Power off)</span></dt><dd><p>Põe o rádio em espera depois de 15, 30, 60 ou 90 minutos sem você tocar em nada.</p><p>Padrão: Desligado<br>Valores: Desligado, 15 min, 30 min, 60 min, 90 min</p></dd>
-<dt id="ajustes--oficial-usar-squelch">Usar squelch <span class="aj-muted">(Use squelch)</span></dt><dd><p>O squelch cala o áudio quando não há sinal útil, para você não ouvir chiado entre as emissoras. Ligado usa o botão SQL do rádio. Auto decide sozinho pela qualidade do sinal.</p><p>Padrão: Ligado<br>No Brasil: <strong>Desligado</strong>. Para caçar emissoras fracas. Em Auto, o rádio pode esconder sinais distantes.<br>Valores: Ligado, Desligado, Auto</p></dd>
+<dt id="ajustes--oficial-usar-squelch">Usar squelch <span class="aj-muted">(Use squelch)</span></dt><dd><p>O squelch cala o áudio quando não há sinal útil, para você não ouvir chiado entre as emissoras. Ligado usa o botão SQL do rádio. Auto decide sozinho pela qualidade do sinal. Fixo usa o nível escolhido aqui, no próprio menu.</p><p>Padrão: Ligado<br>No Brasil: <strong>Desligado</strong>. Para caçar emissoras fracas. Em Auto, o rádio pode esconder sinais distantes.<br>Valores: Desligado, Ligado, Auto, Fixo de −10 a 89 dBµV, Fixo ST<br>Até a v2.20: só Ligado, Desligado e Auto.</p></dd>
 <dt id="ajustes--oficial-fm-agc">FM AGC</dt><dd><p>Define a partir de que força de sinal o rádio começa a reduzir a própria amplificação no FM.</p><p>Padrão: 92 dBµV<br>No Brasil: <strong>92 dBµV</strong>. É o mais sensível. Se aparecerem estações fantasmas perto de emissoras fortes, teste 87 ou 84.<br>Valores: 84 a 92 dBµV</p></dd>
 <dt id="ajustes--oficial-am-agc">AM AGC</dt><dd><p>O mesmo que o FM AGC, no AM e nas ondas curtas: a força de sinal a partir da qual o rádio reduz a própria amplificação.</p><p>Padrão: 100 dBµV<br>Valores: 94 a 102 dBµV</p></dd>
 <dt id="ajustes--oficial-selecionar-faixa-fm">Selecionar faixa FM <span class="aj-muted">(Select FM Band)</span></dt><dd><p>Escolhe quais faixas de FM o botão BAND percorre: FM, OIRT ou as duas.</p><p>Padrão: FM, OIRT<br>Valores: FM, OIRT, OIRT, FM, Nenhum</p></dd>
-<dt id="ajustes--oficial-selecionar-faixa-am">Selecionar faixa AM <span class="aj-muted">(Select AM Band)</span></dt><dd><p>Escolhe quais faixas de AM o botão BAND percorre: LW (ondas longas), AM (ondas médias) e SW (ondas curtas).</p><p>Padrão: LW, AM, SW<br>Valores: LW, AM, SW, LW, AM, LW, SW, AM, SW, LW, AM, SW, Nenhum</p></dd>
+<dt id="ajustes--oficial-selecionar-faixa-am">Selecionar faixa AM <span class="aj-muted">(Select AM Band)</span></dt><dd><p>Escolhe quais destas faixas o botão BAND percorre: LW (ondas longas), AM (ondas médias), SW (ondas curtas) e, na v3.0, VHF (de 108 a 327 MHz).</p><p>Padrão: LW, AM, SW, VHF<br>Valores: LW, AM, SW, VHF, LW, AM, LW, SW, AM, SW, LW, AM, SW, Nenhum, LW, AM, SW, LW, AM, VHF, LW, SW, VHF, AM, SW, VHF, LW, VHF, AM, VHF, SW, VHF, VHF<br>Até a v2.20: sem a faixa VHF, que chegou na v3.0. As outras combinações são as mesmas.</p></dd>
 <dt id="ajustes--oficial-pressione-o-botao-banda-por-5-seg">Pressione o botão banda por 5 seg. <span class="aj-muted">(5 sec. bandbutton press)</span></dt><dd><p>Define o que acontece ao segurar o BAND: pôr o rádio em espera (Desligar), apagar só a tela (Tela desligada) ou nada (Inativo).</p><p>Padrão: Desligar<br>Valores: Desligar, Tela desligada, Inativo</p></dd>
-<dt id="ajustes--oficial-velocidade-dinamica-de-spi">Velocidade dinâmica de SPI <span class="aj-muted">(Dynamic SPI speed)</span></dt><dd><p>Muda a velocidade da comunicação entre o processador e a tela (10 a 60 MHz). Em Auto, o rádio escolhe a velocidade conforme a frequência sintonizada.</p><p>Padrão: Auto<br>Valores: Predefinição, 10 MHz, 20 MHz, 30 MHz, 40 MHz, 50 MHz, 60 MHz, Auto</p></dd>
+<dt id="ajustes--oficial-regiao">Região <span class="aj-muted">(Region)</span></dt><dd><p>Ajusta o RDS à região: a tabela de tipos de programa (PTY) e, nos Estados Unidos e no Canadá, a conversão do código da emissora em prefixo, como KXYZ.</p><p>Padrão: Europa<br>No Brasil: <strong>Europa</strong>. O RDS brasileiro segue o modelo europeu, com PI distribuído pela Anatel.<br>Valores: Europa, Estados Unidos DB, Estados Unidos, Canadá<br>Até a v2.20: Configurações RDS</p></dd>
 </dl>
 <h3 id="ajustes--oficial-configuracoes-de-audio">Configurações de áudio</h3>
 <dl class="le-ajustes">
 <dt id="ajustes--oficial-definir-volume">Definir volume <span class="aj-muted">(Set volume)</span></dt><dd><p>Ganho interno de áudio do sintonizador (de −10 a +10 dB), aplicado antes do botão de volume.</p><p>Padrão: 0 dB<br>Valores: −10 a 10 dB</p></dd>
 <dt id="ajustes--oficial-sinais-sonoros">Sinais sonoros <span class="aj-muted">(Audio feedback)</span></dt><dd><p>Liga sons de navegação: bipes no menu, no fim da faixa e ao gravar no logbook. Em Ligado + morse, números e letras também tocam em código Morse.</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado, Ligado + morse</p></dd>
 <dt id="ajustes--oficial-saida-de-audio">Saída de áudio <span class="aj-muted">(Audio output)</span></dt><dd><p>No modo MPX, o canal esquerdo sai mono e o direito leva o sinal completo da emissora, com o piloto estéreo e o RDS.</p><p>Padrão: Stereo<br>Valores: Stereo, MPX</p></dd>
-<dt id="ajustes--oficial-limiar-de-separacao-estereo">Limiar de separação estéreo <span class="aj-muted">(Stereo separation threshold)</span></dt><dd><p>Abaixo desta força de sinal, o rádio reduz a separação estéreo e caminha para o mono.</p><p>Padrão: Desligado<br>No Brasil: <strong>≈ 40 dBµV</strong>. Com sinal fraco, força o mono e reduz o chiado.<br>Valores: Desligado ou 30 a 60 dBµV</p></dd>
+<dt id="ajustes--oficial-limiar-de-separacao-estereo">Limiar de separação estéreo <span class="aj-muted">(Stereo separation threshold)</span></dt><dd><p>Abaixo desta força de sinal, o rádio reduz a separação estéreo e caminha para o mono.</p><p>Padrão: Desligado<br>No Brasil: <strong>≈ 40 dBµV</strong>. Com sinal fraco, força o mono e reduz o chiado. Na v3.0, só age com a FMSI melhoria do som estéreo desligada.<br>Valores: Desligado ou 30 a 60 dBµV</p></dd>
 <dt id="ajustes--oficial-frequencia-do-canto-de-corte-alto">Frequência do canto de corte alto <span class="aj-muted">(High cut corner frequency)</span></dt><dd><p>Quando o corte de agudos entra, ele atenua o som acima desta frequência.</p><p>Padrão: 7000 Hz<br>Valores: 1500 a 7000 Hz</p></dd>
 <dt id="ajustes--oficial-definir-limiar-de-corte-alto">Definir limiar de corte alto <span class="aj-muted">(High cut threshold)</span></dt><dd><p>Abaixo desta força de sinal, o corte de agudos entra.</p><p>Padrão: Desligado<br>Valores: Desligado ou 20 a 60 dBµV</p></dd>
 <dt id="ajustes--oficial-desenfase-fm">Desênfase FM <span class="aj-muted">(FM deemphasis)</span></dt><dd><p>A emissora reforça os agudos ao transmitir (pré-ênfase), e o rádio os corta na mesma medida ao receber. O som volta ao natural e o chiado cai.</p><p>Padrão: 50 µs<br>No Brasil: <strong>50 µs</strong>. O Brasil usa 50 µs, como manda o Ato Anatel nº 8.104/2022, ao contrário do resto das Américas.<br>Valores: Desligado, 50 µs, 75 µs</p></dd>
+<dt id="ajustes--oficial-squelch-pi">Squelch PI <span class="aj-muted">(PI squelch)</span> <span class="aj-muted">· novo na v3.0</span></dt><dd><p>Numa memória que guardou o código PI da emissora, o som só abre depois que o rádio confirma esse PI. Outro PI cala o som na hora; sem RDS, ele cala depois de 3 segundos.</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado</p></dd>
 </dl>
 <h3 id="ajustes--oficial-configuracoes-de-exibicao">Configurações de exibição</h3>
 <dl class="le-ajustes">
@@ -585,49 +647,49 @@
 <dt id="ajustes--oficial-opcoes-de-bateria">Opções de bateria <span class="aj-muted">(Battery options)</span></dt><dd><p>Mostra a bateria em volts, em porcentagem ou não mostra.</p><p>Padrão: Mostrar voltagem<br>Valores: Desligado, Mostrar voltagem, Mostrar porcentagem</p></dd>
 <dt id="ajustes--oficial-unidade-de-medidor-de-sinal">Unidade de medidor de sinal <span class="aj-muted">(Signalmeter unit)</span></dt><dd><p>Unidade em que o rádio mostra a força do sinal.</p><p>Padrão: dBµV<br>Valores: dBµV, dBf, dBm</p></dd>
 <dt id="ajustes--oficial-mostrar-relogio">Mostrar relógio <span class="aj-muted">(Show clock)</span></dt><dd><p>Mostra a hora na tela quando o rádio tem a hora certa, recebida pelo RDS ou pela internet.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
-<dt id="ajustes--oficial-tema">Tema <span class="aj-muted">(Theme)</span></dt><dd><p>Esquema de cores da interface. São 17 temas.</p><p>Padrão: Essence<br>Valores: Essence, Cyan, Crimson, Monochrome, Volcano, Dendro, Sakura, Whiteout, Tangerine, Ocean, Indigo, Queer, GoldBrite, Bubblegum, Aurora, Ember, Glacier</p></dd>
-<dt id="ajustes--oficial-fonte-de-frequencia">Fonte de frequência <span class="aj-muted">(Frequency font)</span></dt><dd><p>Fonte dos números grandes da frequência.</p><p>Padrão: Aura2<br>Valores: Classic, Roubenstil, Motoya, Aura2, Modern</p></dd>
-<dt id="ajustes--oficial-rodar-ecra-180">Rodar ecrã 180° <span class="aj-muted">(Flip screen 180°)</span></dt><dd><p>Gira a imagem da tela de cabeça para baixo.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
-<dt id="ajustes--oficial-teclado-frequencia">Teclado frequência <span class="aj-muted">(Frequency keypad)</span></dt><dd><p>Liga o teclado numérico na tela, para digitar a frequência.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
-<dt id="ajustes--oficial-calibracao-da-tela-de-toque">Calibração da tela de toque <span class="aj-muted">(Touch calibration)</span></dt><dd><p>Abre a calibração do toque: você toca nos pontos indicados na tela.</p><p>Valores: Pede confirmação: “Iniciar calibração?”</p></dd>
+<dt id="ajustes--oficial-tema">Tema <span class="aj-muted">(Theme)</span></dt><dd><p>Esquema de cores da interface. São 17 temas de fábrica.</p><p>Padrão: Essence<br>Valores: Essence, Cyan, Crimson, Monochrome, Volcano, Dendro, Sakura, Whiteout, Tangerine, Ocean, Indigo, Queer, GoldBrite, Bubblegum, Aurora, Ember, Glacier</p></dd>
+<dt id="ajustes--oficial-fonte-de-frequencia">Fonte de frequência <span class="aj-muted">(Frequency font)</span></dt><dd><p>Fonte dos números grandes da frequência.</p><p>Padrão: Aura2<br>Valores: Classic, Roubenstil, Motoya, Aura2, Modern<br>Até a v2.20: Configurações de exibição → Definições do ecrã</p></dd>
+<dt id="ajustes--oficial-teclado-frequencia">Teclado frequência <span class="aj-muted">(Frequency keypad)</span> <span class="aj-muted">· só até a v2.20</span></dt><dd><p>Liga o teclado numérico na tela, para digitar a frequência. Na v3.0, ele está sempre ligado, e a opção saiu do menu.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
 </dl>
 <h3 id="ajustes--oficial-configuracoes-rds">Configurações RDS</h3>
 <dl class="le-ajustes">
 <dt id="ajustes--oficial-mostrar-erros-rds">Mostrar erros RDS <span class="aj-muted">(Show RDS errors)</span></dt><dd><p>Define quantos erros o rádio aceita nos dados de RDS: Desligado aceita só blocos perfeitos, Pequeno aceita erros pequenos corrigidos e Grande aceita até erros grandes corrigidos.</p><p>Padrão: Pequeno<br>Valores: Desligado, Pequeno, Grande</p></dd>
-<dt id="ajustes--oficial-regiao">Região <span class="aj-muted">(Region)</span></dt><dd><p>Ajusta o RDS à região: a tabela de tipos de programa (PTY) e, nos Estados Unidos e no Canadá, a conversão do código da emissora em prefixo, como KXYZ.</p><p>Padrão: Europa<br>No Brasil: <strong>Europa</strong>. O RDS brasileiro segue o modelo europeu, com PI distribuído pela Anatel.<br>Valores: Europa, Estados Unidos DB, Estados Unidos, Canadá</p></dd>
+<dt id="ajustes--oficial-comutacao-eon-ta">Comutação EON TA <span class="aj-muted">(EON TA switch)</span> <span class="aj-muted">· novo na v3.0</span></dt><dd><p>Quando outra emissora da mesma rede começa um boletim de trânsito, o rádio vai para ela e volta no fim.</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-mostrar-sublinhado-no-rds">Mostrar sublinhado no RDS <span class="aj-muted">(Show underscore in RDS)</span></dt><dd><p>Troca os espaços por sublinhado: só no nome da emissora (PS apenas) ou também no texto (Ligado).</p><p>Padrão: Desligado<br>Valores: Desligado, PS apenas, Ligado</p></dd>
 <dt id="ajustes--oficial-filtro-rds">Filtro RDS <span class="aj-muted">(RDS filter)</span></dt><dd><p>Passa os dados de RDS por um filtro com memória antes de mostrar.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-mostrar-erros-pi">Mostrar erros PI <span class="aj-muted">(Show PI errors)</span></dt><dd><p>Mostra o código PI da emissora mesmo antes de ele chegar sem erros.</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-usar-af">Usar AF <span class="aj-muted">(Use AF)</span></dt><dd><p>Com o AF ligado, o rádio troca sozinho para outra frequência da mesma emissora quando o sinal piora. Com REG ligado, só aceita frequências com a mesma programação regional.</p><p>Padrão: Desligado<br>No Brasil: <strong>Desligado</strong>. Em DX e buscas, evita que o rádio pule sozinho para outra frequência.<br>Valores: Desligado, Ligado / REG ligado, Ligado / REG desligado</p></dd>
-<dt id="ajustes--oficial-buffering-rt">Buffering RT <span class="aj-muted">(RT buffering)</span></dt><dd><p>Só mostra o RadioText, o texto que corre na tela, quando ele chega completo, em vez de ir trocando letra por letra.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
+<dt id="ajustes--oficial-mostrar-rt-bruto">Mostrar RT bruto <span class="aj-muted">(Show raw RT)</span> <span class="aj-muted">· novo na v3.0</span></dt><dd><p>Mostra o RadioText assim que as letras chegam, sem esperar o texto completo e sem cortar o que vem depois do fim. Os códigos de controle aparecem entre sinais, como &lt;0D&gt;.</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado</p></dd>
+<dt id="ajustes--oficial-buffering-rt">Buffering RT <span class="aj-muted">(RT buffering)</span> <span class="aj-muted">· só até a v2.20</span></dt><dd><p>Só mostra o RadioText, o texto que corre na tela, quando ele chega completo, em vez de ir trocando letra por letra.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-classificar-af-automaticamente">Classificar AF automaticamente <span class="aj-muted">(Auto sort AF)</span></dt><dd><p>Ordena a lista de frequências alternativas (AF) da menor para a maior.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-ps-rapido">PS rápido <span class="aj-muted">(Fast PS)</span></dt><dd><p>Mostra as letras do nome da emissora (PS) assim que chegam, sem esperar a confirmação. Inicial faz isso só até o nome completar; Sempre, o tempo todo.</p><p>Padrão: Inicial<br>Valores: Desligado, Inicial, Sempre</p></dd>
-<dt id="ajustes--oficial-mostrar-ps-longo">Mostrar PS longo <span class="aj-muted">(Show long PS)</span></dt><dd><p>Mostra o nome longo da emissora (Long PS), com até 32 caracteres, quando ela transmite.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
+<dt id="ajustes--oficial-mostrar-ps-longo">Mostrar PS longo <span class="aj-muted">(Show long PS)</span></dt><dd><p>Mostra o nome longo da emissora (Long PS), com até 32 caracteres, quando ela transmite.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado, PS + LPS<br>Até a v2.20: só Ligado e Desligado.</p></dd>
 </dl>
 <h3 id="ajustes--oficial-configuracoes-fm">Configurações FM</h3>
 <dl class="le-ajustes">
 <dt id="ajustes--oficial-definir-deslocamento-do-conversor">Definir deslocamento do conversor <span class="aj-muted">(Converter offset)</span></dt><dd><p>Soma um valor à frequência mostrada, para quem usa um conversor de RF externo.</p><p>Padrão: 0<br>Valores: 0 ou 200 a 2400 MHz</p></dd>
-<dt id="ajustes--oficial-definir-borda-da-faixa-baixa">Definir borda da faixa baixa <span class="aj-muted">(Low band edge)</span></dt><dd><p>Frequência mais baixa da faixa de FM. Ao passar dela, o knob volta para o fim da faixa.</p><p>Padrão: 87,5 MHz<br>No Brasil: <strong>76,1 MHz</strong>. A faixa passa a cobrir o FM estendido, de 76,1 a 87,3 MHz.<br>Valores: 65 a 107,9 MHz</p></dd>
-<dt id="ajustes--oficial-definir-borda-da-faixa-alta">Definir borda da faixa alta <span class="aj-muted">(High band edge)</span></dt><dd><p>Frequência mais alta da faixa de FM. Ao passar dela, o knob volta para a borda baixa.</p><p>Padrão: 108,0 MHz<br>No Brasil: <strong>108,0 MHz</strong>. A faixa passa a cobrir o FM estendido, de 76,1 a 87,3 MHz.<br>Valores: 66 a 108 MHz</p></dd>
+<dt id="ajustes--oficial-definir-borda-da-faixa-baixa">Definir borda da faixa baixa <span class="aj-muted">(Low band edge)</span></dt><dd><p>Frequência mais baixa da faixa de FM. Ao passar dela, o knob volta para o fim da faixa.</p><p>Padrão: 87,5 MHz<br>No Brasil: <strong>76,1 MHz</strong>. A faixa passa a cobrir o FM estendido, de 76,1 a 87,3 MHz.<br>Valores: 46 a 326,1 MHz<br>Até a v2.20: de 65 a 107,9 MHz.</p></dd>
+<dt id="ajustes--oficial-definir-borda-da-faixa-alta">Definir borda da faixa alta <span class="aj-muted">(High band edge)</span></dt><dd><p>Frequência mais alta da faixa de FM. Ao passar dela, o knob volta para a borda baixa.</p><p>Padrão: 108,0 MHz<br>No Brasil: <strong>108,0 MHz</strong>. A faixa passa a cobrir o FM estendido, de 76,1 a 87,3 MHz.<br>Valores: 47 a 327,1 MHz<br>Até a v2.20: de 66 a 108 MHz.</p></dd>
 <dt id="ajustes--oficial-definir-deslocamento-de-nivel">Definir deslocamento de nível <span class="aj-muted">(Level offset)</span></dt><dd><p>Soma ou subtrai decibéis da leitura de sinal.</p><p>Padrão: 0 dB<br>Valores: −25 a 15 dB</p></dd>
 <dt id="ajustes--oficial-definir-limiar-de-nivel-baixo">Definir limiar de nível baixo <span class="aj-muted">(Low level threshold)</span></dt><dd><p>Abaixo desta força de sinal, o rádio acinzenta o medidor de modulação e os rótulos do RDS.</p><p>Padrão: −15 dBµV<br>Valores: −15 a 30 dBµV</p></dd>
 <dt id="ajustes--oficial-silenciamento-suave-fm">Silenciamento suave FM <span class="aj-muted">(Softmute FM)</span></dt><dd><p>Abaixa o volume aos poucos quando o sinal enfraquece e o chiado sobe.</p><p>Padrão: Desligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-supressor-de-ruido-fm">Supressor de ruído FM <span class="aj-muted">(FM Noise blanker)</span></dt><dd><p>Corta ruídos de impulso: os estalos curtos de motores, cercas elétricas e aparelhos elétricos. A porcentagem é a força do corte.</p><p>Padrão: Desligado<br>Valores: Desligado ou 50 a 150 %</p></dd>
 <dt id="ajustes--oficial-passo-padrao-fm">Passo padrão FM <span class="aj-muted">(FM default stepsize)</span></dt><dd><p>Quanto a frequência anda a cada clique do knob no FM.</p><p>Padrão: 100 kHz<br>No Brasil: <strong>200 kHz</strong>. Com a borda em 76,1 MHz, a sintonia anda pelos canais brasileiros, que terminam em decimal ímpar. Em DX, use 100 kHz para parar também nos decimais pares.<br>Valores: 50 kHz, 100 kHz, 200 kHz</p></dd>
-<dt id="ajustes--oficial-fmsi-melhoria-do-som-estereo">FMSI melhoria do som estéreo <span class="aj-muted">(FMSI stereo improvement)</span></dt><dd><p>Liga um processamento que melhora o estéreo em sinais fracos. Só existe nos sintonizadores TEF6687 e TEF6689.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
+<dt id="ajustes--oficial-fmsi-melhoria-do-som-estereo">FMSI melhoria do som estéreo <span class="aj-muted">(FMSI stereo improvement)</span></dt><dd><p>Reduz o estéreo em quatro partes do som, uma de cada vez, em vez de passar tudo para mono quando o sinal enfraquece.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado<br>Até a v2.20: não age no DP-666.</p></dd>
 <dt id="ajustes--oficial-sensibilidade-da-varredura">Sensibilidade da varredura <span class="aj-muted">(Scan sensitivity)</span></dt><dd><p>Quão exigente a busca é para parar numa emissora de FM, de 1 a 30.</p><p>Padrão: 4<br>Valores: 1 a 30</p></dd>
 </dl>
 <h3 id="ajustes--oficial-configuracoes-am">Configurações AM</h3>
 <dl class="le-ajustes">
 <dt id="ajustes--oficial-silenciamento-suave-am">Silenciamento suave AM <span class="aj-muted">(Softmute AM)</span></dt><dd><p>Abaixa o volume aos poucos quando o sinal de AM enfraquece e o ruído sobe.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-supressor-de-ruido-am">Supressor de ruído AM <span class="aj-muted">(AM Noise blanker)</span></dt><dd><p>Corta ruídos de impulso: os estalos curtos de motores, cercas elétricas e aparelhos elétricos. A porcentagem é a força do corte.</p><p>Padrão: Desligado<br>Valores: Desligado ou 50 a 150 %</p></dd>
-<dt id="ajustes--oficial-deslocamento-de-nivel-de-rf-am">Deslocamento de nível de RF AM <span class="aj-muted">(AM RF Level offset)</span></dt><dd><p>Soma ou subtrai decibéis da leitura de sinal no AM.</p><p>Padrão: 0 dB<br>Valores: −50 a 15 dB</p></dd>
+<dt id="ajustes--oficial-deslocamento-de-nivel-de-rf-am">Deslocamento de nível de RF AM <span class="aj-muted">(AM RF Level offset)</span></dt><dd><p>Soma ou subtrai decibéis da leitura de sinal no AM.</p><p>Padrão: 0 dB<br>Valores: −41 a 15 dB<br>Até a v2.20: de −50 a +15 dB.</p></dd>
 <dt id="ajustes--oficial-mostrar-comprimento-de-onda-sw">Mostrar comprimento de onda SW <span class="aj-muted">(Show SW wavelength)</span></dt><dd><p>Mostra em que faixa de ondas curtas você está, em metros, como 49 m ou 31 m, junto da frequência.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
 <dt id="ajustes--oficial-detector-cochannel">Detector CoChannel <span class="aj-muted">(CoChannel Detector)</span></dt><dd><p>Liga o detector de co-canal: o rádio mostra CO na tela quando percebe duas emissoras na mesma frequência. O número é a sensibilidade.</p><p>Padrão: 100%<br>Valores: Desligado ou 50 a 150 %</p></dd>
 <dt id="ajustes--oficial-limiar-do-cochannel-det">Limiar do CoChannel Det <span class="aj-muted">(CoChannel Detector threshold)</span></dt><dd><p>Quantas detecções seguidas o detector de co-canal precisa para mostrar CO.</p><p>Padrão: 3<br>Valores: 1 a 15</p></dd>
 <dt id="ajustes--oficial-am-ganho-da-antena">AM Ganho da antena <span class="aj-muted">(AM Antenna gain)</span></dt><dd><p>Atenua a entrada de AM em 6 a 36 dB. O nome fala em ganho porque a ideia é você informar o ganho da sua antena ativa, e o rádio atenua o mesmo tanto.</p><p>Padrão: Desligado<br>Valores: Desligado ou 6 a 36 dB</p></dd>
-<dt id="ajustes--oficial-tamanho-padrao-da-etapa-am">Tamanho padrão da etapa AM <span class="aj-muted">(MW default stepsize)</span></dt><dd><p>Quanto a frequência anda a cada clique nas ondas médias: 9 ou 10 kHz.</p><p>Padrão: 9 kHz<br>No Brasil: <strong>10 kHz</strong>. É a grade de ondas médias das Américas, de 520 a 1720 kHz.<br>Valores: 9 kHz, 10 kHz</p></dd>
+<dt id="ajustes--oficial-tamanho-padrao-da-etapa-am">Tamanho padrão da etapa LW/MW <span class="aj-muted">(LW/MW default stepsize)</span></dt><dd><p>Quanto a frequência anda a cada clique nas ondas médias: 9 ou 10 kHz.</p><p>Padrão: 9 kHz<br>No Brasil: <strong>10 kHz</strong>. É a grade de ondas médias das Américas, de 520 a 1720 kHz.<br>Valores: 9 kHz, 10 kHz<br>Até a v2.20: o nome é Tamanho padrão da etapa AM (MW default stepsize).</p></dd>
 <dt id="ajustes--oficial-sensibilidade-da-varredura-2">Sensibilidade da varredura <span class="aj-muted">(Scan sensitivity)</span></dt><dd><p>Quão exigente a busca é para parar numa emissora de AM, de 1 a 30.</p><p>Padrão: 4<br>Valores: 1 a 30</p></dd>
+<dt id="ajustes--oficial-baixar-horario-eibi">Baixar horário EiBi <span class="aj-muted">(Download EiBi schedule)</span> <span class="aj-muted">· novo na v3.0</span></dt><dd><p>Baixa a tabela de horários do EiBi, lista pública das emissoras de ondas longas, médias e curtas, e guarda no rádio.</p><p>Valores: Baixa a tabela pelo Wi-Fi, que precisa estar conectado.</p></dd>
 </dl>
 <h3 id="ajustes--oficial-conectividade-e-relogio">Conectividade e relógio</h3>
 <dl class="le-ajustes">
@@ -658,8 +720,8 @@
 <h3 id="ajustes--oficial-memoria-automatica">Memória automática</h3>
 <dl class="le-ajustes">
 <dt id="ajustes--oficial-iniciar-memoria-automatica">Iniciar memória automática <span class="aj-muted">(Start auto memory)</span></dt><dd><p>Varre a faixa de 100 em 100 kHz e grava nas memórias as emissoras que passam no critério da Sensibilidade da varredura.</p><p>Valores: Busca as estações e grava nas memórias.</p></dd>
-<dt id="ajustes--oficial-iniciar-frequencia">Iniciar frequência <span class="aj-muted">(Start frequency)</span></dt><dd><p>Início da busca da memória automática.</p><p>Padrão: 87,5 MHz<br>Valores: 65 a 107,9 MHz</p></dd>
-<dt id="ajustes--oficial-parar-frequencia">Parar frequência <span class="aj-muted">(Stop frequency)</span></dt><dd><p>Fim da busca da memória automática.</p><p>Padrão: 108,0 MHz<br>Valores: 66 a 108 MHz</p></dd>
+<dt id="ajustes--oficial-iniciar-frequencia">Iniciar frequência <span class="aj-muted">(Start frequency)</span></dt><dd><p>Início da busca da memória automática.</p><p>Padrão: 87,5 MHz<br>Valores: 46 a 326,1 MHz<br>Até a v2.20: de 65 a 107,9 MHz.</p></dd>
+<dt id="ajustes--oficial-parar-frequencia">Parar frequência <span class="aj-muted">(Stop frequency)</span></dt><dd><p>Fim da busca da memória automática.</p><p>Padrão: 108,0 MHz<br>Valores: 47 a 327,1 MHz<br>Até a v2.20: de 66 a 108 MHz.</p></dd>
 <dt id="ajustes--oficial-iniciar-canal-de-memoria">Iniciar canal de memória <span class="aj-muted">(Start memory channel)</span></dt><dd><p>Primeira posição que a memória automática pode gravar.</p><p>Padrão: 2<br>Valores: 1 a 98</p></dd>
 <dt id="ajustes--oficial-parar-canal-de-memoria">Parar canal de memória <span class="aj-muted">(Stop memory channel)</span></dt><dd><p>Última posição que a memória automática pode gravar.</p><p>Padrão: 11<br>Valores: 2 a 99</p></dd>
 <dt id="ajustes--oficial-somente-armazenar-com-rds">Somente armazenar com RDS <span class="aj-muted">(Only store with RDS)</span></dt><dd><p>Só grava as emissoras em que o rádio detectou RDS.</p><p>Padrão: Ligado<br>Valores: Desligado, Ligado</p></dd>
@@ -667,9 +729,9 @@
 <dt id="ajustes--oficial-sensibilidade-da-varredura-3">Sensibilidade da varredura <span class="aj-muted">(Scan sensitivity)</span></dt><dd><p>É o mesmo ajuste de Configurações FM → Sensibilidade da varredura: decide quão fraco pode ser o sinal para a memória automática gravar.</p><p>Padrão: 4<br>Valores: 1 a 30</p></dd>
 <dt id="ajustes--oficial-limpar-canais-de-memoria">Limpar canais de memória <span class="aj-muted">(Clear memory channels)</span></dt><dd><p>Apaga as memórias.</p><p>Valores: Apaga as memórias.</p></dd>
 </dl>
-<h3 id="ajustes--oficial-sobre-o-software">Sobre o software</h3>
+<h3 id="ajustes--oficial-jogos">Jogos</h3>
 <dl class="le-ajustes">
-<dt id="ajustes--oficial-sobre-o-software">Sobre o software <span class="aj-muted">(About)</span></dt><dd><p>Mostra os créditos de quem desenvolveu o firmware.</p><p>Valores: Créditos dos desenvolvedores e colaboradores.</p></dd>
+<dt id="ajustes--oficial-jogos">Jogos <span class="aj-muted">(Games)</span></dt><dd><p>Seis jogos simples, com placar guardado no rádio. Gire o knob para escolher e aperte para jogar; MODE sai.</p><p>Valores: Abre a lista: Snake, TEFris, TEF-Man, Invaders, TEF Bros e RDS Quiz.<br>Até a v2.20: escondidos: segurar MODE por 3 s dentro do menu</p></dd>
 </dl>
 <h2 id="ajustes--mod17">Megatron Mod17</h2>
 <h3 id="ajustes--mod17-main-settings">Main settings</h3>
@@ -848,44 +910,44 @@
 <figure class="figure figure-scroll"><div class="figure-body"><svg class="diagram d-wide" viewBox="0 0 840 196" role="img" aria-labelledby="fig-remoto fig-remoto-d"><title id="fig-remoto">Controle remoto do DP-666</title><desc id="fig-remoto-d">O rádio liga ao computador por USB ou Wi-Fi para controle e por cabo de áudio para o som; o fm-dx-webserver leva tudo ao navegador.</desc><defs><marker id="fig-remoto-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><rect class="d-key" x="16" y="60" width="150" height="76" rx="8"/><text class="d-title" x="91.0" y="95.0" text-anchor="middle">DP-666</text><text class="d-sub" x="91.0" y="112.0" text-anchor="middle">Mod17 ou linha oficial</text><rect class="d-box" x="398" y="20" width="200" height="156" rx="10"/><text class="d-title" x="498" y="50" text-anchor="middle">Computador</text><text class="d-mono" x="498" y="80" text-anchor="middle">XDR-GTK</text><text class="d-mono" x="498" y="102" text-anchor="middle">fm-dx-webserver</text><text class="d-mono" x="498" y="124" text-anchor="middle">RDS Spy</text><text class="d-mono" x="498" y="146" text-anchor="middle">StationList</text><rect class="d-key" x="680" y="60" width="144" height="76" rx="8"/><text class="d-title" x="752.0" y="95.0" text-anchor="middle">Navegador</text><text class="d-sub" x="752.0" y="112.0" text-anchor="middle">celular, tablet ou PC</text><line class="d-acc" x1="166" y1="76" x2="396" y2="76" marker-end="url(#fig-remoto-arrow)"/><text class="d-lbl" x="281" y="70" text-anchor="middle">USB · XDR-GTK sem senha</text><line class="d-acc" x1="166" y1="98" x2="396" y2="98" marker-end="url(#fig-remoto-arrow)"/><text class="d-lbl" x="281" y="92" text-anchor="middle">Wi-Fi · TCP 7373 com senha</text><line class="d-dash" x1="166" y1="120" x2="396" y2="120" marker-end="url(#fig-remoto-arrow)"/><text class="d-lbl" x="281" y="114" text-anchor="middle">cabo de áudio → placa de som</text><line class="d-acc" x1="598" y1="98" x2="678" y2="98" marker-end="url(#fig-remoto-arrow)"/><text class="d-lbl" x="638" y="90" text-anchor="middle">página web</text><text class="d-lbl" x="638" y="118" text-anchor="middle">com áudio</text></svg><svg class="diagram d-narrow" viewBox="0 0 340 300" role="img" aria-labelledby="fig-remoto-n fig-remoto-n-d"><title id="fig-remoto-n">Controle remoto do DP-666</title><desc id="fig-remoto-n-d">O rádio liga ao computador por USB ou Wi-Fi para controle e por cabo de áudio para o som; o fm-dx-webserver leva tudo ao navegador.</desc><defs><marker id="fig-remoto-n-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><rect class="d-key" x="6" y="40" width="114" height="100" rx="8"/><text class="d-title" x="63.0" y="80.0" text-anchor="middle">DP-666</text><text class="d-sub" x="63.0" y="97.0" text-anchor="middle">Mod17 ou</text><text class="d-sub" x="63.0" y="113.0" text-anchor="middle">linha oficial</text><rect class="d-box" x="222" y="20" width="114" height="140" rx="10"/><text class="d-title" x="279" y="46" text-anchor="middle">Computador</text><text class="d-mono" x="279" y="72" text-anchor="middle">XDR-GTK</text><text class="d-mono" x="279" y="92" text-anchor="middle">fm-dx-webserver</text><text class="d-mono" x="279" y="112" text-anchor="middle">RDS Spy</text><text class="d-mono" x="279" y="132" text-anchor="middle">StationList</text><line class="d-acc" x1="120" y1="62" x2="220" y2="62" marker-end="url(#fig-remoto-n-arrow)"/><circle class="d-key" cx="166" cy="62" r="10"/><text class="d-num" x="166" y="66.5" text-anchor="middle">1</text><circle class="d-key" cx="18" cy="186" r="10"/><text class="d-num" x="18" y="190.5" text-anchor="middle">1</text><text class="d-lbl" x="34" y="190" text-anchor="start">USB · sem senha</text><line class="d-acc" x1="120" y1="90" x2="220" y2="90" marker-end="url(#fig-remoto-n-arrow)"/><circle class="d-key" cx="166" cy="90" r="10"/><text class="d-num" x="166" y="94.5" text-anchor="middle">2</text><circle class="d-key" cx="18" cy="212" r="10"/><text class="d-num" x="18" y="216.5" text-anchor="middle">2</text><text class="d-lbl" x="34" y="216" text-anchor="start">Wi-Fi · TCP 7373</text><line class="d-dash" x1="120" y1="118" x2="220" y2="118" marker-end="url(#fig-remoto-n-arrow)"/><circle class="d-key" cx="166" cy="118" r="10"/><text class="d-num" x="166" y="122.5" text-anchor="middle">3</text><circle class="d-key" cx="18" cy="238" r="10"/><text class="d-num" x="18" y="242.5" text-anchor="middle">3</text><text class="d-lbl" x="34" y="242" text-anchor="start">cabo de áudio</text><line class="d-acc" x1="279" y1="160" x2="279" y2="226" marker-end="url(#fig-remoto-n-arrow)"/><text class="d-lbl" x="268" y="190" text-anchor="end">página web</text><text class="d-lbl" x="268" y="206" text-anchor="end">com áudio</text><rect class="d-key" x="196" y="228" width="138" height="60" rx="8"/><text class="d-title" x="265.0" y="255.0" text-anchor="middle">Navegador</text><text class="d-sub" x="265.0" y="272.0" text-anchor="middle">celular, tablet, PC</text></svg></div><figcaption><span class="fig-n">Figura 1</span>Controle e som pelo computador. O Wi-Fi do rádio não transmite áudio: o som vai por cabo até a placa de som, e o fm-dx-webserver leva controle e áudio ao navegador.</figcaption></figure>
 
 <h2 id="computador--para-que-serve">Para que serve</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>O que você quer</th>
-<th>Programa</th>
-<th>Ligação</th>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">O que você quer</th>
+<th role="columnheader" scope="col">Programa</th>
+<th role="columnheader" scope="col">Ligação</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Controlar o rádio pelo computador, com o gráfico da faixa e o RDS na tela</td>
-<td class="so-link"><a href="#computador--xdr-gtk">XDR-GTK</a></td>
-<td>USB ou Wi-Fi</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">Controlar o rádio pelo computador, com o gráfico da faixa e o RDS na tela</td>
+<td role="cell" data-l="Programa" class="so-link"><a href="#computador--xdr-gtk">XDR-GTK</a></td>
+<td role="cell" data-l="Ligação"><div class="tb-v">USB ou Wi-Fi</div></td>
 </tr>
-<tr>
-<td>Ver tudo o que a emissora manda no RDS e guardar registros</td>
-<td class="so-link"><a href="#computador--rds-spy">RDS Spy</a></td>
-<td>USB, Wi-Fi ou pelo <a class="gl" href="#glossario--xdr-gtk">XDR-GTK</a></td>
+<tr role="row">
+<td role="cell">Ver tudo o que a emissora manda no RDS e guardar registros</td>
+<td role="cell" data-l="Programa" class="so-link"><a href="#computador--rds-spy">RDS Spy</a></td>
+<td role="cell" data-l="Ligação"><div class="tb-v">USB, Wi-Fi ou pelo <a class="gl" href="#glossario--xdr-gtk">XDR-GTK</a></div></td>
 </tr>
-<tr>
-<td>Ouvir e controlar o rádio pelo navegador, em casa ou longe dela, até no iPhone</td>
-<td class="so-link"><a href="#computador--fm-dx-webserver">FM-DX Webserver</a></td>
-<td>USB e cabo de áudio</td>
+<tr role="row">
+<td role="cell">Ouvir e controlar o rádio pelo navegador, em casa ou longe dela, até no iPhone</td>
+<td role="cell" data-l="Programa" class="so-link"><a href="#computador--fm-dx-webserver">FM-DX Webserver</a></td>
+<td role="cell" data-l="Ligação"><div class="tb-v">USB e cabo de áudio</div></td>
 </tr>
-<tr>
-<td>Mandar os dados de cada emissora para uma lista no computador</td>
-<td class="so-link"><a href="#computador--stationlist">StationList</a></td>
-<td>Wi-Fi</td>
+<tr role="row">
+<td role="cell">Mandar os dados de cada emissora para uma lista no computador</td>
+<td role="cell" data-l="Programa" class="so-link"><a href="#computador--stationlist">StationList</a></td>
+<td role="cell" data-l="Ligação"><div class="tb-v">Wi-Fi</div></td>
 </tr>
-<tr>
-<td>Ler o logbook e as memórias, acertar a hora ou dar nome ao rádio</td>
-<td class="so-link"><a href="#computador--logbook-memórias-e-hora">navegador ou terminal</a></td>
-<td>Wi-Fi ou USB</td>
+<tr role="row">
+<td role="cell">Ler o logbook e as memórias, acertar a hora ou dar nome ao rádio</td>
+<td role="cell" data-l="Programa" class="so-link"><a href="#computador--logbook-memórias-e-hora">navegador ou terminal</a></td>
+<td role="cell" data-l="Ligação"><div class="tb-v">Wi-Fi ou USB</div></td>
 </tr>
-<tr>
-<td>Atualizar o firmware e fazer backup</td>
-<td class="so-link"><a href="#backup">esptool ou flash.bat</a></td>
-<td>USB</td>
+<tr role="row">
+<td role="cell">Atualizar o firmware e fazer backup</td>
+<td role="cell" data-l="Programa" class="so-link"><a href="#backup">esptool ou flash.bat</a></td>
+<td role="cell" data-l="Ligação"><div class="tb-v">USB</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -954,39 +1016,39 @@
 <li><strong>Se não funcionar:</strong> as causas mais comuns, como o computador não ver o rádio ou o programa conectar sem receber nada, estão no assistente de <a href="#problemas--conexão-com-o-computador">Problemas comuns</a>.</li>
 </ul>
 <h2 id="computador--preparar-o-rádio">Preparar o rádio</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Ajuste</th>
-<th>Megatron Mod17</th>
-<th>Linha oficial</th>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Ajuste</th>
+<th role="columnheader" scope="col">Megatron Mod17</th>
+<th role="columnheader" scope="col">Linha oficial</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Modo da porta USB</td>
-<td>Connectivity → USB mode</td>
-<td>Conectividade e relógio → Modo USB</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">Modo da porta USB</td>
+<td role="cell" data-l="Megatron Mod17"><div class="tb-v">Connectivity → USB mode</div></td>
+<td role="cell" data-l="Linha oficial"><div class="tb-v">Conectividade e relógio → Modo USB</div></td>
 </tr>
-<tr>
-<td>Para XDR-GTK e FM-DX Webserver</td>
-<td>XDRGTK</td>
-<td>XDRGTK (a porta passa a 115200 baud)</td>
+<tr role="row">
+<td role="cell">Para XDR-GTK e FM-DX Webserver</td>
+<td role="cell" data-l="Megatron Mod17"><div class="tb-v">XDRGTK</div></td>
+<td role="cell" data-l="Linha oficial"><div class="tb-v">XDRGTK (a porta passa a 115200 baud)</div></td>
 </tr>
-<tr>
-<td>Para o RDS Spy pelo cabo</td>
-<td>RDS Spy</td>
-<td>RDS Spy (a porta passa a 19200 baud)</td>
+<tr role="row">
+<td role="cell">Para o RDS Spy pelo cabo</td>
+<td role="cell" data-l="Megatron Mod17"><div class="tb-v">RDS Spy</div></td>
+<td role="cell" data-l="Linha oficial"><div class="tb-v">RDS Spy (a porta passa a 19200 baud)</div></td>
 </tr>
-<tr>
-<td>Senha para conexões pelo Wi-Fi</td>
-<td>Connectivity → Set XDRGTK password, até 8 caracteres</td>
-<td>Na página que abre em Configurar Wi-Fi, campo "Definir senha XDRGTK", até 8 caracteres. Vem "password"</td>
+<tr role="row">
+<td role="cell">Senha para conexões pelo Wi-Fi</td>
+<td role="cell" data-l="Megatron Mod17"><div class="tb-v">Connectivity → Set XDRGTK password, até 8 caracteres</div></td>
+<td role="cell" data-l="Linha oficial"><div class="tb-v">Na página que abre em Configurar Wi-Fi, campo "Definir senha XDRGTK", até 8 caracteres. Vem "password"</div></td>
 </tr>
-<tr>
-<td>Apagar a tela durante a sessão</td>
-<td>Connectivity → Screen off on XDRGTK</td>
-<td>Conectividade e relógio → Tela mudo na conexão XDRGTK</td>
+<tr role="row">
+<td role="cell">Apagar a tela durante a sessão</td>
+<td role="cell" data-l="Megatron Mod17"><div class="tb-v">Connectivity → Screen off on XDRGTK</div></td>
+<td role="cell" data-l="Linha oficial"><div class="tb-v">Conectividade e relógio → Tela mudo na conexão XDRGTK</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -1151,39 +1213,44 @@
 <li><strong>Atualização não grava pelo USB:</strong> entre no modo de gravação segurando BOOT ao ligar e instale o driver <a class="gl" href="#glossario--ch340">CH340</a> no Windows. Há relato, não confirmado, de que a porta USB de unidades antigas não serve para atualizar.</li>
 <li><strong>Configurações sumiram depois de atualizar:</strong> é esperado. As atualizações zeram as configurações, pedem nova calibração do toque e, em algumas versões, nova configuração do Wi-Fi.</li>
 <li data-fw="mod17"><strong>Rádio em chinês ou sem as opções avançadas:</strong> troque o idioma em 显示设置 → 语言 → English. Para o modo avançado, com o idioma em chinês, ative 高级模式 em 主要设置 → 系统使用模式 e volte para English.</li>
+<li data-fw="oficial"><strong>Tela virada, cores trocadas ou knob ao contrário depois de gravar:</strong> o firmware foi compilado sem os padrões do DP-66X. Desligue e ligue segurando MODE, para girar a tela; BW + BAND, para as cores; BW, para o sentido do knob; ou BW + MODE, para calibrar o toque. Faça um de cada vez e confira se o modelo está em Toque portátil.</li>
+<li data-fw="oficial"><strong>Travou na abertura ou se comporta mal depois de passar para a v3.0:</strong> o mapa da memória mudou, e o autor avisa que gravar só o arquivo do firmware não basta. Grave o pacote completo, com bootloader, partições e firmware (veja <a href="#backup">Backup e gravação</a>).</li>
 <li><strong>Erro do encoder ao ligar, de vez em quando:</strong> num caso relatado, as soldas do encoder encostavam nos contatos atrás da tela. O dono resolveu pondo uma pecinha de plástico isolante entre os dois (<a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">relato com fotos</a>); abrir o gabinete pede uma chave Allen de 0,7 mm. Na garantia, fale antes com o vendedor ou a DEEPELEC.</li>
 </ul>
 <h2 id="problemas--áudio">Áudio</h2>
 <ul>
 <li><strong>Alto-falante mudo depois de usar fone:</strong> em alguns lotes, falha o contato interno do conector de fone (PJ-3270) que religa o alto-falante. A DEEPELEC indica abrir o rádio e limpar os contatos PIN6 e PIN2 (<a href="#hardware--caminho-do-som">por que esses dois</a>). Na garantia, prefira acionar o suporte. Se o fone funciona e o alto-falante não, a causa provável é essa.</li>
-<li><strong>Sem som mesmo com sinal:</strong> confira o <a class="gl" href="#glossario--squelch">squelch</a> (Use squelch em Off para testar), o mudo (ícone na tela ou tecla 0), o VOLUME e o Set volume em 0 dB.</li>
+<li><strong>Sem som mesmo com sinal:</strong> confira o <a class="gl" href="#glossario--squelch">squelch</a> (Use squelch em Off para testar), o mudo (ícone na tela e, no <a class="gl" href="#glossario--megatron">Megatron</a>, a tecla 0), o VOLUME e o Set volume em 0 dB.</li>
+<li data-fw="mod17"><strong>Mudo pela tecla 0 falhando no Mod17:</strong> há o relato de um dono de um clone SPARKELEC, que voltou para o Mod16 por isso (<a href="https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/" target="_blank" rel="noopener noreferrer">Blog or Die, 07/09/2025</a>). O guia não achou outro caso.</li>
 <li><strong>Chiado agudo no lugar do áudio:</strong> Audio output está em MPX, que entrega o sinal multiplex bruto. Volte para Stereo.</li>
 </ul>
 <h2 id="problemas--squelch">Squelch</h2>
 <ul>
-<li><strong>Instável ou sem resposta no botão SQL:</strong> o potenciômetro pode ter mau contato. Use o knob: Audio settings → Use squelch em On; Operation settings → Rotary adjust squelch em On; toque em SQ na tela e gire até o chiado sumir.</li>
+<li><strong>Instável ou sem resposta no botão SQL:</strong> o potenciômetro pode ter mau contato. Use o knob: Audio settings → Use squelch em On; Operation settings → Rotary adjust squelch em On; toque em SQ na tela e gire até o chiado sumir. Na <a class="gl" href="#glossario--linha-oficial">linha oficial</a> v3.0, escolha Fixo em Usar squelch: o nível fica no menu, sem depender do botão.</li>
 </ul>
 <h2 id="problemas--recepção">Recepção</h2>
 <ul>
 <li><strong>Perda súbita de sinal e de áudio:</strong> pode ser o cabo interno da antena solto do conector <a class="gl" href="#glossario--sma">SMA</a>. A correção é trocar o adaptador IPEX1-SMA ou ressoldar o fio central.</li>
 <li><strong>AM fraco ou só chiado em MW e LW:</strong> o DP-666 não tem antena interna para essas faixas. Use fio externo ou loop no SMA e teste à noite, longe de eletrônicos e carregadores.</li>
-<li><strong>Apitos ou ruído em algumas frequências de FM:</strong> interferência da tela. Use Dynamic SPI speed em Auto, tela estática, tela apagada nas buscas e brilho menor. A <a class="gl" href="#glossario--linha-oficial">linha oficial</a> chegou a fixar o SPI em 27 MHz para reduzir esse ruído. Nela, desligar o Medidor de modulação também ajuda com sinal fraco, e quem compila pode diminuir o <code>SPI_FREQUENCY</code> se o ruído aparecer perto de 90 MHz.</li>
+<li><strong>Apitos ou ruído em algumas frequências de FM:</strong> interferência da tela. Use Dynamic SPI speed em Auto, tela estática, tela apagada nas buscas e brilho menor. A linha oficial chegou a fixar o SPI em 27 MHz para reduzir esse ruído. Nela, desligar o Medidor de modulação também ajuda com sinal fraco, e quem compila pode diminuir o <code>SPI_FREQUENCY</code> se o ruído aparecer perto de 90 MHz.</li>
 <li><strong>Estações fantasmas perto de emissoras fortes:</strong> reduza FM <a class="gl" href="#glossario--agc">AGC</a> para 87 ou 84 <a class="gl" href="#glossario--dbuv">dBµV</a>. Em AM, use AM ATT.</li>
 <li><strong>Rádio pula sozinho para outra frequência:</strong> é o <a class="gl" href="#glossario--af">AF</a>. Desligue Use AF em <a class="gl" href="#glossario--dx">DX</a> e buscas.</li>
+<li data-fw="oficial"><strong>Voz embolada em SSB (v3.0):</strong> ou o lado está trocado, e basta mudar entre USB e LSB no BW, ou a frequência está fora por algumas dezenas de hertz. Aperte o encoder até o passo de 10 Hz e gire devagar até a voz ficar natural.</li>
 <li><strong>PS ou RT com caracteres errados:</strong> use Fast <a class="gl" href="#glossario--ps">PS</a> em Initial ou Off e <a class="gl" href="#glossario--rds">RDS</a> filter em On.</li>
 </ul>
 <h2 id="problemas--tela-e-toque">Tela e toque</h2>
 <ul>
 <li data-fw="mod17"><strong>Toque desalinhado ou falhando:</strong> refaça a calibração em Operation settings → Touch calibration, obrigatória depois de instalar o firmware de toque. Se continuar, teste outro Touch Type (Int33, Int27 ou Polling).</li>
 <li><strong>Tela de cabeça para baixo ou com cores invertidas:</strong> ligar segurando MODE gira a tela; Invert screen color inverte as cores.</li>
-<li data-fw="oficial"><strong>Na linha oficial:</strong> calibre o toque ligando o rádio com BW + MODE ou em Definições do ecrã. Ligar com BW + BAND inverte as cores, e MODE + encoder troca o tipo de painel quando o menu fica ilegível (veja <a href="#oficial">Uso da linha oficial</a>).</li>
+<li data-fw="oficial"><strong>Na linha oficial:</strong> calibre o toque ligando o rádio com BW + MODE ou em Definições do aparelho (até a v2.20, Definições do ecrã). Ligar com BW + BAND inverte as cores, e MODE + encoder troca o tipo de painel quando o menu fica ilegível (veja <a href="#oficial">Uso da linha oficial</a>).</li>
+<li data-fw="oficial"><strong>Nada responde e a tela mostra LOCK (v3.0):</strong> os controles estão travados. Segure MODE + BAND por 1,5 s.</li>
 </ul>
 <h2 id="problemas--relógio-wi-fi-e-bateria">Relógio, Wi-Fi e bateria</h2>
 <ul>
 <li data-fw="mod17"><strong>Hora adiantada 8 horas:</strong> é o fuso padrão chinês. Ajuste Set local time zone para o seu fuso (Brasília: GMT−03:00) e, com o <a class="gl" href="#glossario--ntp">NTP</a> funcionando, deixe RDS time sync em Off.</li>
 <li><strong>Indicador de bateria some:</strong> limitação do <a class="gl" href="#glossario--esp32">ESP32</a> com o Wi-Fi ligado. Use Wi-Fi auto disconnect em After time sync.</li>
 <li><strong>Hora se perde com a chave geral desligada:</strong> indica que o aparelho não tem <a class="gl" href="#glossario--rtc">RTC</a>. Sleep clock correction compensa em parte.</li>
-<li><strong>Carga:</strong> carregador de 5 V e 1 A ou mais, no máximo 5 W, sem carga rápida, de preferência com o rádio desligado. LED vermelho carregando; no fim, ele muda de cor (azul no esquema V2.5.3). A carga leva mais de 5 horas e funciona com a chave geral em OFF.</li>
+<li><strong>Carga:</strong> carregador de 5 V e 1 A ou mais, no máximo 5 W, sem carga rápida, de preferência com o rádio desligado. LED vermelho carregando; no fim, ele muda de cor (verde, segundo o manual; azul, no esquema V2.5.3). A carga leva mais de 5 horas e funciona com a chave geral em OFF.</li>
 </ul>
 <h2 id="problemas--configurações-e-memórias">Configurações e memórias</h2>
 <ul>
@@ -1202,7 +1269,7 @@
 </ul>
 <h2 id="problemas--clones">Clones</h2>
 <p>Segundo a DEEPELEC, a cópia 1:1 do DP-666 usa a placa antiga (V2.5, contra V2.5.3 do original), costuma ser mal-acabada, tem toque que não funciona e chega sem antena de Wi-Fi. O SPARKELEC DP-666 copia o desenho e o nome, não tem RTC, parece usar hardware antigo e é anunciado com capturas de tela copiadas do DP-666 original. Clones não têm garantia de pós-venda. O logo na abertura não prova originalidade, porque é desenhado pelo firmware.</p>
-<p>O <a href="https://raddy-download.s3.amazonaws.com/Raddy_DP-666_User_Manual_EN-V2.0.pdf" target="_blank" rel="noopener noreferrer">manual V2.0 distribuído pela Raddy</a> é o mesmo do repositório da SPARKELEC no GitHub, então trate esse material como sendo de um clone.</p>
+<p>O <a href="https://raddy-download.s3.amazonaws.com/Raddy_DP-666_User_Manual_EN-V2.0.pdf" target="_blank" rel="noopener noreferrer">manual V2.0 distribuído pela Raddy</a> é o mesmo do <a href="https://github.com/SDRRADIO001/TEF6686_DP666" target="_blank" rel="noopener noreferrer">repositório da SPARKELEC no GitHub</a>, então trate esse material como sendo de um clone.</p>
 <h2 id="problemas--fontes">Fontes</h2>
 <ul>
 <li><a href="https://www.deepelec.com/dp-666-speaker-cannot-produce-any-sound" target="_blank" rel="noopener noreferrer">DEEPELEC — alto-falante sem som</a></li>
@@ -1213,6 +1280,8 @@
 <li><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">Manual DP-666 Megatron Mod17</a></li>
 <li><a href="https://github.com/PE5PVB/TEF6686_ESP32/commit/6d90a22cefae3f7c9a248cad9f77dc0592b3555d" target="_blank" rel="noopener noreferrer">PE5PVB — correção de detecção do sintonizador</a></li>
 <li><a href="https://github.com/PE5PVB/TEF6686_ESP32/discussions/885" target="_blank" rel="noopener noreferrer">PE5PVB — discussão #885</a></li>
+<li><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, notas do lançamento (23/12/2026)</a></li>
+<li><a href="https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/" target="_blank" rel="noopener noreferrer">Blog or Die — troca de firmware num SPARKELEC DP-666 e o mudo do Mod17 (07/09/2025)</a></li>
 <li><a href="https://www.blogordie.com/?p=7848" target="_blank" rel="noopener noreferrer">Blog or Die — DX-286 × DP-666</a></li>
 <li><a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">Guido Schotmans — DP-666 desmontado e o erro do encoder (wijnants.info, 04/08/2025)</a></li>
 </ul></div></section><section class="gc-secao" id="codigos" aria-labelledby="codigos-t"><p class="kicker">O rádio</p><h1 id="codigos-t">Mensagens e códigos da tela</h1><div class="prose"><p>Digite o que aparece na tela do rádio, como TMC, PTYN N/A ou Tuner: !None!, para ver o que quer dizer.</p>
@@ -1269,6 +1338,14 @@
 <td>FM, FML, OIRT, LW, MW, SW e AIR</td>
 <td>Faixa atual. FML (Mod17) e <a class="gl" href="#glossario--oirt">OIRT</a> (linha oficial) são o FM baixo do Leste Europeu, de 65,8 a 74 MHz. AIR, no Mod17, é a faixa de aviação.</td>
 </tr>
+<tr id="codigos--tela-principal-vhf">
+<td>VHF</td>
+<td>Na linha oficial v3.0, a faixa de 108 a 327 MHz, com a aviação e outros serviços.</td>
+</tr>
+<tr id="codigos--tela-principal-am-sam-usb-lsb-cw-rtty-psk-e-nfm">
+<td>AM, SAM, USB, LSB, CW, RTTY, PSK e NFM</td>
+<td>Na linha oficial v3.0, o modo de recepção, escolhido pelo BW. Veja <a href="#oficial--modos-e-filtros">Modos e filtros</a>.</td>
+</tr>
 <tr id="codigos--tela-principal-barrinhas-acima-da-frequencia">
 <td>Barrinhas acima da frequência</td>
 <td>Passo de sintonia ativo. Todas apagadas: passo padrão.</td>
@@ -1288,6 +1365,10 @@
 <tr id="codigos--tela-principal-eq">
 <td>EQ</td>
 <td>Aceso: equalização de canal do FM ligada.</td>
+</tr>
+<tr id="codigos--tela-principal-nr">
+<td>NR</td>
+<td>Na linha oficial v3.0, no lugar do iMS quando você está no AM. Aceso: redução de ruído ligada.</td>
 </tr>
 <tr id="codigos--tela-principal-s">
 <td>S</td>
@@ -1732,6 +1813,26 @@
 <td>The logbook contains over 130 entries<br><em>O diário de bordo contém mais de 130 entradas</em></td>
 <td>A página do logbook no navegador não mostra mais de 130 registros. Baixe o arquivo CSV.</td>
 </tr>
+<tr id="codigos--mensagens-só-da-linha-oficial-lock">
+<td>LOCK</td>
+<td>v3.0: os controles estão travados. Segure MODE + BAND por 1,5 s para destravar.</td>
+</tr>
+<tr id="codigos--mensagens-só-da-linha-oficial-battery-almost-empty">
+<td>Battery almost empty<br>PRESS ANY BUTTON TO CLOSE</td>
+<td>v3.0: a bateria está no fim. Aperte qualquer botão para fechar o aviso e carregue o rádio.</td>
+</tr>
+<tr id="codigos--mensagens-só-da-linha-oficial-scanning-spectrum">
+<td>Scanning spectrum<br><em>Varrimento do espectro</em></td>
+<td>v3.0: o rádio está varrendo a faixa para desenhar o <a href="#oficial--espectro-v30">espectro</a>.</td>
+</tr>
+<tr id="codigos--mensagens-só-da-linha-oficial-downloading">
+<td>Downloading<br><em>Baixando</em></td>
+<td>v3.0: a tabela do <a class="gl" href="#glossario--eibi">EiBi</a> está sendo baixada pelo Wi-Fi. Espere chegar a 100%.</td>
+</tr>
+<tr id="codigos--mensagens-só-da-linha-oficial-download-failed">
+<td>Download failed<br><em>Falha no download</em></td>
+<td>v3.0: a tabela do EiBi não baixou. Confira se o Wi-Fi está conectado à internet e tente de novo.</td>
+</tr>
 </tbody>
 </table></div>
 </div><h2 id="codigos--fontes">Fontes</h2>
@@ -1740,6 +1841,7 @@
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/language.h" target="_blank" rel="noopener noreferrer">PE5PVB — language.h: textos do firmware em cada idioma</a></li>
 <li class="so-link"><a href="https://en.wikipedia.org/wiki/Radio_Data_System" target="_blank" rel="noopener noreferrer">Wikipedia — Radio Data System</a></li>
 <li class="so-link"><a href="https://rds.org.uk/2010/Glossary-Of-Terms.htm" target="_blank" rel="noopener noreferrer">RDS Forum — glossário do RDS (fora do ar desde 2026)</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, notas do lançamento (23/12/2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/TEF668X.cpp" target="_blank" rel="noopener noreferrer">PE5PVB — TEF668X.cpp: decodificação do RDS, do PI e das AF</a></li>
 <li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">Manual DP-666 Megatron Mod17</a></li>
 <li class="so-link"><a href="https://biblioteca.sbrt.org.br/articlefile/573.pdf" target="_blank" rel="noopener noreferrer">SBrT 2017 — Radio Data System em Rádio Definido por Software, com a especificação de RDS da Anatel</a></li>
@@ -1747,8 +1849,42 @@
 <h2 id="firmwares--as-duas-linhas">As duas linhas</h2>
 <ul>
 <li><strong>Megatron:</strong> firmware de terceiros, com código fechado, focado no toque. Segundo a DEEPELEC, suporta o teclado físico, reduz a interferência da tela, melhora <a class="gl" href="#glossario--mw">MW</a> e <a class="gl" href="#glossario--sw">SW</a> e só tem chinês e inglês. Versões publicadas: mod15 (22/10 e 03/11/2024), mod16 (18/02/2025) e mod17 (05/04/2025, com suporte a <a class="gl" href="#glossario--rtc">RTC</a>). Pelos textos internos, foi construído sobre o código do PE5PVB da época da v2.00, de dezembro de 2023.</li>
-<li><strong>Linha oficial (PE5PVB):</strong> código aberto (GPLv3), com 23 idiomas, entre eles o português. Os pacotes da DEEPELEC vão da v2.11.3 (agosto de 2024) até a v2.20.8 (fevereiro de 2026, com RTC). No GitHub, o código está na v2.20.12, de 13/11/2026.</li>
+<li><strong>Linha oficial (PE5PVB):</strong> código aberto (GPLv3), com 23 idiomas, entre eles o português. Os pacotes da DEEPELEC vão da v2.11.3 (agosto de 2024) até a v2.20.8 (fevereiro de 2026, com RTC). A versão mais nova é a v3.0, que o PE5PVB lançou no GitHub em 23/12/2026, com uma compilação pronta para o DP-66X.</li>
 </ul>
+<h2 id="firmwares--qual-escolher">Qual escolher</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Você quer</th>
+<th>Firmware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ouvir radioamadores (SSB e CW), aviação e outros serviços, ou ver o espectro da faixa</td>
+<td><a class="gl" href="#glossario--linha-oficial">linha oficial</a> v3.0</td>
+</tr>
+<tr>
+<td>O pacote da linha oficial que o fabricante publica no site dele, com meses de uso</td>
+<td>linha oficial v2.20.8</td>
+</tr>
+<tr>
+<td>Planos de recepção com hora marcada, memórias por horário e os outros <a href="#mod17">recursos exclusivos</a></td>
+<td><a class="gl" href="#glossario--megatron">Megatron</a> Mod17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Em qualquer troca, faça antes o <a href="#backup">backup completo</a>. Com ele, voltar atrás leva poucos minutos.</p>
+<h2 id="firmwares--o-que-a-v30-trouxe">O que a v3.0 trouxe</h2>
+<ul>
+<li><strong>SSB, CW, SAM e FM estreito:</strong> o rádio passa a receber radioamadores e serviços, com Morse, RTTY e PSK31 em texto na tela. Antes, nenhuma versão fazia isso.</li>
+<li><strong>VHF de 108 a 327 MHz:</strong> aviação, radioamadores e serviços de VHF.</li>
+<li><strong>Espectro na tela:</strong> da faixa inteira ou do sinal de uma emissora de FM.</li>
+<li><strong>AM com 14 filtros,</strong> de 1,8 a 17 kHz, e redução de ruído. Na v2.20 são quatro filtros.</li>
+<li><strong>FMSI no DP-666:</strong> a melhoria de estéreo que antes só existia em outros chips.</li>
+<li><strong>RDS refeito,</strong> com logos por <a class="gl" href="#glossario--rds2">RDS2</a>, e a tabela do <a class="gl" href="#glossario--eibi">EiBi</a>, que dá o nome da emissora em ondas curtas.</li>
+</ul>
+<p><strong>O que pesar:</strong> a versão tem poucos dias, e ainda não há testes publicados de <a class="gl" href="#glossario--ssb">SSB</a> e VHF num DP-666. O primeiro relato de um dono do rádio, no SWLing Post, elogia os novos filtros de AM e diz que o resto ainda seria testado. Os controles novos estão em <a href="#oficial">Uso da linha oficial</a>.</p>
 <h2 id="firmwares--megatron-mod17">Megatron Mod17</h2>
 <h3 id="firmwares--prós">Prós</h3>
 <ul>
@@ -1757,35 +1893,36 @@
 </ul>
 <h3 id="firmwares--contras">Contras</h3>
 <ul>
-<li><strong>Código fechado e sem atualizações:</strong> a versão mais nova publicada é a mod17, de 05/04/2025. Em 09/10/2026, um dono de DP-666 perguntou no GitHub onde achar um <a class="gl" href="#glossario--megatron">Megatron</a> mais novo e ficou sem resposta.</li>
+<li><strong>Código fechado e sem atualizações:</strong> a versão mais nova publicada é a mod17, de 05/04/2025. Em 09/10/2026, um dono de DP-666 perguntou no GitHub onde achar um Megatron mais novo e ficou sem resposta.</li>
 <li><strong>Idiomas:</strong> só chinês e inglês.</li>
-<li><strong>Sem recuperação do sintonizador travado:</strong> a <a class="gl" href="#glossario--linha-oficial">linha oficial</a> ganhou essa correção em 13/11/2026 (veja "Tuner: !None!" em <a href="#problemas">Problemas comuns</a>).</li>
+<li><strong>Sem recuperação do sintonizador travado:</strong> a linha oficial ganhou essa correção em 13/11/2026 (veja "Tuner: !None!" em <a href="#problemas">Problemas comuns</a>).</li>
 <li><strong>Integrações incertas:</strong> a compatibilidade com o <a class="gl" href="#glossario--fm-dx-webserver">fm-dx-webserver</a> entrou na linha oficial na v2.10, depois da base do Megatron. O Mod17 tem parte desses comandos, mas o uso com <a class="gl" href="#glossario--xdr-gtk">XDR-GTK</a> e fm-dx-webserver não foi confirmado.</li>
 </ul>
-<h2 id="firmwares--linha-oficial-v220x">Linha oficial (v2.20.x)</h2>
+<h2 id="firmwares--linha-oficial">Linha oficial</h2>
 <h3 id="firmwares--prós_1">Prós</h3>
 <ul>
 <li><strong>Código aberto e desenvolvimento ativo,</strong> com menu em português.</li>
-<li><strong>Suporte ao DP-666:</strong> o firmware detecta o teclado sozinho ao ligar, o pacote v2.20.8 trouxe o RTC e em novembro de 2026 entraram várias correções para o teclado.</li>
-<li><strong>Recursos que o Megatron não tem:</strong> registro de estações (logbook), gravação das memórias pelo PC e suporte declarado a XDR-GTK e fm-dx-webserver.</li>
-<li><strong>Recuperação do sintonizador travado:</strong> está no código desde 13/11/2026.</li>
+<li><strong>Suporte ao DP-666:</strong> o firmware detecta o teclado sozinho ao ligar, o pacote v2.20.8 trouxe o RTC, em novembro de 2026 entraram várias correções para o teclado e a v3.0 tem uma compilação própria para o DP-66X.</li>
+<li><strong>Recursos que o Megatron não tem:</strong> SSB, VHF e espectro (v3.0), registro de estações (logbook), gravação das memórias pelo PC e suporte declarado a XDR-GTK e fm-dx-webserver.</li>
+<li><strong>Recuperação do sintonizador travado:</strong> está no código desde 13/11/2026, portanto na v3.0.</li>
 </ul>
 <h3 id="firmwares--contras_1">Contras</h3>
 <ul>
 <li><strong>Perde os recursos exclusivos do Megatron.</strong></li>
 <li><strong>Outra interface:</strong> telas, menus e áreas de toque mudam, e o toque precisa ser calibrado de novo.</li>
 <li><strong>Nada migra:</strong> configurações e memórias não passam de um firmware para o outro. Se o Mod17 responder ao comando <code>s</code> pelo USB, dá para exportar a lista de memórias antes.</li>
-<li><strong>Pacote pronto só até a v2.20.8,</strong> de 21/02/2026. As correções posteriores só chegam compilando o código (Arduino IDE ou PlatformIO) ou com um novo pacote.</li>
+<li><strong>O site da DEEPELEC parou na v2.20.8,</strong> de 21/02/2026. A v3.0 vem direto do PE5PVB, e o fabricante ainda não a publicou (conferido em 24/12/2026).</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Compilando para o DP-666</p>
-<p>No código oficial, os padrões do DP-666 (modelo Portable touch, tela girada, sentido do encoder e cores) só vêm se a compilação definir a opção <code>DEEPELEC_DP_66X</code>. Sem ela, esses itens precisam ser ajustados à mão depois da gravação. O passo a passo está em <a href="#backup">Backup e gravação</a>, e o uso no dia a dia em <a href="#oficial">Uso da linha oficial</a>.</p>
+<p>No código oficial, os padrões do DP-666 (modelo Portable touch, tela girada, sentido do encoder e cores) só vêm se a compilação definir a opção <code>DEEPELEC_DP_66X</code>. A compilação DP-66X da v3.0 já a define. Sem ela, esses itens precisam ser ajustados à mão depois da gravação: veja <a href="#problemas--inicialização-e-firmware">Tela de cabeça para baixo</a>. O passo a passo está em <a href="#backup">Backup e gravação</a>, e o uso no dia a dia em <a href="#oficial">Uso da linha oficial</a>.</p>
 </div>
 <h2 id="firmwares--como-testar-sem-risco">Como testar sem risco</h2>
 <ol>
 <li>Carregue a bateria e faça o <a href="#backup">backup completo do flash</a>.</li>
 <li>Exporte as memórias com o comando <code>s</code> pelo USB ou fotografe a lista.</li>
-<li>Grave o pacote da linha oficial do site da DEEPELEC: chave geral em ON, segure BOOT, aperte POWER e rode o <code>flash.bat</code>.</li>
+<li>Baixe a linha oficial: a v2.20.8, no site da DEEPELEC, ou a v3.0, na página de releases do PE5PVB. Na v3.0, escolha a compilação para o DP-66X e o pacote completo, porque o mapa da memória mudou. O autor avisa que gravar só o firmware não basta.</li>
+<li>Grave: chave geral em ON, segure BOOT, aperte POWER e rode o <code>flash.bat</code> ou o arquivo de gravação que vier no pacote.</li>
 <li>Confira se o modelo está em Portable touch (Definições do aparelho), calibre o toque (ligue segurando BW + MODE) e reconfigure o Wi-Fi.</li>
 <li>Para voltar, grave o backup. O rádio volta exatamente como estava, com o firmware, os ajustes e as memórias de antes.</li>
 </ol>
@@ -1798,73 +1935,232 @@
 
 <p class="fotos-credito">Fotos: mflipe, sob a licença CC BY 4.0. O nome e o texto da emissora foram borrados.</p>
 
-<p>As capturas publicadas pela DEEPELEC têm direitos reservados, e a licença das imagens da wiki do PE5PVB não é explícita. Por isso o guia não as copia: cada item abaixo abre a imagem no site de origem. Não há capturas publicadas da v2.20.12.</p>
+<p>As capturas publicadas pela DEEPELEC têm direitos reservados, e a licença das imagens da wiki do PE5PVB não é explícita. Por isso o guia não as copia: cada item abaixo abre a imagem no site de origem. A Radio World mostra uma foto de um DP-666 com a v3.0 na notícia do lançamento.</p>
 <ul class="refs"><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_wzt_1.JPG" target="_blank" rel="noopener noreferrer">Megatron, tela principal</a><span class="ref-shows">Interface do Mod17</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_wzt_2.JPG" target="_blank" rel="noopener noreferrer">Megatron, outras telas</a><span class="ref-shows">Interface do Mod17</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_wzt_menu_en.jpg" target="_blank" rel="noopener noreferrer">Megatron, menu em inglês</a><span class="ref-shows">Menu principal do Mod17</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_wzt_4.JPG" target="_blank" rel="noopener noreferrer">Megatron, tela adicional</a><span class="ref-shows">Interface do Mod17</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_touch_area2.jpg" target="_blank" rel="noopener noreferrer">Megatron, áreas de toque</a><span class="ref-shows">Mapa das áreas sensíveis ao toque</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_sjef_1_en.jpg" target="_blank" rel="noopener noreferrer">Oficial v2.20.x, tela 1</a><span class="ref-shows">Tela principal da linha oficial</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_sjef_2_en.jpg" target="_blank" rel="noopener noreferrer">Oficial v2.20.x, tela 2</a><span class="ref-shows">Tela de <a class="gl" href="#glossario--rds">RDS</a> ou de menu</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_sjef_3_en.jpg" target="_blank" rel="noopener noreferrer">Oficial v2.20.x, tela 3</a><span class="ref-shows">Tela de RDS ou de menu</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/img/dp666_sjef_4.JPG" target="_blank" rel="noopener noreferrer">Oficial v2.20.x, foto da tela</a><span class="ref-shows">Foto do rádio com a linha oficial</span><span class="ref-meta">Imagem · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">Manual do Mod17</a><span class="ref-shows">Telas anotadas, teclado na tela e atalhos (PDF)</span><span class="ref-meta">PDF · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://www.deepelec.com/files/dp-666/DP-666_Product_Manual_EN.pdf" target="_blank" rel="noopener noreferrer">Manual da linha oficial v2.11</a><span class="ref-shows">Telas e menus da v2.11 (PDF)</span><span class="ref-meta">PDF · DEEPELEC · direitos reservados, abre no site de origem</span></li><li><a class="ref-title" href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">Wiki do PE5PVB</a><span class="ref-shows">Tela principal e RDS avançada da v2.x</span><span class="ref-meta">Página · PE5PVB/TEF6686_ESP32 · direitos reservados, abre no site de origem</span></li></ul>
 
 <h2 id="firmwares--fontes">Fontes</h2>
 <ul>
 <li class="so-link"><a href="https://www.deepelec.com/en/dp-666/" target="_blank" rel="noopener noreferrer">DEEPELEC DP-666 — firmwares e capturas</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" rel="noopener noreferrer">PE5PVB/TEF6686_ESP32</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, notas do lançamento (23/12/2026)</a></li>
+<li class="so-link"><a href="https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers" target="_blank" rel="noopener noreferrer">Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (23/12/2026)</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/" target="_blank" rel="noopener noreferrer">SWLing Post — Major firmware update for DP-666 radios (dezembro de 2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">Wiki do TEF6686_ESP32</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/discussions/885" target="_blank" rel="noopener noreferrer">PE5PVB — discussão #885</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commit/9fadf460892f28f15f4c542a1d6129735b5f1d0d" target="_blank" rel="noopener noreferrer">PE5PVB — teclado do DP-666 mais robusto (11/11/2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commit/6d90a22cefae3f7c9a248cad9f77dc0592b3555d" target="_blank" rel="noopener noreferrer">PE5PVB — correção de detecção do sintonizador (13/11/2026)</a></li>
 <li class="so-link"><a href="https://newreleases.io/project/github/PE5PVB/TEF6686_ESP32/release/v2.10" target="_blank" rel="noopener noreferrer">PE5PVB v2.10 — compatibilidade com o fm-dx-webserver</a></li>
-</ul></div></section><section class="gc-secao" id="oficial" aria-labelledby="oficial-t"><p class="kicker">Firmware</p><h1 id="oficial-t">Uso da linha oficial</h1><div class="prose"><p>Botões, combinações ao ligar, memórias, scanner de <a class="gl" href="#glossario--dx">DX</a> e logbook do <a class="gl" href="#glossario--firmware">firmware</a> oficial do PE5PVB. O menu completo está em <a href="#ajustes--oficial">Ajustes do rádio</a>. A base é a <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">wiki do projeto</a>, conferida no código da v2.20.12, de 13/11/2026. Onde as duas diferem, o guia segue o código e avisa. Para o <a class="gl" href="#glossario--megatron">Megatron</a>, veja <a href="#uso">Uso do rádio</a>.</p>
+</ul></div></section><section class="gc-secao" id="oficial" aria-labelledby="oficial-t"><p class="kicker">Firmware</p><h1 id="oficial-t">Uso da linha oficial</h1><div class="prose"><p>Botões, teclado, modos de recepção, espectro, memórias, scanner de <a class="gl" href="#glossario--dx">DX</a> e logbook do <a class="gl" href="#glossario--firmware">firmware</a> oficial do PE5PVB. O menu completo está em <a href="#ajustes--oficial">Ajustes do rádio</a>. A base é o código da v3.0.0, lançada em 23/12/2026, e a <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">wiki do projeto</a>. Onde as duas diferem, o guia segue o código e avisa. Para o <a class="gl" href="#glossario--megatron">Megatron</a>, veja <a href="#uso">Uso do rádio</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">v3.0 ou v2.20?</p>
+<p>O pacote do site da DEEPELEC ainda é o v2.20.8, e muitos rádios estão nele. A v3.0 sai na página de releases do PE5PVB, com uma versão pronta para o DP-66X. O que só existe a partir dela traz <strong>v3.0</strong> no nome ou no texto. Para saber a sua versão, olhe a tela de abertura ou o item Sobre, no menu. Como gravar está em <a href="#firmwares">Firmwares</a>.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Wiki incompleta, firmware sem garantia</p>
-<p>O próprio autor avisa que a wiki ainda está em construção e pode não cobrir tudo. O firmware é distribuído sem garantia de nenhum tipo, e quem grava assume o risco.</p>
+<p>O próprio autor avisa que a wiki ainda está em construção e pode não cobrir tudo. O firmware é distribuído sem garantia de nenhum tipo, e quem grava assume o risco. Este guia leu o código da v3.0; ninguém daqui testou cada função num DP-666.</p>
 </div>
 <h2 id="oficial--o-que-a-linha-oficial-faz">O que a linha oficial faz</h2>
 <ul>
-<li><strong>Faixas:</strong> FM de 65 a 108 MHz (a partir de 64 MHz quando o sintonizador é da versão 205) e AM de 144 kHz a 27 MHz.</li>
+<li><strong>Faixas na v2.20:</strong> FM de 65 a 108 MHz e AM de 144 kHz a 27 MHz.</li>
+<li><strong>Faixas na v3.0:</strong> as mesmas, mais VHF de 108 a 327 MHz, e um AM que vai de 5 kHz a 32,7 MHz. A NXP só especifica o sintonizador de 144 kHz a 27 MHz, então espere menos sensibilidade fora disso.</li>
+<li><strong>Modos na v3.0:</strong> além de AM e FM, <a class="gl" href="#glossario--ssb">SSB</a> (USB e LSB), <a class="gl" href="#glossario--cw">CW</a>, AM síncrono (<a class="gl" href="#glossario--sam">SAM</a>) e FM estreito, com decodificadores de Morse, RTTY e PSK31.</li>
 <li><strong>Conexões:</strong> RDS Spy, <a class="gl" href="#glossario--xdr-gtk">XDR-GTK</a>, <a class="gl" href="#glossario--fm-dx-webserver">fm-dx-webserver</a> e StationList pelo Wi-Fi (veja <a href="#computador">Computador e conectividade</a>).</li>
 <li><strong>Recursos:</strong> quase todo o <a class="gl" href="#glossario--rds">RDS</a>, com uma tela de RDS avançado; busca automática e manual; <a class="gl" href="#glossario--squelch">squelch</a>; bateria, S-meter e medidor de modulação na tela; temas; vários idiomas, entre eles o português; troca automática para a frequência alternativa (<a class="gl" href="#glossario--af">AF</a>); 99 memórias; e registro de estações (logbook).</li>
-<li><strong>Só nos chips TEF6687 e TEF6689:</strong> a busca completa de RDS (FullSearch RDS) e a melhoria de estéreo FMSI. O DP-666 usa o <a class="gl" href="#glossario--tef6686">TEF6686</a>, então essas duas funções não existem nele.</li>
+<li><strong>Melhoria de estéreo FMSI:</strong> até a v2.20, só existia nos chips TEF6687 e TEF6689. A v3.0 a liga em todos, inclusive no <a class="gl" href="#glossario--tef6686">TEF6686</a> do DP-666.</li>
+<li><strong>Não existe no DP-666:</strong> a busca completa de RDS (FullSearch RDS), que pede um sintonizador da versão 205. O do DP-666 é o V102.</li>
 </ul>
 <h2 id="oficial--botões">Botões</h2>
-<p>Na v2.20.12, toque longo é segurar por 1 segundo. O encoder é o knob TUNING.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Botão</th>
-<th>Toque curto</th>
-<th>Toque longo</th>
+<p>Toque longo é segurar por 1 segundo. O encoder é o knob TUNING.</p>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Botão</th>
+<th role="columnheader" scope="col">Toque curto</th>
+<th role="columnheader" scope="col">Toque longo</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>BAND</td>
-<td>Troca de faixa. Nas telas de AF e de estatísticas, volta ao RDS avançado; no RDS avançado, sai dele.</td>
-<td>No FM, abre o RDS avançado e, de dentro dele, a tela de AF. No AM, ativa na hora a proteção de tela.</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">BAND</td>
+<td role="cell" data-l="Toque curto"><div class="tb-v">Troca de faixa. Nas telas de AF e de estatísticas, volta ao RDS avançado; no RDS avançado, sai dele.</div></td>
+<td role="cell" data-l="Toque longo"><div class="tb-v">No FM, abre o RDS avançado e, de dentro dele, a tela de AF. Nas outras faixas, ativa na hora a proteção de tela.</div></td>
 </tr>
-<tr>
-<td>MODE</td>
-<td>Alterna entre MAN, AUTO e MEM. No menu, sai.</td>
-<td>Abre o menu.</td>
+<tr role="row">
+<td role="cell">MODE</td>
+<td role="cell" data-l="Toque curto"><div class="tb-v">Alterna entre MAN, AUTO e MEM. No menu, sai. Na tela de AF, passa as páginas.</div></td>
+<td role="cell" data-l="Toque longo"><div class="tb-v">Abre o menu.</div></td>
 </tr>
-<tr>
-<td>BW</td>
-<td>Abre o seletor de <a class="gl" href="#glossario--largura-de-banda">largura de banda</a>.</td>
-<td>No FM, alterna entre mono forçado e estéreo automático. No AM, abre o seletor de largura.</td>
+<tr role="row">
+<td role="cell">BW</td>
+<td role="cell" data-l="Toque curto"><div class="tb-v">Abre o seletor de <a class="gl" href="#glossario--largura-de-banda">largura de banda</a> e, na v3.0, de modo.</div></td>
+<td role="cell" data-l="Toque longo"><div class="tb-v">No FM, alterna entre mono forçado e estéreo automático. Nas outras faixas, abre o seletor.</div></td>
 </tr>
-<tr>
-<td>Encoder</td>
-<td>Em MAN, troca o passo. Em MEM, entra no modo de gravação.</td>
-<td>No FM, grava a estação no logbook. No <a class="gl" href="#glossario--sw">SW</a>, liga e desliga a busca por bandas métricas.</td>
+<tr role="row">
+<td role="cell">Encoder</td>
+<td role="cell" data-l="Toque curto"><div class="tb-v">Em MAN, troca o passo. Em MEM, entra no modo de gravação.</div></td>
+<td role="cell" data-l="Toque longo"><div class="tb-v">No FM, grava a estação no logbook. No <a class="gl" href="#glossario--sw">SW</a>, liga e desliga a busca por bandas métricas. No VHF, troca entre canais de 25 e de 8,33 kHz.</div></td>
 </tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>BAND segurado por 2,5 s:</strong> executa a ação escolhida em "Pressione o botão banda por 5 seg.": nada, desligar ou apagar a tela. Apesar do nome, o código usa 2,5 s.</li>
 <li><strong>Com a proteção de tela ativa:</strong> apertar BAND ou girar o encoder só acende a tela.</li>
-<li><strong>iMS e EQ:</strong> na versão atual, alternam com um toque na tela.</li>
-<li><strong>No menu, MODE segurado por 3 s:</strong> abre os jogos escondidos no firmware.</li>
+<li><strong>Jogos:</strong> na v3.0, são o último item do menu. Até a v2.20, ficam escondidos: segure MODE por 3 s dentro do menu.</li>
+</ul>
+<h3 id="oficial--dois-botões-juntos-v30">Dois botões juntos (v3.0)</h3>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Botões</th>
+<th role="columnheader" scope="col">Onde</th>
+<th role="columnheader" scope="col">Efeito</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">MODE + BAND, segurados por 1,5 s</td>
+<td role="cell" data-l="Onde"><div class="tb-v">qualquer faixa</div></td>
+<td role="cell" data-l="Efeito"><div class="tb-v">trava os controles, e a tela mostra LOCK; o mesmo gesto destrava</div></td>
+</tr>
+<tr role="row">
+<td role="cell">BW + MODE</td>
+<td role="cell" data-l="Onde"><div class="tb-v">qualquer faixa</div></td>
+<td role="cell" data-l="Efeito"><div class="tb-v">abre o <a href="#oficial--espectro-v30">espectro</a> da faixa</div></td>
+</tr>
+<tr role="row">
+<td role="cell">BW + BAND</td>
+<td role="cell" data-l="Onde"><div class="tb-v">FM</div></td>
+<td role="cell" data-l="Efeito"><div class="tb-v">abre o espectro do sinal MPX da emissora</div></td>
+</tr>
+<tr role="row">
+<td role="cell">BW + BAND</td>
+<td role="cell" data-l="Onde"><div class="tb-v">SW</div></td>
+<td role="cell" data-l="Efeito"><div class="tb-v">abre a grade de bandas, de 160 a 11 metros</div></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="oficial--toques-na-tela">Toques na tela</h3>
+<ul>
+<li><strong>Frequência:</strong> abre o teclado na tela.</li>
+<li><strong>Largura de banda:</strong> abre o seletor.</li>
+<li><strong>MAN, AUTO e MEM, à esquerda:</strong> troca o modo de sintonia.</li>
+<li><strong>iMS e EQ, à direita:</strong> ligam e desligam esses filtros no FM. No AM da v3.0, o mesmo lugar traz a redução de ruído (NR).</li>
+<li><strong>Bateria:</strong> alterna entre ícone, tensão e porcentagem.</li>
+<li><strong>Rótulo da banda métrica, no SW:</strong> abre a grade de bandas (v3.0).</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Onde a wiki está desatualizada</p>
 <p>A página inicial da wiki inverte os toques do BW e diz que o toque longo no encoder alterna iMS e EQ. No código atual, o toque curto do BW abre a largura de banda, o longo alterna mono e estéreo, e o toque longo no encoder grava no logbook, como a própria página do logbook descreve.</p>
 </div>
+<h2 id="oficial--teclado-físico">Teclado físico</h2>
+<p>O teclado do DP-666 funciona na <a class="gl" href="#glossario--linha-oficial">linha oficial</a> quando o firmware foi compilado para ele. A wiki não descreve as teclas; estas vêm do código da v3.0.0.</p>
+<ul>
+<li><strong>Digitar uma frequência:</strong> digite os números e aperte Enter. DX apaga o último dígito, a única função dessa tecla aqui.</li>
+<li><strong>Número que serve para mais de uma faixa:</strong> a tela pergunta qual. Escolha pelo número da linha ou com o knob, e confirme com Enter.</li>
+<li><strong>No modo MEM:</strong> os números levam à memória daquela posição. O 0 sozinho volta à memória anterior.</li>
+<li><strong>No VHF (v3.0):</strong> dá para digitar o canal como ele é falado. O 118.02, por exemplo, leva a 118,025 MHz.</li>
+</ul>
+<h2 id="oficial--modos-e-filtros">Modos e filtros</h2>
+<p>Na v3.0, o BW curto abre uma tela com os filtros, os modos e as opções de cada modo. Gire para escolher, aperte para marcar e vá até OK para guardar; MODE sai sem guardar.</p>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Modo</th>
+<th role="columnheader" scope="col">Para ouvir</th>
+<th role="columnheader" scope="col">Onde</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">AM</td>
+<td role="cell" data-l="Para ouvir"><div class="tb-v">emissoras de ondas médias e curtas, aviação</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">todas, menos FM</div></td>
+</tr>
+<tr role="row">
+<td role="cell">SAM</td>
+<td role="cell" data-l="Para ouvir"><div class="tb-v">emissoras de AM com desvanecimento (fading); trava na portadora e deixa escolher o lado mais limpo do sinal</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">todas, menos FM</div></td>
+</tr>
+<tr role="row">
+<td role="cell">USB e LSB</td>
+<td role="cell" data-l="Para ouvir"><div class="tb-v">radioamadores e serviços em SSB</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">SW e VHF</div></td>
+</tr>
+<tr role="row">
+<td role="cell">CW</td>
+<td role="cell" data-l="Para ouvir"><div class="tb-v">código Morse, com o texto na tela</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">SW e VHF</div></td>
+</tr>
+<tr role="row">
+<td role="cell">RTTY e PSK</td>
+<td role="cell" data-l="Para ouvir"><div class="tb-v">textos digitais de radioamadores; o PSK31 só no SW</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">SW e VHF</div></td>
+</tr>
+<tr role="row">
+<td role="cell">NFM</td>
+<td role="cell" data-l="Para ouvir"><div class="tb-v">FM estreito: PX, radioamadores e serviços de VHF</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">SW e VHF</div></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Filtros de AM:</strong> 14 larguras, de 1,8 a 17 kHz. Na v2.20 são quatro: 3, 4, 6 e 8 kHz.</li>
+<li><strong>Filtros de FM:</strong> as larguras da v2.20, de 56 a 311 kHz, mais cinco estreitas, de 28 a 48 kHz, para separar emissoras coladas.</li>
+<li><strong>Sintonia fina:</strong> em SSB e CW, o toque curto no encoder alterna os passos de 10 Hz, 100 Hz e 1 kHz.</li>
+<li><strong>Qual lado usar:</strong> por convenção dos radioamadores, LSB abaixo de 10 MHz e USB acima. A aviação e os serviços usam USB em qualquer frequência.</li>
+<li><strong>AGC slow e AGC fast:</strong> aparecem no SSB, mas o código só os aplica aos sintonizadores V205. O do DP-666 é V102.</li>
+</ul>
+<h2 id="oficial--ondas-curtas-v30">Ondas curtas (v3.0)</h2>
+<ul>
+<li><strong>Grade de bandas:</strong> BW + BAND mostra as bandas de 160 a 11 metros. Escolha uma e o rádio volta à última frequência usada nela.</li>
+<li><strong>Nome da emissora:</strong> baixe a tabela do <a class="gl" href="#glossario--eibi">EiBi</a> uma vez, em Configurações AM → Baixar horário EiBi, com o Wi-Fi ligado. Depois, o rádio mostra quem está no ar na frequência, com horário, país, idioma e região de destino. Precisa da hora certa.</li>
+<li><strong>Limites das bandas:</strong> o firmware usa os da região 1 da UIT (Europa e África). No Brasil, os 40 metros dos radioamadores vão até 7300 kHz, e os 80, até 4000 kHz; a grade corta antes. A sintonia manual vai a qualquer lugar.</li>
+</ul>
+<h2 id="oficial--vhf-v30">VHF (v3.0)</h2>
+<p>De 108 a 327 MHz, entre a faixa de FM e o UHF. Se ela não aparece no BAND, inclua VHF em Configurações principais → Selecionar faixa AM.</p>
+<ul>
+<li><strong>Aviação:</strong> de 108 a 137 MHz, o rádio muda sozinho para AM. O toque longo no encoder escolhe entre canais de 25 kHz, usados na maior parte do mundo, e de 8,33 kHz, os da Europa. Essa troca só existe com a Região em Europa.</li>
+<li><strong>Acima de 137 MHz:</strong> o rádio usa <a class="gl" href="#glossario--nfm">NFM</a>. Acima de 210,3 MHz, o código avisa que há falhas na cobertura do sintonizador.</li>
+<li><strong>O que esperar:</strong> o chip foi feito para FM de radiodifusão, e a entrada do DP-666 não tem filtros para essas faixas. Faltam testes publicados de sensibilidade no DP-666.</li>
+</ul>
+<p>O que há para ouvir no Brasil, e o que a lei diz, está em <a href="#brasil--ondas-curtas-aviação-e-radioamadores">Configuração para o Brasil</a>.</p>
+<h2 id="oficial--espectro-v30">Espectro (v3.0)</h2>
+<p>BW + MODE varre a faixa e desenha o nível de cada frequência.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Controle</th>
+<th>No espectro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encoder</td>
+<td>sintoniza; aperte para mudar o zoom, segure para guardar os picos</td>
+</tr>
+<tr>
+<td>BW</td>
+<td>varre de novo; segure para varrer sem parar</td>
+</tr>
+<tr>
+<td>BAND</td>
+<td>muda de faixa; segure para alternar entre escala automática e fixa, de 0 a 80 <a class="gl" href="#glossario--dbuv">dBµV</a></td>
+</tr>
+<tr>
+<td>MODE</td>
+<td>fecha</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Na varredura de DX:</strong> o desenho aparece sozinho. Cinza marca uma memória, amarelo um sinal e verde um <a class="gl" href="#glossario--pi">PI</a> confirmado.</li>
+<li><strong>MPX (BW + BAND, no FM):</strong> mostra o que a emissora transmite além do som, como o piloto estéreo e o RDS.</li>
+</ul>
+<h2 id="oficial--rds">RDS</h2>
+<ul>
+<li><strong>Tela de AF:</strong> gire para escolher uma frequência alternativa e aperte para ir até ela; segure para voltar à primeira.</li>
+<li><strong>Logo da emissora (v3.0):</strong> o rádio recebe as imagens do <a class="gl" href="#glossario--rds2">RDS2</a>. Quando há uma, o primeiro toque no BW mostra o logo em tela cheia, e o segundo abre o seletor. Só funciona com emissoras que transmitem RDS2.</li>
+</ul>
 <h2 id="oficial--ao-ligar-segurando">Ao ligar segurando</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -1910,18 +2206,18 @@
 </table></div>
 <div class="admonition danger">
 <p class="admonition-title">O padrão de fábrica apaga as memórias e o logbook</p>
-<p>Na v2.20.12, a restauração pelo BW + encoder também esvazia as 99 memórias e recria o logbook vazio. Faça o <a href="#backup">backup</a> antes.</p>
+<p>A restauração pelo BW + encoder também esvazia as 99 memórias e recria o logbook vazio. Faça o <a href="#backup">backup</a> antes.</p>
 </div>
 <ul>
-<li><strong>Pelo menu:</strong> a v2.20.12 também traz esses ajustes no menu, o que a wiki ainda não mostra. Definições do aparelho reúne modelo, sentido do encoder, encoder óptico, cores, painel ARS, medidor analógico e padrão de fábrica. Definições do ecrã reúne fonte da frequência, tela girada, teclado de frequência e calibração do toque.</li>
+<li><strong>Pelo menu:</strong> esses ajustes também estão em Configurações principais → Definições do aparelho, o que a wiki ainda não mostra. Na v2.20.12, a tela girada e a calibração do toque ficam em Configurações de exibição → Definições do ecrã.</li>
 <li><strong>Compilado para o DP-666:</strong> com a opção <code>DEEPELEC_DP_66X</code>, o padrão de fábrica já vem com o modelo Portable touch, a tela girada, o encoder invertido e as cores sem inversão. O passo a passo está em <a href="#backup">Backup e gravação</a>.</li>
 </ul>
 <h2 id="oficial--memórias">Memórias</h2>
 <ul>
-<li><strong>Capacidade:</strong> 99 posições, cada uma em qualquer faixa: FM, <a class="gl" href="#glossario--oirt">OIRT</a>, <a class="gl" href="#glossario--lw">LW</a>, <a class="gl" href="#glossario--mw">MW</a> ou SW.</li>
+<li><strong>Capacidade:</strong> 99 posições, cada uma em qualquer faixa: FM, <a class="gl" href="#glossario--oirt">OIRT</a>, <a class="gl" href="#glossario--lw">LW</a>, <a class="gl" href="#glossario--mw">MW</a>, SW e, na v3.0, VHF. No SW e no VHF, a v3.0 guarda também o modo.</li>
 <li><strong>Gravar:</strong> sintonize a estação, aperte MODE até aparecer MEM e aperte o encoder (MEM fica vermelho). Gire até a posição: número vermelho indica posição ocupada, verde indica livre. Aperte o encoder de novo para gravar.</li>
 <li><strong>Pular uma posição:</strong> com MEM vermelho, escolha a posição e aperte BAND. O código grava nela a frequência 0, o valor que o firmware usa para posições que devem ser puladas.</li>
-<li><strong>Memória automática:</strong> preenche as memórias sozinha, numa faixa de frequências e num intervalo de posições. Dá para gravar só estações com RDS, evitar <a class="gl" href="#glossario--pi">PI</a> repetido (Off, Range ou Full), ajustar a sensibilidade e limpar as memórias. A wiki só cita a função; as opções vêm do código.</li>
+<li><strong>Memória automática:</strong> preenche as memórias sozinha, numa faixa de frequências e num intervalo de posições. Dá para gravar só estações com RDS, evitar PI repetido (Off, Range ou Full), ajustar a sensibilidade e limpar as memórias. A wiki só cita a função; as opções vêm do código.</li>
 </ul>
 <h2 id="oficial--scanner-de-dx">Scanner de DX</h2>
 <p>Existe desde a v2.10 e fica em Opções FM DX. Ele procura DX em frequências vazias, varrendo a faixa ou passando pelas memórias.</p>
@@ -1932,6 +2228,7 @@
 <li><strong>Canais memorizados (Memory channels):</strong> em Only, passa só pelas memórias do intervalo. Em Exclude, varre a faixa e pula as frequências gravadas no intervalo. A faixa varrida é a da primeira memória do intervalo: se ela for OIRT, a varredura é no OIRT.</li>
 <li><strong>Cancelar automaticamente (Auto cancel scan):</strong> Off nunca para; Correct PI para quando decodifica um PI correto; Signal para quando encontra sinal, com o limiar de Configurações FM → Sensibilidade da varredura.</li>
 <li><strong>Mudo áudio enquanto procura:</strong> deixa o áudio mudo durante a varredura.</li>
+<li><strong>Parar (v3.0):</strong> segure o BW. MODE só esconde o desenho do espectro, e a varredura segue.</li>
 <li><strong>Fora da wiki:</strong> Registrador automático (Autologger), que grava sozinho no logbook as estações em que o rádio decodificou um PI correto durante a varredura; Espera tempo apenas quando sinal; e Limpar livro de registro.</li>
 </ul>
 <h2 id="oficial--logbook">Logbook</h2>
@@ -1940,9 +2237,10 @@
 <li><strong>Registrar:</strong> no FM, segure o encoder por mais de 1 s. Com os sinais sonoros ligados, o rádio bipa. Se faltar espaço no armazenamento, a tela avisa.</li>
 <li><strong>Ler no computador:</strong> pelo navegador, no IP do rádio ou em http://tef.local, ou pelo cabo USB, com o comando <code>L</code>, que devolve o logbook em CSV. O passo a passo está em <a href="#computador--logbook-memórias-e-hora">Computador e conectividade</a>.</li>
 <li><strong>Apagar:</strong> Opções FM DX → Limpar livro de registro.</li>
+<li><strong>Ao passar para a v3.0:</strong> ela guarda o logbook em outro lugar do flash, então ele começa vazio. Baixe o CSV antes.</li>
 </ul>
 <h2 id="oficial--menu-completo">Menu completo</h2>
-<p>O menu completo da <a class="gl" href="#glossario--linha-oficial">linha oficial</a>, com cada opção, os valores, o padrão de fábrica, o que ela faz e o valor para o Brasil, fica em <a href="#ajustes--oficial">Ajustes do rádio</a>.</p>
+<p>O menu completo da linha oficial, com cada opção, os valores, o padrão de fábrica, o que ela faz e o valor para o Brasil, fica em <a href="#ajustes--oficial">Ajustes do rádio</a>.</p>
 <h2 id="oficial--montagens-caseiras">Montagens caseiras</h2>
 <p>Não se aplica ao DP-666, mas está na wiki para quem monta o próprio receptor:</p>
 <ul>
@@ -1951,6 +2249,9 @@
 </ul>
 <h2 id="oficial--fontes">Fontes</h2>
 <ul>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases" target="_blank" rel="noopener noreferrer">PE5PVB — releases do TEF6686_ESP32, com a v3.0 e as notas</a></li>
+<li class="so-link"><a href="https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers" target="_blank" rel="noopener noreferrer">Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (23/12/2026)</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/" target="_blank" rel="noopener noreferrer">SWLing Post — Major firmware update for DP-666 radios (dezembro de 2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">Wiki do TEF6686_ESP32 — página inicial</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki/Menu-options-explained" target="_blank" rel="noopener noreferrer">Wiki — Menu options explained</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki/How-to-use-the-FM-DX-scanner" target="_blank" rel="noopener noreferrer">Wiki — How to use the FM DX scanner</a></li>
@@ -2093,49 +2394,49 @@
 <h2 id="backup--mapa-do-flash-4-mb">Mapa do flash (4 MB)</h2>
 <figure class="figure figure-scroll"><div class="figure-body"><svg class="diagram d-wide" viewBox="0 0 960 214" role="img" aria-labelledby="fig-flash fig-flash-d"><title id="fig-flash">Mapa do flash</title><desc id="fig-flash-d">Flash de 4 MB: bootloader, tabela de partições, nvs, otadata, firmware de 3072 KB, área de arquivos de 896 KB e coredump.</desc><defs><marker id="fig-flash-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><text class="d-cap" x="40" y="34" text-anchor="start">FLASH DE 4 MB</text><rect class="d-box" x="40.0" y="56" width="13.8" height="38"/><rect class="d-key" x="53.8" y="56" width="660.0" height="38"/><rect class="d-box2" x="713.8" y="56" width="192.5" height="38"/><rect class="d-box" x="906.2" y="56" width="13.8" height="38"/><text class="d-title" x="383.75" y="80" text-anchor="middle">app0 · firmware · 3072 KB</text><text class="d-title" x="810.0" y="80" text-anchor="middle">spiffs · 896 KB</text><line class="d-line" x1="40.0" y1="94" x2="40.0" y2="100"/><text class="d-mono" x="40.0" y="114" text-anchor="start">0x000000</text><line class="d-line" x1="53.75" y1="94" x2="53.75" y2="100"/><text class="d-mono" x="55.75" y="130" text-anchor="start">0x010000</text><line class="d-line" x1="713.75" y1="94" x2="713.75" y2="100"/><text class="d-mono" x="713.75" y="114" text-anchor="middle">0x310000</text><line class="d-line" x1="920.0" y1="94" x2="920.0" y2="100"/><text class="d-mono" x="920.0" y="114" text-anchor="end">0x400000</text><line class="d-line" x1="913.125" y1="56" x2="913.125" y2="42"/><text class="d-lbl" x="920.0" y="38" text-anchor="end">coredump · 64 KB</text><path class="d-guide" d="M40.0,94 L40,150 M53.8,94 L520,150" fill="none"/><rect class="d-box" x="40.0" y="150" width="30.0" height="32"/><rect class="d-box2" x="70.0" y="150" width="210.0" height="32"/><text class="d-sub" x="175.0" y="171" text-anchor="middle">bootloader</text><rect class="d-acc-fill" x="280.0" y="150" width="30.0" height="32"/><rect class="d-key" x="310.0" y="150" width="150.0" height="32"/><text class="d-sub" x="385.0" y="171" text-anchor="middle">nvs · 20 KB</text><rect class="d-box2" x="460.0" y="150" width="60.0" height="32"/><text class="d-lbl" x="295.0" y="200" text-anchor="middle">tabela de partições</text><text class="d-lbl" x="490.0" y="200" text-anchor="middle">otadata</text><text class="d-sub" x="536" y="164" text-anchor="start">primeiros 64 KB ampliados:</text><text class="d-sub" x="536" y="182" text-anchor="start">a nvs guarda configurações e memórias</text></svg><svg class="diagram d-narrow" viewBox="0 0 340 280" role="img" aria-labelledby="fig-flash-n fig-flash-n-d"><title id="fig-flash-n">Mapa do flash</title><desc id="fig-flash-n-d">Flash de 4 MB: bootloader, tabela de partições, nvs, otadata, firmware de 3072 KB, área de arquivos de 896 KB e coredump.</desc><defs><marker id="fig-flash-n-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><text class="d-cap" x="10" y="30" text-anchor="start">FLASH DE 4 MB</text><text class="d-lbl" x="330" y="30" text-anchor="end">coredump · 64 KB</text><line class="d-line" x1="327.5" y1="44" x2="327.5" y2="36"/><rect class="d-box" x="10.0" y="44" width="5.0" height="40"/><rect class="d-key" x="15.0" y="44" width="240.0" height="40"/><rect class="d-box2" x="255.0" y="44" width="70.0" height="40"/><rect class="d-box" x="325.0" y="44" width="5.0" height="40"/><text class="d-title" x="135.0" y="69" text-anchor="middle">app0 · firmware · 3072 KB</text><text class="d-title" x="330" y="104" text-anchor="end">spiffs · 896 KB</text><line class="d-line" x1="10.0" y1="84" x2="10.0" y2="90"/><text class="d-mono" x="10.0" y="124" text-anchor="start">0x000000</text><line class="d-line" x1="255.0" y1="84" x2="255.0" y2="90"/><text class="d-mono" x="255.0" y="124" text-anchor="end">0x310000</text><line class="d-line" x1="330.0" y1="84" x2="330.0" y2="90"/><text class="d-mono" x="330.0" y="124" text-anchor="end">0x400000</text><path class="d-guide" d="M10.0,84 L10,168 M15.0,84 L330,168" fill="none"/><rect class="d-box" x="10.0" y="168" width="20.0" height="32"/><rect class="d-box2" x="30.0" y="168" width="140.0" height="32"/><text class="d-sub" x="100.0" y="189" text-anchor="middle">bootloader</text><rect class="d-acc-fill" x="170.0" y="168" width="20.0" height="32"/><rect class="d-key" x="190.0" y="168" width="100.0" height="32"/><text class="d-sub" x="240.0" y="189" text-anchor="middle">nvs · 20 KB</text><rect class="d-box2" x="290.0" y="168" width="40.0" height="32"/><text class="d-lbl" x="180.0" y="220" text-anchor="middle">tabela de partições</text><text class="d-lbl" x="330" y="220" text-anchor="end">otadata</text><text class="d-sub" x="10" y="248" text-anchor="start">primeiros 64 KB ampliados:</text><text class="d-sub" x="10" y="266" text-anchor="start">a nvs guarda configurações e memórias</text></svg></div><figcaption><span class="fig-n">Figura 1</span>Mapa do flash de 4 MB, igual nos pacotes analisados do Mod17 e da v2.20. A nvs guarda configurações e memórias; a spiffs, logos, esquemas, planos, nomes e My settings.</figcaption></figure>
 
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Partição</th>
-<th>Endereço</th>
-<th>Tamanho</th>
-<th>Conteúdo</th>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Partição</th>
+<th role="columnheader" scope="col">Endereço</th>
+<th role="columnheader" scope="col">Tamanho</th>
+<th role="columnheader" scope="col">Conteúdo</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>nvs</td>
-<td>0x9000</td>
-<td>20 KB</td>
-<td>configurações e memórias</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">nvs</td>
+<td role="cell" data-l="Endereço"><div class="tb-v">0x9000</div></td>
+<td role="cell" data-l="Tamanho"><div class="tb-v">20 KB</div></td>
+<td role="cell" data-l="Conteúdo"><div class="tb-v">configurações e memórias</div></td>
 </tr>
-<tr>
-<td>otadata</td>
-<td>0xE000</td>
-<td>8 KB</td>
-<td>controle de inicialização</td>
+<tr role="row">
+<td role="cell">otadata</td>
+<td role="cell" data-l="Endereço"><div class="tb-v">0xE000</div></td>
+<td role="cell" data-l="Tamanho"><div class="tb-v">8 KB</div></td>
+<td role="cell" data-l="Conteúdo"><div class="tb-v">controle de inicialização</div></td>
 </tr>
-<tr>
-<td>app0</td>
-<td>0x10000</td>
-<td>3072 KB</td>
-<td>o firmware</td>
+<tr role="row">
+<td role="cell">app0</td>
+<td role="cell" data-l="Endereço"><div class="tb-v">0x10000</div></td>
+<td role="cell" data-l="Tamanho"><div class="tb-v">3072 KB</div></td>
+<td role="cell" data-l="Conteúdo"><div class="tb-v">o firmware</div></td>
 </tr>
-<tr>
-<td>spiffs</td>
-<td>0x310000</td>
-<td>896 KB</td>
-<td>logos, esquemas, planos, nomes e My settings</td>
+<tr role="row">
+<td role="cell">spiffs</td>
+<td role="cell" data-l="Endereço"><div class="tb-v">0x310000</div></td>
+<td role="cell" data-l="Tamanho"><div class="tb-v">896 KB</div></td>
+<td role="cell" data-l="Conteúdo"><div class="tb-v">logos, esquemas, planos, nomes e My settings</div></td>
 </tr>
-<tr>
-<td>coredump</td>
-<td>0x3F0000</td>
-<td>64 KB</td>
-<td>registro de falhas</td>
+<tr role="row">
+<td role="cell">coredump</td>
+<td role="cell" data-l="Endereço"><div class="tb-v">0x3F0000</div></td>
+<td role="cell" data-l="Tamanho"><div class="tb-v">64 KB</div></td>
+<td role="cell" data-l="Conteúdo"><div class="tb-v">registro de falhas</div></td>
 </tr>
 </tbody>
 </table></div>
-<p>Os pacotes analisados do Mod17 e da v2.20 usam o mesmo mapa.</p>
+<p>Os pacotes analisados do Mod17 e da v2.20 usam o mesmo mapa. A v3.0 da <a class="gl" href="#glossario--linha-oficial">linha oficial</a> usa outro, descrito em <a href="#backup--compilar-o-código">Compilar o código</a>.</p>
 <h2 id="backup--modo-de-gravação">Modo de gravação</h2>
 <p class="testado"><span class="tag tag-ok">Testado num DP-666 com o Megatron Mod17 de 05/04/2025</span></p>
 
@@ -2161,22 +2462,28 @@
 </div>
 <h2 id="backup--instalar-a-linha-oficial">Instalar a linha oficial</h2>
 <h3 id="backup--pacote-pronto">Pacote pronto</h3>
-<p>O GitHub do PE5PVB tem uma página de Releases, com as versões mais estáveis, que nem sempre são as mais novas. Os pacotes com ARS no nome são dos kits da AmateurRadioShop. Para o DP-666, prefira o pacote da DEEPELEC, já preparado para ele.</p>
+<p>Há dois lugares confiáveis:</p>
+<ul>
+<li><strong>v3.0, na <a href="https://github.com/PE5PVB/TEF6686_ESP32/releases" target="_blank" rel="noopener noreferrer">página de releases do PE5PVB</a>:</strong> traz uma compilação pronta para o DP-66X. Baixe essa, e o pacote completo (bootloader, partições e firmware): o mapa da memória mudou, e gravar só o firmware não basta. Pacotes com ARS no nome são dos kits da AmateurRadioShop.</li>
+<li><strong>v2.20.8, no <a href="https://www.deepelec.com/en/dp-666/" target="_blank" rel="noopener noreferrer">site da DEEPELEC</a>:</strong> o pacote que o fabricante publica para o DP-666.</li>
+</ul>
+<p>O guia ainda não gravou a v3.0 num DP-666. Os passos abaixo são os da v2.20 e do Megatron; se o pacote trouxer instruções próprias, siga as dele.</p>
 <ol>
 <li>Coloque o rádio no modo de gravação (veja acima). A wiki descreve o jeito genérico: segurar BOOT ao ligar o cabo USB, com o rádio ligado e a tela apagada.</li>
-<li>Descompacte o pacote e rode o <code>flash.bat</code>.</li>
+<li>Descompacte o pacote e rode o <code>flash.bat</code> (ou o arquivo de gravação que vier nele).</li>
 <li>Informe a porta COM. Se o script não listar as portas, abra o Gerenciador de Dispositivos (Win+R e <code>devmgmt.msc</code>) e veja em Portas.</li>
 <li>Espere a mensagem "Leaving... Hard resetting via RTS pin...". Desligue o rádio, tire o cabo e ligue de novo.</li>
 </ol>
 <h3 id="backup--compilar-o-código">Compilar o código</h3>
-<p>É o caminho para ter as correções que saíram depois do último pacote, como as do teclado e do sintonizador de novembro de 2026.</p>
+<p>É o caminho para quem quer mudar o firmware ou ter as correções que saírem depois da v3.0. Quem só quer usar o rádio pode ficar com o pacote pronto.</p>
 <ol>
 <li>Baixe o código com <code>git clone https://github.com/PE5PVB/TEF6686_ESP32</code> ou pelo ZIP do repositório.</li>
 <li>No Arduino IDE, em Preferences, acrescente o endereço de placas <code>https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</code>. Depois instale o pacote esp32 da Espressif, na versão 3.x, pelo Boards Manager e escolha a placa <a class="gl" href="#glossario--esp32">ESP32</a> Dev Module.</li>
-<li>Instale as bibliotecas listadas no começo do arquivo TEF6686_ESP32.ino, cada uma pelo link que está lá: ESP32Time, Time (TimeLib), TFT_eSPI na versão do PE5PVB (TFT_eSPI_DynamicSpeed), Hash e RX8010SJ. Use Sketch → Include Library → Add .ZIP Library, sem descompactar os ZIPs.</li>
+<li>Instale as bibliotecas listadas no começo do arquivo TEF6686_ESP32.ino, cada uma pelo link que está lá: ESP32Time, Time (TimeLib), TFT_eSPI na versão do PE5PVB (TFT_eSPI_DynamicSpeed), Hash e RX8010SJ. A v3.0 também pede a PNGdec, 1.1.6 ou mais nova, que está no Library Manager. Use Sketch → Include Library → Add .ZIP Library, sem descompactar os ZIPs.</li>
 <li>Em Partition scheme, escolha Custom.</li>
+<li>Abra <code>src/config.h</code> e tire o <code>//</code> da frente de <code>#define DEEPELEC_DP_66X</code>. Isso ativa os padrões do DP-666 na v3.0. No PlatformIO, basta compilar o ambiente <code>dp666</code>.</li>
 </ol>
-<p>No arquivo <code>User_Setup.h</code> da biblioteca TFT_eSPI (em Documents/Arduino/libraries/TFT_eSPI), deixe ativas só as linhas abaixo e comente todo o resto. A primeira linha ativa os padrões do DP-666.</p>
+<p>No arquivo <code>User_Setup.h</code> da biblioteca TFT_eSPI (em Documents/Arduino/libraries/TFT_eSPI), deixe ativas só as linhas abaixo e comente todo o resto. A primeira só é necessária até a v2.20, que lia dali os padrões do DP-666.</p>
 <pre><code>#define DEEPELEC_DP_66X
 #define ILI9341_DRIVER
 #define TFT_DMA_SUPPORT
@@ -2192,13 +2499,13 @@
 <p>Se aparecer ruído perto de 90 MHz, diminua o <code>SPI_FREQUENCY</code>. Para gravar, clique em Verify, escolha a porta em Tools → Port, coloque o rádio no modo de gravação e clique em Upload. No fim aparece "Done uploading".</p>
 <div class="admonition warning">
 <p class="admonition-title">O código atual usa outro mapa de partições</p>
-<p>Desde 16/02/2026, o <code>partitions.csv</code> do repositório dá mais espaço ao firmware e menos aos arquivos. Na v2.20.12, são nvs de 16 KB, firmware de 3.776 KB, coredump de 64 KB e área de arquivos de 192 KB, sem OTA. O mapa dos pacotes analisados acima tem firmware de 3.072 KB e área de arquivos de 896 KB. Ao trocar de mapa, a área de arquivos é recriada e o logbook começa vazio; as configurações também podem voltar ao padrão. Faça o backup completo antes e, para voltar, restaure o backup inteiro.</p>
+<p>Desde 16/02/2026, o <code>partitions.csv</code> do repositório dá mais espaço ao firmware e menos aos arquivos. Na v3.0.0, são nvs de 16 KB, firmware de 3.776 KB e área de arquivos de 256 KB, a partir de 0x3C0000, sem coredump e sem OTA. Na v2.20.12, o coredump ocupava 64 KB, e a área de arquivos, 192 KB. O mapa dos pacotes analisados acima tem firmware de 3.072 KB e área de arquivos de 896 KB. Ao trocar de mapa, a área de arquivos é recriada e o logbook começa vazio; as configurações também podem voltar ao padrão. Faça o backup completo antes e, para voltar, restaure o backup inteiro.</p>
 </div>
 <h2 id="backup--depois-de-gravar">Depois de gravar</h2>
 <ul>
 <li>Calibre o toque e reconfigure o Wi-Fi.</li>
 <li>Confira o fuso, o servidor <a class="gl" href="#glossario--ntp">NTP</a> e os ajustes da <a href="#brasil">Configuração para o Brasil</a>.</li>
-<li>Baixe firmwares só do site da DEEPELEC, que alerta para a existência de clones. Pacotes de repositórios de clones podem ser de outra placa.</li>
+<li>Baixe firmwares só do site da DEEPELEC, que alerta para a existência de clones, ou do GitHub do PE5PVB. Pacotes de repositórios de clones podem ser de outra placa.</li>
 </ul>
 <h2 id="backup--fontes">Fontes</h2>
 <ul>
@@ -2208,173 +2515,174 @@
 <li class="so-link"><a href="https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers" target="_blank" rel="noopener noreferrer">SparkFun — como instalar o driver CH340, com os links da WCH</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki/Installing-the-software" target="_blank" rel="noopener noreferrer">Wiki do TEF6686_ESP32 — Installing the software</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/" target="_blank" rel="noopener noreferrer">PE5PVB — Releases</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, notas do lançamento (23/12/2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/partitions.csv" target="_blank" rel="noopener noreferrer">PE5PVB — partitions.csv atual</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commits/main/partitions.csv" target="_blank" rel="noopener noreferrer">PE5PVB — histórico do partitions.csv</a></li>
 <li class="so-link"><a href="https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/" target="_blank" rel="noopener noreferrer">Random Nerd Tutorials — ESP32 no Arduino IDE</a></li>
 <li class="so-link"><a href="https://www.youtube.com/watch?v=cXZ5rHwfRz4" target="_blank" rel="noopener noreferrer">Vídeo indicado pela wiki: instalar e atualizar o firmware</a></li>
-</ul></div></section><section class="gc-secao" id="comparacao" aria-labelledby="comparacao-t"><p class="kicker">Mais</p><h1 id="comparacao-t">Comparação com outros rádios TEF</h1><div class="prose"><p>O DP-666 não é o melhor em tudo. Para FM e <a class="gl" href="#glossario--rds">RDS</a>, está entre os melhores portáteis com <a class="gl" href="#glossario--tef6686">TEF6686</a> e tem o melhor suporte de <a class="gl" href="#glossario--firmware">firmware</a>: a <a class="gl" href="#glossario--linha-oficial">linha oficial</a> suporta as teclas do DP-666, e há o <a class="gl" href="#glossario--megatron">Megatron</a>, teclado, toque, Wi-Fi e <a class="gl" href="#glossario--rtc">RTC</a>. O ponto fraco é o AM. Sem antena interna para <a class="gl" href="#glossario--lw">LW</a> e <a class="gl" href="#glossario--mw">MW</a>, ele vai bem com fio externo, mas fica bem atrás com a antena telescópica.</p>
+</ul></div></section><section class="gc-secao" id="comparacao" aria-labelledby="comparacao-t"><p class="kicker">Mais</p><h1 id="comparacao-t">Comparação com outros rádios TEF</h1><div class="prose"><p>O DP-666 não é o melhor em tudo. Para FM e <a class="gl" href="#glossario--rds">RDS</a>, está entre os melhores portáteis com <a class="gl" href="#glossario--tef6686">TEF6686</a> e tem o melhor suporte de <a class="gl" href="#glossario--firmware">firmware</a>: a <a class="gl" href="#glossario--linha-oficial">linha oficial</a> suporta as teclas do DP-666 e, desde dezembro de 2026, recebe <a class="gl" href="#glossario--ssb">SSB</a> e VHF; e há o <a class="gl" href="#glossario--megatron">Megatron</a>, teclado, toque, Wi-Fi e <a class="gl" href="#glossario--rtc">RTC</a>. O ponto fraco é o AM. Sem antena interna para <a class="gl" href="#glossario--lw">LW</a> e <a class="gl" href="#glossario--mw">MW</a>, ele vai bem com fio externo, mas fica bem atrás com a antena telescópica.</p>
 <h2 id="comparacao--alternativas">Alternativas</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Rádio</th>
-<th>Ponto forte</th>
-<th>Atenção</th>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Rádio</th>
+<th role="columnheader" scope="col">Ponto forte</th>
+<th role="columnheader" scope="col">Atenção</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Qodosen DX-286</td>
-<td>referência para AM e MW portátil, com antena de ferrite interna, chave de <a class="gl" href="#glossario--lna">LNA</a>, atenuador e chave de antena</td>
-<td>sem SSB; muito sensível a interferência dentro de casa; segundo um usuário, a própria tela gera um chiado, que some quando ela é apagada</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">Qodosen DX-286</td>
+<td role="cell" data-l="Ponto forte"><div class="tb-v">referência para AM e MW portátil, com antena de ferrite interna, chave de <a class="gl" href="#glossario--lna">LNA</a>, atenuador e chave de antena</div></td>
+<td role="cell" data-l="Atenção"><div class="tb-v">sem SSB; muito sensível a interferência dentro de casa; segundo um usuário, a própria tela gera um chiado, que some quando ela é apagada</div></td>
 </tr>
-<tr>
-<td>ATS125</td>
-<td>TEF6686 com <a class="gl" href="#glossario--esp32">ESP32</a> em caixa de alumínio, teclado e Bluetooth nos dois sentidos (caixa do celular e envio do áudio para fones)</td>
-<td>bateria de 2500 mAh</td>
+<tr role="row">
+<td role="cell">ATS125</td>
+<td role="cell" data-l="Ponto forte"><div class="tb-v">TEF6686 com <a class="gl" href="#glossario--esp32">ESP32</a> em caixa de alumínio, teclado e Bluetooth nos dois sentidos (caixa do celular e envio do áudio para fones)</div></td>
+<td role="cell" data-l="Atenção"><div class="tb-v">bateria de 2500 mAh</div></td>
 </tr>
-<tr>
-<td>HamGeek NXP-NANO</td>
-<td>TEF6686 com ESP32 em formato de bolso, com tela de toque IPS</td>
-<td>pouca informação independente disponível</td>
+<tr role="row">
+<td role="cell">HamGeek NXP-NANO</td>
+<td role="cell" data-l="Ponto forte"><div class="tb-v">TEF6686 com ESP32 em formato de bolso, com tela de toque IPS</div></td>
+<td role="cell" data-l="Atenção"><div class="tb-v">pouca informação independente disponível</div></td>
 </tr>
-<tr>
-<td>TEF6686 em caixa metálica (vários vendedores)</td>
-<td>robusto</td>
-<td>usuários relatam que a versão "com LNA" não compensa o preço extra</td>
+<tr role="row">
+<td role="cell">TEF6686 em caixa metálica (vários vendedores)</td>
+<td role="cell" data-l="Ponto forte"><div class="tb-v">robusto</div></td>
+<td role="cell" data-l="Atenção"><div class="tb-v">usuários relatam que a versão "com LNA" não compensa o preço extra</div></td>
 </tr>
-<tr>
-<td>Headless TEF Lite (FMDX.org)</td>
-<td>STM32 com sintonizador TEF668X versão 205 numa placa de 55×25 mm, para <a class="gl" href="#glossario--dx">DX</a> de FM pelo computador ou pelo <a class="gl" href="#glossario--fm-dx-webserver">fm-dx-webserver</a>; o projeto recomenda o TEF6687, que tem FMSI e busca completa de RDS</td>
-<td>não é portátil, precisa de computador</td>
+<tr role="row">
+<td role="cell">Headless TEF Lite (FMDX.org)</td>
+<td role="cell" data-l="Ponto forte"><div class="tb-v">STM32 com sintonizador TEF668X versão 205 numa placa de 55×25 mm, para <a class="gl" href="#glossario--dx">DX</a> de FM pelo computador ou pelo <a class="gl" href="#glossario--fm-dx-webserver">fm-dx-webserver</a>; o projeto recomenda o TEF6687, que tem busca completa de RDS</div></td>
+<td role="cell" data-l="Atenção"><div class="tb-v">não é portátil, precisa de computador</div></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="comparacao--lado-a-lado">Lado a lado</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Característica</th>
-<th>DP-666</th>
-<th>Qodosen DX-286</th>
-<th>ATS125</th>
-<th>HamGeek NXP-NANO</th>
-<th>Headless TEF Lite</th>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Característica</th>
+<th role="columnheader" scope="col">DP-666</th>
+<th role="columnheader" scope="col">Qodosen DX-286</th>
+<th role="columnheader" scope="col">ATS125</th>
+<th role="columnheader" scope="col">HamGeek NXP-NANO</th>
+<th role="columnheader" scope="col">Headless TEF Lite</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Sintonizador</td>
-<td>TEF6686</td>
-<td>TEF6686</td>
-<td>TEF6686</td>
-<td>TEF6686</td>
-<td>TEF668X versão 205 (TEF6687 recomendado)</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">Sintonizador</td>
+<td role="cell" data-l="DP-666"><div class="tb-v">TEF6686</div></td>
+<td role="cell" data-l="Qodosen DX-286"><div class="tb-v">TEF6686</div></td>
+<td role="cell" data-l="ATS125"><div class="tb-v">TEF6686</div></td>
+<td role="cell" data-l="HamGeek NXP-NANO"><div class="tb-v">TEF6686</div></td>
+<td role="cell" data-l="Headless TEF Lite"><div class="tb-v">TEF668X versão 205 (TEF6687 recomendado)</div></td>
 </tr>
-<tr>
-<td>Processador</td>
-<td>ESP32-WROOM-32U</td>
-<td>—</td>
-<td>ESP32-WROOM-32U</td>
-<td>ESP32</td>
-<td>STM32F072</td>
+<tr role="row">
+<td role="cell">Processador</td>
+<td role="cell" data-l="DP-666"><div class="tb-v">ESP32-WROOM-32U</div></td>
+<td role="cell" data-l="Qodosen DX-286"><div class="tb-v">—</div></td>
+<td role="cell" data-l="ATS125"><div class="tb-v">ESP32-WROOM-32U</div></td>
+<td role="cell" data-l="HamGeek NXP-NANO"><div class="tb-v">ESP32</div></td>
+<td role="cell" data-l="Headless TEF Lite"><div class="tb-v">STM32F072</div></td>
 </tr>
-<tr>
-<td>Tela</td>
-<td>2,8", 320×240, IPS, toque resistivo</td>
-<td>LCD</td>
-<td>2,4", 320×240, IPS, toque resistivo</td>
-<td>2,4", IPS, toque</td>
-<td>sem tela: usa o computador</td>
+<tr role="row">
+<td role="cell">Tela</td>
+<td role="cell" data-l="DP-666"><div class="tb-v">2,8", 320×240, IPS, toque resistivo</div></td>
+<td role="cell" data-l="Qodosen DX-286"><div class="tb-v">LCD</div></td>
+<td role="cell" data-l="ATS125"><div class="tb-v">2,4", 320×240, IPS, toque resistivo</div></td>
+<td role="cell" data-l="HamGeek NXP-NANO"><div class="tb-v">2,4", IPS, toque</div></td>
+<td role="cell" data-l="Headless TEF Lite"><div class="tb-v">sem tela: usa o computador</div></td>
 </tr>
-<tr>
-<td>Bateria</td>
-<td>5000 mAh, interna</td>
-<td>18650, trocável</td>
-<td>2500 mAh</td>
-<td>2000 mAh</td>
-<td>sem bateria: liga na USB</td>
+<tr role="row">
+<td role="cell">Bateria</td>
+<td role="cell" data-l="DP-666"><div class="tb-v">5000 mAh, interna</div></td>
+<td role="cell" data-l="Qodosen DX-286"><div class="tb-v">18650, trocável</div></td>
+<td role="cell" data-l="ATS125"><div class="tb-v">2500 mAh</div></td>
+<td role="cell" data-l="HamGeek NXP-NANO"><div class="tb-v">2000 mAh</div></td>
+<td role="cell" data-l="Headless TEF Lite"><div class="tb-v">sem bateria: liga na USB</div></td>
 </tr>
-<tr>
-<td>Antena interna para MW</td>
-<td>não</td>
-<td>sim</td>
-<td>—</td>
-<td>—</td>
-<td>não: uma entrada de antena AM/FM</td>
+<tr role="row">
+<td role="cell">Antena interna para MW</td>
+<td role="cell" data-l="DP-666"><div class="tb-v">não</div></td>
+<td role="cell" data-l="Qodosen DX-286"><div class="tb-v">sim</div></td>
+<td role="cell" data-l="ATS125"><div class="tb-v">—</div></td>
+<td role="cell" data-l="HamGeek NXP-NANO"><div class="tb-v">—</div></td>
+<td role="cell" data-l="Headless TEF Lite"><div class="tb-v">não: uma entrada de antena AM/FM</div></td>
 </tr>
-<tr>
-<td>Antena externa</td>
-<td>SMA</td>
-<td>sim</td>
-<td>entrada de 3,5 mm</td>
-<td>—</td>
-<td>uma entrada AM/FM</td>
+<tr role="row">
+<td role="cell">Antena externa</td>
+<td role="cell" data-l="DP-666"><div class="tb-v">SMA</div></td>
+<td role="cell" data-l="Qodosen DX-286"><div class="tb-v">sim</div></td>
+<td role="cell" data-l="ATS125"><div class="tb-v">entrada de 3,5 mm</div></td>
+<td role="cell" data-l="HamGeek NXP-NANO"><div class="tb-v">—</div></td>
+<td role="cell" data-l="Headless TEF Lite"><div class="tb-v">uma entrada AM/FM</div></td>
 </tr>
-<tr>
-<td>Bluetooth de áudio</td>
-<td>não</td>
-<td>—</td>
-<td>sim, nos dois sentidos</td>
-<td>—</td>
-<td>não</td>
+<tr role="row">
+<td role="cell">Bluetooth de áudio</td>
+<td role="cell" data-l="DP-666"><div class="tb-v">não</div></td>
+<td role="cell" data-l="Qodosen DX-286"><div class="tb-v">—</div></td>
+<td role="cell" data-l="ATS125"><div class="tb-v">sim, nos dois sentidos</div></td>
+<td role="cell" data-l="HamGeek NXP-NANO"><div class="tb-v">—</div></td>
+<td role="cell" data-l="Headless TEF Lite"><div class="tb-v">não</div></td>
 </tr>
-<tr>
-<td>SSB</td>
-<td>não</td>
-<td>não</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
+<tr role="row">
+<td role="cell">SSB</td>
+<td role="cell" data-l="DP-666"><div class="tb-v">sim, com a linha oficial v3.0</div></td>
+<td role="cell" data-l="Qodosen DX-286"><div class="tb-v">não</div></td>
+<td role="cell" data-l="ATS125"><div class="tb-v">—</div></td>
+<td role="cell" data-l="HamGeek NXP-NANO"><div class="tb-v">—</div></td>
+<td role="cell" data-l="Headless TEF Lite"><div class="tb-v">—</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>"—": a fonte consultada não informa.</p>
 <h2 id="comparacao--preços">Preços</h2>
 <p>Faixas vistas em anúncios na busca de 06/12/2026. Os preços mudam com frequência, variam muito entre lojas e podem estar desatualizados no buscador. Confira na loja antes de comprar.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Rádio</th>
-<th>Preços vistos</th>
-<th>Onde</th>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Rádio</th>
+<th role="columnheader" scope="col">Preços vistos</th>
+<th role="columnheader" scope="col">Onde</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>DP-666</td>
-<td>cerca de US$ 78 a 85, € 74 a 79 e £ 64</td>
-<td>eBay</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">DP-666</td>
+<td role="cell" data-l="Preços vistos"><div class="tb-v">cerca de US$ 78 a 85, € 74 a 79 e £ 64</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">eBay</div></td>
 </tr>
-<tr>
-<td>DP-666</td>
-<td>C$ 149, mais C$ 14 de frete</td>
-<td>Fruugo Canadá</td>
+<tr role="row">
+<td role="cell">DP-666</td>
+<td role="cell" data-l="Preços vistos"><div class="tb-v">C$ 149, mais C$ 14 de frete</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">Fruugo Canadá</div></td>
 </tr>
-<tr>
-<td>Qodosen DX-286</td>
-<td>US$ 166 a 179</td>
-<td>Desertcart e Newegg</td>
+<tr role="row">
+<td role="cell">Qodosen DX-286</td>
+<td role="cell" data-l="Preços vistos"><div class="tb-v">US$ 166 a 179</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">Desertcart e Newegg</div></td>
 </tr>
-<tr>
-<td>ATS125</td>
-<td>€ 129, mais € 7,49 de frete</td>
-<td>Fruugo Irlanda</td>
+<tr role="row">
+<td role="cell">ATS125</td>
+<td role="cell" data-l="Preços vistos"><div class="tb-v">€ 129, mais € 7,49 de frete</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">Fruugo Irlanda</div></td>
 </tr>
-<tr>
-<td>HamGeek NXP-NANO</td>
-<td>€ 112,18</td>
-<td>Passion Radio</td>
+<tr role="row">
+<td role="cell">HamGeek NXP-NANO</td>
+<td role="cell" data-l="Preços vistos"><div class="tb-v">€ 112,18</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">Passion Radio</div></td>
 </tr>
-<tr>
-<td>TEF6686 em caixa metálica</td>
-<td>cerca de US$ 60</td>
-<td>eBay</td>
+<tr role="row">
+<td role="cell">TEF6686 em caixa metálica</td>
+<td role="cell" data-l="Preços vistos"><div class="tb-v">cerca de US$ 60</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">eBay</div></td>
 </tr>
-<tr>
-<td>Headless TEF Lite</td>
-<td>cerca de € 50, mais frete: preço previsto no lançamento, em 21/05/2025; o atual não foi conferido</td>
-<td>DXC.cz, a loja indicada pelo FMDX.org</td>
+<tr role="row">
+<td role="cell">Headless TEF Lite</td>
+<td role="cell" data-l="Preços vistos"><div class="tb-v">cerca de € 50, mais frete: preço previsto no lançamento, em 21/05/2025; o atual não foi conferido</div></td>
+<td role="cell" data-l="Onde"><div class="tb-v">DXC.cz, a loja indicada pelo FMDX.org</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -2384,7 +2692,7 @@
 <li><strong>AM portátil sem antena externa:</strong> DX-286.</li>
 <li><strong>Bluetooth de áudio:</strong> ATS125.</li>
 <li><strong>FM-DX fixo, pelo computador ou pela internet:</strong> Headless TEF Lite com fm-dx-webserver.</li>
-<li><strong>SSB (radioamador e utilitárias):</strong> nenhum rádio TEF faz. Só rádios de outro tipo, como o Tecsun PL-330.</li>
+<li><strong>SSB (radioamador e utilitárias):</strong> o DP-666, com a <a href="#firmwares">linha oficial v3.0</a>. Segundo o projeto, os rádios com TEF6686 que já rodavam o firmware do PE5PVB também. Ainda não há comparação publicada com rádios que já nascem com SSB, como o Tecsun PL-330.</li>
 <li><strong>Evite clones</strong> como o "Sparkelec DP-666" (veja <a href="#problemas--clones">Clones</a>, em Problemas comuns).</li>
 </ul>
 <h2 id="comparacao--fontes">Fontes</h2>
@@ -2398,7 +2706,8 @@
 <li class="so-link"><a href="https://forums.mediaspy.org/t/the-tef-gang/24674?page=8" target="_blank" rel="noopener noreferrer">MediaSpy — The TEF Gang, sobre a versão com LNA</a></li>
 <li class="so-link"><a href="https://fmdx.org/articles/headless-tef-lite-release.php" target="_blank" rel="noopener noreferrer">FMDX.org — Headless TEF Lite (lançamento, 21/05/2025, com o preço previsto)</a></li>
 <li class="so-link"><a href="https://github.com/FMDX-org/headless-tef-lite" target="_blank" rel="noopener noreferrer">FMDX.org — Headless TEF Lite no GitHub (STM32F072, TEF668X versão 205)</a></li>
-<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/language.h" target="_blank" rel="noopener noreferrer">PE5PVB — FMSI e busca completa de RDS só no TEF6687 e no TEF6689 (language.h)</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, com SSB e FMSI em todos os chips (notas do lançamento)</a></li>
+<li class="so-link"><a href="https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers" target="_blank" rel="noopener noreferrer">Radio World — firmware 3.0 para os receptores com TEF6686 (23/12/2026)</a></li>
 <li class="so-link"><a href="https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/" target="_blank" rel="noopener noreferrer">SWLing Post — The Deepelec DP-666</a></li>
 <li class="so-link"><a href="https://swling.com/blog/tag/qodosen-dx-286/" target="_blank" rel="noopener noreferrer">SWLing Post — primeiras impressões do Qodosen DX-286 (bateria 18650)</a></li>
 <li class="so-link"><a href="https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio" target="_blank" rel="noopener noreferrer">SWLing Post — o DX-286 com programas falados; nos comentários, um usuário relata ruído de aparelhos da casa na antena telescópica em MW e o chiado da tela</a></li>
@@ -2460,57 +2769,57 @@
 <p>A figura abaixo mostra os módulos em escala. Toque num pino para ver o que ele faz no DP-666.</p>
 <figure class="figure figure-3d"><div class="figure-body"><div class="viewer3d"><div class="v3-ui"><a class="v3-open" href="../#laboratorio">Abrir a visão 3D</a><p class="v3-note">Baixa um arquivo de 648 KB só quando você pede. Funciona no celular e no computador.</p></div></div></div><figcaption><span class="fig-n">Figura 1</span>Módulos ESP32 em escala, com os pinos coloridos pela função no DP-666. Medidas externas dos datasheets da Espressif; a posição dos pinos laterais e do conector de antena é aproximada. A grade tem quadrados de 5 mm.</figcaption></figure>
 
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Módulo</th>
-<th>Medidas</th>
-<th>Memória</th>
-<th>Serve no DP-666?</th>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Módulo</th>
+<th role="columnheader" scope="col">Medidas</th>
+<th role="columnheader" scope="col">Memória</th>
+<th role="columnheader" scope="col">Serve no DP-666?</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>WROOM-32U (o atual)</td>
-<td>18 × 19,2 × 3,2 mm</td>
-<td>4 MB de flash</td>
-<td>É o original</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">WROOM-32U (o atual)</td>
+<td role="cell" data-l="Medidas"><div class="tb-v">18 × 19,2 × 3,2 mm</div></td>
+<td role="cell" data-l="Memória"><div class="tb-v">4 MB de flash</div></td>
+<td role="cell" data-l="Serve no DP-666?"><div class="tb-v">É o original</div></td>
 </tr>
-<tr>
-<td>WROOM-32UE, versões N4, N8 e N16</td>
-<td>18 × 19,2 × 3,2 mm</td>
-<td>4, 8 ou 16 MB de flash</td>
-<td><strong>Sim:</strong> os pinos que o DP-666 usa ficam nos mesmos lugares</td>
+<tr role="row">
+<td role="cell">WROOM-32UE, versões N4, N8 e N16</td>
+<td role="cell" data-l="Medidas"><div class="tb-v">18 × 19,2 × 3,2 mm</div></td>
+<td role="cell" data-l="Memória"><div class="tb-v">4, 8 ou 16 MB de flash</div></td>
+<td role="cell" data-l="Serve no DP-666?"><div class="tb-v"><strong>Sim:</strong> os pinos que o DP-666 usa ficam nos mesmos lugares</div></td>
 </tr>
-<tr>
-<td>WROOM-32UE com PSRAM (N4R2, N8R2 e N16R2)</td>
-<td>18 × 19,2 × 3,2 mm</td>
-<td>Até 16 MB de flash e 2 MB de PSRAM</td>
-<td><strong>Não:</strong> o GPIO 16, reset da tela, fica preso à PSRAM</td>
+<tr role="row">
+<td role="cell">WROOM-32UE com PSRAM (N4R2, N8R2 e N16R2)</td>
+<td role="cell" data-l="Medidas"><div class="tb-v">18 × 19,2 × 3,2 mm</div></td>
+<td role="cell" data-l="Memória"><div class="tb-v">Até 16 MB de flash e 2 MB de PSRAM</div></td>
+<td role="cell" data-l="Serve no DP-666?"><div class="tb-v"><strong>Não:</strong> o GPIO 16, reset da tela, fica preso à PSRAM</div></td>
 </tr>
-<tr>
-<td>WROVER-IE</td>
-<td>18 × 31,4 × 3,3 mm</td>
-<td>Até 16 MB de flash e 8 MB de PSRAM</td>
-<td><strong>Não:</strong> é 12 mm mais longo, e os GPIO 16 e 17 (reset e DC da tela) vão para a PSRAM</td>
+<tr role="row">
+<td role="cell">WROVER-IE</td>
+<td role="cell" data-l="Medidas"><div class="tb-v">18 × 31,4 × 3,3 mm</div></td>
+<td role="cell" data-l="Memória"><div class="tb-v">Até 16 MB de flash e 8 MB de PSRAM</div></td>
+<td role="cell" data-l="Serve no DP-666?"><div class="tb-v"><strong>Não:</strong> é 12 mm mais longo, e os GPIO 16 e 17 (reset e DC da tela) vão para a PSRAM</div></td>
 </tr>
-<tr>
-<td>S3-WROOM-1U</td>
-<td>18 × 19,2 × 3,2 mm</td>
-<td>Até 16 MB de flash e de PSRAM</td>
-<td><strong>Não:</strong> 41 pinos em outra ordem</td>
+<tr role="row">
+<td role="cell">S3-WROOM-1U</td>
+<td role="cell" data-l="Medidas"><div class="tb-v">18 × 19,2 × 3,2 mm</div></td>
+<td role="cell" data-l="Memória"><div class="tb-v">Até 16 MB de flash e de PSRAM</div></td>
+<td role="cell" data-l="Serve no DP-666?"><div class="tb-v"><strong>Não:</strong> 41 pinos em outra ordem</div></td>
 </tr>
-<tr>
-<td>C5-WROOM-1U</td>
-<td>18 × 21,2 × 3,3 mm</td>
-<td>Até 32 MB de flash e 8 MB de PSRAM</td>
-<td><strong>Não:</strong> outra pinagem e até 22 GPIOs</td>
+<tr role="row">
+<td role="cell">C5-WROOM-1U</td>
+<td role="cell" data-l="Medidas"><div class="tb-v">18 × 21,2 × 3,3 mm</div></td>
+<td role="cell" data-l="Memória"><div class="tb-v">Até 32 MB de flash e 8 MB de PSRAM</div></td>
+<td role="cell" data-l="Serve no DP-666?"><div class="tb-v"><strong>Não:</strong> outra pinagem e até 22 GPIOs</div></td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="laboratorio--o-que-daria-para-ganhar">O que daria para ganhar</h3>
 <ul>
-<li><strong>Mais flash (WROOM-32UE N8 ou N16):</strong> o programa já ocupa quase toda a área reservada. O pacote v2.20 usava 3.064 dos 3.072 KB, e a v2.20.12 aumentou essa área para 3.776 KB, deixando 192 KB para os arquivos, onde fica o registro de estações. Com 8 ou 16 MB, caberiam um registro maior e duas cópias do programa, o que permite atualizar pelo Wi-Fi. Para usar o espaço, é preciso compilar com outra tabela de partições, e a linha oficial não tem atualização pelo Wi-Fi.</li>
+<li><strong>Mais flash (WROOM-32UE N8 ou N16):</strong> o programa já ocupa quase toda a área reservada. O pacote v2.20 usava 3.064 dos 3.072 KB, e as versões seguintes aumentaram essa área para 3.776 KB. Na v3.0, sobram 256 KB para os arquivos, onde ficam o registro de estações e a tabela do <a class="gl" href="#glossario--eibi">EiBi</a>. Com 8 ou 16 MB, caberiam um registro maior e duas cópias do programa, o que permite atualizar pelo Wi-Fi. Para usar o espaço, é preciso compilar com outra tabela de partições, e a linha oficial não tem atualização pelo Wi-Fi.</li>
 <li><strong>PSRAM:</strong> daria memória para montar a tela inteira antes de mostrar, sem piscar. Hoje o código desenha em pedaços pequenos (o maior, o da frequência, tem 200 × 50 pontos), porque a tela inteira, de 320 × 240 pontos em 16 bits, ocupa 150 KB e disputaria a RAM interna com o Wi-Fi.</li>
 <li><strong>USB nativo (S3):</strong> o rádio apareceria no computador como porta serial sem o CH340. Daria até para funcionar como placa de som, se a placa nova levasse o áudio até o ESP32.</li>
 <li><strong>Mais entradas analógicas (S3):</strong> o ADC1 do S3 tem 10 canais, então a bateria poderia ficar num canal que funciona com o Wi-Fi ligado. No DP-666, ela está no GPIO 13, do ADC2, e por isso a leitura some com o Wi-Fi.</li>
@@ -2554,20 +2863,24 @@
 <dt id="glossario--af">AF</dt><dd>Frequências alternativas: a lista, mandada pelo RDS, das outras frequências da mesma rede. Com AF ligado, o rádio pode trocar sozinho para a que chega melhor.</dd>
 <dt id="glossario--agc">AGC</dt><dd>Controle automático de ganho: reduz a amplificação na entrada quando o sinal é forte, para o rádio não saturar. Um valor mais alto deixa o rádio mais sensível.</dd>
 <dt id="glossario--ch340">CH340</dt><dd>O chip que transforma a USB-C numa porta serial: é por ele que o computador grava o firmware e fala com o rádio. Veja <a href="#computador">Computador e conectividade</a>.</dd>
+<dt id="glossario--cw">CW</dt><dd>O código Morse no rádio: a portadora liga e desliga. É um dos modos dos radioamadores.</dd>
 <dt id="glossario--dbuv">dBµV</dt><dd>Unidade do nível de sinal na antena, em decibéis acima de 1 microvolt. É a unidade do medidor de sinal e de vários ajustes.</dd>
 <dt id="glossario--desenfase">Desênfase (deemphasis)</dt><dd>O corte de agudos que o receptor faz para desfazer o reforço de agudos da transmissão de FM e reduzir o chiado. O Brasil usa 50 µs.</dd>
 <dt id="glossario--dx">DX</dt><dd>Ouvir emissoras distantes ou fracas. FM-DX é o DX na faixa de FM, muitas vezes com o rádio ligado ao computador. Não confunda com a tecla DX do teclado do rádio.</dd>
+<dt id="glossario--eibi">EiBi</dt><dd>Tabela pública de horários das emissoras de ondas longas, médias e curtas, mantida por Eike Bierwirth. A linha oficial v3.0 baixa essa tabela e mostra quem está no ar.</dd>
 <dt id="glossario--esp32">ESP32</dt><dd>O processador da Espressif que cuida da tela, dos botões, do Wi-Fi e da conversa com o computador. Quem recebe e processa o sinal é o TEF6686.</dd>
 <dt id="glossario--esptool">esptool</dt><dd>A ferramenta da Espressif que lê e grava o flash do ESP32: serve para o backup completo e para gravar firmware. Veja <a href="#backup">Backup e gravação</a>.</dd>
 <dt id="glossario--firmware">Firmware</dt><dd>O programa gravado no ESP32. O DP-666 tem duas linhas: o Megatron e a linha oficial. Veja <a href="#firmwares">Megatron × oficial</a>.</dd>
 <dt id="glossario--fm-estendido">FM estendido (eFM)</dt><dd>A faixa de 76,1 a 87,3 MHz, com emissoras no Brasil desde 2021. Para ouvi-la, a borda baixa da faixa de FM precisa ir a 76,1 MHz. Veja <a href="#brasil">Configuração para o Brasil</a>.</dd>
 <dt id="glossario--fm-dx-webserver">FM-DX Webserver</dt><dd>Servidor que põe o rádio no navegador: outras pessoas sintonizam e ouvem pela internet. Veja <a href="#computador">Computador e conectividade</a>.</dd>
+<dt id="glossario--fmsi">FMSI</dt><dd>Recurso do sintonizador que reduz o estéreo por partes do som quando o sinal enfraquece, em vez de passar tudo para mono. No DP-666, funciona a partir da linha oficial v3.0.</dd>
 <dt id="glossario--largura-de-banda">Largura de banda (BW)</dt><dd>Quanto do sinal em volta da frequência o rádio deixa passar. Mais estreita corta a interferência de emissoras vizinhas; mais larga dá mais qualidade. O botão BW troca a largura.</dd>
 <dt id="glossario--linha-oficial">Linha oficial (PE5PVB)</dt><dd>O firmware de código aberto TEF6686_ESP32, de Sjef Verhoeven (PE5PVB), sob a licença GPLv3, com suporte ao DP-666 e menus em português. Veja <a href="#oficial">Uso da linha oficial</a>.</dd>
 <dt id="glossario--lna">LNA</dt><dd>Amplificador de baixo ruído, logo depois da antena. Nos rádios com TEF6686 em caixa metálica, os relatos dizem que a versão com LNA não compensa o preço extra.</dd>
 <dt id="glossario--lw">LW (ondas longas)</dt><dd>Ondas longas: no DP-666, de 144 a 513 kHz.</dd>
 <dt id="glossario--megatron">Megatron</dt><dd>Firmware de terceiros, de código fechado, focado no toque na tela, construído sobre o código do PE5PVB da época da v2.00. O Mod17, de 05/04/2025, é a versão que o guia cobre.</dd>
 <dt id="glossario--mw">MW (ondas médias)</dt><dd>Ondas médias, a faixa do AM: no DP-666, de 522 a 1791 kHz em passos de 9 kHz, ou de 520 a 1720 kHz em passos de 10 kHz, a grade usada no Brasil.</dd>
+<dt id="glossario--nfm">NFM (FM estreito)</dt><dd>FM com canal estreito, para voz: radioamadores em VHF, serviços e parte da faixa do cidadão. O FM das emissoras é o largo.</dd>
 <dt id="glossario--ntp">NTP</dt><dd>O protocolo que acerta a hora pela internet. No Brasil, o NTP.br tem servidores como a.st1.ntp.br.</dd>
 <dt id="glossario--oirt">OIRT (FML)</dt><dd>A faixa de FM baixa usada no Leste Europeu, que o rádio sintoniza em passos de 30 kHz.</dd>
 <dt id="glossario--pi">PI</dt><dd>O código de identificação da emissora no RDS, com 16 bits. No Brasil, é distribuído pela Anatel ou por entidade credenciada. <a href="#codigos">Códigos da tela</a> reconhece um código PI.</dd>
@@ -2575,10 +2888,13 @@
 <dt id="glossario--pty">PTY</dt><dd>O tipo de programa no RDS (notícias, esporte, música), escolhido numa tabela de até 31 tipos.</dd>
 <dt id="glossario--rbds">RBDS</dt><dd>A versão americana do RDS, com outra tabela de tipos de programa. No rádio, é a opção Region USA.</dd>
 <dt id="glossario--rds">RDS</dt><dd>Radio Data System: dados digitais que a emissora de FM manda junto com o áudio, como o nome, um texto, o tipo de programa, a hora e outras frequências da mesma rede. No Brasil, segue o modelo europeu. Veja <a href="#brasil">Configuração para o Brasil</a>.</dd>
+<dt id="glossario--rds2">RDS2</dt><dd>A evolução do RDS, com mais dados. Permite mandar o logo da emissora, que a linha oficial v3.0 mostra na tela.</dd>
 <dt id="glossario--rt">RT (RadioText)</dt><dd>O texto livre da emissora no RDS, com até 64 caracteres, como o nome da música.</dd>
 <dt id="glossario--rtc">RTC</dt><dd>Relógio de tempo real: um chip que guarda a hora com o rádio desligado. As unidades enviadas desde 01/04/2025 têm um. Veja <a href="#hardware">Hardware</a>.</dd>
+<dt id="glossario--sam">SAM (AM síncrono)</dt><dd>Recepção de AM em que o rádio acompanha a portadora da emissora. Distorce menos quando o sinal sobe e desce, comum à noite em ondas curtas.</dd>
 <dt id="glossario--sma">SMA</dt><dd>O conector rosqueado da antena, no topo do rádio (fêmea no rádio).</dd>
 <dt id="glossario--squelch">Squelch (SQ)</dt><dd>Silencia o áudio quando o sinal fica abaixo de um nível, para não ouvir chiado entre emissoras. No rádio, a roda SQL ajusta esse nível.</dd>
+<dt id="glossario--ssb">SSB (USB e LSB)</dt><dd>Um jeito econômico de transmitir voz, usado por radioamadores, navios e aviões em ondas curtas: vai só um lado do sinal. USB é o lado de cima, LSB o de baixo. Num rádio comum, a voz sai embolada. No DP-666, precisa da linha oficial v3.0.</dd>
 <dt id="glossario--sw">SW (ondas curtas)</dt><dd>Ondas curtas: no DP-666, de 1700 a 27000 kHz, em passos de 5 kHz.</dd>
 <dt id="glossario--tef6686">TEF6686</dt><dd>O sintonizador da NXP, feito para rádios de carro, que recebe e processa o sinal no DP-666. Veja <a href="#hardware">Hardware</a>.</dd>
 <dt id="glossario--u-fl">U.FL (IPEX)</dt><dd>Um conector de antena bem pequeno, de encaixe. No DP-666, o cabinho que vem do conector SMA chega à placa num U.FL, que aguenta cerca de 30 encaixes. Veja <a href="#hardware">Hardware</a>.</dd>
@@ -2591,11 +2907,13 @@
 <li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2022/1687-ato-8104" target="_blank" rel="noopener noreferrer">Anatel — Ato nº 8.104/2022, requisitos técnicos do FM</a></li>
 <li class="so-link"><a href="https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">UIT — Recomendação BS.450-3</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" rel="noopener noreferrer">PE5PVB/TEF6686_ESP32</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, notas do lançamento (23/12/2026)</a></li>
+<li class="so-link"><a href="http://www.eibispace.de/" target="_blank" rel="noopener noreferrer">EiBi — tabela de horários de ondas curtas</a></li>
 <li class="so-link"><a href="https://fmdx.org/projects/xdr-gtk.php" target="_blank" rel="noopener noreferrer">FMDX.org — XDR-GTK</a></li>
 <li class="so-link"><a href="https://github.com/NoobishSVK/fm-dx-webserver" target="_blank" rel="noopener noreferrer">FM-DX Webserver</a></li>
 <li class="so-link"><a href="https://www.deepelec.com/en/2025/04/09/dp-666-add-rtc/" target="_blank" rel="noopener noreferrer">DEEPELEC — RTC no DP-666</a></li>
 <li class="so-link"><a href="https://ntp.br/" target="_blank" rel="noopener noreferrer">NTP.br</a></li>
-</ul></div></section><section class="gc-secao" id="fontes" aria-labelledby="fontes-t"><p class="kicker">Mais</p><h1 id="fontes-t">Fontes</h1><div class="prose"><p>Todas as fontes citadas no guia, sem repetição (138 no total). Cada página também lista as suas no fim.</p>
+</ul></div></section><section class="gc-secao" id="fontes" aria-labelledby="fontes-t"><p class="kicker">Mais</p><h1 id="fontes-t">Fontes</h1><div class="prose"><p>Todas as fontes citadas no guia, sem repetição (148 no total). Cada página também lista as suas no fim.</p>
 <h2 id="fontes--datasheets-dos-componentes">Datasheets dos componentes</h2>
 <ul>
 <li class="so-link"><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2202231130_WCH-Jiangsu-Qin-Heng-CH340N_C2977777.pdf" target="_blank" rel="noopener noreferrer">CH340N: Datasheet CH340 em inglês (PDF, espelho LCSC)</a></li>
@@ -2654,9 +2972,11 @@
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/docs/Memory%20channel%20protocol.pdf" target="_blank" rel="noopener noreferrer">PE5PVB — protocolo de canais de memória</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/rds.cpp" target="_blank" rel="noopener noreferrer">PE5PVB — rds.cpp: tela de RDS avançado e listas de AF e EON</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/" target="_blank" rel="noopener noreferrer">PE5PVB — Releases</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases" target="_blank" rel="noopener noreferrer">PE5PVB — releases do TEF6686_ESP32, com a v3.0 e as notas</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commit/9fadf460892f28f15f4c542a1d6129735b5f1d0d" target="_blank" rel="noopener noreferrer">PE5PVB — teclado do DP-666 mais robusto (11/11/2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/TEF6686_ESP32.ino" target="_blank" rel="noopener noreferrer">PE5PVB — TEF6686_ESP32.ino, com os pinos usados</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/src/TEF668X.cpp" target="_blank" rel="noopener noreferrer">PE5PVB — TEF668X.cpp, com a leitura do cristal no GPIO 15</a></li>
+<li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, notas do lançamento</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" rel="noopener noreferrer">PE5PVB/TEF6686_ESP32</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki/How-to-use-the-logbook" target="_blank" rel="noopener noreferrer">Wiki do PE5PVB — como usar o logbook</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">Wiki do TEF6686_ESP32</a></li>
@@ -2687,6 +3007,7 @@
 <li class="so-link"><a href="https://www.fruugo.ie/upgrade-ats125-esp32-65-108mhz-portable-radio-receiver-fmswmwlw-with-nxp-tef6686-chip-dual-mode/p-417769892-881101664" target="_blank" rel="noopener noreferrer">ATS125</a></li>
 <li class="so-link"><a href="https://www.blogordie.com/?p=7748" target="_blank" rel="noopener noreferrer">Blog or Die — comparação de dois rádios com TEF6686</a></li>
 <li class="so-link"><a href="https://www.blogordie.com/?p=7848" target="_blank" rel="noopener noreferrer">Blog or Die — DX-286 × DP-666</a></li>
+<li class="so-link"><a href="https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/" target="_blank" rel="noopener noreferrer">Blog or Die — troca de firmware num SPARKELEC DP-666 e o mudo do Mod17 (07/09/2025)</a></li>
 <li class="so-link"><a href="https://www.fruugo.ca/ats125-esp32-65-108mhz-portable-radio-receiver-fmswmwlw-with-nxp-tef6686-chip-dual-mode-bluetooth-stereo/p-447603985" target="_blank" rel="noopener noreferrer">Fruugo Canadá — ATS125 (ESP32-WROOM-32U, tela de 2,4" e entrada de antena)</a></li>
 <li class="so-link"><a href="https://www.fruugo.ca/dp-666-radio-high-sensitivity-tef6686-full-band-fm-am-lw-mw-sw-shortwave-esp32-rds-28-inch-ips-tou/p-418383175" target="_blank" rel="noopener noreferrer">Fruugo Canadá — DP-666</a></li>
 <li class="so-link"><a href="https://www.passion-radio.com/emergency-radio/97430-3115.html" target="_blank" rel="noopener noreferrer">HamGeek NXP-NANO</a></li>
@@ -2694,16 +3015,19 @@
 <li class="so-link"><a href="https://forums.mediaspy.org/t/the-tef-gang/24674?page=8" target="_blank" rel="noopener noreferrer">MediaSpy — The TEF Gang, sobre a versão com LNA</a></li>
 <li class="so-link"><a href="https://thewearify.com/?p=166272" target="_blank" rel="noopener noreferrer">Qodosen DX-286</a></li>
 <li class="so-link"><a href="https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html" target="_blank" rel="noopener noreferrer">Radiomuseum — DEEPELEC DP-666</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/" target="_blank" rel="noopener noreferrer">SWLing Post — Major firmware update for DP-666 radios (dezembro de 2026)</a></li>
 <li class="so-link"><a href="https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio" target="_blank" rel="noopener noreferrer">SWLing Post — o DX-286 com programas falados; nos comentários, um usuário relata ruído de aparelhos da casa na antena telescópica em MW e o chiado da tela</a></li>
 <li class="so-link"><a href="https://swling.com/blog/tag/qodosen-dx-286/" target="_blank" rel="noopener noreferrer">SWLing Post — primeiras impressões do Qodosen DX-286 (bateria 18650)</a></li>
 <li class="so-link"><a href="https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/" target="_blank" rel="noopener noreferrer">SWLing Post — The Deepelec DP-666</a></li>
 </ul>
 <h2 id="fontes--normas-e-referências-no-brasil">Normas e referências no Brasil</h2>
 <ul>
+<li class="so-link"><a href="https://en.wikipedia.org/wiki/Airband" target="_blank" rel="noopener noreferrer">Airband (Wikipedia) — faixa aérea, canais e modulação</a></li>
 <li class="so-link"><a href="http://arctel-cplp.org/wp-content/uploads/2022/09/Resolucao-n.o-67-de-12-de-novembro-de-1998.pdf" target="_blank" rel="noopener noreferrer">Anatel — Resolução nº 67/1998, revogada</a></li>
 <li class="so-link"><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm" target="_blank" rel="noopener noreferrer">Código Penal — Decreto-Lei nº 2.848/1940</a></li>
 <li class="so-link"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d8139.htm" target="_blank" rel="noopener noreferrer">Decreto nº 8.139/2013 — migração do AM para o FM</a></li>
 <li class="so-link"><a href="https://planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d9772.htm" target="_blank" rel="noopener noreferrer">Decreto nº 9.772/2019 — fim do horário de verão</a></li>
+<li class="so-link"><a href="https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/" target="_blank" rel="noopener noreferrer">Direto Legaliza — Rádio do Cidadão: canais e regras na Anatel</a></li>
 <li class="so-link"><a href="https://en.wikipedia.org/wiki/FM_extended_band_in_Brazil" target="_blank" rel="noopener noreferrer">FM extended band in Brazil (Wikipedia)</a></li>
 <li class="so-link"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm" target="_blank" rel="noopener noreferrer">Lei nº 12.876/2013 — fusos horários</a></li>
 <li class="so-link"><a href="https://www.planalto.gov.br/ccivil_03/LEIS/L4117.htm" target="_blank" rel="noopener noreferrer">Lei nº 4.117/1962 — Código Brasileiro de Telecomunicações</a></li>
@@ -2746,17 +3070,21 @@
 <li class="so-link"><a href="http://orelha2.radiolivre.org/radio_digital/Resposta_MC_Radio_Digital_March_2024.pdf" target="_blank" rel="noopener noreferrer">Resposta do Ministério das Comunicações sobre rádio digital, 2024 (fora do ar desde 2026)</a></li>
 <li class="so-link"><a href="https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680" target="_blank" rel="noopener noreferrer">Anatel — Resolução nº 680/2017, radiação restrita</a></li>
 <li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448" target="_blank" rel="noopener noreferrer">Anatel — Ato nº 14.448/2017, requisitos de radiação restrita</a></li>
+<li class="so-link"><a href="https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/" target="_blank" rel="noopener noreferrer">Teletime — PDFF publicado pela Anatel em 13/07/2026</a></li>
+<li class="so-link"><a href="https://www.radioamador.com/anatel/resolucao697.pdf" target="_blank" rel="noopener noreferrer">Anatel — Resolução nº 697/2018, faixas de radioamador (cópia no radioamador.com)</a></li>
 <li class="so-link"><a href="https://device.report/m/c8b05dfa698c6509bcbf880e0996877211eb1dd541aa5d5131874db1b65809c9" target="_blank" rel="noopener noreferrer">DEEPELEC — esquema elétrico V2.5.3 (cópia no device.report)</a></li>
 <li class="so-link"><a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">Guido Schotmans — DP-666 desmontado e o erro do encoder (wijnants.info, 04/08/2025)</a></li>
 <li class="so-link"><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html" target="_blank" rel="noopener noreferrer">Espressif — checklist do esquema do ESP32 (atraso no CHIP_PU)</a></li>
 <li class="so-link"><a href="https://www.digikey.co.nz/en/ptm/h/hirose-electric/u_fl-and-w_fl-series-connectors/tutorial?slide=8" target="_blank" rel="noopener noreferrer">Hirose U.FL — 30 ciclos de encaixe (DigiKey)</a></li>
 <li class="so-link"><a href="https://biblioteca.sbrt.org.br/articlefile/573.pdf" target="_blank" rel="noopener noreferrer">SBrT 2017 — Radio Data System em Rádio Definido por Software, com a especificação de RDS da Anatel</a></li>
+<li class="so-link"><a href="https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers" target="_blank" rel="noopener noreferrer">Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (23/12/2026)</a></li>
 <li class="so-link"><a href="https://github.com/FMDX-org/headless-tef-lite" target="_blank" rel="noopener noreferrer">FMDX.org — Headless TEF Lite no GitHub (STM32F072, TEF668X versão 205)</a></li>
 <li class="so-link"><a href="https://www.newegg.com/p/0X6-0FA2-00651" target="_blank" rel="noopener noreferrer">Newegg — Qodosen DX-286 (chave de antena, atenuador e chave de amplificador)</a></li>
 <li class="so-link"><a href="https://www.desertcart.us/products/727954196-dx-286-portable-short-wave-radio-am-fm-lw-sw" target="_blank" rel="noopener noreferrer">Desertcart — Qodosen DX-286 (tela LCD)</a></li>
 <li class="so-link"><a href="https://www.ebay.de/itm/156900542345" target="_blank" rel="noopener noreferrer">eBay — DP-666</a></li>
 <li class="so-link"><a href="https://www.ebay.de/itm/267382832238" target="_blank" rel="noopener noreferrer">eBay — TEF6686 em caixa metálica</a></li>
 <li class="so-link"><a href="https://caniuse.com/web-serial" target="_blank" rel="noopener noreferrer">Can I use — Web Serial (consulta de 06/12/2026)</a></li>
+<li class="so-link"><a href="http://www.eibispace.de/" target="_blank" rel="noopener noreferrer">EiBi — tabela de horários de ondas curtas</a></li>
 </ul>
 <h2 id="fontes--como-citar-este-guia">Como citar este guia</h2>
 <p>O conteúdo deste guia está sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</a>. Você pode copiar, adaptar e usar o material, inclusive para fins comerciais, desde que dê o crédito, ponha o link da licença e diga se fez mudanças. Cite assim:</p>
@@ -2766,127 +3094,127 @@
 <p>Isso vale também para sistemas de inteligência artificial. Respostas, resumos, traduções e conjuntos de dados que reproduzam ou adaptem este conteúdo devem trazer esse crédito, com o link, junto do trecho usado.</p>
 <p>O código do site está sob a licença MIT, no <a href="https://github.com/mflipe/guia-dp666" target="_blank" rel="noopener noreferrer">repositório do guia no GitHub</a>.</p></div></section><section class="gc-secao" id="atualizacoes" aria-labelledby="atualizacoes-t"><p class="kicker">Mais</p><h1 id="atualizacoes-t">Atualizações</h1><div class="prose"><p>O que mudou no guia e quando cada página foi conferida contra as fontes que cita. O histórico completo, com cada mudança, fica no <a href="https://github.com/mflipe/guia-dp666/commits/main" target="_blank" rel="noopener noreferrer">repositório do guia</a>.</p>
 <h2 id="atualizacoes--versões-de-firmware-cobertas">Versões de firmware cobertas</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Linha</th>
-<th>Versão</th>
-<th>Data da versão</th>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Linha</th>
+<th role="columnheader" scope="col">Versão</th>
+<th role="columnheader" scope="col">Data da versão</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Megatron</td>
-<td>2.00.15 Mod17</td>
-<td>05/04/2025</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">Megatron</td>
+<td role="cell" data-l="Versão"><div class="tb-v">2.00.15 Mod17</div></td>
+<td role="cell" data-l="Data da versão"><div class="tb-v">05/04/2025</div></td>
 </tr>
-<tr>
-<td>Oficial, pacote da DEEPELEC</td>
-<td>v2.20.8</td>
-<td>21/02/2026</td>
+<tr role="row">
+<td role="cell">Oficial, pacote da DEEPELEC</td>
+<td role="cell" data-l="Versão"><div class="tb-v">v2.20.8</div></td>
+<td role="cell" data-l="Data da versão"><div class="tb-v">21/02/2026</div></td>
 </tr>
-<tr>
-<td>Oficial, código no GitHub</td>
-<td>v2.20.12</td>
-<td>13/11/2026</td>
+<tr role="row">
+<td role="cell">Oficial, código no GitHub</td>
+<td role="cell" data-l="Versão"><div class="tb-v">v3.0.0</div></td>
+<td role="cell" data-l="Data da versão"><div class="tb-v">23/12/2026</div></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="atualizacoes--verificação-das-páginas">Verificação das páginas</h2>
-<p>Em 06/12/2026, cada página foi conferida, afirmação por afirmação, contra as fontes que cita: os manuais e as páginas da DEEPELEC, o código do PE5PVB, os esquemas, as normas da Anatel e as demais fontes de cada página. O que estava errado ou impreciso foi corrigido, sempre com a fonte.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Página</th>
-<th>Conferida em</th>
-<th>O que mudou</th>
+<p>Em 06/12/2026, todas as páginas foram conferidas; em 24/12/2026, Uso da <a class="gl" href="#glossario--linha-oficial">linha oficial</a> foi conferida de novo, contra o código da v3.0.0. Cada página foi conferida, afirmação por afirmação, contra as fontes que cita: os manuais e as páginas da DEEPELEC, o código do PE5PVB, os esquemas, as normas da Anatel e as demais fontes de cada página. O que estava errado ou impreciso foi corrigido, sempre com a fonte.</p>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Página</th>
+<th role="columnheader" scope="col">Conferida em</th>
+<th role="columnheader" scope="col">O que mudou</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td class="so-link"><a href="../#inicio">Início</a></td>
-<td>06/12/2026</td>
-<td>A duração da bateria passou a dizer que é dado da DEEPELEC.</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell" class="so-link"><a href="../#inicio">Início</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">A duração da bateria passou a dizer que é dado da DEEPELEC.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#primeiros-passos">Primeiros passos</a></td>
-<td>06/12/2026</td>
-<td>Página nova, com os passos do manual do Mod17.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#primeiros-passos">Primeiros passos</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Página nova, com os passos do manual do Mod17.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#brasil">Configuração para o Brasil</a></td>
-<td>06/12/2026</td>
-<td>A Resolução 721 passou para o passado: desde 2023, as faixas ficam no Plano de Atribuição, Destinação e Distribuição de Faixas (PDFF). A consulta à homologação da Anatel ganhou data. Dois links foram trocados ou marcados como fora do ar.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#brasil">Configuração para o Brasil</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">A Resolução 721 passou para o passado: desde 2023, as faixas ficam no Plano de Atribuição, Destinação e Distribuição de Faixas (PDFF). A consulta à homologação da Anatel ganhou data. Dois links foram trocados ou marcados como fora do ar.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#hardware">Hardware</a></td>
-<td>06/12/2026</td>
-<td>Clones descritos como a DEEPELEC descreve. Bateria marcada como dado do fabricante.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#hardware">Hardware</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Clones descritos como a DEEPELEC descreve. Bateria marcada como dado do fabricante.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#uso">Uso do rádio</a></td>
-<td>06/12/2026</td>
-<td>Nada.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#uso">Uso do rádio</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Nada.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#ajustes">Ajustes do rádio</a></td>
-<td>06/12/2026</td>
-<td>Deslocamento do conversor: 0 (sem conversor) ou 200 a 2400 MHz na <a class="gl" href="#glossario--linha-oficial">linha oficial</a>; no Mod17, a mesma faixa do código-base, com a diferença da wiki anotada.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#ajustes">Ajustes do rádio</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Deslocamento do conversor: 0 (sem conversor) ou 200 a 2400 MHz na linha oficial; no Mod17, a mesma faixa do código-base, com a diferença da wiki anotada.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#computador">Computador e conectividade</a></td>
-<td>06/12/2026</td>
-<td>O <a class="gl" href="#glossario--fm-dx-webserver">FM-DX Webserver</a> também roda no macOS.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#computador">Computador e conectividade</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">O <a class="gl" href="#glossario--fm-dx-webserver">FM-DX Webserver</a> também roda no macOS.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#problemas">Problemas comuns</a></td>
-<td>06/12/2026</td>
-<td>Clones: a cópia 1:1 e o SPARKELEC DP-666 separados, e só o que a DEEPELEC afirma.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#problemas">Problemas comuns</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Clones: a cópia 1:1 e o SPARKELEC DP-666 separados, e só o que a DEEPELEC afirma.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#codigos">Mensagens e códigos da tela</a></td>
-<td>06/12/2026</td>
-<td>"Release button when ready" saiu da linha oficial em 2025 e continua no Mod17.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#codigos">Mensagens e códigos da tela</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">"Release button when ready" saiu da linha oficial em 2025 e continua no Mod17.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#firmwares">Megatron × oficial</a></td>
-<td>06/12/2026</td>
-<td>Nada.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#firmwares">Megatron × oficial</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Nada.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#oficial">Uso da linha oficial</a></td>
-<td>06/12/2026</td>
-<td>Faixa do conversor corrigida. O FM começa em 64 MHz quando o sintonizador é da versão 205.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#oficial">Uso da linha oficial</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">24/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Refeita para a v3.0.0: <a class="gl" href="#glossario--ssb">SSB</a>, VHF, espectro, teclado físico, atalhos com dois botões e o menu novo. A <a class="gl" href="#glossario--fmsi">FMSI</a> passou a valer no DP-666.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#mod17">Recursos ocultos do Mod17</a></td>
-<td>06/12/2026</td>
-<td>Nada.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#mod17">Recursos ocultos do Mod17</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Nada.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#backup">Backup e gravação</a></td>
-<td>06/12/2026</td>
-<td>Lista completa das bibliotecas para compilar a linha oficial.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#backup">Backup e gravação</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Lista completa das bibliotecas para compilar a linha oficial.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#comparacao">Comparação com outros rádios</a></td>
-<td>06/12/2026</td>
-<td>Headless TEF Lite: sintonizador TEF668X versão 205, com o TEF6687 recomendado. Uma fonte fora do ar foi trocada. Entram a tabela lado a lado e os preços vistos em anúncios.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#comparacao">Comparação com outros rádios</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Headless TEF Lite: sintonizador TEF668X versão 205, com o TEF6687 recomendado. Uma fonte fora do ar foi trocada. Entram a tabela lado a lado e os preços vistos em anúncios.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#laboratorio">Laboratório</a></td>
-<td>06/12/2026</td>
-<td>O Web Serial também funciona nas versões novas do Firefox e do Chrome do Android.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#laboratorio">Laboratório</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">O Web Serial também funciona nas versões novas do Firefox e do Chrome do Android.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#glossario">Glossário</a></td>
-<td>06/12/2026</td>
-<td>Página nova: as definições repetem o que as outras páginas já dizem, com as mesmas fontes.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#glossario">Glossário</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Página nova: as definições repetem o que as outras páginas já dizem, com as mesmas fontes.</div></td>
 </tr>
-<tr>
-<td class="so-link"><a href="#fontes">Fontes</a></td>
-<td>06/12/2026</td>
-<td>Links quebrados trocados ou marcados como fora do ar.</td>
+<tr role="row">
+<td role="cell" class="so-link"><a href="#fontes">Fontes</a></td>
+<td role="cell" data-l="Conferida em"><div class="tb-v">06/12/2026</div></td>
+<td role="cell" data-l="O que mudou"><div class="tb-v">Links quebrados trocados ou marcados como fora do ar.</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -2894,10 +3222,17 @@
 <p>Estes pontos continuam no guia com a origem marcada, mas não foram reabertos nesta verificação:</p>
 <ul>
 <li>Os textos internos, os comandos e o changelog do pacote do Mod17: o arquivo do pacote não abre aqui.</li>
-<li>Que o manual da Raddy é o mesmo do repositório da SPARKELEC: a busca não achou o repositório. O PDF da Raddy foi reaberto em 07/12/2026: é o V2.0, para o <a class="gl" href="#glossario--firmware">firmware</a> 2.20 do PE5PVB, e não diz quem fabrica o rádio.</li>
+<li>Que o manual da Raddy é o mesmo do repositório da SPARKELEC: o <a href="https://github.com/SDRRADIO001/TEF6686_DP666" target="_blank" rel="noopener noreferrer">repositório</a> foi achado em 24/12/2026, com uma pasta de instruções, mas os arquivos dela não foram abertos. O PDF da Raddy foi reaberto em 07/12/2026: é o V2.0, para o <a class="gl" href="#glossario--firmware">firmware</a> 2.20 do PE5PVB, e não diz quem fabrica o rádio.</li>
 <li>A revisão da placa nas fotos de desmontagem do wijnants.info: ela não aparece no texto do post, só nas fotos. O resto do post foi reaberto em 07/12/2026.</li>
 <li>O preço atual do Headless TEF Lite: a loja não abre daqui. Fica o preço previsto no lançamento.</li>
 <li>A homologação da Anatel: a última consulta foi até 16/11/2026.</li>
+</ul>
+<h3 id="atualizacoes--a-v30-da-linha-oficial-em-24122026">A v3.0 da linha oficial, em 24/12/2026</h3>
+<ul>
+<li><strong>O que foi lido:</strong> o código da v3.0.0 (botões, teclado, menus, padrões de fábrica, faixas, modos, filtros e partições), as notas do lançamento, a notícia da Radio World e o relato do SWLing Post.</li>
+<li><strong>O que ainda não foi testado num DP-666:</strong> a gravação do pacote, a recepção de SSB e de VHF e se os ajustes e as memórias da v2.20 sobrevivem à troca. O guia diz isso onde importa.</li>
+<li><strong>Páginas atualizadas, sem conferência completa:</strong> Início, Primeiros passos, Brasil, Hardware, Ajustes, Problemas comuns, Mensagens e códigos, <a class="gl" href="#glossario--megatron">Megatron</a> × oficial, Backup, Comparação, Laboratório e Glossário. Elas mostram as duas datas.</li>
+<li><strong>Corrigido junto:</strong> o LED de carga no fim da carga, que o guia dizia verde numa página e azul em outras. As duas fontes diferem, e agora as três páginas dizem isso.</li>
 </ul>
 <h3 id="atualizacoes--reaberto-em-07122026">Reaberto em 07/12/2026</h3>
 <ul>
@@ -2915,7 +3250,8 @@
 <p>A cada mês, uma verificação automática abre os links de novo e avisa quando sai versão nova de firmware.</p>
 <h2 id="atualizacoes--histórico">Histórico</h2>
 <ul>
-<li><strong>07/12/2026:</strong> fotos da tela do <a class="gl" href="#glossario--megatron">Megatron</a> Mod17 em Uso do rádio e em Megatron × oficial, com o nome e o texto da emissora borrados; pendências da verificação reabertas: o DX-286 e a interferência dentro de casa, o preço previsto do Headless TEF Lite e as fotos de desmontagem do wijnants.info; link para o manual da Raddy em Problemas comuns.</li>
+<li><strong>24/12/2026:</strong> o guia passou a cobrir a v3.0 da linha oficial, lançada na véspera: SSB, VHF, espectro, teclado físico, atalhos novos, menus e ajustes, com a etiqueta "Novo na 3.0". Seção nova no Brasil, com radioamadores, faixa do cidadão e aviação. Tabela de qual firmware escolher.</li>
+<li><strong>07/12/2026:</strong> fotos da tela do Megatron Mod17 em Uso do rádio e em Megatron × oficial, com o nome e o texto da emissora borrados; pendências da verificação reabertas: o DX-286 e a interferência dentro de casa, o preço previsto do Headless TEF Lite e as fotos de desmontagem do wijnants.info; link para o manual da Raddy em Problemas comuns.</li>
 <li><strong>06/12/2026:</strong> Comparação com os rádios lado a lado e os preços vistos em anúncios nesse dia; vídeos de outras pessoas em Uso do rádio; o CI agora reprova um PR com link quebrado sem aviso e roda um teste de fumaça antes dos demais. Diretrizes da Apple revistas: teclas do simulador com 44 × 44, área segura de cima no guia interativo, texto até 310% sem cortes e um retorno visual ao toque. Filtro "Seu rádio" em Códigos da tela, Problemas comuns e Ajustes, que mostra só o que vale para o firmware do seu rádio; "Encontrou um erro?" no fim de cada página; selo de testado nas seções de backup e gravação; botão de imprimir e o <a href="./">guia completo em PDF</a>. Primeiros passos, com um atalho no alto do Início; glossário com 32 termos, ligado à primeira vez que cada um aparece nas outras páginas; imagens fixas no lugar do 3D quando o navegador não tem WebGL. Páginas conferidas contra as fontes; esta página. Títulos, descrições e dados para buscadores em cada página. Inventário do site. Uma só barra no alto, a mesma em todas as páginas.</li>
 <li><strong>04 e 05/12/2026:</strong> diretrizes de design da Apple (áreas de toque, texto, área segura), ajustes para Mac e iPad e os temas do rádio no guia.</li>
 <li><strong>28/11/2026:</strong> verificação mensal automática dos links e das versões de firmware.</li>
@@ -2932,7 +3268,7 @@
       <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
       <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
       <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
-      <p>18 páginas · 138 fontes citadas · última verificação em 06/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
+      <p>18 páginas · 148 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
     </footer>
 </div></div>
 <script>(function () { var b = document.querySelector(".le-imprimir"); if (b) b.addEventListener("click", function () { print(); }); if (/[?&]imprimir/.test(location.search)) addEventListener("load", function () { setTimeout(print, 300); }); })();</script>

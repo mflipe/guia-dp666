@@ -68,6 +68,7 @@
    Estes são os tokens do tema Claro, a base. Cada outro tema (tema.py) tem um arquivo nesta pasta só com o que muda;
    --grid-img, color-scheme e a cópia do Automático saem de lá. */
 :root {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");   /* o x dos campos de busca */
   --bg: #eef1f5;
   --grid: #e0e5eb;
   --surface: #ffffff;
@@ -1186,6 +1187,11 @@ html { -webkit-tap-highlight-color: transparent; }
 .admonition.tip .admonition-title::before { content: "Dica"; color: var(--ok); }
 .admonition.warning .admonition-title::before { content: "Cuidado"; color: var(--warn); }
 .admonition.danger .admonition-title::before { content: "Perigo"; color: var(--danger); }
+/* o rótulo do aviso no idioma da página */
+:lang(en) .admonition-title::before { content: "Note"; }
+:lang(en) .admonition.tip .admonition-title::before { content: "Tip"; }
+:lang(en) .admonition.warning .admonition-title::before { content: "Caution"; }
+:lang(en) .admonition.danger .admonition-title::before { content: "Danger"; }
 .src { font: 500 0.72rem var(--font-mono); color: var(--muted); padding: 1px 6px; white-space: nowrap; vertical-align: 0.06em; background: var(--surface-2); border-radius: 3px; }
 /* referências externas */
 .prose .refs { list-style: none; padding: 0; margin: 12px 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
@@ -1237,6 +1243,18 @@ th { text-align: left; padding: 0 16px 8px 0; color: var(--muted); border-bottom
 td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 td code { white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 0; }
+
+/* no celular, tabela de três ou mais colunas não cabe: cada linha vira um bloco, com a primeira célula de título e as
+   outras com o nome da coluna ao lado (build.empilhar_tabelas) */
+@media (max-width: 640px) {
+  .tb-pilha thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tb-pilha table, .tb-pilha tbody { display: block; }
+  .tb-pilha tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .tb-pilha tbody tr:last-child { border-bottom: 0; }
+  .tb-pilha td { display: grid; grid-template-columns: minmax(0, 6.6em) minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 3px 0; border: 0; overflow-wrap: anywhere; }
+  .tb-pilha td:first-child { display: block; padding: 0 0 4px; font-weight: 600; color: var(--ink); overflow-wrap: break-word; }
+  .tb-pilha td[data-l]::before { content: attr(data-l); font-size: 0.82rem; color: var(--muted); }
+}
 /* ---------- conteudo/blocos.css ---------- */
 /* blocos do texto: marcas de certeza e de origem, ficha rápida, atalhos e fichas de componentes */
 /* marcas de certeza (cor só no texto) e de origem */
@@ -1479,13 +1497,15 @@ a.gl { text-decoration-style: dotted; }
   .pausa-topo .search { flex: 0 1 420px; }
   .results { max-width: 760px; }
 }
+/* o x que limpa o campo, na cor do tema: o do navegador é azul e se confunde com o de fechar */
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-left: 8px; background: var(--muted); cursor: pointer; -webkit-mask: var(--x-limpar) center / 12px no-repeat; mask: var(--x-limpar) center / 12px no-repeat; }
 }
 @layer ferramentas {
 /* ---------- ferramentas/visualizador-3d.css ---------- */
 /* visualizador 3D: o palco, as abas, os chips, a legenda e o painel em 3D */
 .viewer3d .f3-stage { background: var(--stage); }
 .viewer3d { --v3-h: 340px; }
-.v3-open { font: 600 0.92rem var(--font-sans); padding: 10px 16px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; border-radius: 6px; }
+.v3-open { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font: 600 0.92rem var(--font-sans); padding: 10px 16px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; border-radius: 6px; }
 .v3-open:disabled { opacity: 0.7; cursor: progress; }
 /* a margem vem de .prose p: a nota sempre fica dentro do texto da página */
 .v3-note { font-size: 0.82rem; color: var(--muted); }
@@ -1680,7 +1700,7 @@ a.gl { text-decoration-style: dotted; }
 .aj-gloss dt { font-weight: 600; color: var(--ink); }
 .aj-gloss dd { margin: 0; }
 .aj-filtro { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
-.aj-filtro button { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border: 1px solid var(--rule); background: none; color: var(--ink); font: 500 0.85rem var(--font-sans); cursor: pointer; }
+.aj-filtro button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--rule); background: none; color: var(--ink); font: 500 0.85rem var(--font-sans); cursor: pointer; }
 .aj-filtro button span { font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .aj-filtro button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .aj-filtro button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1688,6 +1708,7 @@ a.gl { text-decoration-style: dotted; }
 .aj-tag.t-ajuste { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .aj-tag.t-dx { border-color: var(--accent); color: var(--accent); }
 .aj-tag.t-na { border-style: dashed; }
+.aj-tag.t-versao { border-color: var(--ink); color: var(--ink); }
 .aj-pad .aj-faz { font-size: 0.97rem; color: var(--ink); }
 .aj-quando { display: grid; gap: 6px; max-width: 68ch; margin: 2px 0 10px; padding: 0; list-style: none; }
 .aj-quando li { position: relative; padding-left: 16px; }
@@ -1911,6 +1932,7 @@ html.sem-rolagem { overflow: hidden; }
 .mi-item.foco { background: var(--accent-soft); }
 .mi-item.foco > .mi { color: var(--accent); font-weight: 600; }
 .mi-item.foco > .mi::before { opacity: 1; animation: cursor 1.1s ease-in-out 3; }
+.mi:focus-visible { outline-offset: -2px; }   /* por dentro: o contorno de fora cobria a descrição, logo abaixo */
 .mi-nome { flex: 1 1 auto; min-width: 0; }
 .mi-sub { display: block; margin-top: 2px; font: 400 0.82rem/1.4 var(--font-sans); letter-spacing: 0; color: var(--muted); }
 .mi-continuar .mi-sub { flex: none; margin: 0; }
@@ -2308,6 +2330,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
 }
 @layer catalogo {
 .tema-claro {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #eef1f5;
   --grid: #e0e5eb;
   --surface: #ffffff;
@@ -2366,6 +2389,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: light;
 }
 .tema-escuro {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #0e131d;
   --grid: #161e2e;
   --surface: #151c2a;
@@ -2424,6 +2448,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-essence {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #00001a;
   --surface: #000024;
@@ -2482,6 +2507,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-cyan {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #000607;
   --surface: #00090a;
@@ -2540,6 +2566,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-crimson {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #060000;
   --surface: #080000;
@@ -2598,6 +2625,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-monochrome {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #040404;
   --surface: #060606;
@@ -2656,6 +2684,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-volcano {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #080031;
   --grid: #0b0430;
   --surface: #0d0630;
@@ -2714,6 +2743,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-dendro {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #000600;
   --surface: #000900;
@@ -2772,6 +2802,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-sakura {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #060104;
   --surface: #080106;
@@ -2830,6 +2861,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-whiteout {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #deffe6;
   --grid: #d0eed7;
   --surface: #f2fff5;
@@ -2888,6 +2920,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: light;
 }
 .tema-radio-tangerine {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #060201;
   --surface: #080301;
@@ -2946,6 +2979,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-ocean {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #00000d;
   --surface: #000012;
@@ -3004,6 +3038,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-indigo {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #0a0012;
   --surface: #0e0019;
@@ -3062,6 +3097,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-queer {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #210008;
   --grid: #280019;
   --surface: #2a0020;
@@ -3120,6 +3156,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-goldbrite {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #00001a;
   --surface: #000024;
@@ -3178,6 +3215,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-bubblegum {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #190429;
   --grid: #200437;
   --surface: #23033d;
@@ -3236,6 +3274,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-aurora {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #000607;
   --surface: #00090a;
@@ -3294,6 +3333,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-ember {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #060201;
   --surface: #080301;
@@ -3352,6 +3392,7 @@ html[data-filtro-fw="mod17"] [data-fw="oficial"], html[data-filtro-fw="oficial"]
   color-scheme: dark;
 }
 .tema-radio-glacier {
+  --x-limpar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --bg: #000000;
   --grid: #07060a;
   --surface: #09090e;
