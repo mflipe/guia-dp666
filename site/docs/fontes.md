@@ -1,6 +1,6 @@
 # Fontes
 
-Todas as fontes citadas no guia, sem repetição (154 no total). Cada página também lista as suas no fim.
+Todas as fontes citadas no guia, sem repetição (155 no total). Cada página também lista as suas no fim.
 
 ## Datasheets dos componentes
 
@@ -125,6 +125,7 @@ Todas as fontes citadas no guia, sem repetição (154 no total). Cada página ta
 - [Planalto — Lei nº 9.610/1998, direitos autorais](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm)
 - [RDS Forum — glossário do RDS (fora do ar desde 2026)](https://rds.org.uk/2010/Glossary-Of-Terms.htm)
 - [UIT — Recomendação BS.450-3](https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf)
+- [UIT — Recomendação V.431-9, nomes das faixas de frequência](https://www.itu.int/dms_pubrec/itu-r/rec/v/R-REC-V.431-9-202510-I!!PDF-E.pdf)
 - [Wikipedia — DXing](https://en.wikipedia.org/wiki/DXing)
 - [Wikipedia — Radio Data System](https://en.wikipedia.org/wiki/Radio_Data_System)
 
