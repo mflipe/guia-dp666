@@ -382,7 +382,7 @@
   function pintarPainel(li) {
     if (!ttFoco || !li) return;
     var cont = li.classList.contains("mi-continuar"), r = cont ? li.dataset.alvo : li.dataset.route;
-    var pos = cont ? lerPos() : null, toc = r ? tocDe(r) : [];
+    var pos = cont ? lerPos() : null, toc = (r ? tocDe(r) : []).filter(function (it) { return !/--(fontes|sources)$/.test(it[0]); });   // as fontes não ajudam a escolher a página
     ttFoco.querySelector(".tf-titulo").textContent = li.querySelector(".mi-nome").textContent;
     ttFoco.querySelector(".tf-desc").textContent = li.querySelector(".mi-desc").textContent;
     ttFoco.querySelector(".tf-secoes").innerHTML = toc.length > 1 ? toc.map(function (it, i) {
@@ -405,6 +405,8 @@
   var NOME = siteNome ? siteNome.content : TITULO0;
   function show(route) {
     try { route = decodeURIComponent(route); } catch (e) {}
+    route = route.replace(/^[\/!]+|\/+$/g, "");   // #/uso, #!uso e #uso/ também levam a #uso
+    if (!routes[route.split("--")[0]] && routes[route.split("--")[0].toLowerCase()]) route = route.toLowerCase();
     if (SECOES[route]) route = SECOES[route];
     if (!routes[route]) {
       var base = route.split("--")[0], resto = route.slice(base.length + 2);

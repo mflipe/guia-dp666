@@ -107,6 +107,9 @@
   .aj-bar, .ck-head { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
   .aj-chips { display: flex; gap: 6px; margin: 10px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
   .aj-chips::-webkit-scrollbar { display: none; }
+  .aj-filtro { flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }   /* uma linha só; o que não cabe rola */
+  .aj-filtro::-webkit-scrollbar { display: none; }
+  .aj-filtro button { flex: none; }
   .aj-chips a { display: inline-flex; gap: 6px; flex: none; padding: 6px 12px; background: var(--surface); color: var(--ink); font-size: 0.84rem; text-decoration: none; scroll-snap-align: start; border: 1px solid var(--rule); border-radius: 4px; }
   .aj-chips a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 }

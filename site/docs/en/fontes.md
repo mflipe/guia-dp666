@@ -1,6 +1,6 @@
 # Sources
 
-Every source cited in the guide, without repeats (148 in total). Each page also lists its own at the end.
+Every source cited in the guide, without repeats (154 in total). Each page also lists its own at the end.
 
 ## Component datasheets
 
@@ -104,6 +104,7 @@ Every source cited in the guide, without repeats (148 in total). Each page also 
 - [Qodosen DX-286](https://thewearify.com/?p=166272)
 - [Radiomuseum — DEEPELEC DP-666](https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html)
 - [SWLing Post — first impressions of the Qodosen DX-286 (18650 battery)](https://swling.com/blog/tag/qodosen-dx-286/)
+- [SWLing Post — Good listening from Brazil on shortwave in 2025](https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/)
 - [SWLing Post — Major firmware update for DP-666 radios (December 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
 - [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
 - [SWLing Post — the DX-286 with talk radio; in the comments, a user reports noise from household devices on the telescopic antenna on MW and the display whine](https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio)
@@ -159,13 +160,18 @@ Every source cited in the guide, without repeats (148 in total). Each page also 
 - [Anatel — Resolution No. 680/2017, restricted radiation](https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680)
 - [Anatel — Act No. 14,448/2017, restricted radiation requirements](https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448)
 - [Teletime — PDFF published by Anatel on July 13, 2026](https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/)
-- [Anatel — Resolution No. 697/2018, amateur radio bands (copy at radioamador.com)](https://www.radioamador.com/anatel/resolucao697.pdf)
+- [Anatel — Resolution No. 697/2018, amateur radio bands, repealed in 2023](https://informacoes.anatel.gov.br/legislacao/index.php/component/content/article?id=1157)
+- [Antena Ativa — the bands of Act No. 926/2024 and what changed in 2025 and 2026](https://antenaativa.com.br/resolucao-777-radioamador/)
+- [Anatel — Act No. 3,448/2026 and the amateur radio service](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-simplifica-regras-e-fortalece-o-radioamadorismo-no-brasil)
+- [ShortwaveHQ — stations in the B-26 schedule](https://hqshortwaveradio.com/stations/)
+- [4X4XM — the amateur HF bands, by day and by night](https://www.qsl.net/4x4xm/Ham-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [DEEPELEC — schematic V2.5.3 (copy on device.report)](https://device.report/m/c8b05dfa698c6509bcbf880e0996877211eb1dd541aa5d5131874db1b65809c9)
 - [Guido Schotmans — the DP-666 taken apart and the encoder error (wijnants.info, August 4, 2025)](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)
 - [Espressif — ESP32 schematic checklist (CHIP_PU delay)](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html)
 - [Hirose U.FL — 30 mating cycles (DigiKey)](https://www.digikey.co.nz/en/ptm/h/hirose-electric/u_fl-and-w_fl-series-connectors/tutorial?slide=8)
 - [SBrT 2017 — Radio Data System em Rádio Definido por Software, with Anatel's RDS specification (in Portuguese)](https://biblioteca.sbrt.org.br/articlefile/573.pdf)
 - [Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (Dec 23, 2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
+- [PPE, National Observatory on 10 MHz (Shortwave DXer, 2014)](https://shortwavedxer.blogspot.com/2014/03/ppe-observatorio-nacional.html)
 - [FMDX.org — Headless TEF Lite on GitHub (STM32F072, version 205 TEF668X)](https://github.com/FMDX-org/headless-tef-lite)
 - [Newegg — Qodosen DX-286 (antenna switch, attenuator and amplifier switch)](https://www.newegg.com/p/0X6-0FA2-00651)
 - [Desertcart — Qodosen DX-286 (LCD screen)](https://www.desertcart.us/products/727954196-dx-286-portable-short-wave-radio-am-fm-lw-sw)

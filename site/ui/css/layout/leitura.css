@@ -14,7 +14,7 @@ body.leitura { --topbar-h: 64px; }   /* os títulos levados por um link param ab
 body.leitura { padding-top: 0; }   /* a área segura de cima fica na barra (.le-topo), que já desvia dela */
 body.guia-completo { padding-top: env(safe-area-inset-top, 0px); }   /* o guia completo não tem a barra */
 body.leitura .main { padding-bottom: 64px; }
-.le-aviso { max-width: 68ch; margin: 0 0 28px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent-mark); color: var(--muted); }
+.le-aviso { max-width: 68ch; margin: 0 0 20px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent-mark); color: var(--muted); }
 .le-ferramenta { max-width: 68ch; margin: 16px 0 28px; }
 .le-ferramenta p { margin: 0; }
 .le-ajustes { margin: 0 0 8px; }
@@ -26,6 +26,37 @@ body.leitura .main { padding-bottom: 64px; }
 .le-paginas ul { margin: 0; padding: 0; list-style: none; columns: 2 15rem; column-gap: 32px; }
 .le-paginas li { padding: 6px 0; break-inside: avoid; }
 .le-paginas a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
+/* o índice da página e o botão de imprimir: no celular, uma faixa acima do texto; na tela larga, uma coluna ao lado */
+.le-util { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin: 0 0 28px; }
+.le-util .le-imprimir-p { margin: 0; }
+.le-indice { flex: 1 1 16rem; min-width: 0; }
+.le-indice summary { min-height: 44px; display: flex; align-items: center; gap: 10px; width: fit-content; font: 600 1rem var(--font-display); letter-spacing: 0.02em; color: var(--ink); cursor: pointer; }
+.le-indice summary::before { content: ""; width: 9px; height: 11px; background: var(--accent-mark); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform 0.2s ease; }
+.le-indice details[open] > summary::before { transform: rotate(90deg); }
+.le-indice summary::-webkit-details-marker { display: none; }
+.le-indice summary span { font: 400 0.84rem var(--font-sans); letter-spacing: 0; color: var(--muted); }
+.le-indice summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.le-indice ol { margin: 0; padding: 0 0 8px; list-style: none; }
+.le-indice li a { display: block; padding: 10px 0; border-top: 1px solid var(--rule); color: var(--text); text-decoration: none; }
+.le-indice li.le-sub a { padding-left: 16px; font-size: 0.94rem; }
+@media (hover: hover) {
+  .le-indice li a:hover { color: var(--accent); }
+}
+@media (min-width: 1180px) {
+  body.leitura:not(.guia-completo) .main { max-width: calc(var(--wrap) + 360px); }
+  body.leitura:not(.guia-completo) .page { display: grid; grid-template-columns: minmax(0, var(--wrap)) 248px; column-gap: 48px; align-items: start; }
+  body.leitura:not(.guia-completo) .page > * { grid-column: 1; min-width: 0; }
+  body.leitura:not(.guia-completo) .page > .le-util { grid-column: 2; grid-row: 1 / span 6; position: sticky; top: calc(var(--topbar-h) + 28px); display: grid; gap: 12px; max-height: calc(100vh - var(--topbar-h) - 56px); overflow-y: auto; margin: 0; }
+  .le-indice li a { padding: 6px 0; font-size: 0.9rem; }
+}
+/* a página de erro (404.html) */
+.e4 { max-width: 68ch; margin: 48px 0 0; }
+.e4 h1 { font: 700 clamp(1.7rem, 6vw, 2.2rem)/1.15 var(--font-display); letter-spacing: 0.02em; color: var(--ink); }
+.e4 + .e4 { padding-top: 32px; border-top: 1px solid var(--rule); }
+.e4 ul { margin: 24px 0 0; padding: 0; list-style: none; columns: 2 15rem; column-gap: 32px; }
+.e4 li { break-inside: avoid; }
+.e4 li a, .e4-talvez a { display: inline-block; padding-block: 11px; }
+.e4-talvez { font-size: 1.1rem; }
 /* no celular a barra rola com a página, numa linha só: o nome encolhe para DP-666 */
 @media (max-width: 640px) {
   body.leitura { --topbar-h: 0px; }
@@ -44,7 +75,7 @@ body.leitura .main { padding-bottom: 64px; }
 .gc-secao { margin-top: 64px; }
 .gc-secao > h1 { font: 700 1.9rem/1.15 var(--font-display); margin: 4px 0 18px; }
 @media print {
-  .le-topo, .le-aviso, .le-paginas, .le-imprimir-p, .proximo { display: none; }
+  .le-topo, .le-aviso, .le-paginas, .le-util, .le-imprimir-p, .proximo { display: none; }
   .gc-secao { break-before: page; margin-top: 0; }
   .prose a { color: inherit; }
 }

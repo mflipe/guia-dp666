@@ -195,5 +195,9 @@ notas do lançamento (página da release v300, 23/12/2026); Radio World (23/12/2
 - NOVO: compilação pronta para o DP-66X (notas do lançamento; ambiente `dp666` no platformio.ini).
 - OK: combinações ao ligar, toque longo de 1 s, BAND por 2,5 s, comandos do cabo e portas de rede: iguais aos da v2.20.12.
 - SEM CONFERÊNCIA: o nome dos arquivos da release (a página não os mostrou), a gravação e a recepção num DP-666.
-- Brasil: faixas de radioamador na Resolução Anatel 697/2018; canais PX na antiga Resolução 444/2006 (revogada); faixa aérea
+- CORRIGIDO no mesmo dia: a Resolução Anatel 697/2018 (faixas de radioamador) foi revogada pela 759/2023 (portal da Anatel). Valem o PDFF e o
+  Ato 926/2024, com os mesmos limites (Antena Ativa); o Ato 3.448/2026 trata de provas e operação (Anatel).
+- Emissoras brasileiras em ondas curtas: SWLing Post (16/11/2025) e a lista B-26 do ShortwaveHQ (aberta em 24/12/2026).
+- Observatório Nacional em 10 MHz: Shortwave DXer (2014) e a lista B-26; a página do ON não informa a frequência.
+- Brasil: canais PX na antiga Resolução 444/2006 (revogada); faixa aérea
   na Wikipedia; PDFF em vigor: Resolução 789/2026, publicada em 13/07/2026 (Teletime).

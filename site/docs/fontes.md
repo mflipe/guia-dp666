@@ -1,6 +1,6 @@
 # Fontes
 
-Todas as fontes citadas no guia, sem repetição (148 no total). Cada página também lista as suas no fim.
+Todas as fontes citadas no guia, sem repetição (154 no total). Cada página também lista as suas no fim.
 
 ## Datasheets dos componentes
 
@@ -103,6 +103,7 @@ Todas as fontes citadas no guia, sem repetição (148 no total). Cada página ta
 - [MediaSpy — The TEF Gang, sobre a versão com LNA](https://forums.mediaspy.org/t/the-tef-gang/24674?page=8)
 - [Qodosen DX-286](https://thewearify.com/?p=166272)
 - [Radiomuseum — DEEPELEC DP-666](https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html)
+- [SWLing Post — Good listening from Brazil on shortwave in 2025](https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/)
 - [SWLing Post — Major firmware update for DP-666 radios (dezembro de 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
 - [SWLing Post — o DX-286 com programas falados; nos comentários, um usuário relata ruído de aparelhos da casa na antena telescópica em MW e o chiado da tela](https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio)
 - [SWLing Post — primeiras impressões do Qodosen DX-286 (bateria 18650)](https://swling.com/blog/tag/qodosen-dx-286/)
@@ -159,13 +160,18 @@ Todas as fontes citadas no guia, sem repetição (148 no total). Cada página ta
 - [Anatel — Resolução nº 680/2017, radiação restrita](https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680)
 - [Anatel — Ato nº 14.448/2017, requisitos de radiação restrita](https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448)
 - [Teletime — PDFF publicado pela Anatel em 13/07/2026](https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/)
-- [Anatel — Resolução nº 697/2018, faixas de radioamador (cópia no radioamador.com)](https://www.radioamador.com/anatel/resolucao697.pdf)
+- [Anatel — Resolução nº 697/2018, faixas de radioamador, revogada em 2023](https://informacoes.anatel.gov.br/legislacao/index.php/component/content/article?id=1157)
+- [Antena Ativa — as faixas do Ato nº 926/2024 e o que mudou em 2025 e 2026](https://antenaativa.com.br/resolucao-777-radioamador/)
+- [Anatel — o Ato nº 3.448/2026 e o serviço de radioamador](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-simplifica-regras-e-fortalece-o-radioamadorismo-no-brasil)
+- [ShortwaveHQ — emissoras da tabela B-26](https://hqshortwaveradio.com/stations/)
+- [4X4XM — as faixas de HF dos radioamadores, de dia e de noite](https://www.qsl.net/4x4xm/Ham-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [DEEPELEC — esquema elétrico V2.5.3 (cópia no device.report)](https://device.report/m/c8b05dfa698c6509bcbf880e0996877211eb1dd541aa5d5131874db1b65809c9)
 - [Guido Schotmans — DP-666 desmontado e o erro do encoder (wijnants.info, 04/08/2025)](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)
 - [Espressif — checklist do esquema do ESP32 (atraso no CHIP_PU)](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html)
 - [Hirose U.FL — 30 ciclos de encaixe (DigiKey)](https://www.digikey.co.nz/en/ptm/h/hirose-electric/u_fl-and-w_fl-series-connectors/tutorial?slide=8)
 - [SBrT 2017 — Radio Data System em Rádio Definido por Software, com a especificação de RDS da Anatel](https://biblioteca.sbrt.org.br/articlefile/573.pdf)
 - [Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (23/12/2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
+- [PPE, Observatório Nacional em 10 MHz (Shortwave DXer, 2014)](https://shortwavedxer.blogspot.com/2014/03/ppe-observatorio-nacional.html)
 - [FMDX.org — Headless TEF Lite no GitHub (STM32F072, TEF668X versão 205)](https://github.com/FMDX-org/headless-tef-lite)
 - [Newegg — Qodosen DX-286 (chave de antena, atenuador e chave de amplificador)](https://www.newegg.com/p/0X6-0FA2-00651)
 - [Desertcart — Qodosen DX-286 (tela LCD)](https://www.desertcart.us/products/727954196-dx-286-portable-short-wave-radio-am-fm-lw-sw)

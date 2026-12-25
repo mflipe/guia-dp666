@@ -26,7 +26,6 @@
  "<button type=\"button\" class=\"ck-reset\">Recomeçar</button></div>": "<button type=\"button\" class=\"ck-reset\">Start over</button></div>",
  "<canvas role=\"img\" aria-label=\"Diagrama 3D dos blocos da placa. Os botões abaixo destacam cada ligação.\"></canvas><div class=\"pl-labels\" aria-hidden=\"true\"></div>": "<canvas role=\"img\" aria-label=\"3D diagram of the board’s blocks. The buttons below highlight each connection.\"></canvas><div class=\"pl-labels\" aria-hidden=\"true\"></div>",
  "<canvas role=\"img\" aria-label=\"Painel 3D com os controles do rádio. A visualização simples tem os mesmos controles em botões.\"></canvas>": "<canvas role=\"img\" aria-label=\"3D panel with the radio’s controls. The simple view has the same controls as buttons.\"></canvas>",
- "<details class=\"aj-gloss\"><summary>O que significam os termos</summary><dl>": "<details class=\"aj-gloss\"><summary>What the terms mean</summary><dl>",
  "<div class=\"aj-cols\"><nav class=\"aj-side\" aria-label=\"Grupos\"></nav><div class=\"aj-list\"></div></div></div>": "<div class=\"aj-cols\"><nav class=\"aj-side\" aria-label=\"Groups\"></nav><div class=\"aj-list\"></div></div></div>",
  "<div class=\"aj-todos\"><div class=\"aj-filtro\" role=\"radiogroup\" aria-label=\"Mostrar\"></div><div class=\"aj-bar\">": "<div class=\"aj-todos\"><div class=\"aj-filtro\" role=\"radiogroup\" aria-label=\"Show\"></div><div class=\"aj-bar\">",
  "<div class=\"hlp-card\" style=\"margin-top:12px\"><div class=\"hlp-done\">Ótimo. ": "<div class=\"hlp-card\" style=\"margin-top:12px\"><div class=\"hlp-done\">Great. ",
@@ -326,5 +325,6 @@
  "Novo na 3.0": "New in 3.0",
  "Só até a 2.20": "Only up to 2.20",
  "Até a v2.20": "Up to v2.20",
- "novo na v3.0": "new in v3.0"
+ "novo na v3.0": "new in v3.0",
+ "<div class=\"aj-intro\"><details class=\"aj-gloss\"><summary>Como ler esta lista e o que significam os termos</summary><p>": "<div class=\"aj-intro\"><details class=\"aj-gloss\"><summary>How to read this list and what the terms mean</summary><p>"
 }

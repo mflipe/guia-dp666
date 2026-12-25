@@ -287,7 +287,8 @@ def tela_titulo(title):
             f'<div class="tt-render">{home_radio()}</div>'
             f'<div class="tt-nome"><h1 tabindex="-1" class="tt-h1">{titulo_inicio(title)}</h1>'
             f'<p class="lead">{html.escape(HOME_LEAD)}</p>'
-            f'<p class="tt-comecar"><a class="btn-solid" href="#primeiros-passos">{esc(L["tt_comecar"])}</a></p></div>'
+            f'<p class="tt-comecar"><a class="btn-solid" href="#primeiros-passos">{esc(L["tt_comecar"])}</a></p>'
+            f'<p class="tt-novo"><a href="#{L["tt_novo"][0]}"><strong>{esc(L["tt_novo"][1])}:</strong> {esc(L["tt_novo"][2])}</a></p></div>'
             f'<nav class="tt-menu" aria-label="{esc(L["menu_aria"])}">{menu_html(True)}</nav>'
             f'<aside class="tt-foco" id="tt-foco" aria-label="{esc(L["focus_panel"])}">'
             '<p class="tf-titulo"></p><p class="tf-desc"></p><ol class="tf-secoes"></ol></aside>'
@@ -729,7 +730,8 @@ def build():
                f'<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="#inicio">DP-666</a>'
                f'<span aria-hidden="true"> › </span>{html.escape(group)}</p><h1 tabindex="-1">{h1_text(title)}</h1>'
                f'<p class="meta">{linha_meta(route, n_src)}</p></header>')
-            + f'<div class="prose">{body}</div>{proximo_html(i, rendered)}</article>')
+            # data-nosnippet: cada página tem o seu endereço de leitura; no Início, elas não viram trecho do buscador
+            + f'<div class="prose"{"" if route == "inicio" else " data-nosnippet"}>{body}</div>{proximo_html(i, rendered)}</article>')
 
     app, extra_index = app_data()
     index += extra_index
@@ -747,6 +749,8 @@ def build():
     conta_pagina = barra.topo(L, "{{IDIOMA}}", "{{RADIO_ICONE}}", perfil)
     outro = "../" if L["dir"] else "en/"   # o endereço do outro idioma
     pages_html = "".join(sections_html)
+    if f' id="{L["tt_novo"][0]}"' not in pages_html:
+        raise SystemExit(f"Início: a chamada de novidade aponta para uma seção que não existe: {L['tt_novo'][0]}")
     page = template.replace("{{MENU}}", menu_html(False)) \
                    .replace("{{CONTA_PAGINA}}", conta_pagina) \
                    .replace("{{PAGES}}", pages_html) \
@@ -853,5 +857,8 @@ if __name__ == "__main__":
     dia = {r: max([x for x in (DATAS.get(("pt", r)), DATAS.get(("en", r))) if x] or [None]) for (_, r) in DATAS}
     (pasta / "sitemap.xml").write_text(web.sitemap([r for g, items in i18n.UI["pt"]["nav"] for (_, r, _) in items if r != "inicio"],
                                                    f"{a}-{m}-{d}", {(lg, r): dia[r] for (lg, r) in DATAS}), encoding="utf-8")
+    (pasta / "404.html").write_text(web.pagina_404(
+        {lg: [(r, t) for _, items in i18n.UI[lg]["nav"] for (_, r, t) in items if r != "inicio"] for lg in i18n.LANGS},
+        tema.cabeca() + vidro.cabeca()), encoding="utf-8")
     web.service_worker(pasta)
     print(f"ok: páginas de leitura, manifestos, sitemap.xml e sw.js em {pasta}")

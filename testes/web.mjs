@@ -154,6 +154,36 @@ export async function rodar(url) {
   }
   r.ok('primeiros passos no alto do Início; glossário com 30 termos ou mais; a primeira vez de cada termo leva a ele', !glRuins.length, glRuins.slice(0, 6));
 
+  // ---------------------------------------------------------------- índice da página, novidade no Início e página de erro
+  // cada página de leitura com três seções ou mais tem o índice, e cada item dele leva a um título que existe
+  const indRuins = [];
+  for (const lingua of ['', 'en/']) {
+    for (const rota of rotas) {
+      const h = fs.readFileSync(path.join(SITE, lingua, rota, 'index.html'), 'utf8');
+      const ind = h.match(/<nav class="le-indice".*?<\/nav>/s), h2 = [...h.split('<nav class="le-paginas"')[0].matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]);
+      if (h2.length > 2 && !ind) { indRuins.push(`${lingua}${rota}: sem índice`); continue; }
+      const itens = ind ? [...ind[0].matchAll(/href="#([^"]+)"/g)].map((m) => m[1]) : [];
+      const ruim = itens.filter((i) => !h.includes(` id="${i}"`));
+      if (ruim.length || (ind && h2.some((i) => !itens.includes(i)))) indRuins.push(`${lingua}${rota}: ${ruim.join(' ') || 'falta seção no índice'}`);
+    }
+    const spa = fs.readFileSync(path.join(SITE, lingua, 'index.html'), 'utf8');
+    const novo = spa.match(/<p class="tt-novo"><a href="#([^"]+)"/);
+    if (!novo || !spa.includes(` id="${novo[1]}"`)) indRuins.push(`${lingua}Início: novidade sem destino`);
+    if ((spa.match(/<div class="prose" data-nosnippet>/g) || []).length !== rotas.length) indRuins.push(`${lingua}Início: páginas sem data-nosnippet`);
+  }
+  r.ok('índice "Nesta página" em cada página de leitura, com todas as seções; a novidade do Início leva a uma seção que existe', !indRuins.length, indRuins.slice(0, 6));
+  p = await novaPagina();
+  await p.evaluateOnNewDocument(() => Object.defineProperty(navigator, 'language', { get: () => 'pt-BR' }));   // o português vem primeiro para quem lê em português
+  const e4 = [];
+  for (const [caminho, rota, primeiro] of [['botoes/', 'uso', 'pt-BR'], ['oficial.html', 'oficial', 'pt-BR'], ['en/firmware', 'firmwares', 'en'], ['nada-disso/', '', 'pt-BR']]) {
+    const resp = await p.goto(url + caminho, { waitUntil: 'domcontentloaded' });
+    const m = await p.evaluate(() => ({ titulos: [...document.querySelectorAll('.e4 h1')].map((x) => x.textContent), primeiro: (document.querySelector('.e4') || {}).lang,
+      talvez: [...document.querySelectorAll('.e4-talvez:not([hidden]) a')].map((a) => a.href), listas: [...document.querySelectorAll('.e4 ul')].map((u) => u.children.length) }));
+    const quer = rota ? (primeiro === 'en' ? [PUBLICO + 'en/' + rota + '/', PUBLICO + rota + '/'] : [PUBLICO + rota + '/', PUBLICO + 'en/' + rota + '/']) : [];
+    if (resp.status() !== 404 || m.titulos.length !== 2 || m.primeiro !== primeiro || m.talvez.join() !== quer.join() || m.listas.some((n) => n !== rotas.length)) e4.push([caminho, m]);
+  }
+  r.ok('endereço que não existe: página de erro nos dois idiomas, com a sugestão certa e a lista das páginas', !e4.length, e4.slice(0, 3));
+
   // ---------------------------------------------------------------- imprimir e PDF
   // cada página de leitura tem o botão de imprimir; o guia interativo leva à versão para imprimir; o guia completo
   // tem todas as páginas, na ordem do menu, e o PDF (testes/gerar-pdf.mjs) existe e é um PDF de verdade

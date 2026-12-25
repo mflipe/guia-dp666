@@ -5,8 +5,7 @@ Buttons, keypad, reception modes, spectrum, memory channels, the DX scanner and 
 !!! note "v3.0 or v2.20?"
     The package on DEEPELEC’s site is still v2.20.8, and many radios run it. v3.0 comes from PE5PVB’s releases page, with a ready-made build for the DP-66X. What only exists from it on carries **v3.0** in its name or text. To find out your version, look at the startup screen or at the About item in the menu. How to flash it is in [Firmware](firmwares.md).
 
-!!! note "Incomplete wiki, firmware without warranty"
-    The author himself warns that the wiki is still under construction and may not cover everything. The firmware is distributed without any warranty, and whoever flashes it takes the risk. This guide read the v3.0 code; nobody here has tested every feature on a DP-666.
+This guide read the v3.0 code, but nobody here has tested every feature on a DP-666. The firmware comes without warranty, the wiki is still incomplete, according to its own author, and whoever flashes it takes the risk.
 
 ## What the official firmware does
 
@@ -74,13 +73,25 @@ In v3.0, a short BW press opens a screen with the filters, the modes and the opt
 | USB and LSB | amateur radio and services in SSB | SW and VHF |
 | CW | Morse code, with the text on the screen | SW and VHF |
 | RTTY and PSK | amateur radio digital text; PSK31 only in SW | SW and VHF |
-| NFM | narrow FM: CB, amateur radio and VHF services | SW and VHF |
+| NFM | narrow FM: amateur radio and services on VHF | SW and VHF |
 
 - **AM filters:** 14 widths, from 1.8 to 17 kHz. In v2.20 there are four: 3, 4, 6 and 8 kHz.
 - **FM filters:** the widths of v2.20, from 56 to 311 kHz, plus five narrow ones, from 28 to 48 kHz, to separate stations packed together.
-- **Fine tuning:** in SSB and CW, a short press on the encoder cycles through steps of 10 Hz, 100 Hz and 1 kHz.
+- **Fine tuning:** in SSB and CW, a short press on the encoder goes through 100 Hz, 10 Hz, 1 kHz and the larger steps. In FM, v3.0 gained a 1 kHz step.
 - **Which side to use:** by amateur radio convention, LSB below 10 MHz and USB above. Aviation and other services use USB on any frequency.
 - **AGC slow and AGC fast:** they show up in SSB, but the code only applies them to V205 tuners. The DP-666 has a V102.
+
+## Your first SSB session (v3.0)
+
+1. **Antenna.** Extend the telescopic one and, if you can, clip a few meters of wire to it, near a window and away from chargers and LED lamps.
+2. **Test the antenna on a time signal.** With BAND on SW, type the frequency and press Enter, in AM mode. In Brazil, use 10000 kHz: the National Observatory, in Rio, transmits the time there, with voice and beeps. Elsewhere, look for your nearest time station. If it comes through, even weak, the antenna will do.
+3. **Choose the band by the clock.** At night and early in the morning, start at 7100 kHz (40 meters). By day, at 14200 kHz (20 meters).
+4. **Change the mode.** Press BW and choose LSB on 40 and 80 meters, or USB from 20 meters up. Select the 2.7 kHz filter and go to OK.
+5. **Look for a voice.** Turn 1 kHz at a time. An SSB voice off its spot sounds garbled, like a duck: that is the sign that you found someone.
+6. **Fine-tune.** Press the encoder until the step is 100 Hz and turn slowly until the voice sounds natural. Finish with the 10 Hz step.
+7. **Save it.** In MEM, v3.0 stores the frequency and the mode.
+
+The bands used in Brazil, and what else there is to hear, are in [Setup for Brazil](#brasil--shortwave-aviation-and-amateur-radio).
 
 ## Shortwave (v3.0)
 
@@ -90,10 +101,10 @@ In v3.0, a short BW press opens a screen with the filters, the modes and the opt
 
 ## VHF (v3.0)
 
-From 108 to 327 MHz, between the FM band and UHF. If BAND doesn’t reach it, add VHF in Main settings → Select AM Band.
+From 108 to 327 MHz, right above the FM band. If BAND doesn’t reach it, add VHF in Main settings → Select AM Band.
 
-- **Aviation:** from 108 to 137 MHz, the radio switches to AM on its own. A long press on the encoder picks between 25 kHz channels, used in most of the world, and 8.33 kHz channels, used in Europe. This switch only exists with Region set to Europe.
-- **Above 137 MHz:** the radio uses NFM. Above 210.3 MHz, the code warns that the tuner’s coverage has gaps.
+- **Aviation:** from 108.1 to 137 MHz, the radio switches to AM on its own, in 8.33 kHz channels. A long press on the encoder picks between 25 kHz channels, used in most of the world, and 8.33 kHz channels, used in Europe. This switch only exists with Region set to Europe.
+- **Above 137 MHz:** the radio switches to NFM. In both parts, you can change the mode with BW. Above 210.3 MHz, the code warns that the tuner’s coverage has gaps.
 - **What to expect:** the chip was made for FM broadcasting, and the DP-666 input has no filters for these bands. There are no published sensitivity tests on the DP-666 yet.
 
 What there is to hear in Brazil, and what the law says, is in [Setup for Brazil](#brasil--shortwave-aviation-and-amateur-radio).
@@ -288,6 +299,9 @@ It doesn’t apply to the DP-666, but it is in the wiki for those who build thei
 
 - [PE5PVB — TEF6686_ESP32 releases, with v3.0 and its notes](https://github.com/PE5PVB/TEF6686_ESP32/releases)
 - [Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (December 23, 2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
+- [PPE, National Observatory on 10 MHz (Shortwave DXer, 2014)](https://shortwavedxer.blogspot.com/2014/03/ppe-observatorio-nacional.html)
+- [ShortwaveHQ — stations in the B-26 schedule, with PPE](https://hqshortwaveradio.com/stations/)
+- [4X4XM — the amateur HF bands, by day and by night](https://www.qsl.net/4x4xm/Ham-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [SWLing Post — Major firmware update for DP-666 radios (December 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
 - [TEF6686_ESP32 wiki — home page](https://github.com/PE5PVB/TEF6686_ESP32/wiki)
 - [Wiki — Menu options explained](https://github.com/PE5PVB/TEF6686_ESP32/wiki/Menu-options-explained)
