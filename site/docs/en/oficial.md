@@ -301,7 +301,7 @@ It doesn’t apply to the DP-666, but it is in the wiki for those who build thei
 - [Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (December 23, 2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
 - [PPE, National Observatory on 10 MHz (Shortwave DXer, 2014)](https://shortwavedxer.blogspot.com/2014/03/ppe-observatorio-nacional.html)
 - [ShortwaveHQ — stations in the B-26 schedule, with PPE](https://hqshortwaveradio.com/stations/)
-- [4X4XM — the amateur HF bands, by day and by night](https://www.qsl.net/4x4xm/Ham-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
+- [4X4XM — the amateur HF bands, by day and by night](https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [SWLing Post — Major firmware update for DP-666 radios (December 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
 - [TEF6686_ESP32 wiki — home page](https://github.com/PE5PVB/TEF6686_ESP32/wiki)
 - [Wiki — Menu options explained](https://github.com/PE5PVB/TEF6686_ESP32/wiki/Menu-options-explained)

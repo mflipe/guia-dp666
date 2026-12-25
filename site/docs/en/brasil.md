@@ -164,7 +164,7 @@ The Brazilian rules that affect how you use the radio, with the official documen
 - [Anatel — Act No. 3,448/2026 and the amateur radio service](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-simplifica-regras-e-fortalece-o-radioamadorismo-no-brasil)
 - [SWLing Post — Good listening from Brazil on shortwave in 2025](https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/)
 - [ShortwaveHQ — stations in the B-26 schedule](https://hqshortwaveradio.com/stations/)
-- [4X4XM — the amateur HF bands, by day and by night](https://www.qsl.net/4x4xm/Ham-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
+- [4X4XM — the amateur HF bands, by day and by night](https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [Direto Legaliza — Citizens band: channels and rules at Anatel](https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/)
 - [Airband (Wikipedia) — air band, channels and modulation](https://en.wikipedia.org/wiki/Airband)
 - [PE5PVB — v3.0, release notes](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)

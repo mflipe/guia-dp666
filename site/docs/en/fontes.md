@@ -164,7 +164,7 @@ Every source cited in the guide, without repeats (154 in total). Each page also 
 - [Antena Ativa — the bands of Act No. 926/2024 and what changed in 2025 and 2026](https://antenaativa.com.br/resolucao-777-radioamador/)
 - [Anatel — Act No. 3,448/2026 and the amateur radio service](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-simplifica-regras-e-fortalece-o-radioamadorismo-no-brasil)
 - [ShortwaveHQ — stations in the B-26 schedule](https://hqshortwaveradio.com/stations/)
-- [4X4XM — the amateur HF bands, by day and by night](https://www.qsl.net/4x4xm/Ham-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
+- [4X4XM — the amateur HF bands, by day and by night](https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [DEEPELEC — schematic V2.5.3 (copy on device.report)](https://device.report/m/c8b05dfa698c6509bcbf880e0996877211eb1dd541aa5d5131874db1b65809c9)
 - [Guido Schotmans — the DP-666 taken apart and the encoder error (wijnants.info, August 4, 2025)](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)
 - [Espressif — ESP32 schematic checklist (CHIP_PU delay)](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html)

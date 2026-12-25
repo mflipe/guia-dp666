@@ -164,7 +164,7 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 - [Anatel — o Ato nº 3.448/2026 e o serviço de radioamador](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-simplifica-regras-e-fortalece-o-radioamadorismo-no-brasil)
 - [SWLing Post — Good listening from Brazil on shortwave in 2025](https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/)
 - [ShortwaveHQ — emissoras da tabela B-26](https://hqshortwaveradio.com/stations/)
-- [4X4XM — as faixas de HF dos radioamadores, de dia e de noite](https://www.qsl.net/4x4xm/Ham-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
+- [4X4XM — as faixas de HF dos radioamadores, de dia e de noite](https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [Direto Legaliza — Rádio do Cidadão: canais e regras na Anatel](https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/)
 - [Airband (Wikipedia) — faixa aérea, canais e modulação](https://en.wikipedia.org/wiki/Airband)
 - [PE5PVB — v3.0, notas do lançamento](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)
