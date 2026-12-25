@@ -78,7 +78,6 @@ Every source cited in the guide, without repeats (170 in total). Each page also 
 
 - [FM-DX Webserver on GitHub](https://github.com/NoobishSVK/fm-dx-webserver)
 - [fm-dx-console](https://github.com/bkram/fm-dx-console)
-- [FMDX.org — 9-element Yagi and the effect of polarization](https://pl.fmdx.org/?p=7961)
 - [FMDX.org — FM-DX Webserver](https://fmdx.org/projects/webserver.php)
 - [FMDX.org — Headless TEF Lite (launch, May 21, 2025, with the expected price)](https://fmdx.org/articles/headless-tef-lite-release.php)
 - [FMDX.org — where to buy the Headless TEF Lite](https://fmdx.org/articles/newsletter-jul-aug-2025.php)
@@ -109,8 +108,7 @@ Every source cited in the guide, without repeats (170 in total). Each page also 
 - [SWLing Post — first impressions of the Qodosen DX-286 (18650 battery)](https://swling.com/blog/tag/qodosen-dx-286/)
 - [SWLing Post — Good listening from Brazil on shortwave in 2025](https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/)
 - [SWLing Post — Major firmware update for DP-666 radios (December 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
-- [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
-- [SWLing Post — The Deepelec DP-666, with the antennas used on it (March 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio)
+- [SWLing Post — The Deepelec DP-666, with the antennas used on it (March 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
 - [SWLing Post — the difference a 14 m indoor wire makes, with the DX-286 (October 2025)](https://swling.com/blog/2025/10/a-huge-difference/)
 - [SWLing Post — the DX-286 with talk radio; in the comments, a user reports noise from household devices on the telescopic antenna on MW and the display whine](https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio)
 
@@ -178,6 +176,8 @@ Every source cited in the guide, without repeats (170 in total). Each page also 
 - [Airspy — YouLoop](https://airspy.com/youloop)
 - [OneSDR — FM antenna length](https://www.onesdr.com/fm-antenna-length-calculator/)
 - [OneSDR — dipole length](https://www.onesdr.com/dipole-antenna-length-calculator/)
+- [L. B. Cebik, W4RNL — FM antennas: dipole and Yagi, with patterns](https://antenna2.github.io/cebik/content/vhf/fm1.html)
+- [NeoTeo — FM dipoles, vertical and horizontal](https://www.neoteo.com/en/fm-dipole-antennas-88-108-mhz)
 - [Silicon Chip — 5-element FM Yagi (1998)](https://siliconchip.com.au/Issue/1998/March/Build+A+5-Element+FM+Antenna)
 - [WiMo — VHF antennas: range and polarization](https://www.wimo.com/en/antennas/vhf-uhf-shf-antennas?p=7)
 - [RadioReference — safe wire length for a portable radio](https://forums.radioreference.com/threads/diy-safe-antenna-wire-length-for-clip-on-to-portable-sw-receiver-c-crane-cc-skywave.437578/)

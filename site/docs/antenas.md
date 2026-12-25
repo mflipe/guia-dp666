@@ -58,7 +58,7 @@ A que vem com o rádio tem 75 cm (29½ polegadas), um quarto de onda de 100 MHz.
 São duas hastes ou fios em linha, com o cabo saindo do meio. Cada lado tem 71,5 dividido pela frequência em MHz: 73 cm para 98 MHz, o centro da faixa.
 
 - **Deitado, tem direção:** capta mais de frente e de costas e quase nada pelas pontas. Vire uma ponta para a emissora que atrapalha e ela enfraquece.
-- **Em pé, capta de todos os lados:** bom para quem não quer girar nada.
+- **Em pé, capta de todos os lados:** bom para quem não quer girar nada. O sinal também muda, porque cada emissora transmite deitada, em pé ou das duas formas. Fique com a posição que pega melhor.
 - **Como ligar:** cabo coaxial, com o fio do meio num lado e a malha no outro.
 - **Pronto para comprar:** as antenas de FM em T, de fita, vendidas para aparelhos de som, são dipolos. Precisam de adaptador para SMA.
 
@@ -140,7 +140,7 @@ Um fio comprido ao ar livre também junta eletricidade estática. Antes de ligar
 
 As fotos de cada antena estão nas páginas abaixo.
 
-- [SWLing Post — The Deepelec DP-666, com as antenas usadas nele (março de 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio)
+- [SWLing Post — The Deepelec DP-666, com as antenas usadas nele (março de 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
 - [SWLing Post — a diferença de um fio de 14 m dentro de casa, com o DX-286 (outubro de 2025)](https://swling.com/blog/2025/10/a-huge-difference/)
 - [SWLing Post — Don Moore compara a mini-whip PA0RDT e o MLA-30+, parte 1](https://swling.com/blog/2025/12/portable-antennas-for-serious-dxing-dons-field-tests-from-parks-to-the-open-road-part-1/)
 - [SWLing Post — Don Moore, parte 2: o tamanho do aro e a sobrecarga](https://swling.com/blog/2025/12/don-pushes-portable-antennas-further-loop-size-performance-and-real-world-limits-part-2/)

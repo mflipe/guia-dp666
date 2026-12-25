@@ -1,6 +1,6 @@
 # Fontes
 
-Todas as fontes citadas no guia, sem repetição (171 no total). Cada página também lista as suas no fim.
+Todas as fontes citadas no guia, sem repetição (170 no total). Cada página também lista as suas no fim.
 
 ## Datasheets dos componentes
 
@@ -110,8 +110,7 @@ Todas as fontes citadas no guia, sem repetição (171 no total). Cada página ta
 - [SWLing Post — Major firmware update for DP-666 radios (dezembro de 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
 - [SWLing Post — o DX-286 com programas falados; nos comentários, um usuário relata ruído de aparelhos da casa na antena telescópica em MW e o chiado da tela](https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio)
 - [SWLing Post — primeiras impressões do Qodosen DX-286 (bateria 18650)](https://swling.com/blog/tag/qodosen-dx-286/)
-- [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
-- [SWLing Post — The Deepelec DP-666, com as antenas usadas nele (março de 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio)
+- [SWLing Post — The Deepelec DP-666, com as antenas usadas nele (março de 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
 
 ## Normas e referências no Brasil
 

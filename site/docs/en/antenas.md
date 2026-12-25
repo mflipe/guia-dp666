@@ -58,7 +58,7 @@ The cheapest improvement for shortwave: 5 to 14 m of thin insulated wire and an 
 Two rods or wires in line, with the cable leaving the middle. Each side is 71.5 divided by the frequency in MHz: 73 cm for 98 MHz, the center of the band.
 
 - **Flat, it is directional:** it picks up most from the front and back and almost nothing from the tips. Point a tip at the station that gets in the way and it weakens.
-- **Upright, it picks up from all sides:** good if you don’t want to turn anything.
+- **Upright, it picks up from all sides:** good if you don’t want to turn anything. The signal changes too, because each station transmits horizontally, vertically or both ways. Keep the position that works better.
 - **How to connect it:** coaxial cable, with the center wire on one side and the braid on the other.
 - **Ready to buy:** the T-shaped ribbon FM antennas sold for stereos are dipoles. They need an adapter to SMA.
 
@@ -140,14 +140,15 @@ A long outdoor wire also builds up static electricity. Before connecting it, tou
 
 Photos of each antenna are on the pages below.
 
-- [SWLing Post — The Deepelec DP-666, with the antennas used on it (March 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio)
+- [SWLing Post — The Deepelec DP-666, with the antennas used on it (March 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
 - [SWLing Post — the difference a 14 m indoor wire makes, with the DX-286 (October 2025)](https://swling.com/blog/2025/10/a-huge-difference/)
 - [SWLing Post — Don Moore compares the PA0RDT mini-whip and the MLA-30+, part 1](https://swling.com/blog/2025/12/portable-antennas-for-serious-dxing-dons-field-tests-from-parks-to-the-open-road-part-1/)
 - [SWLing Post — Don Moore, part 2: loop size and overload](https://swling.com/blog/2025/12/don-pushes-portable-antennas-further-loop-size-performance-and-real-world-limits-part-2/)
 - [Airspy — YouLoop](https://airspy.com/youloop)
 - [OneSDR — FM antenna length](https://www.onesdr.com/fm-antenna-length-calculator/)
 - [OneSDR — dipole length](https://www.onesdr.com/dipole-antenna-length-calculator/)
-- [FMDX.org — 9-element Yagi and the effect of polarization](https://pl.fmdx.org/?p=7961)
+- [L. B. Cebik, W4RNL — FM antennas: dipole and Yagi, with patterns](https://antenna2.github.io/cebik/content/vhf/fm1.html)
+- [NeoTeo — FM dipoles, vertical and horizontal](https://www.neoteo.com/en/fm-dipole-antennas-88-108-mhz)
 - [Silicon Chip — 5-element FM Yagi (1998)](https://siliconchip.com.au/Issue/1998/March/Build+A+5-Element+FM+Antenna)
 - [WiMo — VHF antennas: range and polarization](https://www.wimo.com/en/antennas/vhf-uhf-shf-antennas?p=7)
 - [RadioReference — safe wire length for a portable radio](https://forums.radioreference.com/threads/diy-safe-antenna-wire-length-for-clip-on-to-portable-sw-receiver-c-crane-cc-skywave.437578/)

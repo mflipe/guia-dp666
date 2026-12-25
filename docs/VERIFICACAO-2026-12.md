@@ -210,7 +210,7 @@ notas do lançamento (página da release v300, 23/12/2026); Radio World (23/12/2
 - Mini-whip PA0RDT e MLA-30+ por faixa: SWLing Post, Don Moore, parte 1. Aro de 25 m sobrecarregado e 12 m resolvendo: parte 2. Nenhum dos dois testes usou o DP-666, e a página diz isso.
 - YouLoop: 10 kHz a 30 MHz, até 300 MHz como dipolo dobrado, e o aviso de que a maioria dos rádios de terceiros não tem sensibilidade para ele: Airspy. O diâmetro de cerca de 60 cm vem da loja do RTL-SDR Blog.
 - Medidas: calculadas (75 ÷ MHz para um quarto de onda; 143 ÷ MHz para o dipolo inteiro, a fórmula 468/f em pés). A OneSDR dá 76 cm e de 132 a 162 cm para o FM.
-- Yagi: até cerca de 6 dB (3 elementos) e de 8 a 9 dB (5 elementos) acima do dipolo: Silicon Chip. Nulos do dipolo deitado e recepção em volta quando em pé: FMDX.org.
+- Yagi: até cerca de 6 dB (3 elementos) e de 8 a 9 dB (5 elementos) acima do dipolo: Silicon Chip. Direção e nulos do dipolo deitado, e cerca de 5 dB a mais da Yagi: L. B. Cebik. Recepção em volta quando em pé, e a perda quando a posição não combina com a da emissora: NeoTeo. (A página do FMDX.org usada primeiro respondeu 404 ao verificador.)
 - SMA fêmea com RP-SMA macho não faz contato: Oscar Liang e a página SMA da Wikipedia.
 - Segurança: 3 m da rede, sem chuva, vento ou raios e fora do padrão de energia: Cemig, na Agência Minas. Desconectar antes da tempestade e não mexer no cabo durante os trovões: Canal Rural, com a orientação da Defesa Civil. O diodo D4 da entrada, só contra estática: esquema V2.5.3.
 - A figura "Qual antena serve para cada faixa" é um resumo dessas fontes, não uma medição. A legenda diz isso.
