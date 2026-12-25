@@ -149,6 +149,40 @@
 <li>Enter the COM port. If the script doesn’t list the ports, open Device Manager (Win+R and <code>devmgmt.msc</code>) and look under Ports.</li>
 <li>Wait for the message "Leaving... Hard resetting via RTS pin...". Turn the radio off, unplug the cable and turn it on again.</li>
 </ol>
+<h3 id="backup--moving-from-v220-to-v30">Moving from v2.20 to v3.0</h3>
+<p>What to expect, from the code of both versions. Nobody has confirmed it on a DP-666 yet.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>After the switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings and the 99 memory channels</td>
+<td>should stay: they are at the same flash address, in the same format <span class="st st-maybe">likely</span></td>
+</tr>
+<tr>
+<td>Logbook</td>
+<td>starts empty, because it moved (release notes)</td>
+</tr>
+<tr>
+<td>Wi-Fi network and password</td>
+<td>should stay, in the same area as the settings <span class="st st-maybe">likely</span></td>
+</tr>
+<tr>
+<td>New options</td>
+<td>start at the factory default</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Make the <a href="../backup/#backup--making-the-full-backup">full backup</a>: it undoes any surprise.</li>
+<li>Download the logbook as CSV and save the list of memory channels with the <code>s</code> command (see <a href="../computador/#computador--logbook-memory-channels-and-time">Computer</a>).</li>
+<li>Flash the complete v3.0 package.</li>
+<li>Check a few memory channels and the settings in <a href="../brasil/">Setup for Brazil</a>. If something misbehaves, go back to the factory defaults with BW + encoder while powering on. That erases the memory channels.</li>
+</ol>
 <h3 id="backup--compiling-the-code">Compiling the code</h3>
 <p>This is for those who want to change the firmware or get the fixes released after v3.0. If you just want to use the radio, stay with the ready-made package.</p>
 <ol>

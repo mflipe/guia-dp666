@@ -1053,7 +1053,7 @@
 <li><strong>Driver no Windows:</strong> dentro do rádio, um chip CH340 faz a ponte entre o USB e o processador. O Windows Update costuma instalar o driver sozinho. Se não instalar, use o <a href="https://www.deepelec.com/files/dp-666/CH341SER.zip" target="_blank" rel="noopener noreferrer">driver CH340 da DEEPELEC</a>. O rádio aparece no Gerenciador de Dispositivos, em Portas (COM e LPT), como "USB-SERIAL CH340" seguido do número da porta, como COM5. Anote esse número.</li>
 <li><strong>Driver no Mac e no Linux:</strong> o Linux já traz o driver, e a porta aparece como /dev/ttyUSB0. O Mac também reconhece o chip sozinho, com a porta /dev/cu.usbserial seguida de um número. Se a conexão falhar no Mac, instale o <a href="https://github.com/WCHSoftGroup/ch34xser_macos" target="_blank" rel="noopener noreferrer">driver da WCH</a> e autorize-o em Ajustes do Sistema → Privacidade e Segurança. Com ele, a porta passa a ser /dev/cu.wchusbserial seguida de um número.</li>
 <li><strong>Som:</strong> ligue um cabo P2–P2 da saída de fone do rádio à entrada de linha do computador, ou a uma placa de som USB. Prefira entrada estéreo: muitas placas USB baratas só têm entrada de microfone mono, e o som chega mono.</li>
-<li><strong>Wi-Fi:</strong> só funcionam redes de 2,4 GHz, e o rádio e o computador precisam estar na mesma rede. Para pôr o rádio na rede, use o teclado na tela ou o navegador: conecte-se à rede <code>ESP_…</code> do rádio e abra http://192.168.4.1. O Mod17 guarda até 3 redes. O IP do rádio aparece no Mod17 em Other settings → System information e, na linha oficial, ao lado de Wi-Fi ativo, no grupo Conectividade e relógio.</li>
+<li><strong>Wi-Fi:</strong> só funcionam redes de 2,4 GHz, e o rádio e o computador precisam estar na mesma rede. Para pôr o rádio na rede, use o teclado na tela ou o navegador: conecte-se à rede <code>ESP_…</code> do rádio e abra http://192.168.4.1. Na linha oficial v3.0, essa página também aceita um IP fixo, em Opções. O Mod17 guarda até 3 redes. O IP do rádio aparece no Mod17 em Other settings → System information e, na linha oficial, ao lado de Wi-Fi ativo, no grupo Conectividade e relógio.</li>
 <li><strong>Bateria com Wi-Fi:</strong> com o Wi-Fi ligado, o rádio não mede a bateria, e o indicador e a proteção de bateria baixa param de funcionar. Pelo cabo, com o Wi-Fi desligado, isso não acontece. Se o Wi-Fi é só para acertar a hora, use Wi-Fi auto disconnect em After time sync.</li>
 <li><strong>Um programa por vez:</strong> o rádio atende um programa de cada vez. Para usar o XDR-GTK e o RDS Spy juntos, ligue o RDS Spy pelo XDR-GTK, como explicado abaixo.</li>
 <li><strong>Menu fechado:</strong> com o menu aberto, o rádio ignora os comandos do computador.</li>
@@ -1130,6 +1130,7 @@
 </tbody>
 </table></div>
 <p>O rádio também envia em tempo real o sinal, o estéreo, o multipercurso, o C/N e todo o RDS.</p>
+<p><strong>Na linha oficial v3.0:</strong> pelo computador, dá para mudar a frequência, inclusive no VHF, se o rádio já estiver nessa faixa. O modo (<a class="gl" href="#glossario--ssb">SSB</a>, <a class="gl" href="#glossario--cw">CW</a>, <a class="gl" href="#glossario--nfm">NFM</a>) só muda no próprio rádio: o protocolo do XDR-GTK não tem comando para isso no código da v3.0.0. Se você troca de emissora no knob, os programas agora acompanham.</p>
 <h2 id="computador--xdr-gtk">XDR-GTK</h2>
 <p><strong>Para que serve:</strong> é o painel de controle do rádio no computador, feito para quem pratica DX. Você sintoniza pelo mouse e pelo teclado, muda os ajustes de recepção (filtro, AGC, deênfase, estéreo e softmute) e acompanha num gráfico a força do sinal, o multipercurso e o RDS. A varredura de espectro desenha a faixa inteira e mostra de relance as frequências ocupadas. Também mede o diagrama de uma antena direcional. Roda no Windows e no Linux e é gratuito.</p>
 <p><strong>Funciona com:</strong> os dois firmwares. O que dá e o que não dá para controlar está em <a href="#computador--o-que-dá-para-controlar-à-distância">O que dá para controlar à distância</a>.</p>
@@ -1189,7 +1190,7 @@
 </ol>
 <p>Não encontramos uma página oficial do StationList. Os dados acima vêm do código do firmware.</p>
 <h2 id="computador--logbook-memórias-e-hora">Logbook, memórias e hora</h2>
-<p><strong>Linha oficial pelo Wi-Fi:</strong> com o rádio na rede, abra no navegador o IP do rádio, como http://192.168.0.31, ou http://tef.local. A página mostra o logbook, com as emissoras que você registrou segurando o encoder (veja <a href="#oficial--logbook">Uso da linha oficial</a>), e tem o botão Baixar livro de registro, que salva tudo num arquivo CSV para abrir em qualquer planilha.</p>
+<p><strong>Linha oficial pelo Wi-Fi:</strong> com o rádio na rede, abra no navegador o IP do rádio, como http://192.168.0.31, ou http://tef.local. A página mostra o logbook, com as emissoras que você registrou segurando o encoder (veja <a href="#oficial--logbook">Uso da linha oficial</a>), e tem o botão Baixar livro de registro, que salva tudo num arquivo CSV para abrir em qualquer planilha. Na v3.0, o CSV ganhou a coluna Long PS, com o nome longo da emissora, e o rádio também se apresenta ao roteador como <code>tef</code>: se http://tef.local não abrir, tente http://tef.</p>
 <p><strong>Pelo cabo, num terminal:</strong> o terminal é um programa que manda e recebe texto pela porta do rádio. No Windows, use o PuTTY: escolha Serial, a porta COM do rádio e a velocidade do modo USB (115200 em XDRGTK, 19200 em RDS Spy). No Mac e no Linux, o comando <code>screen /dev/ttyUSB0 115200</code> faz o mesmo; troque pelo nome da sua porta. Depois digite o comando:</p>
 <ul>
 <li><strong>Linha oficial:</strong> <code>L</code> (ou <code>l</code>) devolve o logbook em CSV. <code>s</code> lista as 99 memórias, e <code>S</code> grava uma memória (posição, frequência, filtro, mono/estéreo, PI e PS) e responde com um código de erro, no formato do <a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/docs/Memory%20channel%20protocol.pdf" target="_blank" rel="noopener noreferrer">protocolo de memórias do PE5PVB</a>. Esses comandos só funcionam pelo cabo.</li>
@@ -1254,8 +1255,9 @@
 <p>Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi desligado quando não estiver usando.</p>
 <h2 id="problemas--inicialização-e-firmware">Inicialização e firmware</h2>
 <ul>
+<li><strong>O rádio não liga:</strong> confira nesta ordem. A chave geral, no fundo, em ON: em OFF, o POWER não faz nada. Um toque no POWER, que corta e devolve a energia mesmo com o rádio travado. A bateria: carregue por 1 hora, com um carregador comum de 5 V e outro cabo; o LED perto da porta USB fica vermelho enquanto carrega. Se o rádio foi desligado pelo menu ou pelo timer, ele está em espera: gire o knob, na <a class="gl" href="#glossario--linha-oficial">linha oficial</a>, ou aperte BW, no <a class="gl" href="#glossario--megatron">Megatron</a>. Se há som e a tela está apagada, é a proteção de tela: gire o knob. Sem LED e sem som depois disso, fale com o vendedor.</li>
 <li><strong>Atualização não grava pelo USB:</strong> entre no modo de gravação segurando BOOT ao ligar e instale o driver <a class="gl" href="#glossario--ch340">CH340</a> no Windows. Há relato, não confirmado, de que a porta USB de unidades antigas não serve para atualizar.</li>
-<li><strong>Configurações sumiram depois de atualizar:</strong> é esperado. As atualizações zeram as configurações, pedem nova calibração do toque e, em algumas versões, nova configuração do Wi-Fi.</li>
+<li><strong>Configurações sumiram depois de atualizar:</strong> é esperado. As atualizações do Megatron zeram as configurações, pedem nova calibração do toque e, em algumas versões, nova configuração do Wi-Fi. Da v2.20.8 para a v3.0 da linha oficial, elas devem continuar (veja <a href="#backup--trocar-a-v220-pela-v30">Trocar a v2.20 pela v3.0</a>).</li>
 <li data-fw="mod17"><strong>Rádio em chinês ou sem as opções avançadas:</strong> troque o idioma em 显示设置 → 语言 → English. Para o modo avançado, com o idioma em chinês, ative 高级模式 em 主要设置 → 系统使用模式 e volte para English.</li>
 <li data-fw="oficial"><strong>Tela virada, cores trocadas ou knob ao contrário depois de gravar:</strong> o firmware foi compilado sem os padrões do DP-66X. Desligue e ligue segurando MODE, para girar a tela; BW + BAND, para as cores; BW, para o sentido do knob; ou BW + MODE, para calibrar o toque. Faça um de cada vez e confira se o modelo está em Toque portátil.</li>
 <li data-fw="oficial"><strong>Travou na abertura ou se comporta mal depois de passar para a v3.0:</strong> o mapa da memória mudou, e o autor avisa que gravar só o arquivo do firmware não basta. Grave o pacote completo, com bootloader, partições e firmware (veja <a href="#backup">Backup e gravação</a>).</li>
@@ -1264,13 +1266,13 @@
 <h2 id="problemas--áudio">Áudio</h2>
 <ul>
 <li><strong>Alto-falante mudo depois de usar fone:</strong> em alguns lotes, falha o contato interno do conector de fone (PJ-3270) que religa o alto-falante. A DEEPELEC indica abrir o rádio e limpar os contatos PIN6 e PIN2 (<a href="#hardware--caminho-do-som">por que esses dois</a>). Na garantia, prefira acionar o suporte. Se o fone funciona e o alto-falante não, a causa provável é essa.</li>
-<li><strong>Sem som mesmo com sinal:</strong> confira o <a class="gl" href="#glossario--squelch">squelch</a> (Use squelch em Off para testar), o mudo (ícone na tela e, no <a class="gl" href="#glossario--megatron">Megatron</a>, a tecla 0), o VOLUME e o Set volume em 0 dB.</li>
+<li><strong>Sem som mesmo com sinal:</strong> confira o <a class="gl" href="#glossario--squelch">squelch</a> (Use squelch em Off para testar), o mudo (ícone na tela e, no Megatron, a tecla 0), o VOLUME e o Set volume em 0 dB.</li>
 <li data-fw="mod17"><strong>Mudo pela tecla 0 falhando no Mod17:</strong> há o relato de um dono de um clone SPARKELEC, que voltou para o Mod16 por isso (<a href="https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/" target="_blank" rel="noopener noreferrer">Blog or Die, 07/09/2025</a>). O guia não achou outro caso.</li>
 <li><strong>Chiado agudo no lugar do áudio:</strong> Audio output está em MPX, que entrega o sinal multiplex bruto. Volte para Stereo.</li>
 </ul>
 <h2 id="problemas--squelch">Squelch</h2>
 <ul>
-<li><strong>Instável ou sem resposta no botão SQL:</strong> o potenciômetro pode ter mau contato. Use o knob: Audio settings → Use squelch em On; Operation settings → Rotary adjust squelch em On; toque em SQ na tela e gire até o chiado sumir. Na <a class="gl" href="#glossario--linha-oficial">linha oficial</a> v3.0, escolha Fixo em Usar squelch: o nível fica no menu, sem depender do botão.</li>
+<li><strong>Instável ou sem resposta no botão SQL:</strong> o potenciômetro pode ter mau contato. Use o knob: Audio settings → Use squelch em On; Operation settings → Rotary adjust squelch em On; toque em SQ na tela e gire até o chiado sumir. Na linha oficial v3.0, escolha Fixo em Usar squelch: o nível fica no menu, sem depender do botão.</li>
 </ul>
 <h2 id="problemas--recepção">Recepção</h2>
 <ul>
@@ -2529,6 +2531,40 @@
 <li>Informe a porta COM. Se o script não listar as portas, abra o Gerenciador de Dispositivos (Win+R e <code>devmgmt.msc</code>) e veja em Portas.</li>
 <li>Espere a mensagem "Leaving... Hard resetting via RTS pin...". Desligue o rádio, tire o cabo e ligue de novo.</li>
 </ol>
+<h3 id="backup--trocar-a-v220-pela-v30">Trocar a v2.20 pela v3.0</h3>
+<p>O que esperar, pelo código das duas versões. Ninguém confirmou ainda num DP-666.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>O que</th>
+<th>Depois da troca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ajustes e as 99 memórias</td>
+<td>devem continuar: ficam no mesmo endereço do flash, com o mesmo formato <span class="st st-maybe">provável</span></td>
+</tr>
+<tr>
+<td>Logbook</td>
+<td>começa vazio, porque mudou de lugar (notas do lançamento)</td>
+</tr>
+<tr>
+<td>Senha e rede do Wi-Fi</td>
+<td>devem continuar, na mesma área dos ajustes <span class="st st-maybe">provável</span></td>
+</tr>
+<tr>
+<td>Opções novas</td>
+<td>começam no padrão de fábrica</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Faça o <a href="#backup--fazer-o-backup-completo">backup completo</a>: ele desfaz qualquer surpresa.</li>
+<li>Baixe o logbook em CSV e salve a lista de memórias com o comando <code>s</code> (veja <a href="#computador--logbook-memórias-e-hora">Computador</a>).</li>
+<li>Grave o pacote completo da v3.0.</li>
+<li>Confira algumas memórias e os ajustes da <a href="#brasil">Configuração para o Brasil</a>. Se algo se comportar mal, volte ao padrão de fábrica com BW + encoder ao ligar. Isso apaga as memórias.</li>
+</ol>
 <h3 id="backup--compilar-o-código">Compilar o código</h3>
 <p>É o caminho para quem quer mudar o firmware ou ter as correções que saírem depois da v3.0. Quem só quer usar o rádio pode ficar com o pacote pronto.</p>
 <ol>
@@ -3309,10 +3345,10 @@
 <li><strong>Marcados como fora do ar:</strong> a resposta do Ministério das Comunicações de 2024 e o glossário do <a class="gl" href="#glossario--rds">RDS</a> Forum. A fonte continua listada, com o aviso.</li>
 <li><strong>Sem resposta a tempo:</strong> os dois links da Analog Devices (MAX97220). Os endereços existem; o site só demorou a responder ao verificador.</li>
 </ul>
-<p>A cada mês, uma verificação automática abre os links de novo e avisa quando sai versão nova de firmware.</p>
+<p>Toda semana, uma verificação automática abre os links de novo e avisa quando sai versão nova de firmware.</p>
 <h2 id="atualizacoes--histórico">Histórico</h2>
 <ul>
-<li><strong>24/12/2026:</strong> o guia passou a cobrir a v3.0 da linha oficial, lançada na véspera: SSB, VHF, espectro, teclado físico, atalhos novos, menus e ajustes, com a etiqueta "Novo na 3.0". Seção nova no Brasil, com radioamadores, faixa do cidadão e aviação. Tabela de qual firmware escolher. Passo a passo da primeira escuta em SSB e lista das emissoras brasileiras em ondas curtas. Índice em cada página de leitura e página própria para endereço que não existe.</li>
+<li><strong>24/12/2026:</strong> o guia passou a cobrir a v3.0 da linha oficial, lançada na véspera: SSB, VHF, espectro, teclado físico, atalhos novos, menus e ajustes, com a etiqueta "Novo na 3.0". Seção nova no Brasil, com radioamadores, faixa do cidadão e aviação. Tabela de qual firmware escolher. Passo a passo da primeira escuta em SSB e lista das emissoras brasileiras em ondas curtas. Índice em cada página de leitura e página própria para endereço que não existe. Busca que entende perguntas comuns, "O rádio não liga" em Problemas comuns e o que esperar ao trocar a v2.20 pela v3.0. A verificação automática passou de mensal a semanal.</li>
 <li><strong>07/12/2026:</strong> fotos da tela do Megatron Mod17 em Uso do rádio e em Megatron × oficial, com o nome e o texto da emissora borrados; pendências da verificação reabertas: o DX-286 e a interferência dentro de casa, o preço previsto do Headless TEF Lite e as fotos de desmontagem do wijnants.info; link para o manual da Raddy em Problemas comuns.</li>
 <li><strong>06/12/2026:</strong> Comparação com os rádios lado a lado e os preços vistos em anúncios nesse dia; vídeos de outras pessoas em Uso do rádio; o CI agora reprova um PR com link quebrado sem aviso e roda um teste de fumaça antes dos demais. Diretrizes da Apple revistas: teclas do simulador com 44 × 44, área segura de cima no guia interativo, texto até 310% sem cortes e um retorno visual ao toque. Filtro "Seu rádio" em Códigos da tela, Problemas comuns e Ajustes, que mostra só o que vale para o firmware do seu rádio; "Encontrou um erro?" no fim de cada página; selo de testado nas seções de backup e gravação; botão de imprimir e o <a href="./">guia completo em PDF</a>. Primeiros passos, com um atalho no alto do Início; glossário com 32 termos, ligado à primeira vez que cada um aparece nas outras páginas; imagens fixas no lugar do 3D quando o navegador não tem WebGL. Páginas conferidas contra as fontes; esta página. Títulos, descrições e dados para buscadores em cada página. Inventário do site. Uma só barra no alto, a mesma em todas as páginas.</li>
 <li><strong>04 e 05/12/2026:</strong> diretrizes de design da Apple (áreas de toque, texto, área segura), ajustes para Mac e iPad e os temas do rádio no guia.</li>

@@ -817,7 +817,7 @@
 <dt id="ajustes--mod17-menu-display-style">Menu display style</dt><dd><p>Menu layout: the new one, vertical or horizontal, or the classic one.</p><p>Values: New (Vertical), New (Horizontal), Classic</p></dd>
 <dt id="ajustes--mod17-show-notification">Show notification</dt><dd><p>Shows notifications on the screen, such as time synced or settings saved.</p><p>Values: Off, On</p></dd>
 <dt id="ajustes--mod17-notification-mode">Notification mode</dt><dd><p>Where notifications appear: in a discreet bar (Message bar), in a box in the middle of the screen (Message box) or wherever the radio decides (Auto).</p><p>Values: Auto, Message bar, Message box</p></dd>
-<dt id="ajustes--mod17-clock-debug-info-e-frequency-name-color">Clock, Debug info e Frequency name color</dt><dd><p>Colors of the clock, of the debug info and of the frequency name: a fixed color or Dynamic.</p><p>Values: A fixed color or Dynamic</p></dd>
+<dt id="ajustes--mod17-clock-debug-info-e-frequency-name-color">Clock, Debug info and Frequency name color</dt><dd><p>Colors of the clock, of the debug info and of the frequency name: a fixed color or Dynamic.</p><p>Values: A fixed color or Dynamic</p></dd>
 <dt id="ajustes--mod17-show-frequency-tips">Show frequency tips</dt><dd><p>Shows a label next to the frequency: RDX, WEK, MED, STR or SPR. Judging by the names, they look like signal strength classes: WEK (weak), MED (medium), STR (strong) and SPR (very strong).</p><p>Values: Off, On</p></dd>
 <dt id="ajustes--mod17-my-logo-image">My logo image</dt><dd><p>Replaces the startup screen image with a file of your own, in JPG, BMP or PNG.</p><p>Values: JPG, BMP or PNG file.</p></dd>
 <dt id="ajustes--mod17-my-logo-border">My logo border</dt><dd><p>Frame around the startup screen logo.</p><p>Values: Rectangle, drum, ellipse, circle, hexagon, parallelogram, rhombus or heart</p></dd>
@@ -909,7 +909,7 @@
 <dt id="ajustes--mod17-low-battery-protect">Low battery protect</dt><dd><p>Turns the radio off when the battery reaches the chosen limit.</p><p>Values: Battery limit.</p></dd>
 <dt id="ajustes--mod17-delete-rds-dictionary">Delete RDS dictionary</dt><dd><p>Erases the RDS dictionary stored by the radio.</p><p>Values: Shows Deleted or Not deleted.</p></dd>
 <dt id="ajustes--mod17-system-information">System information</dt><dd><p>Shows the firmware version, the build date, memory, storage, the tuner, the time server, the IP address and the MAC address.</p><p>Values: Version, build date, RAM, storage, tuner, NTP, IP and MAC.</p></dd>
-<dt id="ajustes--mod17-developer-mode-e-manage-my-data">Developer mode e Manage my data</dt><dd><p>Development and data management functions.</p><p>Values: Not documented.</p></dd>
+<dt id="ajustes--mod17-developer-mode-e-manage-my-data">Developer mode and Manage my data</dt><dd><p>Development and data management functions.</p><p>Values: Not documented.</p></dd>
 </dl>
 <h3 id="ajustes--mod17-my-settings">My settings</h3>
 <dl class="le-ajustes">
@@ -1053,7 +1053,7 @@
 <li><strong>Driver on Windows:</strong> inside the radio, a CH340 chip bridges USB and the processor. Windows Update usually installs the driver on its own. If it doesn’t, use <a href="https://www.deepelec.com/files/dp-666/CH341SER.zip" target="_blank" rel="noopener noreferrer">DEEPELEC’s CH340 driver</a>. The radio shows up in Device Manager, under Ports (COM &amp; LPT), as "USB-SERIAL CH340" followed by the port number, such as COM5. Write that number down.</li>
 <li><strong>Driver on Mac and Linux:</strong> Linux already includes the driver, and the port shows up as /dev/ttyUSB0. The Mac also recognizes the chip on its own, with the port /dev/cu.usbserial followed by a number. If the connection fails on the Mac, install the <a href="https://github.com/WCHSoftGroup/ch34xser_macos" target="_blank" rel="noopener noreferrer">WCH driver</a> and allow it in System Settings → Privacy &amp; Security. With it, the port becomes /dev/cu.wchusbserial followed by a number.</li>
 <li><strong>Sound:</strong> connect a 3.5 mm to 3.5 mm cable from the radio’s headphone output to the computer’s line input, or to a USB sound card. Prefer a stereo input: many cheap USB cards only have a mono microphone input, and the sound arrives in mono.</li>
-<li><strong>Wi-Fi:</strong> only 2.4 GHz networks work, and the radio and the computer need to be on the same network. To put the radio on the network, use the on-screen keypad or a browser: connect to the radio’s <code>ESP_…</code> network and open http://192.168.4.1. Mod17 stores up to 3 networks. The radio’s IP address shows up on Mod17 in Other settings → System information and, on the official firmware, next to Wi-Fi, in the Connectivity &amp; clock group.</li>
+<li><strong>Wi-Fi:</strong> only 2.4 GHz networks work, and the radio and the computer need to be on the same network. To put the radio on the network, use the on-screen keypad or a browser: connect to the radio’s <code>ESP_…</code> network and open http://192.168.4.1. On the official firmware v3.0, that page also accepts a fixed IP, under Options. Mod17 stores up to 3 networks. The radio’s IP address shows up on Mod17 in Other settings → System information and, on the official firmware, next to Wi-Fi, in the Connectivity &amp; clock group.</li>
 <li><strong>Battery with Wi-Fi:</strong> with Wi-Fi on, the radio doesn’t measure the battery, and the indicator and the low battery protection stop working. Over the cable, with Wi-Fi off, it doesn’t happen. If Wi-Fi is only for setting the time, set Wi-Fi auto disconnect to After time sync.</li>
 <li><strong>One program at a time:</strong> the radio serves one program at a time. To use XDR-GTK and RDS Spy together, connect RDS Spy through XDR-GTK, as explained below.</li>
 <li><strong>Menu closed:</strong> with the menu open, the radio ignores commands from the computer.</li>
@@ -1130,6 +1130,7 @@
 </tbody>
 </table></div>
 <p>The radio also sends the signal, stereo, multipath, C/N and all the RDS in real time.</p>
+<p><strong>On the official firmware v3.0:</strong> from the computer, you can change the frequency, including in VHF, if the radio is already on that band. The mode (<a class="gl" href="#glossario--ssb">SSB</a>, <a class="gl" href="#glossario--cw">CW</a>, <a class="gl" href="#glossario--nfm">NFM</a>) only changes on the radio itself: the XDR-GTK protocol has no command for it in the v3.0.0 code. If you change station with the knob, the programs now follow.</p>
 <h2 id="computador--xdr-gtk">XDR-GTK</h2>
 <p><strong>What it is for:</strong> it is the radio’s control panel on the computer, made for DXers. You tune with the mouse and the keyboard, change the reception settings (filter, AGC, deemphasis, stereo and softmute) and follow the signal strength, multipath and RDS on a graph. The spectrum scan draws the whole band and shows the occupied frequencies at a glance. It also measures the pattern of a directional antenna. It runs on Windows and Linux and is free.</p>
 <p><strong>Works with:</strong> both firmwares. What you can and can’t control is in <a href="#computador--what-you-can-control-remotely">What you can control remotely</a>.</p>
@@ -1189,7 +1190,7 @@
 </ol>
 <p>We didn’t find an official StationList page. The data above comes from the firmware code.</p>
 <h2 id="computador--logbook-memory-channels-and-time">Logbook, memory channels and time</h2>
-<p><strong>Official firmware over Wi-Fi:</strong> with the radio on the network, open the radio’s IP address in a browser, such as http://192.168.0.31, or http://tef.local. The page shows the logbook, with the stations you logged by holding the encoder (see <a href="#oficial--logbook">Using the official firmware</a>), and has a download button that saves everything to a CSV file you can open in any spreadsheet.</p>
+<p><strong>Official firmware over Wi-Fi:</strong> with the radio on the network, open the radio’s IP address in a browser, such as http://192.168.0.31, or http://tef.local. The page shows the logbook, with the stations you logged by holding the encoder (see <a href="#oficial--logbook">Using the official firmware</a>), and has a download button that saves everything to a CSV file you can open in any spreadsheet. In v3.0, the CSV gained the Long PS column, with the station’s long name, and the radio also introduces itself to the router as <code>tef</code>: if http://tef.local doesn’t open, try http://tef.</p>
 <p><strong>Over the cable, in a terminal:</strong> the terminal is a program that sends and receives text through the radio’s port. On Windows, use PuTTY: choose Serial, the radio’s COM port and the speed of the USB mode (115200 in XDRGTK, 19200 in RDS Spy). On Mac and Linux, the command <code>screen /dev/ttyUSB0 115200</code> does the same; replace it with your port’s name. Then type the command:</p>
 <ul>
 <li><strong>Official firmware:</strong> <code>L</code> (or <code>l</code>) returns the logbook as CSV. <code>s</code> lists the 99 memory channels, and <code>S</code> saves a memory channel (position, frequency, filter, mono/stereo, PI and PS) and answers with an error code, in the format of <a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/docs/Memory%20channel%20protocol.pdf" target="_blank" rel="noopener noreferrer">PE5PVB’s memory protocol</a>. These commands only work over the cable.</li>
@@ -1254,8 +1255,9 @@
 <p>To prevent it, set Wi-Fi auto disconnect to After time sync or leave Wi-Fi off when you are not using it.</p>
 <h2 id="problemas--startup-and-firmware">Startup and firmware</h2>
 <ul>
+<li><strong>The radio won’t turn on:</strong> check in this order. The main switch, at the bottom, at ON: at OFF, POWER does nothing. A press on POWER, which cuts and restores the power even when the radio is frozen. The battery: charge it for 1 hour, with an ordinary 5 V charger and another cable; the LED near the USB port stays red while charging. If the radio was turned off from the menu or by the timer, it is on standby: turn the knob, on the <a class="gl" href="#glossario--linha-oficial">official firmware</a>, or press BW, on <a class="gl" href="#glossario--megatron">Megatron</a>. If there is sound and the screen is dark, it is the screensaver: turn the knob. No LED and no sound after all that, talk to the seller.</li>
 <li><strong>The update won’t flash over USB:</strong> enter flashing mode by holding BOOT while powering on and install the <a class="gl" href="#glossario--ch340">CH340</a> driver on Windows. There is an unconfirmed report that the USB port of early units can’t be used for updates.</li>
-<li><strong>Settings disappeared after an update:</strong> that is expected. Updates reset the settings, require a new touch calibration and, in some versions, a new Wi-Fi setup.</li>
+<li><strong>Settings disappeared after an update:</strong> that is expected. Megatron updates reset the settings, require a new touch calibration and, in some versions, a new Wi-Fi setup. From v2.20.8 to v3.0 of the official firmware, they should stay (see <a href="#backup--moving-from-v220-to-v30">Moving from v2.20 to v3.0</a>).</li>
 <li data-fw="mod17"><strong>Radio in Chinese or without the advanced options:</strong> change the language in 显示设置 → 语言 → English. For advanced mode, with the language set to Chinese, turn on 高级模式 in 主要设置 → 系统使用模式 and switch back to English.</li>
 <li data-fw="oficial"><strong>Upside-down screen, swapped colors or reversed knob after flashing:</strong> the firmware was compiled without the DP-66X defaults. Turn the radio off and on while holding MODE, to rotate the screen; BW + BAND, for the colors; BW, for the knob direction; or BW + MODE, to calibrate touch. Do one at a time and check that the model is Portable touch.</li>
 <li data-fw="oficial"><strong>Stuck at startup or misbehaving after moving to v3.0:</strong> the memory map changed, and the author warns that flashing only the firmware file isn’t enough. Flash the complete package, with bootloader, partitions and firmware (see <a href="#backup">Backup and flashing</a>).</li>
@@ -1264,13 +1266,13 @@
 <h2 id="problemas--audio">Audio</h2>
 <ul>
 <li><strong>Speaker silent after using headphones:</strong> in some batches, the internal contact of the headphone jack (PJ-3270) that reconnects the speaker fails. DEEPELEC suggests opening the radio and cleaning contacts PIN6 and PIN2 (<a href="#hardware--sound-path">why those two</a>). Under warranty, prefer contacting support. If the headphones work and the speaker doesn’t, this is the likely cause.</li>
-<li><strong>No sound even with a signal:</strong> check the <a class="gl" href="#glossario--squelch">squelch</a> (Use squelch at Off to test), mute (the icon on the screen and, on <a class="gl" href="#glossario--megatron">Megatron</a>, key 0), VOLUME and Set volume at 0 dB.</li>
+<li><strong>No sound even with a signal:</strong> check the <a class="gl" href="#glossario--squelch">squelch</a> (Use squelch at Off to test), mute (the icon on the screen and, on Megatron, key 0), VOLUME and Set volume at 0 dB.</li>
 <li data-fw="mod17"><strong>Mute with key 0 failing on Mod17:</strong> the owner of a SPARKELEC clone reported it and went back to Mod16 because of it (<a href="https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/" target="_blank" rel="noopener noreferrer">Blog or Die, Sep 7, 2025</a>). The guide found no other case.</li>
 <li><strong>High-pitched hiss instead of audio:</strong> Audio output is set to MPX, which delivers the raw multiplex signal. Switch back to Stereo.</li>
 </ul>
 <h2 id="problemas--squelch">Squelch</h2>
 <ul>
-<li><strong>Unstable or not responding on the SQL knob:</strong> the potentiometer may have a bad contact. Use the tuning knob: Audio settings → Use squelch at On; Operation settings → Rotary adjust squelch at On; tap SQ on the screen and turn until the hiss goes away. On the <a class="gl" href="#glossario--linha-oficial">official firmware</a> v3.0, choose Fixed in Use squelch: the level is set in the menu, with no need for the knob.</li>
+<li><strong>Unstable or not responding on the SQL knob:</strong> the potentiometer may have a bad contact. Use the tuning knob: Audio settings → Use squelch at On; Operation settings → Rotary adjust squelch at On; tap SQ on the screen and turn until the hiss goes away. On the official firmware v3.0, choose Fixed in Use squelch: the level is set in the menu, with no need for the knob.</li>
 </ul>
 <h2 id="problemas--reception">Reception</h2>
 <ul>
@@ -2529,6 +2531,40 @@
 <li>Enter the COM port. If the script doesn’t list the ports, open Device Manager (Win+R and <code>devmgmt.msc</code>) and look under Ports.</li>
 <li>Wait for the message "Leaving... Hard resetting via RTS pin...". Turn the radio off, unplug the cable and turn it on again.</li>
 </ol>
+<h3 id="backup--moving-from-v220-to-v30">Moving from v2.20 to v3.0</h3>
+<p>What to expect, from the code of both versions. Nobody has confirmed it on a DP-666 yet.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>After the switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings and the 99 memory channels</td>
+<td>should stay: they are at the same flash address, in the same format <span class="st st-maybe">likely</span></td>
+</tr>
+<tr>
+<td>Logbook</td>
+<td>starts empty, because it moved (release notes)</td>
+</tr>
+<tr>
+<td>Wi-Fi network and password</td>
+<td>should stay, in the same area as the settings <span class="st st-maybe">likely</span></td>
+</tr>
+<tr>
+<td>New options</td>
+<td>start at the factory default</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Make the <a href="#backup--making-the-full-backup">full backup</a>: it undoes any surprise.</li>
+<li>Download the logbook as CSV and save the list of memory channels with the <code>s</code> command (see <a href="#computador--logbook-memory-channels-and-time">Computer</a>).</li>
+<li>Flash the complete v3.0 package.</li>
+<li>Check a few memory channels and the settings in <a href="#brasil">Setup for Brazil</a>. If something misbehaves, go back to the factory defaults with BW + encoder while powering on. That erases the memory channels.</li>
+</ol>
 <h3 id="backup--compiling-the-code">Compiling the code</h3>
 <p>This is for those who want to change the firmware or get the fixes released after v3.0. If you just want to use the radio, stay with the ready-made package.</p>
 <ol>
@@ -3309,10 +3345,10 @@
 <li><strong>Marked as offline:</strong> the 2024 Ministry of Communications answer and the <a class="gl" href="#glossario--rds">RDS</a> Forum glossary. The source stays listed, with the notice.</li>
 <li><strong>No answer in time:</strong> both Analog Devices links (MAX97220). The addresses exist; the site was just slow to answer the checker.</li>
 </ul>
-<p>Every month, an automatic check opens the links again and flags any new firmware version.</p>
+<p>Every week, an automatic check opens the links again and flags any new firmware version.</p>
 <h2 id="atualizacoes--history">History</h2>
 <ul>
-<li><strong>December 24, 2026:</strong> the guide now covers v3.0 of the official firmware, released the day before: SSB, VHF, spectrum, physical keypad, new shortcuts, menus and settings, with the "New in 3.0" tag. New section on Brazil, with amateur radio, citizens band and aviation. Table of which firmware to choose. Step-by-step for a first SSB session and a list of Brazilian shortwave stations. An index on every reading page and a proper page for addresses that don’t exist.</li>
+<li><strong>December 24, 2026:</strong> the guide now covers v3.0 of the official firmware, released the day before: SSB, VHF, spectrum, physical keypad, new shortcuts, menus and settings, with the "New in 3.0" tag. New section on Brazil, with amateur radio, citizens band and aviation. Table of which firmware to choose. Step-by-step for a first SSB session and a list of Brazilian shortwave stations. An index on every reading page and a proper page for addresses that don’t exist. A search that understands everyday questions, "The radio won’t turn on" in Common problems and what to expect when moving from v2.20 to v3.0. The automatic check went from monthly to weekly.</li>
 <li><strong>December 7, 2026:</strong> photos of the Megatron Mod17 screen in Using the radio and Megatron vs. official, with the station name and text blurred; open verification points reopened: the DX-286 and indoor interference, the expected price of the Headless TEF Lite and the teardown photos on wijnants.info; link to the Raddy manual in Common problems.</li>
 <li><strong>December 6, 2026:</strong> the radios side by side in Comparison, with the prices seen in listings that day; videos by other people in Using the radio; CI now fails a pull request with a broken link that has no notice, and runs a smoke test before the rest. Apple's design guidelines revisited: 44 × 44 simulator keys, the top safe area in the interactive guide, text up to 310% without clipping and visual feedback on touch. The "Your radio" filter on Screen messages and codes, Common problems and Radio settings, which shows only what applies to your radio's firmware; "Found a mistake?" at the end of every page; a tested badge on the backup and flashing sections; a print button and the <a href="./">complete guide as a PDF</a>. First steps, with a shortcut at the top of the Home page; a glossary of 32 terms, linked from the first time each one appears on the other pages; still images in place of the 3D views when the browser has no WebGL. Pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.</li>
 <li><strong>December 4 and 5, 2026:</strong> Apple's design guidelines (touch targets, text, safe area), adjustments for Mac and iPad and the radio's themes in the guide.</li>

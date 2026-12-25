@@ -149,6 +149,40 @@
 <li>Informe a porta COM. Se o script não listar as portas, abra o Gerenciador de Dispositivos (Win+R e <code>devmgmt.msc</code>) e veja em Portas.</li>
 <li>Espere a mensagem "Leaving... Hard resetting via RTS pin...". Desligue o rádio, tire o cabo e ligue de novo.</li>
 </ol>
+<h3 id="backup--trocar-a-v220-pela-v30">Trocar a v2.20 pela v3.0</h3>
+<p>O que esperar, pelo código das duas versões. Ninguém confirmou ainda num DP-666.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>O que</th>
+<th>Depois da troca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ajustes e as 99 memórias</td>
+<td>devem continuar: ficam no mesmo endereço do flash, com o mesmo formato <span class="st st-maybe">provável</span></td>
+</tr>
+<tr>
+<td>Logbook</td>
+<td>começa vazio, porque mudou de lugar (notas do lançamento)</td>
+</tr>
+<tr>
+<td>Senha e rede do Wi-Fi</td>
+<td>devem continuar, na mesma área dos ajustes <span class="st st-maybe">provável</span></td>
+</tr>
+<tr>
+<td>Opções novas</td>
+<td>começam no padrão de fábrica</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Faça o <a href="../backup/#backup--fazer-o-backup-completo">backup completo</a>: ele desfaz qualquer surpresa.</li>
+<li>Baixe o logbook em CSV e salve a lista de memórias com o comando <code>s</code> (veja <a href="../computador/#computador--logbook-memórias-e-hora">Computador</a>).</li>
+<li>Grave o pacote completo da v3.0.</li>
+<li>Confira algumas memórias e os ajustes da <a href="../brasil/">Configuração para o Brasil</a>. Se algo se comportar mal, volte ao padrão de fábrica com BW + encoder ao ligar. Isso apaga as memórias.</li>
+</ol>
 <h3 id="backup--compilar-o-código">Compilar o código</h3>
 <p>É o caminho para quem quer mudar o firmware ou ter as correções que saírem depois da v3.0. Quem só quer usar o rádio pode ficar com o pacote pronto.</p>
 <ol>

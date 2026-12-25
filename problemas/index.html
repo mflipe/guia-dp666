@@ -86,8 +86,9 @@
 <p>Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi desligado quando não estiver usando.</p>
 <h2 id="problemas--inicialização-e-firmware">Inicialização e firmware</h2>
 <ul>
+<li><strong>O rádio não liga:</strong> confira nesta ordem. A chave geral, no fundo, em ON: em OFF, o POWER não faz nada. Um toque no POWER, que corta e devolve a energia mesmo com o rádio travado. A bateria: carregue por 1 hora, com um carregador comum de 5 V e outro cabo; o LED perto da porta USB fica vermelho enquanto carrega. Se o rádio foi desligado pelo menu ou pelo timer, ele está em espera: gire o knob, na <a class="gl" href="../glossario/#glossario--linha-oficial">linha oficial</a>, ou aperte BW, no <a class="gl" href="../glossario/#glossario--megatron">Megatron</a>. Se há som e a tela está apagada, é a proteção de tela: gire o knob. Sem LED e sem som depois disso, fale com o vendedor.</li>
 <li><strong>Atualização não grava pelo USB:</strong> entre no modo de gravação segurando BOOT ao ligar e instale o driver <a class="gl" href="../glossario/#glossario--ch340">CH340</a> no Windows. Há relato, não confirmado, de que a porta USB de unidades antigas não serve para atualizar.</li>
-<li><strong>Configurações sumiram depois de atualizar:</strong> é esperado. As atualizações zeram as configurações, pedem nova calibração do toque e, em algumas versões, nova configuração do Wi-Fi.</li>
+<li><strong>Configurações sumiram depois de atualizar:</strong> é esperado. As atualizações do Megatron zeram as configurações, pedem nova calibração do toque e, em algumas versões, nova configuração do Wi-Fi. Da v2.20.8 para a v3.0 da linha oficial, elas devem continuar (veja <a href="../backup/#backup--trocar-a-v220-pela-v30">Trocar a v2.20 pela v3.0</a>).</li>
 <li data-fw="mod17"><strong>Rádio em chinês ou sem as opções avançadas:</strong> troque o idioma em 显示设置 → 语言 → English. Para o modo avançado, com o idioma em chinês, ative 高级模式 em 主要设置 → 系统使用模式 e volte para English.</li>
 <li data-fw="oficial"><strong>Tela virada, cores trocadas ou knob ao contrário depois de gravar:</strong> o firmware foi compilado sem os padrões do DP-66X. Desligue e ligue segurando MODE, para girar a tela; BW + BAND, para as cores; BW, para o sentido do knob; ou BW + MODE, para calibrar o toque. Faça um de cada vez e confira se o modelo está em Toque portátil.</li>
 <li data-fw="oficial"><strong>Travou na abertura ou se comporta mal depois de passar para a v3.0:</strong> o mapa da memória mudou, e o autor avisa que gravar só o arquivo do firmware não basta. Grave o pacote completo, com bootloader, partições e firmware (veja <a href="../backup/">Backup e gravação</a>).</li>
@@ -96,13 +97,13 @@
 <h2 id="problemas--áudio">Áudio</h2>
 <ul>
 <li><strong>Alto-falante mudo depois de usar fone:</strong> em alguns lotes, falha o contato interno do conector de fone (PJ-3270) que religa o alto-falante. A DEEPELEC indica abrir o rádio e limpar os contatos PIN6 e PIN2 (<a href="../hardware/#hardware--caminho-do-som">por que esses dois</a>). Na garantia, prefira acionar o suporte. Se o fone funciona e o alto-falante não, a causa provável é essa.</li>
-<li><strong>Sem som mesmo com sinal:</strong> confira o <a class="gl" href="../glossario/#glossario--squelch">squelch</a> (Use squelch em Off para testar), o mudo (ícone na tela e, no <a class="gl" href="../glossario/#glossario--megatron">Megatron</a>, a tecla 0), o VOLUME e o Set volume em 0 dB.</li>
+<li><strong>Sem som mesmo com sinal:</strong> confira o <a class="gl" href="../glossario/#glossario--squelch">squelch</a> (Use squelch em Off para testar), o mudo (ícone na tela e, no Megatron, a tecla 0), o VOLUME e o Set volume em 0 dB.</li>
 <li data-fw="mod17"><strong>Mudo pela tecla 0 falhando no Mod17:</strong> há o relato de um dono de um clone SPARKELEC, que voltou para o Mod16 por isso (<a href="https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/" target="_blank" rel="noopener noreferrer">Blog or Die, 07/09/2025</a>). O guia não achou outro caso.</li>
 <li><strong>Chiado agudo no lugar do áudio:</strong> Audio output está em MPX, que entrega o sinal multiplex bruto. Volte para Stereo.</li>
 </ul>
 <h2 id="problemas--squelch">Squelch</h2>
 <ul>
-<li><strong>Instável ou sem resposta no botão SQL:</strong> o potenciômetro pode ter mau contato. Use o knob: Audio settings → Use squelch em On; Operation settings → Rotary adjust squelch em On; toque em SQ na tela e gire até o chiado sumir. Na <a class="gl" href="../glossario/#glossario--linha-oficial">linha oficial</a> v3.0, escolha Fixo em Usar squelch: o nível fica no menu, sem depender do botão.</li>
+<li><strong>Instável ou sem resposta no botão SQL:</strong> o potenciômetro pode ter mau contato. Use o knob: Audio settings → Use squelch em On; Operation settings → Rotary adjust squelch em On; toque em SQ na tela e gire até o chiado sumir. Na linha oficial v3.0, escolha Fixo em Usar squelch: o nível fica no menu, sem depender do botão.</li>
 </ul>
 <h2 id="problemas--recepção">Recepção</h2>
 <ul>
