@@ -4,10 +4,20 @@
 //   python3 site/build.py && node testes/gerar-pdf.mjs
 //
 // Saem site/preview/guia-dp666.pdf e site/preview/en/guia-dp666.pdf (o link fica na página do guia completo).
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 import { chrome, servir, isolar, sleep, SITE } from './comum.mjs';
+
+// O PDF leva as letras desta máquina. Os nomes do menu em chinês, que a pessoa procura na tela do rádio, precisam de
+// uma fonte chinesa; sem ela, o Chrome desenha quadradinhos e não avisa.
+let chinesas = null;
+try { chinesas = execFileSync('fc-list', [':lang=zh-cn', 'family'], { encoding: 'utf8' }).trim(); } catch { /* sem fontconfig (Mac, Windows): o sistema já traz as letras */ }
+if (chinesas === '') {
+  console.error('Falta uma fonte com letras chinesas, e o PDF sairia com quadradinhos. No Ubuntu: sudo apt install fonts-noto-cjk');
+  process.exit(1);
+}
 
 const { servidor, url } = await servir();
 const b = await puppeteer.launch({ executablePath: chrome(), headless: true, args: ['--no-sandbox'] });
