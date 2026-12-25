@@ -62,18 +62,15 @@
 <div class="app"><div class="main">
 <main id="main">
 <article class="page" id="page-oficial">
-<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Uso da linha oficial</h1><p class="meta"><a href="../atualizacoes/">Verificado em 24/12/2026</a> · <span class="nw">13 fontes</span></p></header>
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Uso da linha oficial</h1><p class="meta"><a href="../atualizacoes/">Verificado em 24/12/2026</a> · <span class="nw">16 fontes</span></p></header>
 <p class="le-aviso">Versão para leitura desta página. A busca, as ferramentas e o rádio virtual ficam no guia interativo.</p>
-<p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Imprimir ou salvar em PDF</button></p>
+<div class="le-util"><nav class="le-indice" aria-label="Nesta página"><details><summary>Nesta página <span>16 seções</span></summary><ol><li><a href="#oficial--o-que-a-linha-oficial-faz">O que a linha oficial faz</a></li><li><a href="#oficial--botões">Botões</a></li><li><a href="#oficial--teclado-físico">Teclado físico</a></li><li><a href="#oficial--modos-e-filtros">Modos e filtros</a></li><li><a href="#oficial--sua-primeira-escuta-em-ssb-v30">Sua primeira escuta em SSB (v3.0)</a></li><li><a href="#oficial--ondas-curtas-v30">Ondas curtas (v3.0)</a></li><li><a href="#oficial--vhf-v30">VHF (v3.0)</a></li><li><a href="#oficial--espectro-v30">Espectro (v3.0)</a></li><li><a href="#oficial--rds">RDS</a></li><li><a href="#oficial--ao-ligar-segurando">Ao ligar segurando</a></li><li><a href="#oficial--memórias">Memórias</a></li><li><a href="#oficial--scanner-de-dx">Scanner de DX</a></li><li><a href="#oficial--logbook">Logbook</a></li><li><a href="#oficial--menu-completo">Menu completo</a></li><li><a href="#oficial--montagens-caseiras">Montagens caseiras</a></li><li><a href="#oficial--fontes">Fontes</a></li></ol></details></nav><p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Imprimir ou salvar em PDF</button></p></div><script>(function () { var d = document.querySelector(".le-indice details"); if (d && matchMedia("(min-width: 1180px)").matches) d.open = true; })();</script>
 <div class="prose"><p>Botões, teclado, modos de recepção, espectro, memórias, scanner de <a class="gl" href="../glossario/#glossario--dx">DX</a> e logbook do <a class="gl" href="../glossario/#glossario--firmware">firmware</a> oficial do PE5PVB. O menu completo está em <a href="../ajustes/#ajustes--oficial">Ajustes do rádio</a>. A base é o código da v3.0.0, lançada em 23/12/2026, e a <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">wiki do projeto</a>. Onde as duas diferem, o guia segue o código e avisa. Para o <a class="gl" href="../glossario/#glossario--megatron">Megatron</a>, veja <a href="../uso/">Uso do rádio</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">v3.0 ou v2.20?</p>
 <p>O pacote do site da DEEPELEC ainda é o v2.20.8, e muitos rádios estão nele. A v3.0 sai na página de releases do PE5PVB, com uma versão pronta para o DP-66X. O que só existe a partir dela traz <strong>v3.0</strong> no nome ou no texto. Para saber a sua versão, olhe a tela de abertura ou o item Sobre, no menu. Como gravar está em <a href="../firmwares/">Firmwares</a>.</p>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Wiki incompleta, firmware sem garantia</p>
-<p>O próprio autor avisa que a wiki ainda está em construção e pode não cobrir tudo. O firmware é distribuído sem garantia de nenhum tipo, e quem grava assume o risco. Este guia leu o código da v3.0; ninguém daqui testou cada função num DP-666.</p>
-</div>
+<p>Este guia leu o código da v3.0, mas ninguém daqui testou cada função num DP-666. O firmware vem sem garantia, a wiki ainda está incompleta, segundo o próprio autor, e quem grava assume o risco.</p>
 <h2 id="oficial--o-que-a-linha-oficial-faz">O que a linha oficial faz</h2>
 <ul>
 <li><strong>Faixas na v2.20:</strong> FM de 65 a 108 MHz e AM de 144 kHz a 27 MHz.</li>
@@ -213,7 +210,7 @@
 </tr>
 <tr role="row">
 <td role="cell">NFM</td>
-<td role="cell" data-l="Para ouvir"><div class="tb-v">FM estreito: PX, radioamadores e serviços de VHF</div></td>
+<td role="cell" data-l="Para ouvir"><div class="tb-v">FM estreito: radioamadores e serviços em VHF</div></td>
 <td role="cell" data-l="Onde"><div class="tb-v">SW e VHF</div></td>
 </tr>
 </tbody>
@@ -221,10 +218,21 @@
 <ul>
 <li><strong>Filtros de AM:</strong> 14 larguras, de 1,8 a 17 kHz. Na v2.20 são quatro: 3, 4, 6 e 8 kHz.</li>
 <li><strong>Filtros de FM:</strong> as larguras da v2.20, de 56 a 311 kHz, mais cinco estreitas, de 28 a 48 kHz, para separar emissoras coladas.</li>
-<li><strong>Sintonia fina:</strong> em SSB e CW, o toque curto no encoder alterna os passos de 10 Hz, 100 Hz e 1 kHz.</li>
+<li><strong>Sintonia fina:</strong> em SSB e CW, o toque curto no encoder passa por 100 Hz, 10 Hz, 1 kHz e os passos maiores. No FM, a v3.0 ganhou o passo de 1 kHz.</li>
 <li><strong>Qual lado usar:</strong> por convenção dos radioamadores, LSB abaixo de 10 MHz e USB acima. A aviação e os serviços usam USB em qualquer frequência.</li>
 <li><strong>AGC slow e AGC fast:</strong> aparecem no SSB, mas o código só os aplica aos sintonizadores V205. O do DP-666 é V102.</li>
 </ul>
+<h2 id="oficial--sua-primeira-escuta-em-ssb-v30">Sua primeira escuta em SSB (v3.0)</h2>
+<ol>
+<li><strong>Antena.</strong> Estique a telescópica e, se puder, prenda nela alguns metros de fio, perto de uma janela e longe de carregadores e lâmpadas LED.</li>
+<li><strong>Teste a antena em 10 MHz.</strong> Com o BAND em SW, digite 10000 e aperte Enter, no modo AM. O Observatório Nacional, no Rio, transmite a hora nessa frequência: voz e bipes. Se ele chega, mesmo fraco, a antena serve.</li>
+<li><strong>Escolha a faixa pela hora.</strong> De noite e no começo da manhã, comece em 7100 kHz (40 metros). De dia, em 14200 kHz (20 metros).</li>
+<li><strong>Mude o modo.</strong> Aperte BW e escolha LSB em 40 e 80 metros, ou USB de 20 metros para cima. Marque o filtro de 2,7 kHz e vá até OK.</li>
+<li><strong>Procure uma voz.</strong> Gire de 1 em 1 kHz. Voz em SSB fora do ponto soa embolada, como a de um pato: é o sinal de que você achou alguém.</li>
+<li><strong>Afine.</strong> Aperte o encoder até o passo de 100 Hz e gire devagar até a voz ficar natural. Termine com o passo de 10 Hz.</li>
+<li><strong>Guarde.</strong> Em MEM, a v3.0 grava a frequência e o modo.</li>
+</ol>
+<p>As faixas do Brasil e o que mais há para ouvir estão em <a href="../brasil/#brasil--ondas-curtas-aviação-e-radioamadores">Configuração para o Brasil</a>.</p>
 <h2 id="oficial--ondas-curtas-v30">Ondas curtas (v3.0)</h2>
 <ul>
 <li><strong>Grade de bandas:</strong> BW + BAND mostra as bandas de 160 a 11 metros. Escolha uma e o rádio volta à última frequência usada nela.</li>
@@ -232,10 +240,10 @@
 <li><strong>Limites das bandas:</strong> o firmware usa os da região 1 da UIT (Europa e África). No Brasil, os 40 metros dos radioamadores vão até 7300 kHz, e os 80, até 4000 kHz; a grade corta antes. A sintonia manual vai a qualquer lugar.</li>
 </ul>
 <h2 id="oficial--vhf-v30">VHF (v3.0)</h2>
-<p>De 108 a 327 MHz, entre a faixa de FM e o UHF. Se ela não aparece no BAND, inclua VHF em Configurações principais → Selecionar faixa AM.</p>
+<p>De 108 a 327 MHz, logo acima da faixa de FM. Se ela não aparece no BAND, inclua VHF em Configurações principais → Selecionar faixa AM.</p>
 <ul>
-<li><strong>Aviação:</strong> de 108 a 137 MHz, o rádio muda sozinho para AM. O toque longo no encoder escolhe entre canais de 25 kHz, usados na maior parte do mundo, e de 8,33 kHz, os da Europa. Essa troca só existe com a Região em Europa.</li>
-<li><strong>Acima de 137 MHz:</strong> o rádio usa <a class="gl" href="../glossario/#glossario--nfm">NFM</a>. Acima de 210,3 MHz, o código avisa que há falhas na cobertura do sintonizador.</li>
+<li><strong>Aviação:</strong> de 108,1 a 137 MHz, o rádio muda sozinho para AM, em canais de 8,33 kHz. O toque longo no encoder escolhe entre canais de 25 kHz, usados na maior parte do mundo, e de 8,33 kHz, os da Europa. Essa troca só existe com a Região em Europa.</li>
+<li><strong>Acima de 137 MHz:</strong> o rádio passa para <a class="gl" href="../glossario/#glossario--nfm">NFM</a>. Nos dois trechos, dá para trocar o modo no BW. Acima de 210,3 MHz, o código avisa que há falhas na cobertura do sintonizador.</li>
 <li><strong>O que esperar:</strong> o chip foi feito para FM de radiodifusão, e a entrada do DP-666 não tem filtros para essas faixas. Faltam testes publicados de sensibilidade no DP-666.</li>
 </ul>
 <p>O que há para ouvir no Brasil, e o que a lei diz, está em <a href="../brasil/#brasil--ondas-curtas-aviação-e-radioamadores">Configuração para o Brasil</a>.</p>
@@ -366,6 +374,9 @@
 <ul>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases" target="_blank" rel="noopener noreferrer">PE5PVB — releases do TEF6686_ESP32, com a v3.0 e as notas</a></li>
 <li class="so-link"><a href="https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers" target="_blank" rel="noopener noreferrer">Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (23/12/2026)</a></li>
+<li class="so-link"><a href="https://shortwavedxer.blogspot.com/2014/03/ppe-observatorio-nacional.html" target="_blank" rel="noopener noreferrer">PPE, Observatório Nacional em 10 MHz (Shortwave DXer, 2014)</a></li>
+<li class="so-link"><a href="https://hqshortwaveradio.com/stations/" target="_blank" rel="noopener noreferrer">ShortwaveHQ — emissoras da tabela B-26, com a PPE</a></li>
+<li class="so-link"><a href="https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm" target="_blank" rel="noopener noreferrer">4X4XM — as faixas de HF dos radioamadores, de dia e de noite</a></li>
 <li class="so-link"><a href="https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/" target="_blank" rel="noopener noreferrer">SWLing Post — Major firmware update for DP-666 radios (dezembro de 2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">Wiki do TEF6686_ESP32 — página inicial</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki/Menu-options-explained" target="_blank" rel="noopener noreferrer">Wiki — Menu options explained</a></li>
@@ -386,7 +397,7 @@
       <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
       <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
       <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
-      <p>18 páginas · 148 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
+      <p>18 páginas · 154 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>

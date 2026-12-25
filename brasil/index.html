@@ -62,9 +62,9 @@
 <div class="app"><div class="main">
 <main id="main">
 <article class="page" id="page-brasil">
-<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Começar</p><h1>Configuração para o Brasil</h1><p class="meta"><a href="../atualizacoes/">Verificado em 06/12/2026</a>, atualizado em 24/12/2026 · <span class="nw">25 fontes</span></p></header>
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Começar</p><h1>Configuração para o Brasil</h1><p class="meta"><a href="../atualizacoes/">Verificado em 06/12/2026</a>, atualizado em 24/12/2026 · <span class="nw">30 fontes</span></p></header>
 <p class="le-aviso">Versão para leitura desta página. A busca, as ferramentas e o rádio virtual ficam no guia interativo.</p>
-<p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Imprimir ou salvar em PDF</button></p>
+<div class="le-util"><nav class="le-indice" aria-label="Nesta página"><details><summary>Nesta página <span>10 seções</span></summary><ol><li><a href="#brasil--áudio-de-fm">Áudio de FM</a></li><li><a href="#brasil--faixa-de-fm-e-fm-estendido">Faixa de FM e FM estendido</a></li><li><a href="#brasil--am-e-ondas-médias">AM e ondas médias</a></li><li><a href="#brasil--emissoras-brasileiras-em-ondas-curtas">Emissoras brasileiras em ondas curtas</a></li><li><a href="#brasil--rds">RDS</a></li><li><a href="#brasil--relógio-e-fuso">Relógio e fuso</a></li><li><a href="#brasil--na-linha-oficial">Na linha oficial</a></li><li><a href="#brasil--ondas-curtas-aviação-e-radioamadores">Ondas curtas, aviação e radioamadores</a></li><li><a href="#brasil--normas-e-padrões">Normas e padrões</a></li><li><a href="#brasil--fontes">Fontes</a></li></ol></details></nav><p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Imprimir ou salvar em PDF</button></p></div><script>(function () { var d = document.querySelector(".le-indice details"); if (d && matchMedia("(min-width: 1180px)").matches) d.open = true; })();</script>
 <div class="prose"><p>Ajustes que fazem diferença para quem usa o DP-666 no Brasil, com as normas que justificam cada um. Os nomes das opções estão em inglês, como aparecem no <a class="gl" href="../glossario/#glossario--megatron">Megatron</a> Mod17. Na <a class="gl" href="../glossario/#glossario--linha-oficial">linha oficial</a>, os nomes mudam um pouco: veja o resumo no fim da página. Todos os valores possíveis de cada opção estão em <a href="../ajustes/">Ajustes do rádio</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Libere o modo avançado primeiro</p>
@@ -90,6 +90,43 @@
 <li><strong>MW default stepsize em 10 kHz</strong>, a grade de ondas médias do Brasil e das Américas.</li>
 <li><strong>AIR band Conversion (Megatron):</strong> a opção existe, mas a faixa aérea só funciona com um conversor externo vendido à parte. Na linha oficial, a v3.0 recebe a faixa aérea sem conversor.</li>
 </ul>
+<h2 id="brasil--emissoras-brasileiras-em-ondas-curtas">Emissoras brasileiras em ondas curtas</h2>
+<p>Restam poucas, e elas se ouvem em AM com qualquer <a class="gl" href="../glossario/#glossario--firmware">firmware</a> do DP-666. Estas foram ouvidas em 2025, segundo o SWLing Post:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Emissora</th>
+<th>Frequência (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rádio Nacional da Amazônia</td>
+<td>6180 e 11780</td>
+</tr>
+<tr>
+<td>Rádio Inconfidência, Belo Horizonte</td>
+<td>6010 e 15190</td>
+</tr>
+<tr>
+<td>Rádio Voz Missionária, Camboriú</td>
+<td>5940 e 9665</td>
+</tr>
+<tr>
+<td>Rádio Âncora, Bahia</td>
+<td>6200</td>
+</tr>
+<tr>
+<td>Rádio Casa, Amparo</td>
+<td>5900</td>
+</tr>
+<tr>
+<td>Observatório Nacional, Rio, com a hora certa</td>
+<td>10000</td>
+</tr>
+</tbody>
+</table></div>
+<p>De noite, procure as frequências abaixo de 10000 kHz; de dia, as de cima. Todas continuam na tabela B-26, que vale até março de 2027, mas emissora em ondas curtas sai do ar sem aviso: se uma não aparece, tente as outras antes de culpar o rádio.</p>
 <h2 id="brasil--rds">RDS</h2>
 <ul>
 <li><strong>Region em Europe.</strong> O <a class="gl" href="../glossario/#glossario--rds">RDS</a> brasileiro segue o modelo europeu, com o código <a class="gl" href="../glossario/#glossario--pi">PI</a> distribuído pela Anatel. A opção USA usa a tabela americana (<a class="gl" href="../glossario/#glossario--rbds">RBDS</a>).</li>
@@ -116,7 +153,7 @@
 </ul>
 <div class="so-fw" data-fw="oficial"><h2 id="brasil--ondas-curtas-aviação-e-radioamadores">Ondas curtas, aviação e radioamadores</h2>
 
-<p>A linha oficial v3.0 abriu faixas que nenhum <a class="gl" href="../glossario/#glossario--firmware">firmware</a> do DP-666 recebia. Este é um ponto de partida para o Brasil:</p>
+<p>A linha oficial v3.0 abriu faixas que nenhum firmware do DP-666 recebia. Este é um ponto de partida para o Brasil:</p>
 <div class="table-wrap tb-pilha"><table role="table">
 <thead role="rowgroup">
 <tr role="row">
@@ -154,6 +191,8 @@
 </tbody>
 </table></div>
 <ul>
+<li><strong>Por onde começar:</strong> siga o passo a passo da <a href="../oficial/#oficial--sua-primeira-escuta-em-ssb-v30">primeira escuta em SSB</a>.</li>
+<li><strong>Que horas:</strong> 80 e 40 metros rendem mais à noite; 20 e 15, de dia; 10 metros, de dia e quando o Sol está ativo.</li>
 <li><strong>Antena:</strong> nas ondas curtas, um fio de alguns metros longe de eletrônicos rende muito mais que a telescópica. No VHF, a telescópica serve, com cerca de 60 cm para a aviação.</li>
 <li><strong>Alcance do VHF:</strong> é de linha de visada. O avião se ouve de longe; a torre, só perto do aeroporto.</li>
 <li><strong>Em 40 metros, saia da grade:</strong> a grade de bandas do rádio para em 7199 kHz, limite da Europa. No Brasil, a faixa vai até 7300: sintonize à mão.</li>
@@ -184,7 +223,7 @@
 </ul>
 <h3 id="brasil--radioamador-e-faixa-do-cidadão">Radioamador e faixa do cidadão</h3>
 <ul>
-<li><strong>Radioamador.</strong> A Resolução Anatel nº 697/2018 destina ao serviço, entre outras, as faixas de 1800 a 2000, 3500 a 4000, 7000 a 7300, 14000 a 14350, 18068 a 18168, 21000 a 21450, 24890 a 24990 e 28000 a 29700 kHz, e as de 50 a 54, 144 a 148 e 220 a 225 MHz.</li>
+<li><strong>Radioamador.</strong> As faixas são destinadas no PDFF, e os limites de cada classe estão no Ato Anatel nº 926/2024. Elas repetem as da Resolução nº 697/2018, revogada em 2023 pela Resolução nº 759. Entre outras: de 1800 a 2000, 3500 a 4000, 7000 a 7300, 14000 a 14350, 18068 a 18168, 21000 a 21450, 24890 a 24990 e 28000 a 29700 kHz, e de 50 a 54, 144 a 148 e 220 a 225 MHz. O Ato nº 3.448/2026 trata das provas e da operação das estações. Sobre só ouvir, veja <a href="../brasil/#brasil--escuta">Escuta</a>.</li>
 <li><strong>Faixa do cidadão.</strong> A canalização da antiga Resolução nº 444/2006, já revogada, ia de 26,960 a 27,860 MHz, com 80 canais. Os números de canal continuam em uso.</li>
 </ul>
 <h3 id="brasil--escuta">Escuta</h3>
@@ -230,7 +269,12 @@
 <li class="so-link"><a href="https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680" target="_blank" rel="noopener noreferrer">Anatel — Resolução nº 680/2017, radiação restrita</a></li>
 <li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448" target="_blank" rel="noopener noreferrer">Anatel — Ato nº 14.448/2017, requisitos de radiação restrita</a></li>
 <li class="so-link"><a href="https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/" target="_blank" rel="noopener noreferrer">Teletime — PDFF publicado pela Anatel em 13/07/2026</a></li>
-<li class="so-link"><a href="https://www.radioamador.com/anatel/resolucao697.pdf" target="_blank" rel="noopener noreferrer">Anatel — Resolução nº 697/2018, faixas de radioamador (cópia no radioamador.com)</a></li>
+<li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/index.php/component/content/article?id=1157" target="_blank" rel="noopener noreferrer">Anatel — Resolução nº 697/2018, faixas de radioamador, revogada em 2023</a></li>
+<li class="so-link"><a href="https://antenaativa.com.br/resolucao-777-radioamador/" target="_blank" rel="noopener noreferrer">Antena Ativa — as faixas do Ato nº 926/2024 e o que mudou em 2025 e 2026</a></li>
+<li class="so-link"><a href="https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-simplifica-regras-e-fortalece-o-radioamadorismo-no-brasil" target="_blank" rel="noopener noreferrer">Anatel — o Ato nº 3.448/2026 e o serviço de radioamador</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/" target="_blank" rel="noopener noreferrer">SWLing Post — Good listening from Brazil on shortwave in 2025</a></li>
+<li class="so-link"><a href="https://hqshortwaveradio.com/stations/" target="_blank" rel="noopener noreferrer">ShortwaveHQ — emissoras da tabela B-26</a></li>
+<li class="so-link"><a href="https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm" target="_blank" rel="noopener noreferrer">4X4XM — as faixas de HF dos radioamadores, de dia e de noite</a></li>
 <li class="so-link"><a href="https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/" target="_blank" rel="noopener noreferrer">Direto Legaliza — Rádio do Cidadão: canais e regras na Anatel</a></li>
 <li class="so-link"><a href="https://en.wikipedia.org/wiki/Airband" target="_blank" rel="noopener noreferrer">Airband (Wikipedia) — faixa aérea, canais e modulação</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, notas do lançamento</a></li>
@@ -245,7 +289,7 @@
       <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
       <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
       <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
-      <p>18 páginas · 148 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
+      <p>18 páginas · 154 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>

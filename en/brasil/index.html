@@ -62,9 +62,9 @@
 <div class="app"><div class="main">
 <main id="main">
 <article class="page" id="page-brasil">
-<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Get started</p><h1>Setup for Brazil</h1><p class="meta"><a href="../atualizacoes/">Checked December 6, 2026</a>, updated December 24, 2026 · <span class="nw">25 sources</span></p></header>
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Get started</p><h1>Setup for Brazil</h1><p class="meta"><a href="../atualizacoes/">Checked December 6, 2026</a>, updated December 24, 2026 · <span class="nw">30 sources</span></p></header>
 <p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
-<p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Print or save as PDF</button></p>
+<div class="le-util"><nav class="le-indice" aria-label="On this page"><details><summary>On this page <span>10 sections</span></summary><ol><li><a href="#brasil--fm-audio">FM audio</a></li><li><a href="#brasil--fm-band-and-extended-fm">FM band and extended FM</a></li><li><a href="#brasil--am-and-medium-wave">AM and medium wave</a></li><li><a href="#brasil--brazilian-stations-on-shortwave">Brazilian stations on shortwave</a></li><li><a href="#brasil--rds">RDS</a></li><li><a href="#brasil--clock-and-time-zone">Clock and time zone</a></li><li><a href="#brasil--on-the-official-firmware">On the official firmware</a></li><li><a href="#brasil--shortwave-aviation-and-amateur-radio">Shortwave, aviation and amateur radio</a></li><li><a href="#brasil--standards-and-rules">Standards and rules</a></li><li><a href="#brasil--sources">Sources</a></li></ol></details></nav><p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Print or save as PDF</button></p></div><script>(function () { var d = document.querySelector(".le-indice details"); if (d && matchMedia("(min-width: 1180px)").matches) d.open = true; })();</script>
 <div class="prose"><p>Settings that make a difference when you use the DP-666 in Brazil, with the rules behind each one. Option names are in English, as they appear on <a class="gl" href="../glossario/#glossario--megatron">Megatron</a> Mod17. On the <a class="gl" href="../glossario/#glossario--linha-oficial">official firmware</a> the names differ a little: see the summary near the end of the page. Every possible value of each option is in <a href="../ajustes/">Radio settings</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Unlock advanced mode first</p>
@@ -90,6 +90,43 @@
 <li><strong>MW default stepsize at 10 kHz</strong>, the medium wave grid of Brazil and the Americas.</li>
 <li><strong>AIR band Conversion (Megatron):</strong> the option exists, but the air band only works with an external converter sold separately. On the official firmware, v3.0 receives the air band without a converter.</li>
 </ul>
+<h2 id="brasil--brazilian-stations-on-shortwave">Brazilian stations on shortwave</h2>
+<p>Few remain, and you hear them in AM with any DP-666 firmware. These were heard in 2025, according to the SWLing Post:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Station</th>
+<th>Frequency (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rádio Nacional da Amazônia</td>
+<td>6180 and 11780</td>
+</tr>
+<tr>
+<td>Rádio Inconfidência, Belo Horizonte</td>
+<td>6010 and 15190</td>
+</tr>
+<tr>
+<td>Rádio Voz Missionária, Camboriú</td>
+<td>5940 and 9665</td>
+</tr>
+<tr>
+<td>Rádio Âncora, Bahia</td>
+<td>6200</td>
+</tr>
+<tr>
+<td>Rádio Casa, Amparo</td>
+<td>5900</td>
+</tr>
+<tr>
+<td>National Observatory, Rio, with the time</td>
+<td>10000</td>
+</tr>
+</tbody>
+</table></div>
+<p>At night, look for the frequencies below 10000 kHz; by day, for the ones above. They are all still in the B-26 schedule, valid until March 2027, but shortwave stations go off the air without notice: if one doesn’t show up, try the others before blaming the radio.</p>
 <h2 id="brasil--rds">RDS</h2>
 <ul>
 <li><strong>Region at Europe.</strong> Brazilian <a class="gl" href="../glossario/#glossario--rds">RDS</a> follows the European model, with the <a class="gl" href="../glossario/#glossario--pi">PI</a> code assigned by Anatel. The USA option uses the American table (<a class="gl" href="../glossario/#glossario--rbds">RBDS</a>).</li>
@@ -154,6 +191,8 @@
 </tbody>
 </table></div>
 <ul>
+<li><strong>Where to start:</strong> follow the step-by-step of <a href="../oficial/#oficial--your-first-ssb-session-v30">your first SSB session</a>.</li>
+<li><strong>What time:</strong> 80 and 40 meters work better at night; 20 and 15, by day; 10 meters, by day and when the Sun is active.</li>
 <li><strong>Antenna:</strong> on shortwave, a few meters of wire away from electronics works far better than the telescopic one. On VHF the telescopic antenna is fine, at about 60 cm for aviation.</li>
 <li><strong>VHF range:</strong> it is line of sight. You hear the plane from far away; the tower, only near the airport.</li>
 <li><strong>On 40 meters, leave the grid:</strong> the radio’s band grid stops at 7199 kHz, the European limit. In Brazil the band goes up to 7300: tune by hand.</li>
@@ -184,7 +223,7 @@
 </ul>
 <h3 id="brasil--amateur-radio-and-citizens-band">Amateur radio and citizens band</h3>
 <ul>
-<li><strong>Amateur radio.</strong> Anatel Resolution No. 697/2018 allocates to the service, among others, the bands from 1800 to 2000, 3500 to 4000, 7000 to 7300, 14000 to 14350, 18068 to 18168, 21000 to 21450, 24890 to 24990 and 28000 to 29700 kHz, and those from 50 to 54, 144 to 148 and 220 to 225 MHz.</li>
+<li><strong>Amateur radio.</strong> The bands are allocated in the PDFF, and the limits of each license class are in Anatel Act No. 926/2024. They repeat those of Resolution No. 697/2018, repealed in 2023 by Resolution No. 759. Among others: from 1800 to 2000, 3500 to 4000, 7000 to 7300, 14000 to 14350, 18068 to 18168, 21000 to 21450, 24890 to 24990 and 28000 to 29700 kHz, and from 50 to 54, 144 to 148 and 220 to 225 MHz. Act No. 3,448/2026 covers the exams and the operation of stations. On just listening, see <a href="../brasil/#brasil--listening">Listening</a>.</li>
 <li><strong>Citizens band.</strong> The channel plan of the old Resolution No. 444/2006, now repealed, went from 26.960 to 27.860 MHz, with 80 channels. The channel numbers are still in use.</li>
 </ul>
 <h3 id="brasil--listening">Listening</h3>
@@ -230,7 +269,12 @@
 <li class="so-link"><a href="https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680" target="_blank" rel="noopener noreferrer">Anatel — Resolution No. 680/2017, restricted radiation</a></li>
 <li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448" target="_blank" rel="noopener noreferrer">Anatel — Act No. 14,448/2017, restricted radiation requirements</a></li>
 <li class="so-link"><a href="https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/" target="_blank" rel="noopener noreferrer">Teletime — PDFF published by Anatel on July 13, 2026</a></li>
-<li class="so-link"><a href="https://www.radioamador.com/anatel/resolucao697.pdf" target="_blank" rel="noopener noreferrer">Anatel — Resolution No. 697/2018, amateur radio bands (copy at radioamador.com)</a></li>
+<li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/index.php/component/content/article?id=1157" target="_blank" rel="noopener noreferrer">Anatel — Resolution No. 697/2018, amateur radio bands, repealed in 2023</a></li>
+<li class="so-link"><a href="https://antenaativa.com.br/resolucao-777-radioamador/" target="_blank" rel="noopener noreferrer">Antena Ativa — the bands of Act No. 926/2024 and what changed in 2025 and 2026</a></li>
+<li class="so-link"><a href="https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-simplifica-regras-e-fortalece-o-radioamadorismo-no-brasil" target="_blank" rel="noopener noreferrer">Anatel — Act No. 3,448/2026 and the amateur radio service</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/" target="_blank" rel="noopener noreferrer">SWLing Post — Good listening from Brazil on shortwave in 2025</a></li>
+<li class="so-link"><a href="https://hqshortwaveradio.com/stations/" target="_blank" rel="noopener noreferrer">ShortwaveHQ — stations in the B-26 schedule</a></li>
+<li class="so-link"><a href="https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm" target="_blank" rel="noopener noreferrer">4X4XM — the amateur HF bands, by day and by night</a></li>
 <li class="so-link"><a href="https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/" target="_blank" rel="noopener noreferrer">Direto Legaliza — Citizens band: channels and rules at Anatel</a></li>
 <li class="so-link"><a href="https://en.wikipedia.org/wiki/Airband" target="_blank" rel="noopener noreferrer">Airband (Wikipedia) — air band, channels and modulation</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, release notes</a></li>
@@ -245,7 +289,7 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 148 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
+      <p>18 pages · 154 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>

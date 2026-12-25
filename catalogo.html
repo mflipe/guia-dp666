@@ -1533,10 +1533,10 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 }
 .home-radio .f3-home { height: clamp(210px, 32vw, 330px); }
 .f3-capa { display: block; width: 100%; height: 100%; object-fit: contain; }
-.f3-girar { position: absolute; top: 10px; right: 10px; padding: 7px 12px; font-size: 0.82rem; }
+.f3-girar { position: absolute; bottom: 10px; right: 10px;   /* embaixo: em cima, encostava em Seu rádio */ padding: 7px 12px; font-size: 0.82rem; }
 .f3-home .f3-capa { cursor: pointer; }
 @media (max-width: 420px) {
-  .f3-girar { top: 8px; right: 8px; padding: 6px 10px; font-size: 0.78rem; }
+  .f3-girar { bottom: 6px; right: 6px; padding: 6px 10px; font-size: 0.78rem; }
 }
 /* o fundo do palco é claro nos dois temas, então a dica usa tinta escura fixa */
 .f3-dica { position: absolute; top: 10px; right: 12px; font-size: 0.8rem; font-weight: 500; color: var(--stage-ink); pointer-events: none; transition: opacity 0.4s; }
@@ -1557,7 +1557,7 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 }
 .tela-titulo .f3-home { height: clamp(150px, 40vw, 330px); }
 /* na tela de título o rádio flutua sobre o fundo; o palco claro volta quando o 3D abre */
-#page-inicio .tela-titulo .f3-home:not(:has(canvas)) { background: transparent; box-shadow: none; }
+#page-inicio .tela-titulo .f3-home:not(:has(canvas)) { background: transparent; box-shadow: none; overflow: visible; }   /* sem o 3D, nada corta a sombra do botão */
 @media (min-width: 760px) {
   .tela-titulo .f3-home { height: clamp(220px, 26vw, 330px); }
 }
@@ -1760,6 +1760,9 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   .aj-bar, .ck-head { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
   .aj-chips { display: flex; gap: 6px; margin: 10px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
   .aj-chips::-webkit-scrollbar { display: none; }
+  .aj-filtro { flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }   /* uma linha só; o que não cabe rola */
+  .aj-filtro::-webkit-scrollbar { display: none; }
+  .aj-filtro button { flex: none; }
   .aj-chips a { display: inline-flex; gap: 6px; flex: none; padding: 6px 12px; background: var(--surface); color: var(--ink); font-size: 0.84rem; text-decoration: none; scroll-snap-align: start; border: 1px solid var(--rule); border-radius: 4px; }
   .aj-chips a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 }
@@ -2031,6 +2034,8 @@ body.pausado .app { transform: scale(0.96); }
 .tt-sub { font: 600 clamp(1.1rem, 4.2vw, 1.45rem)/1.2 var(--font-display); letter-spacing: 0.03em; color: var(--text); text-shadow: none; }
 .tt-nome .lead { margin: 12px auto 0; max-width: 46ch; font-size: 0.95rem; color: var(--muted); }
 .tt-comecar { margin: 16px 0 0; }   /* o atalho para quem acabou de receber o rádio */
+.tt-novo { margin: 12px 0 0; font-size: 0.92rem; }   /* a novidade mais importante, em uma linha */
+.tt-novo a { display: inline-block; padding-block: 4px; }
 .tt-menu { margin: 14px -12px 0; }
 .tt-foco { display: none; }
 .tf-titulo { margin: 0; font: 600 1.7rem/1.2 var(--font-display); letter-spacing: 0.02em; color: var(--accent); }
@@ -2076,6 +2081,9 @@ body.no-titulo.titulo-visivel .sintonia, body.pausado .sintonia { opacity: 0; tr
 /* ---------- layout/cartao.css ---------- */
 /* o nome da seção, como o nome da área num jogo: aparece ao entrar nela e some sozinho */
 .cartao { position: fixed; z-index: 55; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); height: 34px; padding: 0 14px; border-radius: 17px; background: var(--hud-bg); box-shadow: inset 0 0 0 1px var(--hud-edge); color: var(--hud-ink); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -8px); transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (max-width: 900px) {
+  .prose :is(h2, h3) { scroll-margin-top: calc(var(--topbar-h, 0px) + 64px); }   /* o título levado por um link fica abaixo do nome da seção */
+}
 .cartao.on { opacity: 1; transform: translate(-50%, 0); }
 .cartao-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 600 0.875rem var(--font-display); letter-spacing: 0.02em; }
 .cartao-n { flex: none; font-size: 0.78125rem; font-variant-numeric: tabular-nums; color: var(--hud-muted); }
@@ -2145,7 +2153,7 @@ body.leitura { --topbar-h: 64px; }   /* os títulos levados por um link param ab
 body.leitura { padding-top: 0; }   /* a área segura de cima fica na barra (.le-topo), que já desvia dela */
 body.guia-completo { padding-top: env(safe-area-inset-top, 0px); }   /* o guia completo não tem a barra */
 body.leitura .main { padding-bottom: 64px; }
-.le-aviso { max-width: 68ch; margin: 0 0 28px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent-mark); color: var(--muted); }
+.le-aviso { max-width: 68ch; margin: 0 0 20px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent-mark); color: var(--muted); }
 .le-ferramenta { max-width: 68ch; margin: 16px 0 28px; }
 .le-ferramenta p { margin: 0; }
 .le-ajustes { margin: 0 0 8px; }
@@ -2157,6 +2165,37 @@ body.leitura .main { padding-bottom: 64px; }
 .le-paginas ul { margin: 0; padding: 0; list-style: none; columns: 2 15rem; column-gap: 32px; }
 .le-paginas li { padding: 6px 0; break-inside: avoid; }
 .le-paginas a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
+/* o índice da página e o botão de imprimir: no celular, uma faixa acima do texto; na tela larga, uma coluna ao lado */
+.le-util { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin: 0 0 28px; }
+.le-util .le-imprimir-p { margin: 0; }
+.le-indice { flex: 1 1 16rem; min-width: 0; }
+.le-indice summary { min-height: 44px; display: flex; align-items: center; gap: 10px; width: fit-content; font: 600 1rem var(--font-display); letter-spacing: 0.02em; color: var(--ink); cursor: pointer; }
+.le-indice summary::before { content: ""; width: 9px; height: 11px; background: var(--accent-mark); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform 0.2s ease; }
+.le-indice details[open] > summary::before { transform: rotate(90deg); }
+.le-indice summary::-webkit-details-marker { display: none; }
+.le-indice summary span { font: 400 0.84rem var(--font-sans); letter-spacing: 0; color: var(--muted); }
+.le-indice summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.le-indice ol { margin: 0; padding: 0 0 8px; list-style: none; }
+.le-indice li a { display: block; padding: 10px 0; border-top: 1px solid var(--rule); color: var(--text); text-decoration: none; }
+.le-indice li.le-sub a { padding-left: 16px; font-size: 0.94rem; }
+@media (hover: hover) {
+  .le-indice li a:hover { color: var(--accent); }
+}
+@media (min-width: 1180px) {
+  body.leitura:not(.guia-completo) .main { max-width: calc(var(--wrap) + 360px); }
+  body.leitura:not(.guia-completo) .page { display: grid; grid-template-columns: minmax(0, var(--wrap)) 248px; column-gap: 48px; align-items: start; }
+  body.leitura:not(.guia-completo) .page > * { grid-column: 1; min-width: 0; }
+  body.leitura:not(.guia-completo) .page > .le-util { grid-column: 2; grid-row: 1 / span 6; position: sticky; top: calc(var(--topbar-h) + 28px); display: grid; gap: 12px; max-height: calc(100vh - var(--topbar-h) - 56px); overflow-y: auto; margin: 0; }
+  .le-indice li a { padding: 6px 0; font-size: 0.9rem; }
+}
+/* a página de erro (404.html) */
+.e4 { max-width: 68ch; margin: 48px 0 0; }
+.e4 h1 { font: 700 clamp(1.7rem, 6vw, 2.2rem)/1.15 var(--font-display); letter-spacing: 0.02em; color: var(--ink); }
+.e4 + .e4 { padding-top: 32px; border-top: 1px solid var(--rule); }
+.e4 ul { margin: 24px 0 0; padding: 0; list-style: none; columns: 2 15rem; column-gap: 32px; }
+.e4 li { break-inside: avoid; }
+.e4 li a, .e4-talvez a { display: inline-block; padding-block: 11px; }
+.e4-talvez { font-size: 1.1rem; }
 /* no celular a barra rola com a página, numa linha só: o nome encolhe para DP-666 */
 @media (max-width: 640px) {
   body.leitura { --topbar-h: 0px; }
@@ -2175,7 +2214,7 @@ body.leitura .main { padding-bottom: 64px; }
 .gc-secao { margin-top: 64px; }
 .gc-secao > h1 { font: 700 1.9rem/1.15 var(--font-display); margin: 4px 0 18px; }
 @media print {
-  .le-topo, .le-aviso, .le-paginas, .le-imprimir-p, .proximo { display: none; }
+  .le-topo, .le-aviso, .le-paginas, .le-util, .le-imprimir-p, .proximo { display: none; }
   .gc-secao { break-before: page; margin-top: 0; }
   .prose a { color: inherit; }
 }
@@ -2234,6 +2273,7 @@ body.leitura .main { padding-bottom: 64px; }
 /* a barra das páginas de leitura vira uma cápsula que flutua no alto, como a barra do Safari no iOS 26 */
 .le-topo { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(calc(100% - 24px), calc(var(--wrap) + 48px)); margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0; padding-top: 0; border: 0; border-radius: 26px; }
 .le-topo-in { max-width: none; padding: 6px 6px 6px 20px; }
+@media (min-width: 1180px) { .le-topo { width: min(calc(100% - 24px), calc(var(--wrap) + 344px)); } }   /* da largura do texto com o índice ao lado */
 @media (max-width: 640px) { .le-topo { top: auto; } }   /* no celular a barra rola com a página: o top só deslocaria */
 .le-topo :is(.lang, .le-abrir) { border-radius: 20px; }
 
@@ -2283,6 +2323,7 @@ td.so-link > a { display: inline-block; padding-block: 4.5px; margin-block: -4.5
   li.so-link > a { padding-block: 12.5px; }
   td.so-link > a { padding-block: 13.5px; margin-block: -13.5px; min-inline-size: 44px; }   /* nomes curtos, como "Início" */
   .refs .ref-title { padding-block: 8.5px; }
+  .tt-novo a { padding-block: 10.5px; }
 
   .profile-chip, .tema-btn, .vidro-btn, .radio-btn, .btn-solid, .btn-ghost, .v3-open, .chip-btn, .aj-filtro button,
   .aj-more, .sec-mais, .prox-volta a, .aj-chips a { min-height: 44px; }
