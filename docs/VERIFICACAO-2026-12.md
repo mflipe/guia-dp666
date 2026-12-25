@@ -214,5 +214,5 @@ notas do lançamento (página da release v300, 23/12/2026); Radio World (23/12/2
 - SMA fêmea com RP-SMA macho não faz contato: Oscar Liang e a página SMA da Wikipedia.
 - Segurança: 3 m da rede, sem chuva, vento ou raios e fora do padrão de energia: Cemig, na Agência Minas. Desconectar antes da tempestade e não mexer no cabo durante os trovões: Canal Rural, com a orientação da Defesa Civil. O diodo D4 da entrada, só contra estática: esquema V2.5.3.
 - A figura "Qual antena serve para cada faixa" é um resumo dessas fontes, não uma medição. A legenda diz isso.
-- Os nove desenhos são próprios (`site/antenas.py`). O rádio aparece como uma caixa genérica.
+- As nove ilustrações são próprias, desenhadas em código (`site/antenas.py` e `site/isometrico.py`). O rádio é um portátil genérico, que não reproduz o DP-666. Só as medidas da telescópica estão em escala; casa, móveis e aros são ilustrativos.
 - "Preciso modificar o rádio?": lido no código da v3.0.0. `hasSAM()` e `hasToneFilter()` valem para os patches 102 e 205; `setSSBAGC()` só tem efeito no 205; `fullsearchrds` pede o 205; o patch é carregado a cada partida.

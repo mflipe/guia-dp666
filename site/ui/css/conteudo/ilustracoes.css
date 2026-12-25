@@ -1,0 +1,83 @@
+/* ilustrações da página Antenas (antenas.py e isometrico.py). O que está na cor de destaque é a antena; o resto é
+   tinta diluída no fundo, em três tons por material: 1 em cima, 2 à esquerda, 3 à direita */
+.figure svg.ant { max-width: 520px; margin-inline: auto; }
+
+/* materiais */
+.i-p1 { fill: light-dark(color-mix(in srgb, var(--ink) 16%, var(--surface)), color-mix(in srgb, var(--ink) 34%, var(--surface))); }   /* parede */
+.i-p2 { fill: light-dark(color-mix(in srgb, var(--ink) 4%, var(--surface)), color-mix(in srgb, var(--ink) 17%, var(--surface))); }
+.i-p3 { fill: light-dark(color-mix(in srgb, var(--ink) 9%, var(--surface)), color-mix(in srgb, var(--ink) 11%, var(--surface))); }
+.i-f1 { fill: light-dark(color-mix(in srgb, var(--ink) 13%, var(--surface)), color-mix(in srgb, var(--ink) 8%, var(--surface))); }   /* piso */
+.i-f2 { fill: light-dark(color-mix(in srgb, var(--ink) 24%, var(--surface)), color-mix(in srgb, var(--ink) 5%, var(--surface))); }
+.i-f3 { fill: light-dark(color-mix(in srgb, var(--ink) 30%, var(--surface)), color-mix(in srgb, var(--ink) 3%, var(--surface))); }
+.i-w1 { fill: light-dark(color-mix(in srgb, var(--ink) 22%, var(--surface)), color-mix(in srgb, var(--ink) 40%, var(--surface))); }   /* móvel */
+.i-w2 { fill: light-dark(color-mix(in srgb, var(--ink) 34%, var(--surface)), color-mix(in srgb, var(--ink) 30%, var(--surface))); }
+.i-w3 { fill: light-dark(color-mix(in srgb, var(--ink) 44%, var(--surface)), color-mix(in srgb, var(--ink) 21%, var(--surface))); }
+.i-e1 { fill: light-dark(color-mix(in srgb, var(--ink) 62%, var(--surface)), color-mix(in srgb, var(--ink) 62%, var(--surface))); }   /* aparelho */
+.i-e2 { fill: light-dark(color-mix(in srgb, var(--ink) 78%, var(--surface)), color-mix(in srgb, var(--ink) 48%, var(--surface))); }
+.i-e3 { fill: light-dark(color-mix(in srgb, var(--ink) 90%, var(--surface)), color-mix(in srgb, var(--ink) 37%, var(--surface))); }
+.i-a1 { fill: color-mix(in srgb, var(--accent) 62%, #fff); }   /* antena */
+.i-a2 { fill: var(--accent); }
+.i-a3 { fill: color-mix(in srgb, var(--accent) 72%, #000); }
+.i-m1 { fill: light-dark(color-mix(in srgb, var(--ink) 18%, #fff), color-mix(in srgb, var(--ink) 88%, #fff)); }   /* metal */
+.i-m2 { fill: light-dark(color-mix(in srgb, var(--ink) 38%, #fff), color-mix(in srgb, var(--ink) 66%, #000)); }
+.i-m3 { fill: light-dark(color-mix(in srgb, var(--ink) 58%, #fff), color-mix(in srgb, var(--ink) 46%, #000)); }
+.i-g1, .i-g2, .i-g3 { fill: light-dark(color-mix(in srgb, var(--note) 20%, var(--surface)), color-mix(in srgb, var(--note) 34%, var(--surface))); }   /* vidro */
+.i-luz { fill: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.09)); }
+.i-porta { fill: light-dark(color-mix(in srgb, var(--note) 26%, transparent), color-mix(in srgb, var(--note) 32%, transparent)); }
+.i-tela { fill: var(--accent-soft); stroke: color-mix(in srgb, var(--accent) 60%, #000); stroke-width: 0.6; }
+.i-furo { fill: light-dark(color-mix(in srgb, var(--ink) 92%, #000), #05070b); }
+.i-branco { fill: light-dark(#fff, color-mix(in srgb, var(--ink) 92%, #fff)); }
+.i-b { stroke: light-dark(color-mix(in srgb, var(--ink) 58%, var(--surface)), color-mix(in srgb, var(--bg) 70%, #000)); stroke-width: 0.8; stroke-linejoin: round; }
+.i-fio { fill: none; stroke: light-dark(color-mix(in srgb, var(--ink) 50%, var(--surface)), color-mix(in srgb, var(--ink) 40%, var(--surface))); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+.i-telha { fill: none; stroke: light-dark(color-mix(in srgb, var(--ink) 50%, var(--surface)), color-mix(in srgb, var(--ink) 16%, var(--surface))); stroke-width: 0.8; }
+.i-sombra { fill: light-dark(rgb(15 20 28 / 0.13), rgb(0 0 0 / 0.3)); }
+.i-lobo { fill: var(--accent); opacity: 0.2; }
+.i-lobo-b { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.i-chao { fill: none; stroke: var(--rule); stroke-width: 1; }
+.i-morro { fill: light-dark(color-mix(in srgb, var(--ink) 10%, var(--surface)), color-mix(in srgb, var(--ink) 9%, var(--surface))); }
+.i-torre { fill: none; stroke: light-dark(color-mix(in srgb, var(--ink) 70%, var(--surface)), color-mix(in srgb, var(--ink) 62%, var(--surface))); stroke-width: 1.1; stroke-linejoin: round; }
+.i-onda { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+.i-ruido { fill: none; stroke: var(--warn); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* tubos: contorno, corpo e brilho */
+.ant [class^="i-t"]:not(.i-tela) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.i-ta0 { stroke: color-mix(in srgb, var(--accent) 50%, #000); }
+.i-ta1 { stroke: var(--accent); }
+.i-ta2 { stroke: color-mix(in srgb, var(--accent) 40%, #fff); }
+.i-tm0 { stroke: light-dark(color-mix(in srgb, var(--ink) 80%, #fff), #05070b); }
+.i-tm1 { stroke: light-dark(color-mix(in srgb, var(--ink) 40%, #fff), color-mix(in srgb, var(--ink) 58%, #000)); }
+.i-tm2 { stroke: light-dark(#fff, color-mix(in srgb, var(--ink) 90%, #fff)); }
+.i-tc0 { stroke: light-dark(color-mix(in srgb, var(--ink) 95%, #000), #05070b); }
+.i-tc1 { stroke: light-dark(color-mix(in srgb, var(--ink) 76%, #fff), color-mix(in srgb, var(--ink) 34%, var(--surface))); }
+.i-tc2 { stroke: light-dark(color-mix(in srgb, var(--ink) 40%, #fff), color-mix(in srgb, var(--ink) 62%, var(--surface))); }
+
+.i-reto { stroke-linecap: butt !important; }
+.i-falta { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 3 3; }
+
+.i-anel { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.i-certo { fill: none; stroke: var(--surface); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* letras e linhas de chamada: um halo do fundo separa o texto do desenho */
+.i-r { font: 600 12.5px var(--font-sans); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3.6px; stroke-linejoin: round; }
+.i-s { font: 400 12px var(--font-sans); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 3.6px; stroke-linejoin: round; }
+.i-n { font: 700 13px var(--font-sans); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3.6px; stroke-linejoin: round; }
+.i-guia { fill: none; stroke: var(--muted); stroke-width: 1; }
+.i-ponta { fill: var(--muted); }
+.i-regua { stroke: var(--rule); stroke-width: 1; }
+.i-lente { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+.i-ok { fill: none; stroke: var(--ok); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.i-nao { fill: none; stroke: var(--danger); stroke-width: 3.4; stroke-linecap: round; }
+
+/* no celular o desenho ocupa a largura; no computador e no papel, fica ao lado do texto */
+.figure-ant .figure-body { padding: 12px; }
+@media (max-width: 480px) { .figure-ant .figure-body { padding: 8px 6px; } }
+@media (min-width: 1024px), print {
+  .figure-ant { float: right; clear: right; width: 412px; margin: 6px 0 24px 34px; }
+  .prose:has(.figure-ant) > :is(h2, h3, .table-wrap) { clear: both; }
+}
+@media print {
+  .figure-ant { width: 330px; margin: 4px 0 14px 24px; break-inside: avoid; }
+  /* o título pede o espaço do desenho que vem ao lado, para não ficar sozinho no pé da folha */
+  .prose:has(.figure-ant) > h2 { break-inside: avoid; }
+  .prose:has(.figure-ant) > h2::after { content: ""; display: block; height: 340px; margin-bottom: -340px; }
+}

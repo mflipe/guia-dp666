@@ -30,7 +30,7 @@ UI = pathlib.Path(__file__).parent / "ui"
 CAMADAS = {
     "tokens": ["tokens"],                       # cores, fontes e medidas dos dois temas
     "base": ["base"],                           # elementos do HTML, foco, seleção, utilitários
-    "conteudo": ["cabecalho", "prosa", "figuras", "tabelas", "blocos", "diagramas", "inicio"],
+    "conteudo": ["cabecalho", "prosa", "figuras", "tabelas", "blocos", "diagramas", "ilustracoes", "inicio"],
     "componentes": ["icones", "perfil", "tema", "radio", "botoes", "busca"],
     "ferramentas": ["visualizador-3d", "ferramentas", "simulador", "explorador", "assistente", "placa", "checklist", "codigos"],
     "layout": ["menu", "app", "titulo", "sintonia", "cartao", "mapa", "lado", "proximo", "leitura", "vidro"],
@@ -47,7 +47,16 @@ def folha(camada, arquivo):
     return texto + "\n" + tema.css() if (camada, arquivo) == ("tokens", "tokens") else texto
 
 
+def conferir():
+    """Um arquivo de estilo novo que ninguém pôs em CAMADAS não entraria no site, sem aviso nenhum."""
+    fora = [f"{d}/{f.name}" for d in CAMADAS if d != "tokens" for f in sorted((UI / "css" / d).glob("*.css"))
+            if f.stem not in CAMADAS[d] and (d, f.stem) != ("base", "fontes")]
+    if fora:
+        raise SystemExit("Estilos fora de CAMADAS, em layout.py: " + ", ".join(fora))
+
+
 def css():
+    conferir()
     # as @font-face ficam fora das camadas, antes delas (ui/css/base/fontes.css)
     partes = [ler("css/base/fontes.css").rstrip(), "@layer " + ", ".join(CAMADAS) + ";"]
     for camada, arquivos in CAMADAS.items():
