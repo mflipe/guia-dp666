@@ -1,11 +1,11 @@
-# Uma vez por mês (e quando alguém pedir): confere os links das fontes do guia e procura versão nova dos firmwares
+# Toda segunda-feira (e quando alguém pedir): confere os links das fontes do guia e procura versão nova dos firmwares
 # (a linha oficial do PE5PVB no GitHub e o Megatron na página da DEEPELEC). Se achar algo, abre um aviso (issue) no
 # repositório, ou comenta no aviso que já está aberto.
-name: Verificação mensal
+name: Verificação semanal
 
 on:
   schedule:
-    - cron: "23 11 3 * *"   # dia 3, 8h23 em Brasília
+    - cron: "23 11 * * 1"   # segunda-feira, 8h23 em Brasília
   workflow_dispatch:
 
 permissions:
@@ -37,9 +37,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          titulo="Verificação mensal: links e firmware"
+          titulo="Verificação semanal: links e firmware"
           numero="$(gh issue list --state open --search "\"$titulo\" in:title" --json number --jq '.[0].number // empty')"
-          if [ -n "$numero" ]; then
+          ultimo="$([ -n "$numero" ] && gh issue view "$numero" --json body,comments --jq '(.comments[-1].body // .body)' || true)"
+          if [ -n "$numero" ] && [ "$ultimo" = "$(cat problemas.md)" ]; then
+            echo "Nada mudou desde o último aviso (#$numero)."
+          elif [ -n "$numero" ]; then
             gh issue comment "$numero" --body-file problemas.md
           else
             gh issue create --title "$titulo" --body-file problemas.md

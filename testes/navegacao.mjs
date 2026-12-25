@@ -68,6 +68,24 @@ export async function rodar(url) {
     r.ok(`${nome}: o resultado fecha o menu e abre uma página`, await p.evaluate(() => document.getElementById('menu').hidden && !!document.querySelector('article.page:not([hidden])')), alvo);
   }
 
+  // perguntas de gente comum: a resposta aparece entre os três primeiros resultados
+  for (const [lingua, casos] of [['', [['ssb', 'primeira escuta em SSB'], ['hora errada', 'Hora adiantada'], ['não liga', 'O rádio não liga'], ['lock', 'LOCK'], ['travado', 'LOCK'],
+    ['sparkelec', 'Clones'], ['atualizar', 'gravação'], ['tela virada', 'Tela virada'], ['avião', 'aviação'], ['radioamador', 'radioamador'], ['sem som', 'Sem som mesmo com sinal'],
+    ['como comprar', 'Preços'], ['desenfase', 'Desênfase FM'], ['resetar', 'fábrica'], ['trocar firmware', 'Firmwares'], ['bateria', 'ateria']]],
+  ['en/', [['ssb', 'first SSB session'], ['wrong time', 'Time 8 hours ahead'], ['won’t turn on', 'won’t turn on'], ['lock', 'LOCK'], ['update firmware', 'Firmware: Megatron'], ['plane', 'aviation'],
+    ['fake', 'Clones'], ['no sound', 'No sound'], ['upside down', 'pside'], ['buy', 'Prices']]]]) {
+    await p.goto('about:blank'); await p.goto(url + lingua + '#uso', { waitUntil: 'networkidle0' });
+    await p.click('#sintonia'); await sleep(500);
+    const erradas = [];
+    for (const [pergunta, resposta] of casos) {
+      await p.$eval('#q', (i, v) => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); }, pergunta); await sleep(200);
+      const tres = await p.$$eval('#results .r-path', (a) => a.slice(0, 3).map((x) => x.textContent));
+      if (!tres.some((x) => x.toLowerCase().includes(resposta.toLowerCase()))) erradas.push(`${pergunta}: ${tres.join(' | ') || 'nada'}`);
+    }
+    r.ok(`${lingua || 'pt'}: a busca responde a ${casos.length} perguntas comuns entre os três primeiros resultados`, !erradas.length, erradas);
+    await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); await sleep(300);
+  }
+
   // endereços antigos
   await p.setViewport(COMPUTADOR);
   for (const [antiga, nova] of [['ajuda', 'problemas'], ['menus', 'ajustes'], ['placa', 'hardware'], ['/uso', 'uso'], ['Backup/', 'backup']]) {

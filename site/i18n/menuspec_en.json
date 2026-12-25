@@ -228,5 +228,7 @@
  "de 66 a 108 MHz.": "66 to 108 MHz.",
  "de −50 a +15 dB.": "−50 to +15 dB.",
  "o nome é Tamanho padrão da etapa AM (MW default stepsize).": "the name is MW default stepsize.",
- "não age no DP-666.": "it does nothing on the DP-666."
+ "não age no DP-666.": "it does nothing on the DP-666.",
+ "Clock, Debug info e Frequency name color": "Clock, Debug info and Frequency name color",
+ "Developer mode e Manage my data": "Developer mode and Manage my data"
 }

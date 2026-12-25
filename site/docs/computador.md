@@ -76,7 +76,7 @@ Os outros ajustes de recepção que o XDR-GTK controla, como AGC, deênfase e so
 - **Driver no Windows:** dentro do rádio, um chip CH340 faz a ponte entre o USB e o processador. O Windows Update costuma instalar o driver sozinho. Se não instalar, use o [driver CH340 da DEEPELEC](https://www.deepelec.com/files/dp-666/CH341SER.zip). O rádio aparece no Gerenciador de Dispositivos, em Portas (COM e LPT), como "USB-SERIAL CH340" seguido do número da porta, como COM5. Anote esse número.
 - **Driver no Mac e no Linux:** o Linux já traz o driver, e a porta aparece como /dev/ttyUSB0. O Mac também reconhece o chip sozinho, com a porta /dev/cu.usbserial seguida de um número. Se a conexão falhar no Mac, instale o [driver da WCH](https://github.com/WCHSoftGroup/ch34xser_macos) e autorize-o em Ajustes do Sistema → Privacidade e Segurança. Com ele, a porta passa a ser /dev/cu.wchusbserial seguida de um número.
 - **Som:** ligue um cabo P2–P2 da saída de fone do rádio à entrada de linha do computador, ou a uma placa de som USB. Prefira entrada estéreo: muitas placas USB baratas só têm entrada de microfone mono, e o som chega mono.
-- **Wi-Fi:** só funcionam redes de 2,4 GHz, e o rádio e o computador precisam estar na mesma rede. Para pôr o rádio na rede, use o teclado na tela ou o navegador: conecte-se à rede `ESP_…` do rádio e abra http://192.168.4.1. O Mod17 guarda até 3 redes. O IP do rádio aparece no Mod17 em Other settings → System information e, na linha oficial, ao lado de Wi-Fi ativo, no grupo Conectividade e relógio.
+- **Wi-Fi:** só funcionam redes de 2,4 GHz, e o rádio e o computador precisam estar na mesma rede. Para pôr o rádio na rede, use o teclado na tela ou o navegador: conecte-se à rede `ESP_…` do rádio e abra http://192.168.4.1. Na linha oficial v3.0, essa página também aceita um IP fixo, em Opções. O Mod17 guarda até 3 redes. O IP do rádio aparece no Mod17 em Other settings → System information e, na linha oficial, ao lado de Wi-Fi ativo, no grupo Conectividade e relógio.
 - **Bateria com Wi-Fi:** com o Wi-Fi ligado, o rádio não mede a bateria, e o indicador e a proteção de bateria baixa param de funcionar. Pelo cabo, com o Wi-Fi desligado, isso não acontece. Se o Wi-Fi é só para acertar a hora, use Wi-Fi auto disconnect em After time sync.
 - **Um programa por vez:** o rádio atende um programa de cada vez. Para usar o XDR-GTK e o RDS Spy juntos, ligue o RDS Spy pelo XDR-GTK, como explicado abaixo.
 - **Menu fechado:** com o menu aberto, o rádio ignora os comandos do computador.
@@ -107,6 +107,8 @@ No Mod17, o controle remoto usa o protocolo do XDR-GTK, pelo Wi-Fi (porta TCP 73
 | apagar a tela durante a sessão (Screen off on XDRGTK) | mais de um programa ao mesmo tempo |
 
 O rádio também envia em tempo real o sinal, o estéreo, o multipercurso, o C/N e todo o RDS.
+
+**Na linha oficial v3.0:** pelo computador, dá para mudar a frequência, inclusive no VHF, se o rádio já estiver nessa faixa. O modo (SSB, CW, NFM) só muda no próprio rádio: o protocolo do XDR-GTK não tem comando para isso no código da v3.0.0. Se você troca de emissora no knob, os programas agora acompanham.
 
 ## XDR-GTK
 
@@ -179,7 +181,7 @@ Não encontramos uma página oficial do StationList. Os dados acima vêm do cód
 
 ## Logbook, memórias e hora
 
-**Linha oficial pelo Wi-Fi:** com o rádio na rede, abra no navegador o IP do rádio, como http://192.168.0.31, ou http://tef.local. A página mostra o logbook, com as emissoras que você registrou segurando o encoder (veja [Uso da linha oficial](#oficial--logbook)), e tem o botão Baixar livro de registro, que salva tudo num arquivo CSV para abrir em qualquer planilha.
+**Linha oficial pelo Wi-Fi:** com o rádio na rede, abra no navegador o IP do rádio, como http://192.168.0.31, ou http://tef.local. A página mostra o logbook, com as emissoras que você registrou segurando o encoder (veja [Uso da linha oficial](#oficial--logbook)), e tem o botão Baixar livro de registro, que salva tudo num arquivo CSV para abrir em qualquer planilha. Na v3.0, o CSV ganhou a coluna Long PS, com o nome longo da emissora, e o rádio também se apresenta ao roteador como `tef`: se http://tef.local não abrir, tente http://tef.
 
 **Pelo cabo, num terminal:** o terminal é um programa que manda e recebe texto pela porta do rádio. No Windows, use o PuTTY: escolha Serial, a porta COM do rádio e a velocidade do modo USB (115200 em XDRGTK, 19200 em RDS Spy). No Mac e no Linux, o comando `screen /dev/ttyUSB0 115200` faz o mesmo; troque pelo nome da sua porta. Depois digite o comando:
 

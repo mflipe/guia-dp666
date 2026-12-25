@@ -485,20 +485,52 @@
   var input = document.getElementById("q");
   var box = document.getElementById("results");
   var hits = [], sel = -1, terms = [];
+  // Palavras que a pessoa digita e o guia escreve de outro jeito. O sinônimo vale metade da palavra digitada.
+  var SINONIMOS = {
+    hora: ["relogio", "fuso"], errada: ["adiantada", "perde"], errado: ["adiantada", "perde"], virada: ["cabeca para baixo"], invertida: ["virada", "trocadas"],
+    comprar: ["precos"], falso: ["clones"], copia: ["clones"], pirata: ["clones"], original: ["clones"], sparkelec: ["clones"],
+    atualizar: ["gravar", "gravacao", "instalar"], atualizacao: ["gravar", "gravacao"], instalar: ["gravar", "gravacao"], travado: ["lock", "travados", "parada"], travou: ["travou", "lock", "parada"],
+    aviao: ["aviacao"], avioes: ["aviacao"], aeroporto: ["aviacao"], ham: ["radioamador", "amateur radio"], celular: ["iphone", "android"], resetar: ["fabrica"], reset: ["fabrica", "factory"],
+    carregar: ["carga"], carregando: ["carga"], mudo: ["sem som"], pc: ["computador", "computer"],
+    time: ["clock"], wrong: ["ahead", "lost"], upside: ["rotates"], buy: ["prices"], fake: ["clones"], copy: ["clones"], update: ["flashing", "flash"], install: ["flashing"],
+    frozen: ["stuck", "locked"], stuck: ["lock"], plane: ["aviation"], airplane: ["aviation"], airband: ["aviation"], phone: ["iphone", "android"], mute: ["sound"], charge: ["charging"]
+  };
+  // palavras que não ajudam a achar nada quando há outras na busca
+  var VAZIAS = / (de|da|do|das|dos|os|as|em|na|com|para|por|que|um|uma|meu|minha|como|the|of|to|in|on|an|my|is|how|and|for|with) /;
+  function padroes(t) {
+    var e = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return [new RegExp("(^|[^a-z0-9])" + e + "(?=$|[^a-z0-9])"), new RegExp("(^|[^a-z0-9])" + e)];
+  }
+  // 3: a palavra inteira; 2: o começo de uma palavra; 1: um pedaço no meio (lock em clock)
+  function casa(texto, p, t) { return texto.indexOf(t) < 0 ? 0 : p[0].test(texto) ? 3 : p[1].test(texto) ? 2 : 1; }
   function find(q) {
-    terms = norm(q).split(/\s+/).filter(function (t) { return t.length > 1; });
-    if (!terms.length) return [];
+    var nq = norm(q).trim(), dig = nq.split(/\s+/).filter(function (t) { return t.length > 1; });
+    var uteis = dig.filter(function (t) { return !VAZIAS.test(" " + t + " "); });
+    if (uteis.length) dig = uteis;
+    if (!dig.length) { terms = []; return []; }
+    var grupos = dig.map(function (t) {
+      return [[t, 1]].concat((SINONIMOS[t] || []).map(function (x) { return [x, 0.5]; })).map(function (x) { return { t: x[0], p: padroes(x[0]), peso: x[1] }; });
+    });
+    terms = [].concat.apply([], grupos.map(function (g) { return g.map(function (x) { return x.t; }); }));
     var res = [];
     DATA.forEach(function (d) {
-      var score = 0;
-      for (var i = 0; i < terms.length; i++) {
-        var t = terms[i], inT = d.nt.indexOf(t) !== -1, inH = d.nh.indexOf(t) !== -1, inP = d.np.indexOf(t) !== -1;
-        if (!inT && !inH && !inP) return;
-        score += (inH ? 6 : 0) + (inP ? 3 : 0) + (inT ? 1 : 0);
-      }
-      res.push({ d: d, s: score });
+      var score = 0, achou = 0;
+      grupos.forEach(function (g) {
+        var melhor = 0;
+        g.forEach(function (x) { melhor = Math.max(melhor, x.peso * (3 * casa(d.nh, x.p, x.t) + casa(d.np, x.p, x.t) + casa(d.nt, x.p, x.t))); });
+        if (melhor) achou++;
+        score += melhor;
+      });
+      if (!achou) return;
+      if (dig.length > 1) score += (d.nh.indexOf(nq) >= 0 ? 8 : 0) + (d.nt.indexOf(nq) >= 0 ? 3 : 0);   // a frase como foi digitada
+      if (/^ajuda--/.test(d.id) && score >= 3) score += 3;   // o assistente de problemas responde perguntas
+      if (/--(fontes|sources)$/.test(d.id) || d.r === "fontes") score *= 0.3; else if (d.r === "atualizacoes") score *= 0.5;
+      res.push({ d: d, s: score, n: achou });
     });
-    res.sort(function (a, b) { return b.s - a.s; });
+    // com todas as palavras; se nenhum trecho tem todas, os que têm mais delas
+    var max = res.reduce(function (m, r) { return Math.max(m, r.n); }, 0);
+    res = res.filter(function (r) { return r.n === max; });
+    res.sort(function (a, b) { return b.s - a.s || a.d.h.length - b.d.h.length; });   // no empate, o título mais curto
     return res.slice(0, 12).map(function (r) { return r.d; });
   }
   function highlight(orig, normed) {

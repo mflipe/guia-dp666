@@ -492,6 +492,10 @@ def search_entries(menus, problems):
                 text = re.sub(r"<[^>]+>", "", it.get("html", ""))
                 out.append({"r": "ajustes", "p": label, "h": name, "id": it["id"], "t": f"{it.get('valores', '')} {text}".strip()})
     for c in problems:
+        # a categoria com texto próprio, como Clones ou a tela parada, também é um resultado
+        texto = " ".join(re.sub(r"<(svg|figure)\b.*?</\1>|<[^>]+>", " ", x, flags=re.S) for x in c["intro"] + c["passos"] + c["depois"])
+        if texto.strip():
+            out.append({"r": "problemas", "p": T["search_help"], "h": c["titulo"], "id": c["id"], "t": re.sub(r"\s+", " ", texto).strip()})
         for it in c["itens"]:
             out.append({"r": "problemas", "p": T["search_help"], "h": it["titulo"], "id": it["id"],
                         "t": re.sub(r"<[^>]+>", "", it["html"])})
