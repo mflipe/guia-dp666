@@ -83,7 +83,7 @@ Na v3.0, o BW curto abre uma tela com os filtros, os modos e as opções de cada
 
 ## Sua primeira escuta em SSB (v3.0)
 
-1. **Antena.** Estique a telescópica e, se puder, prenda nela alguns metros de fio, perto de uma janela e longe de carregadores e lâmpadas LED.
+1. **Antena.** Estique a telescópica e, se puder, prenda nela alguns metros de fio, perto de uma janela e longe de carregadores e lâmpadas LED. O passo a passo do fio está em [Antenas](#antenas--fio-comum).
 2. **Teste a antena em 10 MHz.** Com o BAND em SW, digite 10000 e aperte Enter, no modo AM. O Observatório Nacional, no Rio, transmite a hora nessa frequência: voz e bipes. Se ele chega, mesmo fraco, a antena serve.
 3. **Escolha a faixa pela hora.** De noite e no começo da manhã, comece em 7100 kHz (40 metros). De dia, em 14200 kHz (20 metros).
 4. **Mude o modo.** Aperte BW e escolha LSB em 40 e 80 metros, ou USB de 20 metros para cima. Marque o filtro de 2,7 kHz e vá até OK.

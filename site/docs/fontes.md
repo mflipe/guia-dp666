@@ -1,6 +1,6 @@
 # Fontes
 
-Todas as fontes citadas no guia, sem repetição (155 no total). Cada página também lista as suas no fim.
+Todas as fontes citadas no guia, sem repetição (170 no total). Cada página também lista as suas no fim.
 
 ## Datasheets dos componentes
 
@@ -83,6 +83,7 @@ Todas as fontes citadas no guia, sem repetição (155 no total). Cada página ta
 - [FMDX.org — onde comprar o Headless TEF Lite](https://fmdx.org/articles/newsletter-jul-aug-2025.php)
 - [FMDX.org — XDR-GTK](https://fmdx.org/projects/xdr-gtk.php)
 - [FMDX.org — xdrd](https://fmdx.org/projects/xdrd.php)
+- [FMDX.org — Yagi de 9 elementos e o efeito da polarização](https://pl.fmdx.org/?p=7961)
 - [FMDX.pl — XDR-GTK e o RDS Spy Link](https://pl.fmdx.org/?p=100)
 - [FMDX.pl — XDR-I2C, a modificação do Sony XDR-F1HD](https://pl.fmdx.org/?p=93)
 - [Kanto Aalto — ligação direta pela porta COM no FM-DX Webserver](https://kantoaalto.blogspot.com/2024/03/new-control-system-for-fm-receivers-fm.html)
@@ -103,11 +104,15 @@ Todas as fontes citadas no guia, sem repetição (155 no total). Cada página ta
 - [MediaSpy — The TEF Gang, sobre a versão com LNA](https://forums.mediaspy.org/t/the-tef-gang/24674?page=8)
 - [Qodosen DX-286](https://thewearify.com/?p=166272)
 - [Radiomuseum — DEEPELEC DP-666](https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html)
+- [SWLing Post — a diferença de um fio de 14 m dentro de casa, com o DX-286 (outubro de 2025)](https://swling.com/blog/2025/10/a-huge-difference/)
+- [SWLing Post — Don Moore compara a mini-whip PA0RDT e o MLA-30+, parte 1](https://swling.com/blog/2025/12/portable-antennas-for-serious-dxing-dons-field-tests-from-parks-to-the-open-road-part-1/)
+- [SWLing Post — Don Moore, parte 2: o tamanho do aro e a sobrecarga](https://swling.com/blog/2025/12/don-pushes-portable-antennas-further-loop-size-performance-and-real-world-limits-part-2/)
 - [SWLing Post — Good listening from Brazil on shortwave in 2025](https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/)
 - [SWLing Post — Major firmware update for DP-666 radios (dezembro de 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
 - [SWLing Post — o DX-286 com programas falados; nos comentários, um usuário relata ruído de aparelhos da casa na antena telescópica em MW e o chiado da tela](https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio)
 - [SWLing Post — primeiras impressões do Qodosen DX-286 (bateria 18650)](https://swling.com/blog/tag/qodosen-dx-286/)
 - [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
+- [SWLing Post — The Deepelec DP-666, com as antenas usadas nele (março de 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio)
 
 ## Normas e referências no Brasil
 
@@ -170,6 +175,16 @@ Todas as fontes citadas no guia, sem repetição (155 no total). Cada página ta
 - [Guido Schotmans — DP-666 desmontado e o erro do encoder (wijnants.info, 04/08/2025)](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)
 - [Espressif — checklist do esquema do ESP32 (atraso no CHIP_PU)](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html)
 - [Hirose U.FL — 30 ciclos de encaixe (DigiKey)](https://www.digikey.co.nz/en/ptm/h/hirose-electric/u_fl-and-w_fl-series-connectors/tutorial?slide=8)
+- [Airspy — YouLoop](https://airspy.com/youloop)
+- [OneSDR — comprimento da antena de FM](https://www.onesdr.com/fm-antenna-length-calculator/)
+- [OneSDR — comprimento do dipolo](https://www.onesdr.com/dipole-antenna-length-calculator/)
+- [Silicon Chip — Yagi de 5 elementos para FM (1998)](https://siliconchip.com.au/Issue/1998/March/Build+A+5-Element+FM+Antenna)
+- [WiMo — antenas de VHF: alcance e polarização](https://www.wimo.com/en/antennas/vhf-uhf-shf-antennas?p=7)
+- [RadioReference — comprimento seguro de fio para rádio portátil](https://forums.radioreference.com/threads/diy-safe-antenna-wire-length-for-clip-on-to-portable-sw-receiver-c-crane-cc-skywave.437578/)
+- [Cipher Machines and Cryptology — escuta de ondas curtas e a estática do fio](https://www.ciphermachinesandcryptology.com/en/swl.htm)
+- [Oscar Liang — SMA e RP-SMA](https://oscarliang.com/fpv-antenna-connectors/)
+- [Agência Minas — Cemig: segurança para instalar antena externa](https://www.agenciaminas.mg.gov.br/noticia/cemig-da-dicas-de-seguranca-para-quem-vai-instalar-antena-externa-2015)
+- [Canal Rural — por que desconectar a antena antes da tempestade](https://www.canalrural.com.br/alem-do-agro/?p=5203)
 - [SBrT 2017 — Radio Data System em Rádio Definido por Software, com a especificação de RDS da Anatel](https://biblioteca.sbrt.org.br/articlefile/573.pdf)
 - [Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (23/12/2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
 - [PPE, Observatório Nacional em 10 MHz (Shortwave DXer, 2014)](https://shortwavedxer.blogspot.com/2014/03/ppe-observatorio-nacional.html)

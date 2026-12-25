@@ -16,7 +16,7 @@ export async function rodar(url) {
     await p.setViewport(tela);
     await p.goto(url + lingua, { waitUntil: 'networkidle0' });
     const rotas = await p.$$eval('article.page', (a) => a.map((x) => x.dataset.route));
-    r.ok(`${nome}: 18 páginas no documento`, rotas.length === 18, rotas);
+    r.ok(`${nome}: 19 páginas no documento`, rotas.length === 19, rotas);
     let todas = true;
     const titulos = [];   // o título da aba de cada página: "Seção — DP-666: o guia definitivo"; no Início, o do guia
     const inicial = await p.title(), site = await p.$eval('meta[property="og:site_name"]', (m) => m.content);
@@ -70,9 +70,9 @@ export async function rodar(url) {
 
   // perguntas de gente comum: a resposta aparece entre os três primeiros resultados
   for (const [lingua, casos] of [['', [['ssb', 'primeira escuta em SSB'], ['hora errada', 'Hora adiantada'], ['não liga', 'O rádio não liga'], ['lock', 'LOCK'], ['travado', 'LOCK'],
-    ['sparkelec', 'Clones'], ['atualizar', 'gravação'], ['tela virada', 'Tela virada'], ['avião', 'aviação'], ['radioamador', 'radioamador'], ['sem som', 'Sem som mesmo com sinal'],
+    ['sparkelec', 'Clones'], ['atualizar', 'gravação'], ['tela virada', 'Tela virada'], ['avião', 'aviação'], ['qual antena', 'Qual antena'], ['modificar', 'Preciso modificar'], ['radioamador', 'radioamador'], ['sem som', 'Sem som mesmo com sinal'],
     ['como comprar', 'Preços'], ['desenfase', 'Desênfase FM'], ['resetar', 'fábrica'], ['trocar firmware', 'Firmwares'], ['bateria', 'ateria']]],
-  ['en/', [['ssb', 'first SSB session'], ['wrong time', 'Time 8 hours ahead'], ['won’t turn on', 'won’t turn on'], ['lock', 'LOCK'], ['update firmware', 'Firmware: Megatron'], ['plane', 'aviation'],
+  ['en/', [['ssb', 'first SSB session'], ['wrong time', 'Time 8 hours ahead'], ['won’t turn on', 'won’t turn on'], ['lock', 'LOCK'], ['update firmware', 'Firmware: Megatron'], ['plane', 'aviation'], ['which antenna', 'Which antenna'],
     ['fake', 'Clones'], ['no sound', 'No sound'], ['upside down', 'pside'], ['buy', 'Prices']]]]) {
     await p.goto('about:blank'); await p.goto(url + lingua + '#uso', { waitUntil: 'networkidle0' });
     await p.click('#sintonia'); await sleep(500);

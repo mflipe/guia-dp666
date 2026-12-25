@@ -81,7 +81,7 @@ The official firmware v3.0 opened bands that no DP-666 firmware used to receive.
 
 - **Where to start:** follow the step-by-step of [your first SSB session](#oficial--your-first-ssb-session-v30).
 - **What time:** 80 and 40 meters work better at night; 20 and 15, by day; 10 meters, by day and when the Sun is active.
-- **Antenna:** on shortwave, a few meters of wire away from electronics works far better than the telescopic one. On VHF the telescopic antenna is fine, at about 60 cm for aviation.
+- **Antenna:** on shortwave, a few meters of wire away from electronics works far better than the telescopic one. On VHF the telescopic antenna is fine, at about 60 cm for aviation. See [Antennas](antenas.md).
 - **VHF range:** it is line of sight. You hear the plane from far away; the tower, only near the airport.
 - **On 40 meters, leave the grid:** the radio’s band grid stops at 7199 kHz, the European limit. In Brazil the band goes up to 7300: tune by hand.
 - **What the law allows:** listening to amateur radio is free. Aviation has limits; read [Listening](#brasil--listening) first.

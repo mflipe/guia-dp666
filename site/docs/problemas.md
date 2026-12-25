@@ -46,7 +46,7 @@ Para prevenir, use Wi-Fi auto disconnect em After time sync ou deixe o Wi-Fi des
 ## Recepção
 
 - **Perda súbita de sinal e de áudio:** pode ser o cabo interno da antena solto do conector SMA. A correção é trocar o adaptador IPEX1-SMA ou ressoldar o fio central.
-- **AM fraco ou só chiado em MW e LW:** o DP-666 não tem antena interna para essas faixas. Use fio externo ou loop no SMA e teste à noite, longe de eletrônicos e carregadores.
+- **AM fraco ou só chiado em MW e LW:** o DP-666 não tem antena interna para essas faixas. Use fio externo ou loop no SMA e teste à noite, longe de eletrônicos e carregadores. Os tipos que servem estão em [Antenas](antenas.md).
 - **Apitos ou ruído em algumas frequências de FM:** interferência da tela. Use Dynamic SPI speed em Auto, tela estática, tela apagada nas buscas e brilho menor. A linha oficial chegou a fixar o SPI em 27 MHz para reduzir esse ruído. Nela, desligar o Medidor de modulação também ajuda com sinal fraco, e quem compila pode diminuir o `SPI_FREQUENCY` se o ruído aparecer perto de 90 MHz.
 - **Estações fantasmas perto de emissoras fortes:** reduza FM AGC para 87 ou 84 dBµV. Em AM, use AM ATT.
 - **Rádio pula sozinho para outra frequência:** é o AF. Desligue Use AF em DX e buscas.

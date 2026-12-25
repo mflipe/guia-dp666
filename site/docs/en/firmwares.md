@@ -28,6 +28,21 @@ Whichever you pick, make a [full backup](backup.md) first. With it, going back t
 
 **What to weigh:** the version is only days old, and there are no published tests of SSB and VHF on a DP-666 yet. The first report from an owner, on the SWLing Post, praises the new AM filters and says the rest was still to be tested. The new controls are in [Using the official firmware](oficial.md).
 
+## Do I need to modify the radio?
+
+No. Everything v3.0 brought is software: there is no need to open the radio, solder or buy a module. Flashing is done over the USB cable. The v3.0.0 code supports the V102, the DP-666’s tuner, for SSB, SAM, CW, RTTY, PSK31, narrow FM, VHF and the spectrum. Those functions are loaded into the tuner each time the radio turns on, so nothing changes in it permanently.
+
+| Feature | On the DP-666 |
+| --- | --- |
+| SSB, SAM, CW, RTTY, PSK31 and narrow FM | works without modification |
+| VHF and spectrum | works without modification; above 210.3 MHz, the code warns of gaps |
+| Shortwave station names (EiBi) | needs Wi-Fi once, to download the schedule, and the right time |
+| Station logo | depends on the station transmitting RDS2 |
+| AGC slow and AGC fast in SSB | the option appears, but only has an effect on the V205 tuner |
+| Full RDS search (FullSearch RDS) | not available: it requires the V205 |
+
+Swapping the tuner for the last two isn’t worth it. What really improves reception is the antenna: see [Antennas](antenas.md). "Works" means the code supports it; there is no published test yet of SSB and VHF quality on the DP-666.
+
 ## Megatron Mod17
 
 ### Pros
