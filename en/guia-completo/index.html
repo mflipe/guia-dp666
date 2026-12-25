@@ -30,12 +30,12 @@
 <p class="lead">Every page of the guide in one, in menu order, to print or save as PDF.</p></header>
 <p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Print or save as PDF</button>
 <a class="btn-ghost gc-pdf" href="../guia-dp666.pdf" download>Download as PDF</a></p>
-<nav class="gc-indice" aria-labelledby="gc-indice-t"><h2 id="gc-indice-t">Guide pages</h2><ol><li><a href="#primeiros-passos">First steps in 5 minutes</a></li><li><a href="#brasil">Setup for Brazil</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#uso">Using the radio</a></li><li><a href="#ajustes">Radio settings</a></li><li><a href="#computador">Computer and connectivity</a></li><li><a href="#problemas">Common problems</a></li><li><a href="#codigos">Screen messages and codes</a></li><li><a href="#firmwares">Firmware: Megatron vs. official</a></li><li><a href="#oficial">Using the official firmware</a></li><li><a href="#mod17">Hidden features of Mod17</a></li><li><a href="#backup">Backup, flashing and restoring</a></li><li><a href="#comparacao">Comparison with other TEF radios</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#glossario">Glossary</a></li><li><a href="#fontes">Sources</a></li><li><a href="#atualizacoes">Updates</a></li></ol></nav>
+<nav class="gc-indice" aria-labelledby="gc-indice-t"><h2 id="gc-indice-t">Guide pages</h2><ol><li><a href="#primeiros-passos">First steps in 5 minutes</a></li><li><a href="#brasil">Setup for Brazil</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#uso">Using the radio</a></li><li><a href="#antenas">Antennas</a></li><li><a href="#ajustes">Radio settings</a></li><li><a href="#computador">Computer and connectivity</a></li><li><a href="#problemas">Common problems</a></li><li><a href="#codigos">Screen messages and codes</a></li><li><a href="#firmwares">Firmware: Megatron vs. official</a></li><li><a href="#oficial">Using the official firmware</a></li><li><a href="#mod17">Hidden features of Mod17</a></li><li><a href="#backup">Backup, flashing and restoring</a></li><li><a href="#comparacao">Comparison with other TEF radios</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#glossario">Glossary</a></li><li><a href="#fontes">Sources</a></li><li><a href="#atualizacoes">Updates</a></li></ol></nav>
 <section class="gc-secao" id="primeiros-passos" aria-labelledby="primeiros-passos-t"><p class="kicker">Get started</p><h1 id="primeiros-passos-t">First steps in 5 minutes</h1><div class="prose"><p>From the charger to your first saved station. The buttons and menus are those of <a class="gl" href="#glossario--megatron">Megatron</a> Mod17, the <a class="gl" href="#glossario--firmware">firmware</a> described in DEEPELEC's manual. On the <a class="gl" href="#glossario--linha-oficial">official firmware</a>, some buttons work differently: see <a href="#oficial">Using the official firmware</a>. To find out which firmware your radio has, see <a href="../#inicio--which-firmware-is-on-my-radio">Which firmware is on my radio?</a></p>
 <h2 id="primeiros-passos--the-seven-steps">The seven steps</h2>
 <ol>
 <li><strong>Charge the battery.</strong> Use the USB-C port with a 5 V charger of at least 1 A. The radio charges at 5 W at most, without fast charging, and the manual recommends charging with it turned off. The LED above the port is red while charging and changes color when done: green, according to the manual; blue, in the board’s V2.5.3 schematic.</li>
-<li><strong>Fit the antenna.</strong> Screw the telescopic antenna onto the <a class="gl" href="#glossario--sma">SMA</a> connector on top of the radio. For long and medium wave, an external antenna makes more difference, because the radio has no internal antenna for those bands (see <a href="#comparacao">Comparison with other radios</a>). <span class="src">manual</span></li>
+<li><strong>Fit the antenna.</strong> Screw the telescopic antenna onto the <a class="gl" href="#glossario--sma">SMA</a> connector on top of the radio. For long and medium wave, an external antenna makes more difference, because the radio has no internal antenna for those bands (see <a href="#antenas">Antennas</a>). <span class="src">manual</span></li>
 <li><strong>Turn it on.</strong> Move the main switch, on the bottom of the radio, to ON: in OFF it disconnects the battery, and the manual asks you to leave it there when the radio will sit unused for a long time. Then a short press on POWER turns the radio on and off. <span class="src">manual</span></li>
 <li><strong>Pick a band and tune.</strong> A short press on BAND switches between <a class="gl" href="#glossario--lw">LW</a>, <a class="gl" href="#glossario--mw">MW</a>, <a class="gl" href="#glossario--sw">SW</a>, FML (<a class="gl" href="#glossario--oirt">OIRT</a>) and FM. Turn the TUNING knob to change the frequency: a short press on the knob changes the step, and a long press locks or unlocks it. You can also type the frequency on the keypad and confirm with Enter. <span class="src">manual</span></li>
 <li><strong>Set it up for Brazil.</strong> A long press on MODE opens the menu. The three settings that matter most are FM <a class="gl" href="#glossario--desenfase">deemphasis</a> at 50 µs, Set low band edge at 76.1 MHz, to get <a class="gl" href="#glossario--fm-estendido">extended FM</a>, and MW default stepsize at 10 kHz. The full list, with the rules behind each one, is in <a href="#brasil">Setup for Brazil</a>.</li>
@@ -179,7 +179,7 @@
 <ul>
 <li><strong>Where to start:</strong> follow the step-by-step of <a href="#oficial--your-first-ssb-session-v30">your first SSB session</a>.</li>
 <li><strong>What time:</strong> 80 and 40 meters work better at night; 20 and 15, by day; 10 meters, by day and when the Sun is active.</li>
-<li><strong>Antenna:</strong> on shortwave, a few meters of wire away from electronics works far better than the telescopic one. On <a class="gl" href="#glossario--vhf">VHF</a> the telescopic antenna is fine, at about 60 cm for aviation.</li>
+<li><strong>Antenna:</strong> on shortwave, a few meters of wire away from electronics works far better than the telescopic one. On <a class="gl" href="#glossario--vhf">VHF</a> the telescopic antenna is fine, at about 60 cm for aviation. See <a href="#antenas">Antennas</a>.</li>
 <li><strong>VHF range:</strong> it is line of sight. You hear the plane from far away; the tower, only near the airport.</li>
 <li><strong>On 40 meters, leave the grid:</strong> the radio’s band grid stops at 7199 kHz, the European limit. In Brazil the band goes up to 7300: tune by hand.</li>
 <li><strong>What the law allows:</strong> listening to amateur radio is free. Aviation has limits; read <a href="#brasil--listening">Listening</a> first.</li>
@@ -367,7 +367,7 @@
 </ul>
 <p>This explains the <a href="#problemas--audio">speaker that stays silent after using headphones</a>: if the contact between pins 6 and 2 doesn’t close again, the circuit acts as if a plug were still in. That is why DEEPELEC says to clean exactly those two pins.</p>
 <h2 id="hardware--antenna">Antenna</h2>
-<p>The specifications only mention the external antenna on the SMA connector. There is no internal ferrite antenna, so AM depends on an external wire or loop.</p>
+<p>The specifications only mention the external antenna on the SMA connector. There is no internal ferrite antenna, so AM depends on an external wire or <a class="gl" href="#glossario--loop">loop</a>. Which one to use on each band is in <a href="#antenas">Antennas</a>.</p>
 <p>On the board, the SMA’s short cable reaches a U.FL connector (J7). Right at the input, a diode (D4) protects the tuner from electrostatic discharge, and the signal splits into an FM input and an AM input. If the signal suddenly disappears, this cable may have come loose.</p>
 <h2 id="hardware--pins-and-addresses">Pins and addresses</h2>
 <p>Checked against schematic V2.5.3 and the official code.</p>
@@ -645,6 +645,218 @@
 <ul>
 <li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">DP-666 Megatron Mod17 manual</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" rel="noopener noreferrer">PE5PVB/TEF6686_ESP32</a></li>
+</ul></div></section><section class="gc-secao" id="antenas" aria-labelledby="antenas-t"><p class="kicker">The radio</p><h1 id="antenas-t">Antennas</h1><div class="prose"><p>The DP-666 has no internal antenna: everything comes in through the <a class="gl" href="#glossario--sma">SMA</a> connector on top. The telescopic antenna in the box handles FM well and is a good start for the rest. Here is which antenna to use for each thing you want to hear, how to set it up and how to connect it without damaging the radio.</p>
+<div class="admonition note">
+<p class="admonition-title">Where this advice comes from</p>
+<p>Few antenna tests with the DP-666 have been published. The main one is from the SWLing Post, March 2026. The <a class="gl" href="#glossario--loop">loop</a> and mini-whip comparisons were made with other receivers, and the telescopic and <a class="gl" href="#glossario--dipolo">dipole</a> lengths are calculated. Nobody here has tested every antenna on the radio.</p>
+</div>
+<h2 id="antenas--which-antenna-for-each-use">Which antenna for each use</h2>
+<figure class="figure figure-ant"><div class="figure-body"><svg class="diagram ant" viewBox="0 0 340 288" role="img" aria-labelledby="fig-ant-mapa fig-ant-mapa-d"><title id="fig-ant-mapa">Which antenna suits each band</title><desc id="fig-ant-mapa-d">Telescopic: LW/MW usable, SW ≤10 usable, SW &gt;10 usable, FM good, VHF good; 5 to 14 m wire: LW/MW usable, SW ≤10 good, SW &gt;10 good, FM weak, VHF weak; FM dipole: LW/MW weak, SW ≤10 weak, SW &gt;10 weak, FM good, VHF weak; FM Yagi: LW/MW weak, SW ≤10 weak, SW &gt;10 weak, FM good, VHF weak; Passive loop: LW/MW good, SW ≤10 usable, SW &gt;10 usable, FM usable, VHF usable; Active loop: LW/MW weak, SW ≤10 usable, SW &gt;10 good, FM weak, VHF weak; Mini-whip: LW/MW good, SW ≤10 good, SW &gt;10 weak, FM weak, VHF weak</desc><defs><marker id="fig-ant-mapa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><text class="d-lbl" x="136" y="18" text-anchor="middle">LW/MW</text><text class="d-lbl" x="186" y="18" text-anchor="middle">SW ≤10</text><text class="d-lbl" x="236" y="18" text-anchor="middle">SW &gt;10</text><text class="d-lbl" x="279" y="18" text-anchor="middle">FM</text><text class="d-lbl" x="317" y="18" text-anchor="middle">VHF</text><line class="a-regua" x1="4" y1="30" x2="336" y2="30"/><text class="d-title" x="4" y="50.5" text-anchor="start">Telescopic</text><circle class="a-anel" cx="136" cy="46" r="7"/><path class="d-acc-fill" d="M136,39 a7,7 0 0 0 0,14 z"/><circle class="a-anel" cx="186" cy="46" r="7"/><path class="d-acc-fill" d="M186,39 a7,7 0 0 0 0,14 z"/><circle class="a-anel" cx="236" cy="46" r="7"/><path class="d-acc-fill" d="M236,39 a7,7 0 0 0 0,14 z"/><circle class="d-acc-fill" cx="279" cy="46" r="8"/><circle class="d-acc-fill" cx="317" cy="46" r="8"/><line class="a-regua" x1="4" y1="62" x2="336" y2="62"/><text class="d-title" x="4" y="82.5" text-anchor="start">5 to 14 m wire</text><circle class="a-anel" cx="136" cy="78" r="7"/><path class="d-acc-fill" d="M136,71 a7,7 0 0 0 0,14 z"/><circle class="d-acc-fill" cx="186" cy="78" r="8"/><circle class="d-acc-fill" cx="236" cy="78" r="8"/><line class="d-line" x1="274" y1="78" x2="284" y2="78"/><line class="d-line" x1="312" y1="78" x2="322" y2="78"/><line class="a-regua" x1="4" y1="94" x2="336" y2="94"/><text class="d-title" x="4" y="114.5" text-anchor="start">FM dipole</text><line class="d-line" x1="131" y1="110" x2="141" y2="110"/><line class="d-line" x1="181" y1="110" x2="191" y2="110"/><line class="d-line" x1="231" y1="110" x2="241" y2="110"/><circle class="d-acc-fill" cx="279" cy="110" r="8"/><line class="d-line" x1="312" y1="110" x2="322" y2="110"/><line class="a-regua" x1="4" y1="126" x2="336" y2="126"/><text class="d-title" x="4" y="146.5" text-anchor="start">FM Yagi</text><line class="d-line" x1="131" y1="142" x2="141" y2="142"/><line class="d-line" x1="181" y1="142" x2="191" y2="142"/><line class="d-line" x1="231" y1="142" x2="241" y2="142"/><circle class="d-acc-fill" cx="279" cy="142" r="8"/><line class="d-line" x1="312" y1="142" x2="322" y2="142"/><line class="a-regua" x1="4" y1="158" x2="336" y2="158"/><text class="d-title" x="4" y="178.5" text-anchor="start">Passive loop</text><circle class="d-acc-fill" cx="136" cy="174" r="8"/><circle class="a-anel" cx="186" cy="174" r="7"/><path class="d-acc-fill" d="M186,167 a7,7 0 0 0 0,14 z"/><circle class="a-anel" cx="236" cy="174" r="7"/><path class="d-acc-fill" d="M236,167 a7,7 0 0 0 0,14 z"/><circle class="a-anel" cx="279" cy="174" r="7"/><path class="d-acc-fill" d="M279,167 a7,7 0 0 0 0,14 z"/><circle class="a-anel" cx="317" cy="174" r="7"/><path class="d-acc-fill" d="M317,167 a7,7 0 0 0 0,14 z"/><line class="a-regua" x1="4" y1="190" x2="336" y2="190"/><text class="d-title" x="4" y="210.5" text-anchor="start">Active loop</text><line class="d-line" x1="131" y1="206" x2="141" y2="206"/><circle class="a-anel" cx="186" cy="206" r="7"/><path class="d-acc-fill" d="M186,199 a7,7 0 0 0 0,14 z"/><circle class="d-acc-fill" cx="236" cy="206" r="8"/><line class="d-line" x1="274" y1="206" x2="284" y2="206"/><line class="d-line" x1="312" y1="206" x2="322" y2="206"/><line class="a-regua" x1="4" y1="222" x2="336" y2="222"/><text class="d-title" x="4" y="242.5" text-anchor="start">Mini-whip</text><circle class="d-acc-fill" cx="136" cy="238" r="8"/><circle class="d-acc-fill" cx="186" cy="238" r="8"/><line class="d-line" x1="231" y1="238" x2="241" y2="238"/><line class="d-line" x1="274" y1="238" x2="284" y2="238"/><line class="d-line" x1="312" y1="238" x2="322" y2="238"/><line class="a-regua" x1="4" y1="254" x2="336" y2="254"/><circle class="d-acc-fill" cx="14" cy="278" r="8"/><text class="d-sub" x="28" y="282.5" text-anchor="start">good</text><circle class="a-anel" cx="74" cy="278" r="7"/><path class="d-acc-fill" d="M74,271 a7,7 0 0 0 0,14 z"/><text class="d-sub" x="88" y="282.5" text-anchor="start">usable</text><line class="d-line" x1="137" y1="278" x2="147" y2="278"/><text class="d-sub" x="156" y="282.5" text-anchor="start">weak or not meant for it</text></svg></div><figcaption><span class="fig-n">Figure 1</span>Which antenna suits each band. LW/MW: longwave and medium wave. SW ≤10 and SW >10: shortwave below and above 10 MHz. It sums up this page’s sources; it is not a measurement made on the DP-666.</figcaption></figure>
+
+<p>No antenna is good at everything. People who listen to a bit of everything usually have two: the telescopic and a wire or a loop.</p>
+<ul>
+<li><strong>FM only:</strong> the telescopic antenna in the box is enough.</li>
+<li><strong>First improvement:</strong> a few meters of wire. It costs little and changes shortwave.</li>
+<li><strong>Medium wave:</strong> a loop, because what gets in the way there is noise from the house, and a loop can be turned.</li>
+<li><strong>Aviation and VHF:</strong> the telescopic at the right length, upright, near a window.</li>
+</ul>
+<div class="table-wrap tb-pilha"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">What you want to hear</th>
+<th role="columnheader" scope="col">Start with</th>
+<th role="columnheader" scope="col">To go further</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">FM stations</td>
+<td role="cell" data-l="Start with"><div class="tb-v"><a href="#antenas--telescopic">telescopic</a> fully extended</div></td>
+<td role="cell" data-l="To go further"><div class="tb-v"><a href="#antenas--fm-dipole">dipole</a> near the window</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Distant FM (DX)</td>
+<td role="cell" data-l="Start with"><div class="tb-v"><a href="#antenas--fm-dipole">dipole</a> lying flat, so you can turn it</div></td>
+<td role="cell" data-l="To go further"><div class="tb-v"><a href="#antenas--fm-yagi">Yagi</a> pointed at the station</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Extended FM, 76 to 87 MHz</td>
+<td role="cell" data-l="Start with"><div class="tb-v"><a href="#antenas--telescopic">telescopic</a> fully extended</div></td>
+<td role="cell" data-l="To go further"><div class="tb-v">dipole cut for 82 MHz, 87 cm on each side</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Shortwave, at home</td>
+<td role="cell" data-l="Start with"><div class="tb-v"><a href="#antenas--plain-wire">5 to 14 m of wire</a> up high in the room</div></td>
+<td role="cell" data-l="To go further"><div class="tb-v"><a href="#antenas--active-loop">active loop</a> outside</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Amateur radio in SSB (v3.0)</td>
+<td role="cell" data-l="Start with"><div class="tb-v">the same wire</div></td>
+<td role="cell" data-l="To go further"><div class="tb-v">active loop for 20 meters and up; <a href="#antenas--mini-whip">mini-whip</a> for 40 and 80 meters</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Medium wave and longwave</td>
+<td role="cell" data-l="Start with"><div class="tb-v"><a href="#antenas--passive-loop">passive loop</a>, connected by cable</div></td>
+<td role="cell" data-l="To go further"><div class="tb-v">mini-whip up high, far from the house</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Aviation (v3.0)</td>
+<td role="cell" data-l="Start with"><div class="tb-v">telescopic upright, at 60 cm, near the window</div></td>
+<td role="cell" data-l="To go further"><div class="tb-v">the same antenna somewhere higher</div></td>
+</tr>
+<tr role="row">
+<td role="cell">Amateur radio on VHF (v3.0)</td>
+<td role="cell" data-l="Start with"><div class="tb-v">telescopic upright, at 51 cm</div></td>
+<td role="cell" data-l="To go further"><div class="tb-v">the same antenna somewhere higher</div></td>
+</tr>
+<tr role="row">
+<td role="cell">A bit of everything, traveling</td>
+<td role="cell" data-l="Start with"><div class="tb-v">telescopic and 7 m of wire with an alligator clip</div></td>
+<td role="cell" data-l="To go further"><div class="tb-v">passive loop, which comes apart</div></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="antenas--telescopic">Telescopic</h2>
+<figure class="figure figure-ant"><div class="figure-body"><svg class="diagram ant" viewBox="0 0 340 234" role="img" aria-labelledby="fig-ant-medidas fig-ant-medidas-d"><title id="fig-ant-medidas">Telescopic length for each use</title><desc id="fig-ant-medidas-d">eFM, 82 MHz: 91 cm; FM, 98 MHz: 76 cm; Aviation, 125 MHz: 60 cm; 2 meters, 146 MHz: 51 cm; Ships, 157 MHz: 48 cm</desc><defs><marker id="fig-ant-medidas-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><line class="d-dash" x1="6" y1="60.0" x2="334" y2="60.0"/><text class="d-sub" x="334" y="52.0" text-anchor="end">the one in the box: 75 cm</text><line class="d-line" x1="6" y1="188" x2="334" y2="188"/><line class="a-ant" style="stroke-width:5" x1="38" y1="180.0" x2="38" y2="131.5"/><line class="a-ant" style="stroke-width:3.4" x1="38" y1="131.5" x2="38" y2="82.9"/><line class="a-ant" style="stroke-width:2" x1="38" y1="82.9" x2="38" y2="34.4"/><circle class="d-acc-fill" cx="38" cy="34.400000000000006" r="3"/><rect class="a-conector" x="33" y="180" width="10" height="8"/><text class="d-num" x="38" y="25.400000000000006" text-anchor="middle">91 cm</text><text class="d-title" x="38" y="208" text-anchor="middle">eFM</text><text class="d-lbl" x="38" y="225" text-anchor="middle">82 MHz</text><line class="a-ant" style="stroke-width:5" x1="104" y1="180.0" x2="104" y2="139.5"/><line class="a-ant" style="stroke-width:3.4" x1="104" y1="139.5" x2="104" y2="98.9"/><line class="a-ant" style="stroke-width:2" x1="104" y1="98.9" x2="104" y2="58.4"/><circle class="d-acc-fill" cx="104" cy="58.39999999999999" r="3"/><rect class="a-conector" x="99" y="180" width="10" height="8"/><text class="d-num" x="104" y="49.39999999999999" text-anchor="middle">76 cm</text><text class="d-title" x="104" y="208" text-anchor="middle">FM</text><text class="d-lbl" x="104" y="225" text-anchor="middle">98 MHz</text><line class="a-ant" style="stroke-width:5" x1="170" y1="180.0" x2="170" y2="148.0"/><line class="a-ant" style="stroke-width:3.4" x1="170" y1="148.0" x2="170" y2="116.0"/><line class="a-ant" style="stroke-width:2" x1="170" y1="116.0" x2="170" y2="84.0"/><circle class="d-acc-fill" cx="170" cy="84.0" r="3"/><rect class="a-conector" x="165" y="180" width="10" height="8"/><text class="d-num" x="170" y="75.0" text-anchor="middle">60 cm</text><text class="d-title" x="170" y="208" text-anchor="middle">Aviation</text><text class="d-lbl" x="170" y="225" text-anchor="middle">125 MHz</text><line class="a-ant" style="stroke-width:5" x1="236" y1="180.0" x2="236" y2="152.8"/><line class="a-ant" style="stroke-width:3.4" x1="236" y1="152.8" x2="236" y2="125.6"/><line class="a-ant" style="stroke-width:2" x1="236" y1="125.6" x2="236" y2="98.4"/><circle class="d-acc-fill" cx="236" cy="98.39999999999999" r="3"/><rect class="a-conector" x="231" y="180" width="10" height="8"/><text class="d-num" x="236" y="89.39999999999999" text-anchor="middle">51 cm</text><text class="d-title" x="236" y="208" text-anchor="middle">2 meters</text><text class="d-lbl" x="236" y="225" text-anchor="middle">146 MHz</text><line class="a-ant" style="stroke-width:5" x1="302" y1="180.0" x2="302" y2="154.4"/><line class="a-ant" style="stroke-width:3.4" x1="302" y1="154.4" x2="302" y2="128.8"/><line class="a-ant" style="stroke-width:2" x1="302" y1="128.8" x2="302" y2="103.2"/><circle class="d-acc-fill" cx="302" cy="103.19999999999999" r="3"/><rect class="a-conector" x="297" y="180" width="10" height="8"/><text class="d-num" x="302" y="94.19999999999999" text-anchor="middle">48 cm</text><text class="d-title" x="302" y="208" text-anchor="middle">Ships</text><text class="d-lbl" x="302" y="225" text-anchor="middle">157 MHz</text></svg></div><figcaption><span class="fig-n">Figure 2</span>The telescopic antenna’s length for each use, to scale: a quarter wave, or 75 divided by the frequency in MHz, in meters. eFM is extended FM.</figcaption></figure>
+
+<p>The one that comes with the radio is 75 cm long (29½ inches), a quarter wave at 100 MHz. That is why it is good for FM from the start.</p>
+<ul>
+<li><strong>Right length:</strong> in meters, it is 75 divided by the frequency in MHz. At 125 MHz, for aviation, that gives 60 cm: push the tip in until it matches.</li>
+<li><strong>Position:</strong> upright for aviation and amateur radio on <a class="gl" href="#glossario--vhf">VHF</a>. On FM, try upright and flat, and keep the better one.</li>
+<li><strong>VHF needs a clear view:</strong> the waves travel almost in a straight line. A window or a higher floor does more than an expensive antenna.</li>
+<li><strong>On shortwave and medium wave:</strong> it is too short to give its best, but it brings in the strong stations. Extend it fully and, if you can, clip a wire to it.</li>
+<li><strong>Mind the connector:</strong> extended, it acts as a lever on the SMA. If the signal suddenly disappears, the internal cable may have come loose (see <a href="#problemas">Common problems</a>).</li>
+</ul>
+<h2 id="antenas--plain-wire">Plain wire</h2>
+<figure class="figure figure-ant"><div class="figure-body"><svg class="diagram ant" viewBox="0 0 340 220" role="img" aria-labelledby="fig-ant-fio fig-ant-fio-d"><title id="fig-ant-fio">Wire up high in the room</title><desc id="fig-ant-fio-d">A room seen from the front: the wire runs along the ceiling, comes down to the radio’s telescopic antenna and is held by an alligator clip. LED lamp and charger stay on the other side.</desc><defs><marker id="fig-ant-fio-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><rect class="a-casa" x="8" y="12" width="324" height="196" rx="3"/><rect class="a-casa" x="30" y="76" width="66" height="66"/><line class="a-casa" x1="63" y1="76" x2="63" y2="142"/><line class="a-casa" x1="30" y1="109" x2="96" y2="109"/><line class="a-casa" x1="212" y1="172" x2="318" y2="172"/><line class="a-casa" x1="222" y1="172" x2="222" y2="208"/><line class="a-casa" x1="308" y1="172" x2="308" y2="208"/><path class="a-ant" d="M22,30 H272 V98"/><line class="d-line" x1="272" y1="98" x2="272" y2="142"/><circle class="d-acc-fill" cx="272" cy="98" r="4"/><rect class="d-box a-traco" x="244" y="142" width="56" height="30" rx="5"/><text class="d-sub" x="272.0" y="161.5" text-anchor="middle">radio</text><text class="d-title" x="148" y="50" text-anchor="middle">insulated wire, 5 to 14 m, up high</text><text class="d-sub" x="262" y="102" text-anchor="end">alligator clip</text><text class="d-sub" x="262" y="126" text-anchor="end">telescopic</text><path class="d-line" d="M34,178 l6,-8 l4,12 l6,-14 l4,14 l6,-8" fill="none"/><text class="d-sub" x="70" y="180" text-anchor="start">LED and charger:</text><text class="d-sub" x="70" y="196" text-anchor="start">far from the radio</text></svg></div><figcaption><span class="fig-n">Figure 3</span>Plain wire indoors, for shortwave: along the ceiling, ideally past a window, and clipped to the telescopic antenna.</figcaption></figure>
+
+<p>The cheapest improvement for shortwave: 5 to 14 m of thin insulated wire and an alligator clip.</p>
+<ul>
+<li><strong>What to expect:</strong> in a room full of devices, 14 m of wire around the windows and bookcases let a Qodosen DX-286, which uses the same chip as the DP-666, find 20 shortwave stations. With the telescopic antenna, it found 8. On the DP-666, the same author uses a 15 m wire loop indoors.</li>
+<li><strong>How to set it up:</strong> strip the end, clip it to the telescopic antenna and run the rest up high in the room, past a window. No exact length is needed.</li>
+<li><strong>If it gets worse:</strong> too much wire can overload the radio, especially near strong medium wave stations. The sign is hearing medium wave in the middle of shortwave. Shorten the wire.</li>
+<li><strong>Not for FM or VHF:</strong> on those bands, take the wire off.</li>
+</ul>
+<h2 id="antenas--fm-dipole">FM dipole</h2>
+<figure class="figure figure-ant"><div class="figure-body"><svg class="diagram ant" viewBox="0 0 340 250" role="img" aria-labelledby="fig-ant-dipolo fig-ant-dipolo-d"><title id="fig-ant-dipolo">FM dipole</title><desc id="fig-ant-dipolo-d">Two 73 cm rods in line, with the coaxial cable leaving the middle for the radio. From above, a horizontal dipole picks up most from the front and back and almost nothing from the tips.</desc><defs><marker id="fig-ant-dipolo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><line class="d-line" x1="30" y1="30" x2="310" y2="30" marker-start="url(#fig-ant-dipolo-arrow)" marker-end="url(#fig-ant-dipolo-arrow)"/><text class="d-title" x="170" y="20" text-anchor="middle">1.46 m for 98 MHz</text><path class="a-ant" d="M30,52 H160"/><path class="a-ant" d="M180,52 H310"/><rect class="a-conector" x="160" y="45" width="20" height="14" rx="2"/><text class="d-num" x="95" y="74" text-anchor="middle">73 cm</text><text class="d-num" x="245" y="74" text-anchor="middle">73 cm</text><line class="d-line" x1="170" y1="59" x2="170" y2="100"/><text class="d-sub" x="180" y="90" text-anchor="start">coaxial cable</text><rect class="d-box a-traco" x="142" y="100" width="56" height="30" rx="5"/><text class="d-sub" x="170.0" y="119.5" text-anchor="middle">radio</text><line class="a-regua" x1="4" y1="146" x2="336" y2="146"/><text class="d-lbl" x="4" y="164" text-anchor="start">from above</text><path class="a-ant" d="M130,206 H210"/><line class="d-line" x1="170" y1="198" x2="170" y2="172" marker-end="url(#fig-ant-dipolo-arrow)"/><line class="d-line" x1="170" y1="214" x2="170" y2="240" marker-end="url(#fig-ant-dipolo-arrow)"/><text class="d-sub" x="182" y="184" text-anchor="start">picks up most</text><text class="d-sub" x="182" y="238" text-anchor="start">picks up most</text><text class="d-sub" x="118" y="210" text-anchor="end">almost nothing</text><text class="d-sub" x="222" y="210" text-anchor="start">almost nothing</text></svg></div><figcaption><span class="fig-n">Figure 4</span>Dipole for ordinary FM. Horizontal, it is directional; vertical, it picks up from all sides.</figcaption></figure>
+
+<p>Two rods or wires in line, with the cable leaving the middle. Each side is 71.5 divided by the frequency in MHz: 73 cm for 98 MHz, the center of the band.</p>
+<ul>
+<li><strong>Flat, it is directional:</strong> it picks up most from the front and back and almost nothing from the tips. Point a tip at the station that gets in the way and it weakens.</li>
+<li><strong>Upright, it picks up from all sides:</strong> good if you don’t want to turn anything. The signal changes too, because each station transmits horizontally, vertically or both ways. Keep the position that works better.</li>
+<li><strong>How to connect it:</strong> coaxial cable, with the center wire on one side and the braid on the other.</li>
+<li><strong>Ready to buy:</strong> the T-shaped ribbon FM antennas sold for stereos are dipoles. They need an adapter to SMA.</li>
+</ul>
+<h2 id="antenas--fm-yagi">FM Yagi</h2>
+<figure class="figure figure-ant"><div class="figure-body"><svg class="diagram ant" viewBox="0 0 340 214" role="img" aria-labelledby="fig-ant-yagi fig-ant-yagi-d"><title id="fig-ant-yagi">FM Yagi</title><desc id="fig-ant-yagi-d">From above: four parallel rods on a boom. The longest, at the back, is the reflector; the next is the dipole, where the cable goes; the two shorter ones, in front, are the directors and point at the station.</desc><defs><marker id="fig-ant-yagi-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><text class="d-lbl" x="4" y="16" text-anchor="start">from above</text><line class="a-barra" x1="50" y1="100" x2="232" y2="100"/><path class="a-ant a-fraca" d="M50,34 V166"/><path class="a-ant" d="M120,40 V93"/><path class="a-ant" d="M120,107 V160"/><path class="a-ant a-fraca" d="M178,48 V152"/><path class="a-ant a-fraca" d="M230,52 V148"/><line class="d-acc" x1="246" y1="100" x2="330" y2="100" marker-end="url(#fig-ant-yagi-arrow)"/><text class="d-title" x="334" y="88" text-anchor="end">station</text><text class="d-sub" x="50" y="186" text-anchor="middle">reflector</text><text class="d-title" x="120" y="186" text-anchor="middle">dipole</text><text class="d-sub" x="204" y="186" text-anchor="middle">directors</text><text class="d-sub" x="120" y="204" text-anchor="middle">(the cable goes here)</text></svg></div><figcaption><span class="fig-n">Figure 5</span>Yagi: a dipole with rods that focus reception forward. The more directors, the narrower the aim.</figcaption></figure>
+
+<p>The antenna for people who chase distant stations. The extra rods focus reception forward and weaken what comes from behind.</p>
+<ul>
+<li><strong>How much it gains:</strong> a 3-element Yagi gives at most about 6 dB more than a dipole. A 5-element one, some 8 to 9 dB.</li>
+<li><strong>Where:</strong> up high and outdoors, with a way to turn it. Read the part on <a href="#antenas--safety">safety</a> first.</li>
+<li><strong>When it isn’t worth it:</strong> if you only listen to the stations in your city, you won’t miss it.</li>
+</ul>
+<h2 id="antenas--passive-loop">Passive loop</h2>
+<figure class="figure figure-ant"><div class="figure-body"><svg class="diagram ant" viewBox="0 0 340 204" role="img" aria-labelledby="fig-ant-loop-passivo fig-ant-loop-passivo-d"><title id="fig-ant-loop-passivo">Passive loop</title><desc id="fig-ant-loop-passivo-d">On the left, a loop about 60 cm wide connected to the radio by cable. On the right, from above: it picks up most from the edges and almost nothing from the face, which is turned toward the noise source.</desc><defs><marker id="fig-ant-loop-passivo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><circle class="a-ant" cx="78" cy="74" r="58"/><line class="d-line" x1="24" y1="74" x2="132" y2="74" marker-start="url(#fig-ant-loop-passivo-arrow)" marker-end="url(#fig-ant-loop-passivo-arrow)"/><text class="d-num" x="78" y="66" text-anchor="middle">about 60 cm</text><rect class="a-conector" x="66" y="126" width="24" height="13" rx="2"/><line class="d-line" x1="78" y1="139" x2="78" y2="164"/><text class="d-sub" x="88" y="156" text-anchor="start">cable</text><rect class="d-box a-traco" x="50" y="164" width="56" height="30" rx="5"/><text class="d-sub" x="78.0" y="183.5" text-anchor="middle">radio</text><line class="a-regua" x1="156" y1="8" x2="156" y2="196"/><text class="d-lbl" x="248" y="18" text-anchor="middle">from above</text><path class="a-ant" d="M216,100 H280"/><line class="d-acc" x1="170" y1="100" x2="206" y2="100" marker-end="url(#fig-ant-loop-passivo-arrow)"/><line class="d-acc" x1="326" y1="100" x2="290" y2="100" marker-end="url(#fig-ant-loop-passivo-arrow)"/><text class="d-title" x="248" y="124" text-anchor="middle">edge: picks up most</text><path class="d-line" d="M236,40 l6,-6 l4,12 l5,-14 l4,14 l6,-8" fill="none"/><line class="d-dash" x1="248" y1="54" x2="248" y2="88"/><line class="d-line" x1="241" y1="66" x2="255" y2="78"/><line class="d-line" x1="255" y1="66" x2="241" y2="78"/><text class="d-sub" x="266" y="74" text-anchor="start">noise</text><text class="d-sub" x="248" y="164" text-anchor="middle">turn the face of the loop</text><text class="d-sub" x="248" y="180" text-anchor="middle">toward the noise source</text></svg></div><figcaption><span class="fig-n">Figure 6</span>Passive loop, for medium wave and shortwave. Turning it is half the job: it cancels what comes straight at its face.</figcaption></figure>
+
+<p>A loop connected by cable, with no battery or amplifier. It is small, works indoors and picks up less electrical noise, which is what hurts medium wave the most.</p>
+<ul>
+<li><strong>On the DP-666:</strong> a listener in upstate New York uses a YouLoop and picks up, on medium wave, Mexican stations more than 3,200 km away. The author of the SWLing Post test prefers the Terk AM Advantage, a loop with a tuning wheel, also connected by cable.</li>
+<li><strong>The caveat:</strong> the YouLoop’s maker warns that most radios from other brands are not sensitive enough for it. The signal arrives weaker. Compare how clear it sounds, not the S-meter.</li>
+<li><strong>Turn the loop:</strong> facing the noise source almost cancels it.</li>
+<li><strong>Also on FM and VHF:</strong> the YouLoop works up to 300 MHz, as a folded dipole.</li>
+<li><strong>It needs a cable:</strong> loops that only sit next to the radio pass the signal to its internal ferrite bar, which the DP-666 doesn’t have.</li>
+</ul>
+<h2 id="antenas--active-loop">Active loop</h2>
+<figure class="figure figure-ant"><div class="figure-body"><svg class="diagram ant" viewBox="0 0 340 212" role="img" aria-labelledby="fig-ant-loop-ativo fig-ant-loop-ativo-d"><title id="fig-ant-loop-ativo">Active loop</title><desc id="fig-ant-loop-ativo-d">Outside, the loop with its amplifier on a mast. The cable comes in through the window to the injector, which takes 5 V from USB and sends power up to the loop; only the signal goes from the injector to the radio.</desc><defs><marker id="fig-ant-loop-ativo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><text class="d-lbl" x="66" y="16" text-anchor="middle">outside</text><text class="d-lbl" x="250" y="16" text-anchor="middle">inside</text><line class="a-parede" x1="150" y1="28" x2="150" y2="104"/><line class="a-parede" x1="150" y1="150" x2="150" y2="204"/><line class="a-casa" x1="4" y1="204" x2="336" y2="204"/><circle class="a-ant" cx="66" cy="70" r="42"/><rect class="d-acc-fill" x="54" y="108" width="24" height="16" rx="2"/><line class="a-barra" x1="66" y1="124" x2="66" y2="204"/><path class="d-line" d="M78,116 H100 V127 H172" fill="none"/><text class="d-sub" x="66" y="74" text-anchor="middle">steel loop</text><text class="d-sub" x="82" y="143" text-anchor="start">amplifier</text><rect class="d-box a-traco" x="172" y="112" width="66" height="30" rx="5"/><text class="d-sub" x="205.0" y="131.5" text-anchor="middle">injector</text><line class="d-line" x1="238" y1="127" x2="274" y2="127" marker-end="url(#fig-ant-loop-ativo-arrow)"/><rect class="d-box a-traco" x="276" y="112" width="56" height="30" rx="5"/><text class="d-sub" x="304.0" y="131.5" text-anchor="middle">radio</text><line class="d-acc" x1="205" y1="176" x2="205" y2="144" marker-end="url(#fig-ant-loop-ativo-arrow)"/><text class="d-title" x="205" y="192" text-anchor="middle">USB, 5 V</text><text class="d-sub" x="256" y="98" text-anchor="middle">signal only</text><path class="d-acc" d="M160,96 C140,86 128,94 112,108" fill="none" marker-end="url(#fig-ant-loop-ativo-arrow)"/><text class="d-sub" x="162" y="92" text-anchor="start">power</text></svg></div><figcaption><span class="fig-n">Figure 7</span>Active loop, such as the MLA-30+. The order matters: loop, injector, radio. The injector output marked for the receiver is the only one that goes to the radio.</figcaption></figure>
+
+<p>A loop with an amplifier, such as the MLA-30+. It is the choice for shortwave when you can put something outside, on a balcony or window.</p>
+<ul>
+<li><strong>Where it shines:</strong> above 10 MHz. In a field test, it brought strong signals and little noise on the 25, 19, 16 and 13 meter bands.</li>
+<li><strong>Where it disappoints:</strong> on medium wave, it only heard the strongest local stations; on 49 and 60 meters, it was well behind the mini-whip.</li>
+<li><strong>Bigger loop:</strong> it improves the lower bands, but can overload near strong stations. In a test near Chicago, 25 m of wire was too much and 12 m solved it.</li>
+<li><strong>Check the injector:</strong> the antenna output carries power. Only the receiver output goes to the radio.</li>
+</ul>
+<h2 id="antenas--mini-whip">Mini-whip</h2>
+<figure class="figure figure-ant"><div class="figure-body"><svg class="diagram ant" viewBox="0 0 340 212" role="img" aria-labelledby="fig-ant-miniwhip fig-ant-miniwhip-d"><title id="fig-ant-miniwhip">Mini-whip</title><desc id="fig-ant-miniwhip-d">A small antenna, inside a box, on top of a mast far from the house. The cable goes to the injector, fed by a battery or supply, and from there to the radio.</desc><defs><marker id="fig-ant-miniwhip-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><text class="d-lbl" x="62" y="16" text-anchor="middle">outside</text><text class="d-lbl" x="264" y="16" text-anchor="middle">inside</text><line class="a-parede" x1="186" y1="28" x2="186" y2="104"/><line class="a-parede" x1="186" y1="150" x2="186" y2="204"/><line class="a-casa" x1="4" y1="204" x2="336" y2="204"/><rect class="d-acc-fill" x="38" y="32" width="16" height="36" rx="3"/><line class="a-barra" x1="46" y1="68" x2="46" y2="204"/><path class="d-line" d="M50,68 V127 H200" fill="none"/><text class="d-title" x="62" y="48" text-anchor="start">up high</text><text class="d-sub" x="62" y="64" text-anchor="start">small box</text><rect class="d-box a-traco" x="200" y="112" width="60" height="30" rx="5"/><text class="d-sub" x="230.0" y="131.5" text-anchor="middle">injector</text><line class="d-line" x1="260" y1="127" x2="278" y2="127" marker-end="url(#fig-ant-miniwhip-arrow)"/><rect class="d-box a-traco" x="280" y="112" width="54" height="30" rx="5"/><text class="d-sub" x="307.0" y="131.5" text-anchor="middle">radio</text><line class="d-acc" x1="230" y1="176" x2="230" y2="144" marker-end="url(#fig-ant-miniwhip-arrow)"/><text class="d-title" x="198" y="192" text-anchor="start">battery or supply</text><line class="d-line" x1="52" y1="172" x2="180" y2="172" marker-start="url(#fig-ant-miniwhip-arrow)" marker-end="url(#fig-ant-miniwhip-arrow)"/><text class="d-sub" x="116" y="164" text-anchor="middle">far from the house</text></svg></div><figcaption><span class="fig-n">Figure 8</span>Mini-whip, for longwave, medium wave and lower shortwave. Height and distance from the house are what make it work.</figcaption></figure>
+
+<p>An active antenna a few centimeters long, such as the PA0RDT. In the same field test, it was the best on medium wave and on the lowest shortwave bands, 60 and 49 meters.</p>
+<ul>
+<li><strong>Where it disappoints:</strong> above about 10 MHz, it brings weak signals and noise.</li>
+<li><strong>Place:</strong> up high, outdoors and far from the house. Near your devices, it amplifies their noise too.</li>
+<li><strong>Power:</strong> a battery or supply, with an injector, as on the active loop.</li>
+</ul>
+<h2 id="antenas--how-to-connect-to-the-sma">How to connect to the SMA</h2>
+<figure class="figure figure-ant"><div class="figure-body"><svg class="diagram ant" viewBox="0 0 340 184" role="img" aria-labelledby="fig-ant-conexoes fig-ant-conexoes-d"><title id="fig-ant-conexoes">Antenna connector</title><desc id="fig-ant-conexoes-d">Three connectors seen head-on. On the radio, SMA female, with a hole in the middle. The right antenna is SMA male, with a pin. A router’s, RP-SMA male, has a hole instead of the pin: it screws on but makes no contact.</desc><defs><marker id="fig-ant-conexoes-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs><text class="d-title" x="58" y="18" text-anchor="middle">on the radio</text><text class="d-title" x="170" y="18" text-anchor="middle">right antenna</text><text class="d-title" x="282" y="18" text-anchor="middle">from a router</text><circle class="a-rosca" cx="58" cy="60" r="28"/><circle class="a-casa" cx="58" cy="60" r="18"/><circle class="a-furo" cx="58" cy="60" r="5"/><circle class="a-rosca" cx="170" cy="60" r="28"/><circle class="a-casa" cx="170" cy="60" r="18"/><circle class="d-acc-fill" cx="170" cy="60" r="5"/><circle class="a-rosca" cx="282" cy="60" r="28"/><circle class="a-casa" cx="282" cy="60" r="18"/><circle class="a-furo" cx="282" cy="60" r="5"/><text class="d-num" x="58" y="108" text-anchor="middle">SMA female</text><text class="d-num" x="170" y="108" text-anchor="middle">SMA male</text><text class="d-num" x="282" y="108" text-anchor="middle">RP-SMA male</text><text class="d-sub" x="58" y="125" text-anchor="middle">hole in the middle</text><text class="d-sub" x="170" y="125" text-anchor="middle">pin in the middle</text><text class="d-sub" x="282" y="125" text-anchor="middle">hole in the middle</text><path class="a-ok" d="M160,146 l7,7 l13,-14" fill="none"/><path class="a-nao" d="M275,139 l14,14 M289,139 l-14,14" fill="none"/><text class="d-num" x="282" y="174" text-anchor="middle">no contact</text><text class="d-num" x="170" y="174" text-anchor="middle">works</text></svg></div><figcaption><span class="fig-n">Figure 9</span>Look at the middle of the connector before buying: an antenna for the DP-666 must have the pin.</figcaption></figure>
+
+<ul>
+<li><strong>Finger-tight only.</strong> Pliers can damage the thread and the internal cable.</li>
+<li><strong>Heavy cable:</strong> use a short, thin pigtail between the cable and the radio, so the weight isn’t on the connector.</li>
+<li><strong>RP-SMA:</strong> it is the connector on Wi-Fi antennas. The thread is the same, but the pin is missing, and the radio is left without an antenna.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>The antenna or cable ends in</th>
+<th>What to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMA male, with a pin</td>
+<td>nothing: screw it straight on</td>
+</tr>
+<tr>
+<td>BNC male</td>
+<td>SMA male to BNC female adapter</td>
+</tr>
+<tr>
+<td>F male, from a TV antenna</td>
+<td>SMA male to F female adapter</td>
+</tr>
+<tr>
+<td>bare wire</td>
+<td>alligator clip on the telescopic antenna</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="antenas--less-noise-for-free">Less noise, for free</h2>
+<ul>
+<li><strong>Walk around with the radio:</strong> it runs on a battery. Unplug the charger and look for the quietest corner of the house.</li>
+<li><strong>Turn off the suspects:</strong> chargers, LED lamps and adapters that carry internet over the power lines.</li>
+<li><strong>Signal too strong:</strong> on <a class="gl" href="#glossario--megatron">Megatron</a>, use the AM ATT attenuator. On the <a class="gl" href="#glossario--linha-oficial">official firmware</a>, with an active antenna, enter its gain in AM Antenna gain. Both are in <a href="#ajustes">Radio settings</a>.</li>
+</ul>
+<h2 id="antenas--safety">Safety</h2>
+<div class="admonition danger">
+<p class="admonition-title">Antenna outside: power lines and lightning kill</p>
+<ul>
+<li><strong>Far from the street’s power lines:</strong> at least 3 meters, and in a place where it can’t reach them even if it falls. If it touches them, don’t touch anything and call the power company.</li>
+<li><strong>Don’t install it in rain, wind or lightning,</strong> and don’t use the electricity meter’s pole as a support.</li>
+<li><strong>Before a storm, disconnect the outdoor antenna from the radio.</strong> If there is already thunder, don’t touch the cable.</li>
+<li><strong>The radio has no lightning protection.</strong> The diode at the input only handles static electricity.</li>
+</ul>
+</div>
+<p>A long outdoor wire also builds up static electricity. Before connecting it, touch the end for a moment to a large or grounded metal object.</p>
+<h2 id="antenas--sources">Sources</h2>
+<p>Photos of each antenna are on the pages below.</p>
+<ul>
+<li class="so-link"><a href="https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/" target="_blank" rel="noopener noreferrer">SWLing Post — The Deepelec DP-666, with the antennas used on it (March 2026)</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2025/10/a-huge-difference/" target="_blank" rel="noopener noreferrer">SWLing Post — the difference a 14 m indoor wire makes, with the DX-286 (October 2025)</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2025/12/portable-antennas-for-serious-dxing-dons-field-tests-from-parks-to-the-open-road-part-1/" target="_blank" rel="noopener noreferrer">SWLing Post — Don Moore compares the PA0RDT mini-whip and the MLA-30+, part 1</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2025/12/don-pushes-portable-antennas-further-loop-size-performance-and-real-world-limits-part-2/" target="_blank" rel="noopener noreferrer">SWLing Post — Don Moore, part 2: loop size and overload</a></li>
+<li class="so-link"><a href="https://airspy.com/youloop" target="_blank" rel="noopener noreferrer">Airspy — YouLoop</a></li>
+<li class="so-link"><a href="https://www.onesdr.com/fm-antenna-length-calculator/" target="_blank" rel="noopener noreferrer">OneSDR — FM antenna length</a></li>
+<li class="so-link"><a href="https://www.onesdr.com/dipole-antenna-length-calculator/" target="_blank" rel="noopener noreferrer">OneSDR — dipole length</a></li>
+<li class="so-link"><a href="https://antenna2.github.io/cebik/content/vhf/fm1.html" target="_blank" rel="noopener noreferrer">L. B. Cebik, W4RNL — FM antennas: dipole and Yagi, with patterns</a></li>
+<li class="so-link"><a href="https://www.neoteo.com/en/fm-dipole-antennas-88-108-mhz" target="_blank" rel="noopener noreferrer">NeoTeo — FM dipoles, vertical and horizontal</a></li>
+<li class="so-link"><a href="https://siliconchip.com.au/Issue/1998/March/Build+A+5-Element+FM+Antenna" target="_blank" rel="noopener noreferrer">Silicon Chip — 5-element FM Yagi (1998)</a></li>
+<li class="so-link"><a href="https://www.wimo.com/en/antennas/vhf-uhf-shf-antennas?p=7" target="_blank" rel="noopener noreferrer">WiMo — VHF antennas: range and polarization</a></li>
+<li class="so-link"><a href="https://forums.radioreference.com/threads/diy-safe-antenna-wire-length-for-clip-on-to-portable-sw-receiver-c-crane-cc-skywave.437578/" target="_blank" rel="noopener noreferrer">RadioReference — safe wire length for a portable radio</a></li>
+<li class="so-link"><a href="https://www.ciphermachinesandcryptology.com/en/swl.htm" target="_blank" rel="noopener noreferrer">Cipher Machines and Cryptology — shortwave listening and static on the wire</a></li>
+<li class="so-link"><a href="https://oscarliang.com/fpv-antenna-connectors/" target="_blank" rel="noopener noreferrer">Oscar Liang — SMA and RP-SMA</a></li>
+<li class="so-link"><a href="https://www.agenciaminas.mg.gov.br/noticia/cemig-da-dicas-de-seguranca-para-quem-vai-instalar-antena-externa-2015" target="_blank" rel="noopener noreferrer">Agência Minas — Cemig: safety when installing an outdoor antenna (in Portuguese)</a></li>
+<li class="so-link"><a href="https://www.canalrural.com.br/alem-do-agro/?p=5203" target="_blank" rel="noopener noreferrer">Canal Rural — why to disconnect the antenna before a storm (in Portuguese)</a></li>
+<li class="so-link"><a href="https://device.report/m/c8b05dfa698c6509bcbf880e0996877211eb1dd541aa5d5131874db1b65809c9" target="_blank" rel="noopener noreferrer">DEEPELEC — V2.5.3 schematic (copy on device.report)</a></li>
 </ul></div></section><section class="gc-secao" id="ajustes" aria-labelledby="ajustes-t"><p class="kicker">The radio</p><h1 id="ajustes-t">Radio settings</h1><div class="prose"><p>Every menu option on both firmwares, with its possible values, the factory default, what it does and the recommended value for Brazil. On <a class="gl" href="#glossario--megatron">Megatron</a>, many options only show up in advanced mode: see how to turn it on in <a href="#brasil">Setup for Brazil</a>.</p>
 </div><div class="le-ferramenta"><p>This tool works in the interactive guide: <a href="../#ajustes">open the tool</a>.</p></div><div class="prose"><h2 id="ajustes--oficial">Official firmware</h2>
 <h3 id="ajustes--oficial-configuracoes-principais">Main settings</h3>
@@ -1277,7 +1489,7 @@
 <h2 id="problemas--reception">Reception</h2>
 <ul>
 <li><strong>Sudden loss of signal and audio:</strong> the internal antenna cable may have come loose from the <a class="gl" href="#glossario--sma">SMA</a> connector. The fix is to replace the IPEX1-SMA adapter or resolder the center wire.</li>
-<li><strong>Weak AM or only hiss on MW and LW:</strong> the DP-666 has no internal antenna for these bands. Use an external wire or a loop on the SMA and test at night, away from electronics and chargers.</li>
+<li><strong>Weak AM or only hiss on MW and LW:</strong> the DP-666 has no internal antenna for these bands. Use an external wire or a <a class="gl" href="#glossario--loop">loop</a> on the SMA and test at night, away from electronics and chargers. The types that work are in <a href="#antenas">Antennas</a>.</li>
 <li><strong>Whistles or noise on some FM frequencies:</strong> interference from the screen. Use Dynamic SPI speed on Auto, still screen, screen off during searches and lower brightness. The official firmware once fixed SPI at 27 MHz to reduce this noise. On it, turning off the Audio level meter also helps with weak signals, and if you compile it yourself you can lower <code>SPI_FREQUENCY</code> if the noise shows up around 90 MHz.</li>
 <li><strong>Ghost stations near strong stations:</strong> lower FM <a class="gl" href="#glossario--agc">AGC</a> to 87 or 84 <a class="gl" href="#glossario--dbuv">dBµV</a>. On AM, use AM ATT.</li>
 <li><strong>The radio jumps to another frequency on its own:</strong> that is <a class="gl" href="#glossario--af">AF</a>. Turn Use AF off for <a class="gl" href="#glossario--dx">DX</a> and scanning.</li>
@@ -1931,6 +2143,43 @@
 <li><strong>Rebuilt RDS,</strong> with <a class="gl" href="#glossario--rds2">RDS2</a> logos, and the <a class="gl" href="#glossario--eibi">EiBi</a> schedule, which names the station on shortwave.</li>
 </ul>
 <p><strong>What to weigh:</strong> the version is only days old, and there are no published tests of <a class="gl" href="#glossario--ssb">SSB</a> and VHF on a DP-666 yet. The first report from an owner, on the SWLing Post, praises the new AM filters and says the rest was still to be tested. The new controls are in <a href="#oficial">Using the official firmware</a>.</p>
+<h2 id="firmwares--do-i-need-to-modify-the-radio">Do I need to modify the radio?</h2>
+<p>No. Everything v3.0 brought is software: there is no need to open the radio, solder or buy a module. Flashing is done over the USB cable. The v3.0.0 code supports the V102, the DP-666’s tuner, for SSB, <a class="gl" href="#glossario--sam">SAM</a>, <a class="gl" href="#glossario--cw">CW</a>, RTTY, PSK31, narrow FM, VHF and the <a class="gl" href="#glossario--espectro">spectrum</a>. Those functions are loaded into the tuner each time the radio turns on, so nothing changes in it permanently.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>On the DP-666</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSB, SAM, CW, RTTY, PSK31 and narrow FM</td>
+<td>works without modification</td>
+</tr>
+<tr>
+<td>VHF and spectrum</td>
+<td>works without modification; above 210.3 MHz, the code warns of gaps</td>
+</tr>
+<tr>
+<td>Shortwave station names (EiBi)</td>
+<td>needs Wi-Fi once, to download the schedule, and the right time</td>
+</tr>
+<tr>
+<td>Station logo</td>
+<td>depends on the station transmitting RDS2</td>
+</tr>
+<tr>
+<td>AGC slow and AGC fast in SSB</td>
+<td>the option appears, but only has an effect on the V205 tuner</td>
+</tr>
+<tr>
+<td>Full RDS search (FullSearch RDS)</td>
+<td>not available: it requires the V205</td>
+</tr>
+</tbody>
+</table></div>
+<p>Swapping the tuner for the last two isn’t worth it. What really improves reception is the antenna: see <a href="#antenas">Antennas</a>. "Works" means the code supports it; there is no published test yet of SSB and VHF quality on the DP-666.</p>
 <h2 id="firmwares--megatron-mod17">Megatron Mod17</h2>
 <h3 id="firmwares--pros">Pros</h3>
 <ul>
@@ -1949,7 +2198,7 @@
 <ul>
 <li><strong>Open source and active development,</strong> with menus in 23 languages.</li>
 <li><strong>DP-666 support:</strong> the firmware detects the keypad on its own at power-on, package v2.20.8 brought the RTC, several keypad fixes arrived in November 2026 and v3.0 has its own build for the DP-66X.</li>
-<li><strong>Features Megatron doesn’t have:</strong> SSB, VHF and <a class="gl" href="#glossario--espectro">spectrum</a> (v3.0), a station log (<a class="gl" href="#glossario--logbook">logbook</a>), saving memory channels from a PC and declared support for XDR-GTK and fm-dx-webserver.</li>
+<li><strong>Features Megatron doesn’t have:</strong> SSB, VHF and spectrum (v3.0), a station log (<a class="gl" href="#glossario--logbook">logbook</a>), saving memory channels from a PC and declared support for XDR-GTK and fm-dx-webserver.</li>
 <li><strong>Recovery for a stuck tuner:</strong> in the code since Nov 13, 2026, so v3.0 has it.</li>
 </ul>
 <h3 id="firmwares--cons_1">Cons</h3>
@@ -2155,7 +2404,7 @@
 </ul>
 <h2 id="oficial--your-first-ssb-session-v30">Your first SSB session (v3.0)</h2>
 <ol>
-<li><strong>Antenna.</strong> Extend the telescopic one and, if you can, clip a few meters of wire to it, near a window and away from chargers and LED lamps.</li>
+<li><strong>Antenna.</strong> Extend the telescopic one and, if you can, clip a few meters of wire to it, near a window and away from chargers and LED lamps. How to set up the wire is in <a href="#antenas--plain-wire">Antennas</a>.</li>
 <li><strong>Test the antenna on a time signal.</strong> With BAND on SW, type the frequency and press Enter, in AM mode. In Brazil, use 10000 kHz: the National Observatory, in Rio, transmits the time there, with voice and beeps. Elsewhere, look for your nearest time station. If it comes through, even weak, the antenna will do.</li>
 <li><strong>Choose the band by the clock.</strong> At night and early in the morning, start at 7100 kHz (40 meters). By day, at 14200 kHz (20 meters).</li>
 <li><strong>Change the mode.</strong> Press BW and choose LSB on 40 and 80 meters, or USB from 20 meters up. Select the 2.7 kHz filter and go to OK.</li>
@@ -2960,6 +3209,7 @@
 <dt id="glossario--cw">CW</dt><dd>Morse code on the radio: the carrier turns on and off. It is one of the amateur radio modes.</dd>
 <dt id="glossario--dbuv">dBµV</dt><dd>Unit of the signal level at the antenna, in decibels above 1 microvolt. It is the unit of the signal meter and of several settings.</dd>
 <dt id="glossario--desenfase">De-emphasis</dt><dd>The treble cut the receiver applies to undo the treble boost of the FM transmission and reduce hiss. Brazil uses 50 µs.</dd>
+<dt id="glossario--dipolo">Dipole</dt><dd>An antenna made of two rods in line, with the cable in the middle. Its size depends on the frequency: for FM, 1.46 m from tip to tip. See <a href="#antenas--fm-dipole">FM dipole</a>.</dd>
 <dt id="glossario--dx">DX</dt><dd>Listening to distant or weak stations. FM-DX is DX on the FM band, often with the radio connected to a computer. Not to be confused with the DX key on the radio's keypad.</dd>
 <dt id="glossario--dx-scan">DX scan</dt><dd>The radio goes through the band or the memory channels on its own, looking for distant stations on frequencies that are usually empty. See <a href="#uso--dx-scan-frequency-scanning">Using the radio</a>, on Megatron, and <a href="#oficial--dx-scanner">Using the official firmware</a>.</dd>
 <dt id="glossario--eibi">EiBi</dt><dd>A public schedule of longwave, medium wave and shortwave stations, kept by Eike Bierwirth. The official firmware v3.0 downloads it and shows who is on the air.</dd>
@@ -2972,6 +3222,7 @@
 <dt id="glossario--fmsi">FMSI</dt><dd>A tuner feature that reduces stereo in parts of the sound when the signal weakens, instead of turning everything to mono. On the DP-666, it works from the official firmware v3.0 on.</dd>
 <dt id="glossario--lna">LNA</dt><dd>Low-noise amplifier, right after the antenna. On TEF6686 radios in metal cases, reports say the LNA version is not worth the extra cost.</dd>
 <dt id="glossario--logbook">Logbook</dt><dd>The record of stations received, with date, time, frequency and RDS. On the official firmware, hold the encoder to log the FM station you are on. See <a href="#oficial--logbook">Logbook</a>.</dd>
+<dt id="glossario--loop">Loop</dt><dd>A ring-shaped antenna. It picks up less electrical noise than a wire and is directional: turning it weakens interference. It can be passive or have an amplifier. See <a href="#antenas">Antennas</a>.</dd>
 <dt id="glossario--lw">LW (long wave)</dt><dd>Long wave: on the DP-666, 144 to 513 kHz.</dd>
 <dt id="glossario--megatron">Megatron</dt><dd>Third-party, closed-source firmware focused on the touch screen, built on the PE5PVB code from the v2.00 era. Mod17, from April 5, 2025, is the version this guide covers.</dd>
 <dt id="glossario--mpx">MPX</dt><dd>The full signal an FM station transmits: sound, stereo and RDS together. It is for decoders and analysis, not for listening.</dd>
@@ -2991,7 +3242,7 @@
 <dt id="glossario--rtc">RTC</dt><dd>Real-time clock: a chip that keeps the time while the radio is off. Units shipped since April 1, 2025 have one. See <a href="#hardware">Hardware</a>.</dd>
 <dt id="glossario--rtty-psk">RTTY and PSK</dt><dd>Digital text from amateur radio. From the speaker it is only tones; the official firmware v3.0 shows the letters on the screen. See <a href="#oficial--modes-and-filters">Modes and filters</a>.</dd>
 <dt id="glossario--sam">SAM (synchronous AM)</dt><dd>AM reception in which the radio follows the station’s carrier. It distorts less when the signal rises and falls, which is common at night on shortwave.</dd>
-<dt id="glossario--sma">SMA</dt><dd>The screw-on antenna connector on top of the radio (female on the radio).</dd>
+<dt id="glossario--sma">SMA</dt><dd>The threaded antenna connector on top of the radio. The DP-666’s is female, so the antenna must be SMA male, with a pin in the middle. See <a href="#antenas--how-to-connect-to-the-sma">How to connect to the SMA</a>.</dd>
 <dt id="glossario--espectro">Spectrum</dt><dd>A graph of the whole band, with the signal strength at each frequency: each peak is a station. It shows where there is a signal without turning the knob. The official firmware v3.0 draws it on the radio’s screen; XDR-GTK, on the computer. See <a href="#oficial--spectrum-v30">Spectrum</a>.</dd>
 <dt id="glossario--squelch">Squelch (SQ)</dt><dd>Mutes the audio when the signal drops below a level, so you don't hear hiss between stations. On the radio, the SQL wheel sets that level.</dd>
 <dt id="glossario--ssb">SSB (USB and LSB)</dt><dd>An economical way to transmit voice, used by amateur radio, ships and aircraft on shortwave: only one side of the signal is sent. USB is the upper side, LSB the lower one. On an ordinary radio the voice comes out garbled. On the DP-666, it needs the official firmware v3.0.</dd>
@@ -3015,7 +3266,7 @@
 <li class="so-link"><a href="https://github.com/NoobishSVK/fm-dx-webserver" target="_blank" rel="noopener noreferrer">FM-DX Webserver</a></li>
 <li class="so-link"><a href="https://www.deepelec.com/en/2025/04/09/dp-666-add-rtc/" target="_blank" rel="noopener noreferrer">DEEPELEC — RTC on the DP-666</a></li>
 <li class="so-link"><a href="https://ntp.br/" target="_blank" rel="noopener noreferrer">NTP.br</a></li>
-</ul></div></section><section class="gc-secao" id="fontes" aria-labelledby="fontes-t"><p class="kicker">More</p><h1 id="fontes-t">Sources</h1><div class="prose"><p>Every source cited in the guide, without repeats (155 in total). Each page also lists its own at the end.</p>
+</ul></div></section><section class="gc-secao" id="fontes" aria-labelledby="fontes-t"><p class="kicker">More</p><h1 id="fontes-t">Sources</h1><div class="prose"><p>Every source cited in the guide, without repeats (170 in total). Each page also lists its own at the end.</p>
 <h2 id="fontes--component-datasheets">Component datasheets</h2>
 <ul>
 <li class="so-link"><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2202231130_WCH-Jiangsu-Qin-Heng-CH340N_C2977777.pdf" target="_blank" rel="noopener noreferrer">CH340N: English CH340 datasheet (PDF, LCSC mirror)</a></li>
@@ -3117,10 +3368,13 @@
 <li class="so-link"><a href="https://forums.mediaspy.org/t/the-tef-gang/24674?page=8" target="_blank" rel="noopener noreferrer">MediaSpy — The TEF Gang, on the LNA version</a></li>
 <li class="so-link"><a href="https://thewearify.com/?p=166272" target="_blank" rel="noopener noreferrer">Qodosen DX-286</a></li>
 <li class="so-link"><a href="https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html" target="_blank" rel="noopener noreferrer">Radiomuseum — DEEPELEC DP-666</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2025/12/portable-antennas-for-serious-dxing-dons-field-tests-from-parks-to-the-open-road-part-1/" target="_blank" rel="noopener noreferrer">SWLing Post — Don Moore compares the PA0RDT mini-whip and the MLA-30+, part 1</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2025/12/don-pushes-portable-antennas-further-loop-size-performance-and-real-world-limits-part-2/" target="_blank" rel="noopener noreferrer">SWLing Post — Don Moore, part 2: loop size and overload</a></li>
 <li class="so-link"><a href="https://swling.com/blog/tag/qodosen-dx-286/" target="_blank" rel="noopener noreferrer">SWLing Post — first impressions of the Qodosen DX-286 (18650 battery)</a></li>
 <li class="so-link"><a href="https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/" target="_blank" rel="noopener noreferrer">SWLing Post — Good listening from Brazil on shortwave in 2025</a></li>
 <li class="so-link"><a href="https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/" target="_blank" rel="noopener noreferrer">SWLing Post — Major firmware update for DP-666 radios (December 2026)</a></li>
-<li class="so-link"><a href="https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/" target="_blank" rel="noopener noreferrer">SWLing Post — The Deepelec DP-666</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/" target="_blank" rel="noopener noreferrer">SWLing Post — The Deepelec DP-666, with the antennas used on it (March 2026)</a></li>
+<li class="so-link"><a href="https://swling.com/blog/2025/10/a-huge-difference/" target="_blank" rel="noopener noreferrer">SWLing Post — the difference a 14 m indoor wire makes, with the DX-286 (October 2025)</a></li>
 <li class="so-link"><a href="https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio" target="_blank" rel="noopener noreferrer">SWLing Post — the DX-286 with talk radio; in the comments, a user reports noise from household devices on the telescopic antenna on MW and the display whine</a></li>
 </ul>
 <h2 id="fontes--standards-and-references-in-brazil">Standards and references in Brazil</h2>
@@ -3184,6 +3438,18 @@
 <li class="so-link"><a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">Guido Schotmans — the DP-666 taken apart and the encoder error (wijnants.info, August 4, 2025)</a></li>
 <li class="so-link"><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html" target="_blank" rel="noopener noreferrer">Espressif — ESP32 schematic checklist (CHIP_PU delay)</a></li>
 <li class="so-link"><a href="https://www.digikey.co.nz/en/ptm/h/hirose-electric/u_fl-and-w_fl-series-connectors/tutorial?slide=8" target="_blank" rel="noopener noreferrer">Hirose U.FL — 30 mating cycles (DigiKey)</a></li>
+<li class="so-link"><a href="https://airspy.com/youloop" target="_blank" rel="noopener noreferrer">Airspy — YouLoop</a></li>
+<li class="so-link"><a href="https://www.onesdr.com/fm-antenna-length-calculator/" target="_blank" rel="noopener noreferrer">OneSDR — FM antenna length</a></li>
+<li class="so-link"><a href="https://www.onesdr.com/dipole-antenna-length-calculator/" target="_blank" rel="noopener noreferrer">OneSDR — dipole length</a></li>
+<li class="so-link"><a href="https://antenna2.github.io/cebik/content/vhf/fm1.html" target="_blank" rel="noopener noreferrer">L. B. Cebik, W4RNL — FM antennas: dipole and Yagi, with patterns</a></li>
+<li class="so-link"><a href="https://www.neoteo.com/en/fm-dipole-antennas-88-108-mhz" target="_blank" rel="noopener noreferrer">NeoTeo — FM dipoles, vertical and horizontal</a></li>
+<li class="so-link"><a href="https://siliconchip.com.au/Issue/1998/March/Build+A+5-Element+FM+Antenna" target="_blank" rel="noopener noreferrer">Silicon Chip — 5-element FM Yagi (1998)</a></li>
+<li class="so-link"><a href="https://www.wimo.com/en/antennas/vhf-uhf-shf-antennas?p=7" target="_blank" rel="noopener noreferrer">WiMo — VHF antennas: range and polarization</a></li>
+<li class="so-link"><a href="https://forums.radioreference.com/threads/diy-safe-antenna-wire-length-for-clip-on-to-portable-sw-receiver-c-crane-cc-skywave.437578/" target="_blank" rel="noopener noreferrer">RadioReference — safe wire length for a portable radio</a></li>
+<li class="so-link"><a href="https://www.ciphermachinesandcryptology.com/en/swl.htm" target="_blank" rel="noopener noreferrer">Cipher Machines and Cryptology — shortwave listening and static on the wire</a></li>
+<li class="so-link"><a href="https://oscarliang.com/fpv-antenna-connectors/" target="_blank" rel="noopener noreferrer">Oscar Liang — SMA and RP-SMA</a></li>
+<li class="so-link"><a href="https://www.agenciaminas.mg.gov.br/noticia/cemig-da-dicas-de-seguranca-para-quem-vai-instalar-antena-externa-2015" target="_blank" rel="noopener noreferrer">Agência Minas — Cemig: safety when installing an outdoor antenna (in Portuguese)</a></li>
+<li class="so-link"><a href="https://www.canalrural.com.br/alem-do-agro/?p=5203" target="_blank" rel="noopener noreferrer">Canal Rural — why to disconnect the antenna before a storm (in Portuguese)</a></li>
 <li class="so-link"><a href="https://biblioteca.sbrt.org.br/articlefile/573.pdf" target="_blank" rel="noopener noreferrer">SBrT 2017 — Radio Data System em Rádio Definido por Software, with Anatel's RDS specification (in Portuguese)</a></li>
 <li class="so-link"><a href="https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers" target="_blank" rel="noopener noreferrer">Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (Dec 23, 2026)</a></li>
 <li class="so-link"><a href="https://shortwavedxer.blogspot.com/2014/03/ppe-observatorio-nacional.html" target="_blank" rel="noopener noreferrer">PPE, National Observatory on 10 MHz (Shortwave DXer, 2014)</a></li>
@@ -3311,6 +3577,11 @@
 <td role="cell" data-l="What changed"><div class="tb-v">Headless TEF Lite: version 205 TEF668X tuner, with the TEF6687 recommended. One offline source was replaced. The side-by-side table and the prices seen in listings were added.</div></td>
 </tr>
 <tr role="row">
+<td role="cell" class="so-link"><a href="#antenas">Antennas</a></td>
+<td role="cell" data-l="Checked"><div class="tb-v">December 25, 2026</div></td>
+<td role="cell" data-l="What changed"><div class="tb-v">New page, with its sources listed on it. The lengths are calculated, and the tests cited are other people’s.</div></td>
+</tr>
+<tr role="row">
 <td role="cell" class="so-link"><a href="#laboratorio">Lab</a></td>
 <td role="cell" data-l="Checked"><div class="tb-v">December 6, 2026</div></td>
 <td role="cell" data-l="What changed"><div class="tb-v">Web Serial also works in recent Firefox and Chrome for Android.</div></td>
@@ -3360,6 +3631,7 @@
 <p>Every week, an automatic check opens the links again and flags any new firmware version.</p>
 <h2 id="atualizacoes--history">History</h2>
 <ul>
+<li><strong>December 25, 2026:</strong> new Antennas page, with nine original drawings: which one to use on each band, lengths, how to set them up, how to connect to the <a class="gl" href="#glossario--sma">SMA</a> and safety. In Megatron vs. official, the answer to "Do I need to modify the radio?": no. <a class="gl" href="#glossario--loop">Loop</a> and <a class="gl" href="#glossario--dipolo">dipole</a> joined the Glossary.</li>
 <li><strong>December 24, 2026:</strong> the guide now covers v3.0 of the official firmware, released the day before: SSB, VHF, spectrum, physical keypad, new shortcuts, menus and settings, with the "New in 3.0" tag. New section on Brazil, with amateur radio, <a class="gl" href="#glossario--px">citizens band</a> and aviation. Table of which firmware to choose. Step-by-step for a first SSB session and a list of Brazilian shortwave stations. An index on every reading page and a proper page for addresses that don’t exist. A search that understands everyday questions, "The radio won’t turn on" in Common problems and what to expect when moving from v2.20 to v3.0. The automatic check went from monthly to weekly. 17 new terms in the Glossary, among them SSB, VHF and spectrum.</li>
 <li><strong>December 7, 2026:</strong> photos of the Megatron Mod17 screen in Using the radio and Megatron vs. official, with the station name and text blurred; open verification points reopened: the DX-286 and indoor interference, the expected price of the Headless TEF Lite and the teardown photos on wijnants.info; link to the Raddy manual in Common problems.</li>
 <li><strong>December 6, 2026:</strong> the radios side by side in Comparison, with the prices seen in listings that day; videos by other people in Using the radio; CI now fails a pull request with a broken link that has no notice, and runs a smoke test before the rest. Apple's design guidelines revisited: 44 × 44 simulator keys, the top safe area in the interactive guide, text up to 310% without clipping and visual feedback on touch. The "Your radio" filter on Screen messages and codes, Common problems and Radio settings, which shows only what applies to your radio's firmware; "Found a mistake?" at the end of every page; a tested badge on the backup and flashing sections; a print button and the <a href="./">complete guide as a PDF</a>. First steps, with a shortcut at the top of the Home page; a glossary of 32 terms, linked from the first time each one appears on the other pages; still images in place of the 3D views when the browser has no WebGL. Pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.</li>
@@ -3378,7 +3650,7 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 155 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
+      <p>19 pages · 170 sources cited · last checked December 25, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>(function () { var b = document.querySelector(".le-imprimir"); if (b) b.addEventListener("click", function () { print(); }); if (/[?&]imprimir/.test(location.search)) addEventListener("load", function () { setTimeout(print, 300); }); })();</script>

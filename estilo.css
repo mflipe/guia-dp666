@@ -1348,6 +1348,32 @@ a.gl { text-decoration-style: dotted; }
 .d-mk1 { fill: var(--screen-yellow); }
 .d-mk2 { fill: var(--screen-red); }
 .d-mk3 { fill: var(--screen-off); }
+/* desenhos da página Antenas (antenas.py): a antena na cor de destaque, o resto em cinza. No celular ocupam a largura;
+   no computador ficam ao lado do texto, do tamanho em que foram desenhados */
+.figure svg.ant { max-width: 440px; margin-inline: auto; }
+.a-ant { fill: none; stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.a-fraca { opacity: 0.55; }
+.a-anel { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.a-barra { stroke: var(--muted); stroke-width: 3; }
+.a-traco { stroke: var(--muted); stroke-width: 1.4; }
+.a-casa { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: 0.7; }
+.a-parede { stroke: var(--muted); stroke-width: 5; opacity: 0.55; }
+.a-regua { stroke: var(--rule); stroke-width: 1; }
+.a-conector { fill: var(--muted); }
+.a-rosca { fill: var(--bg); stroke: var(--muted); stroke-width: 5; stroke-dasharray: 3 2; }
+.a-furo { fill: var(--bg); stroke: var(--ink); stroke-width: 1.6; }
+.a-ok { fill: none; stroke: var(--accent); stroke-width: 3; }
+.a-nao { fill: none; stroke: var(--ink); stroke-width: 3; }
+@media (min-width: 1024px), print {
+  .figure-ant { float: right; clear: right; width: 392px; margin: 6px 0 24px 36px; }
+  .prose:has(.figure-ant) > :is(h2, h3, .table-wrap) { clear: both; }
+}
+@media print {
+  .figure-ant { width: 300px; margin: 4px 0 14px 24px; break-inside: avoid; }
+  /* o título pede o espaço do desenho que vem ao lado, para não ficar sozinho no pé da folha */
+  .prose:has(.figure-ant) > h2 { break-inside: avoid; }
+  .prose:has(.figure-ant) > h2::after { content: ""; display: block; height: 230px; margin-bottom: -230px; }
+}
 /* ---------- conteudo/inicio.css ---------- */
 /* Início: o rádio montado com as fotos, o aviso do perfil e as perguntas da página */
 .home-radio { max-width: 640px; margin: 0 0 20px; }
