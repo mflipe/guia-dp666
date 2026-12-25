@@ -139,7 +139,7 @@
 <li><strong>Group:</strong> each RDS data packet. Each group type carries one type of information.</li>
 </ul>
 </li>
-<li><strong>Spectrum and scan:</strong> the spectrum is a graph of the whole band, with the signal strength at each frequency; each peak is a station. The scan is the radio going frequency by frequency to draw that graph.</li>
+<li><strong>Spectrum and scan:</strong> the <a class="gl" href="../glossario/#glossario--espectro">spectrum</a> is a graph of the whole band, with the signal strength at each frequency; each peak is a station. The scan is the radio going frequency by frequency to draw that graph.</li>
 <li><strong>Multipath:</strong> the signal arrives by two paths at the same time, direct and reflected off buildings or hills, and gets scrambled. It causes hiss and distortion.</li>
 <li><strong>Filter (bandwidth):</strong> how wide the radio opens around the tuned frequency. A narrow filter separates neighboring stations; a wide one gives better sound.</li>
 <li><strong>Antenna pattern:</strong> the map of how much a directional antenna picks up in each direction.</li>
@@ -245,8 +245,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>The radio also sends the signal, stereo, multipath, C/N and all the RDS in real time.</p>
-<p><strong>On the official firmware v3.0:</strong> from the computer, you can change the frequency, including in VHF, if the radio is already on that band. The mode (<a class="gl" href="../glossario/#glossario--ssb">SSB</a>, <a class="gl" href="../glossario/#glossario--cw">CW</a>, <a class="gl" href="../glossario/#glossario--nfm">NFM</a>) only changes on the radio itself: the XDR-GTK protocol has no command for it in the v3.0.0 code. If you change station with the knob, the programs now follow.</p>
+<p>The radio also sends the signal, stereo, <a class="gl" href="../glossario/#glossario--multipercurso">multipath</a>, C/N and all the RDS in real time.</p>
+<p><strong>On the official firmware v3.0:</strong> from the computer, you can change the frequency, including in <a class="gl" href="../glossario/#glossario--vhf">VHF</a>, if the radio is already on that band. The mode (<a class="gl" href="../glossario/#glossario--ssb">SSB</a>, <a class="gl" href="../glossario/#glossario--cw">CW</a>, <a class="gl" href="../glossario/#glossario--nfm">NFM</a>) only changes on the radio itself: the XDR-GTK protocol has no command for it in the v3.0.0 code. If you change station with the knob, the programs now follow.</p>
 <h2 id="computador--xdr-gtk">XDR-GTK</h2>
 <p><strong>What it is for:</strong> it is the radio’s control panel on the computer, made for DXers. You tune with the mouse and the keyboard, change the reception settings (filter, AGC, deemphasis, stereo and softmute) and follow the signal strength, multipath and RDS on a graph. The spectrum scan draws the whole band and shows the occupied frequencies at a glance. It also measures the pattern of a directional antenna. It runs on Windows and Linux and is free.</p>
 <p><strong>Works with:</strong> both firmwares. What you can and can’t control is in <a href="../computador/#computador--what-you-can-control-remotely">What you can control remotely</a>.</p>
@@ -306,7 +306,7 @@
 </ol>
 <p>We didn’t find an official StationList page. The data above comes from the firmware code.</p>
 <h2 id="computador--logbook-memory-channels-and-time">Logbook, memory channels and time</h2>
-<p><strong>Official firmware over Wi-Fi:</strong> with the radio on the network, open the radio’s IP address in a browser, such as http://192.168.0.31, or http://tef.local. The page shows the logbook, with the stations you logged by holding the encoder (see <a href="../oficial/#oficial--logbook">Using the official firmware</a>), and has a download button that saves everything to a CSV file you can open in any spreadsheet. In v3.0, the CSV gained the Long PS column, with the station’s long name, and the radio also introduces itself to the router as <code>tef</code>: if http://tef.local doesn’t open, try http://tef.</p>
+<p><strong>Official firmware over Wi-Fi:</strong> with the radio on the network, open the radio’s IP address in a browser, such as http://192.168.0.31, or http://tef.local. The page shows the <a class="gl" href="../glossario/#glossario--logbook">logbook</a>, with the stations you logged by holding the <a class="gl" href="../glossario/#glossario--encoder">encoder</a> (see <a href="../oficial/#oficial--logbook">Using the official firmware</a>), and has a download button that saves everything to a CSV file you can open in any spreadsheet. In v3.0, the CSV gained the Long PS column, with the station’s long name, and the radio also introduces itself to the router as <code>tef</code>: if http://tef.local doesn’t open, try http://tef.</p>
 <p><strong>Over the cable, in a terminal:</strong> the terminal is a program that sends and receives text through the radio’s port. On Windows, use PuTTY: choose Serial, the radio’s COM port and the speed of the USB mode (115200 in XDRGTK, 19200 in RDS Spy). On Mac and Linux, the command <code>screen /dev/ttyUSB0 115200</code> does the same; replace it with your port’s name. Then type the command:</p>
 <ul>
 <li><strong>Official firmware:</strong> <code>L</code> (or <code>l</code>) returns the logbook as CSV. <code>s</code> lists the 99 memory channels, and <code>S</code> saves a memory channel (position, frequency, filter, mono/stereo, PI and PS) and answers with an error code, in the format of <a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/docs/Memory%20channel%20protocol.pdf" target="_blank" rel="noopener noreferrer">PE5PVB’s memory protocol</a>. These commands only work over the cable.</li>
@@ -359,7 +359,7 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 154 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
+      <p>18 pages · 155 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>

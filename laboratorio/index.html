@@ -86,7 +86,7 @@
 <p><strong>Limites:</strong> o DP-666 sintoniza uma emissora por vez; para várias ao mesmo tempo, é preciso mais rádios ou um SDR. Muitas emissoras também transmitem pela internet, o que é mais simples para notícias. O DP-666 não recebe rádio de polícia, bombeiros ou resgate, só emissoras de FM, AM e ondas curtas.</p>
 <h2 id="laboratorio--emular-a-interface-no-computador">Emular a interface no computador</h2>
 <ul>
-<li><strong>Linha oficial:</strong> viável no Wokwi, simulador de <a class="gl" href="../glossario/#glossario--esp32">ESP32</a> gratuito para uso pessoal, com ESP32, tela ILI9341, encoder e botões. Sem o sintonizador, o <a class="gl" href="../glossario/#glossario--firmware">firmware</a> travaria em "Tuner: !None!", mas o código aberto permite trocar o <a class="gl" href="../glossario/#glossario--tef6686">TEF6686</a> por um falso ou criar um chip virtual com a API de chips I²C do Wokwi. O toque não funcionaria, porque a tela com toque do Wokwi é capacitiva (FT6206), e não resistiva como a do DP-666.</li>
+<li><strong>Linha oficial:</strong> viável no Wokwi, simulador de <a class="gl" href="../glossario/#glossario--esp32">ESP32</a> gratuito para uso pessoal, com ESP32, tela ILI9341, <a class="gl" href="../glossario/#glossario--encoder">encoder</a> e botões. Sem o sintonizador, o <a class="gl" href="../glossario/#glossario--firmware">firmware</a> travaria em "Tuner: !None!", mas o código aberto permite trocar o <a class="gl" href="../glossario/#glossario--tef6686">TEF6686</a> por um falso ou criar um chip virtual com a API de chips I²C do Wokwi. O toque não funcionaria, porque a tela com toque do Wokwi é capacitiva (FT6206), e não resistiva como a do DP-666.</li>
 <li><strong>Megatron:</strong> só na teoria. Seria preciso rodar o binário como está e criar versões virtuais do sintonizador, do teclado e do toque que deem as respostas esperadas. O QEMU da Espressif não serve na prática, porque dispositivos SPI, como a tela, não funcionam bem nele.</li>
 <li><strong>Espelhar a tela do rádio no PC:</strong> nenhum dos dois firmwares envia a imagem da tela.</li>
 </ul>
@@ -214,7 +214,7 @@
       <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
       <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
       <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
-      <p>18 páginas · 154 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
+      <p>18 páginas · 155 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>

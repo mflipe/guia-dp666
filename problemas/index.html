@@ -92,14 +92,14 @@
 <li data-fw="mod17"><strong>Rádio em chinês ou sem as opções avançadas:</strong> troque o idioma em 显示设置 → 语言 → English. Para o modo avançado, com o idioma em chinês, ative 高级模式 em 主要设置 → 系统使用模式 e volte para English.</li>
 <li data-fw="oficial"><strong>Tela virada, cores trocadas ou knob ao contrário depois de gravar:</strong> o firmware foi compilado sem os padrões do DP-66X. Desligue e ligue segurando MODE, para girar a tela; BW + BAND, para as cores; BW, para o sentido do knob; ou BW + MODE, para calibrar o toque. Faça um de cada vez e confira se o modelo está em Toque portátil.</li>
 <li data-fw="oficial"><strong>Travou na abertura ou se comporta mal depois de passar para a v3.0:</strong> o mapa da memória mudou, e o autor avisa que gravar só o arquivo do firmware não basta. Grave o pacote completo, com bootloader, partições e firmware (veja <a href="../backup/">Backup e gravação</a>).</li>
-<li><strong>Erro do encoder ao ligar, de vez em quando:</strong> num caso relatado, as soldas do encoder encostavam nos contatos atrás da tela. O dono resolveu pondo uma pecinha de plástico isolante entre os dois (<a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">relato com fotos</a>); abrir o gabinete pede uma chave Allen de 0,7 mm. Na garantia, fale antes com o vendedor ou a DEEPELEC.</li>
+<li><strong>Erro do encoder ao ligar, de vez em quando:</strong> num caso relatado, as soldas do <a class="gl" href="../glossario/#glossario--encoder">encoder</a> encostavam nos contatos atrás da tela. O dono resolveu pondo uma pecinha de plástico isolante entre os dois (<a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">relato com fotos</a>); abrir o gabinete pede uma chave Allen de 0,7 mm. Na garantia, fale antes com o vendedor ou a DEEPELEC.</li>
 </ul>
 <h2 id="problemas--áudio">Áudio</h2>
 <ul>
 <li><strong>Alto-falante mudo depois de usar fone:</strong> em alguns lotes, falha o contato interno do conector de fone (PJ-3270) que religa o alto-falante. A DEEPELEC indica abrir o rádio e limpar os contatos PIN6 e PIN2 (<a href="../hardware/#hardware--caminho-do-som">por que esses dois</a>). Na garantia, prefira acionar o suporte. Se o fone funciona e o alto-falante não, a causa provável é essa.</li>
 <li><strong>Sem som mesmo com sinal:</strong> confira o <a class="gl" href="../glossario/#glossario--squelch">squelch</a> (Use squelch em Off para testar), o mudo (ícone na tela e, no Megatron, a tecla 0), o VOLUME e o Set volume em 0 dB.</li>
 <li data-fw="mod17"><strong>Mudo pela tecla 0 falhando no Mod17:</strong> há o relato de um dono de um clone SPARKELEC, que voltou para o Mod16 por isso (<a href="https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/" target="_blank" rel="noopener noreferrer">Blog or Die, 07/09/2025</a>). O guia não achou outro caso.</li>
-<li><strong>Chiado agudo no lugar do áudio:</strong> Audio output está em MPX, que entrega o sinal multiplex bruto. Volte para Stereo.</li>
+<li><strong>Chiado agudo no lugar do áudio:</strong> Audio output está em <a class="gl" href="../glossario/#glossario--mpx">MPX</a>, que entrega o sinal multiplex bruto. Volte para Stereo.</li>
 </ul>
 <h2 id="problemas--squelch">Squelch</h2>
 <ul>
@@ -133,7 +133,7 @@
 <ul>
 <li><strong>Ajustes não ficam salvos:</strong> saia do menu com MODE ("PRESS MODE TO EXIT AND STORE") e, se aparecer Save/Discard, escolha Save.</li>
 <li><strong>Memórias apagadas de uma vez:</strong> Delete stations esvazia a faixa inteira e Auto search em Overwrite sobrescreve. Só a restauração de um backup recupera.</li>
-<li data-fw="oficial"><strong>Padrão de fábrica na linha oficial:</strong> ligar o rádio com BW + encoder restaura os ajustes e também esvazia as 99 memórias e o logbook.</li>
+<li data-fw="oficial"><strong>Padrão de fábrica na linha oficial:</strong> ligar o rádio com BW + encoder restaura os ajustes e também esvazia as 99 memórias e o <a class="gl" href="../glossario/#glossario--logbook">logbook</a>.</li>
 <li><strong>Rádio desliga sozinho:</strong> confira Power Off timer, Low battery protect, plano de recepção ativo ou BAND segurado por 3 s com a ação Power off.</li>
 <li data-fw="mod17"><strong>Rádio liga sozinho:</strong> confira Power on timer e Using receive plan. O mod14 corrigiu um ligamento automático que acontecia sem plano configurado.</li>
 </ul>
@@ -170,7 +170,7 @@
       <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
       <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
       <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
-      <p>18 páginas · 154 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
+      <p>18 páginas · 155 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>

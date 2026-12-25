@@ -65,7 +65,7 @@
 <header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Uso da linha oficial</h1><p class="meta"><a href="../atualizacoes/">Verificado em 24/12/2026</a> · <span class="nw">16 fontes</span></p></header>
 <p class="le-aviso">Versão para leitura desta página. A busca, as ferramentas e o rádio virtual ficam no guia interativo.</p>
 <div class="le-util"><nav class="le-indice" aria-label="Nesta página"><details><summary>Nesta página <span>16 seções</span></summary><ol><li><a href="#oficial--o-que-a-linha-oficial-faz">O que a linha oficial faz</a></li><li><a href="#oficial--botões">Botões</a></li><li><a href="#oficial--teclado-físico">Teclado físico</a></li><li><a href="#oficial--modos-e-filtros">Modos e filtros</a></li><li><a href="#oficial--sua-primeira-escuta-em-ssb-v30">Sua primeira escuta em SSB (v3.0)</a></li><li><a href="#oficial--ondas-curtas-v30">Ondas curtas (v3.0)</a></li><li><a href="#oficial--vhf-v30">VHF (v3.0)</a></li><li><a href="#oficial--espectro-v30">Espectro (v3.0)</a></li><li><a href="#oficial--rds">RDS</a></li><li><a href="#oficial--ao-ligar-segurando">Ao ligar segurando</a></li><li><a href="#oficial--memórias">Memórias</a></li><li><a href="#oficial--scanner-de-dx">Scanner de DX</a></li><li><a href="#oficial--logbook">Logbook</a></li><li><a href="#oficial--menu-completo">Menu completo</a></li><li><a href="#oficial--montagens-caseiras">Montagens caseiras</a></li><li><a href="#oficial--fontes">Fontes</a></li></ol></details></nav><p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Imprimir ou salvar em PDF</button></p></div><script>(function () { var d = document.querySelector(".le-indice details"); if (d && matchMedia("(min-width: 1180px)").matches) d.open = true; })();</script>
-<div class="prose"><p>Botões, teclado, modos de recepção, espectro, memórias, scanner de <a class="gl" href="../glossario/#glossario--dx">DX</a> e logbook do <a class="gl" href="../glossario/#glossario--firmware">firmware</a> oficial do PE5PVB. O menu completo está em <a href="../ajustes/#ajustes--oficial">Ajustes do rádio</a>. A base é o código da v3.0.0, lançada em 23/12/2026, e a <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">wiki do projeto</a>. Onde as duas diferem, o guia segue o código e avisa. Para o <a class="gl" href="../glossario/#glossario--megatron">Megatron</a>, veja <a href="../uso/">Uso do rádio</a>.</p>
+<div class="prose"><p>Botões, teclado, modos de recepção, <a class="gl" href="../glossario/#glossario--espectro">espectro</a>, memórias, <a class="gl" href="../glossario/#glossario--dx-scan">scanner de DX</a> e <a class="gl" href="../glossario/#glossario--logbook">logbook</a> do <a class="gl" href="../glossario/#glossario--firmware">firmware</a> oficial do PE5PVB. O menu completo está em <a href="../ajustes/#ajustes--oficial">Ajustes do rádio</a>. A base é o código da v3.0.0, lançada em 23/12/2026, e a <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">wiki do projeto</a>. Onde as duas diferem, o guia segue o código e avisa. Para o <a class="gl" href="../glossario/#glossario--megatron">Megatron</a>, veja <a href="../uso/">Uso do rádio</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">v3.0 ou v2.20?</p>
 <p>O pacote do site da DEEPELEC ainda é o v2.20.8, e muitos rádios estão nele. A v3.0 sai na página de releases do PE5PVB, com uma versão pronta para o DP-66X. O que só existe a partir dela traz <strong>v3.0</strong> no nome ou no texto. Para saber a sua versão, olhe a tela de abertura ou o item Sobre, no menu. Como gravar está em <a href="../firmwares/">Firmwares</a>.</p>
@@ -74,15 +74,15 @@
 <h2 id="oficial--o-que-a-linha-oficial-faz">O que a linha oficial faz</h2>
 <ul>
 <li><strong>Faixas na v2.20:</strong> FM de 65 a 108 MHz e AM de 144 kHz a 27 MHz.</li>
-<li><strong>Faixas na v3.0:</strong> as mesmas, mais VHF de 108 a 327 MHz, e um AM que vai de 5 kHz a 32,7 MHz. A NXP só especifica o sintonizador de 144 kHz a 27 MHz, então espere menos sensibilidade fora disso.</li>
-<li><strong>Modos na v3.0:</strong> além de AM e FM, <a class="gl" href="../glossario/#glossario--ssb">SSB</a> (USB e LSB), <a class="gl" href="../glossario/#glossario--cw">CW</a>, AM síncrono (<a class="gl" href="../glossario/#glossario--sam">SAM</a>) e FM estreito, com decodificadores de Morse, RTTY e PSK31.</li>
+<li><strong>Faixas na v3.0:</strong> as mesmas, mais <a class="gl" href="../glossario/#glossario--vhf">VHF</a> de 108 a 327 MHz, e um AM que vai de 5 kHz a 32,7 MHz. A NXP só especifica o sintonizador de 144 kHz a 27 MHz, então espere menos sensibilidade fora disso.</li>
+<li><strong>Modos na v3.0:</strong> além de AM e FM, <a class="gl" href="../glossario/#glossario--ssb">SSB</a> (USB e LSB), <a class="gl" href="../glossario/#glossario--cw">CW</a>, AM síncrono (<a class="gl" href="../glossario/#glossario--sam">SAM</a>) e FM estreito, com decodificadores de Morse, <a class="gl" href="../glossario/#glossario--rtty-psk">RTTY</a> e PSK31.</li>
 <li><strong>Conexões:</strong> RDS Spy, <a class="gl" href="../glossario/#glossario--xdr-gtk">XDR-GTK</a>, <a class="gl" href="../glossario/#glossario--fm-dx-webserver">fm-dx-webserver</a> e StationList pelo Wi-Fi (veja <a href="../computador/">Computador e conectividade</a>).</li>
 <li><strong>Recursos:</strong> quase todo o <a class="gl" href="../glossario/#glossario--rds">RDS</a>, com uma tela de RDS avançado; busca automática e manual; <a class="gl" href="../glossario/#glossario--squelch">squelch</a>; bateria, S-meter e medidor de modulação na tela; temas; vários idiomas, entre eles o português; troca automática para a frequência alternativa (<a class="gl" href="../glossario/#glossario--af">AF</a>); 99 memórias; e registro de estações (logbook).</li>
 <li><strong>Melhoria de estéreo FMSI:</strong> até a v2.20, só existia nos chips TEF6687 e TEF6689. A v3.0 a liga em todos, inclusive no <a class="gl" href="../glossario/#glossario--tef6686">TEF6686</a> do DP-666.</li>
 <li><strong>Não existe no DP-666:</strong> a busca completa de RDS (FullSearch RDS), que pede um sintonizador da versão 205. O do DP-666 é o V102.</li>
 </ul>
 <h2 id="oficial--botões">Botões</h2>
-<p>Toque longo é segurar por 1 segundo. O encoder é o knob TUNING.</p>
+<p>Toque longo é segurar por 1 segundo. O <a class="gl" href="../glossario/#glossario--encoder">encoder</a> é o knob TUNING.</p>
 <div class="table-wrap tb-pilha"><table role="table">
 <thead role="rowgroup">
 <tr role="row">
@@ -142,7 +142,7 @@
 <tr role="row">
 <td role="cell">BW + BAND</td>
 <td role="cell" data-l="Onde"><div class="tb-v">FM</div></td>
-<td role="cell" data-l="Efeito"><div class="tb-v">abre o espectro do sinal MPX da emissora</div></td>
+<td role="cell" data-l="Efeito"><div class="tb-v">abre o espectro do sinal <a class="gl" href="../glossario/#glossario--mpx">MPX</a> da emissora</div></td>
 </tr>
 <tr role="row">
 <td role="cell">BW + BAND</td>
@@ -167,7 +167,7 @@
 <h2 id="oficial--teclado-físico">Teclado físico</h2>
 <p>O teclado do DP-666 funciona na <a class="gl" href="../glossario/#glossario--linha-oficial">linha oficial</a> quando o firmware foi compilado para ele. A wiki não descreve as teclas; estas vêm do código da v3.0.0.</p>
 <ul>
-<li><strong>Digitar uma frequência:</strong> digite os números e aperte Enter. DX apaga o último dígito, a única função dessa tecla aqui.</li>
+<li><strong>Digitar uma frequência:</strong> digite os números e aperte Enter. <a class="gl" href="../glossario/#glossario--dx">DX</a> apaga o último dígito, a única função dessa tecla aqui.</li>
 <li><strong>Número que serve para mais de uma faixa:</strong> a tela pergunta qual. Escolha pelo número da linha ou com o knob, e confirme com Enter.</li>
 <li><strong>No modo MEM:</strong> os números levam à memória daquela posição. O 0 sozinho volta à memória anterior.</li>
 <li><strong>No VHF (v3.0):</strong> dá para digitar o canal como ele é falado. O 118.02, por exemplo, leva a 118,025 MHz.</li>
@@ -190,7 +190,7 @@
 </tr>
 <tr role="row">
 <td role="cell">SAM</td>
-<td role="cell" data-l="Para ouvir"><div class="tb-v">emissoras de AM com desvanecimento (fading); trava na portadora e deixa escolher o lado mais limpo do sinal</div></td>
+<td role="cell" data-l="Para ouvir"><div class="tb-v">emissoras de AM com desvanecimento (fading); trava na <a class="gl" href="../glossario/#glossario--portadora">portadora</a> e deixa escolher o lado mais limpo do sinal</div></td>
 <td role="cell" data-l="Onde"><div class="tb-v">todas, menos FM</div></td>
 </tr>
 <tr role="row">
@@ -397,7 +397,7 @@
       <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
       <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
       <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
-      <p>18 páginas · 154 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
+      <p>18 páginas · 155 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>

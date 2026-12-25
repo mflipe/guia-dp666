@@ -179,7 +179,7 @@
 <ul>
 <li><strong>Where to start:</strong> follow the step-by-step of <a href="#oficial--your-first-ssb-session-v30">your first SSB session</a>.</li>
 <li><strong>What time:</strong> 80 and 40 meters work better at night; 20 and 15, by day; 10 meters, by day and when the Sun is active.</li>
-<li><strong>Antenna:</strong> on shortwave, a few meters of wire away from electronics works far better than the telescopic one. On VHF the telescopic antenna is fine, at about 60 cm for aviation.</li>
+<li><strong>Antenna:</strong> on shortwave, a few meters of wire away from electronics works far better than the telescopic one. On <a class="gl" href="#glossario--vhf">VHF</a> the telescopic antenna is fine, at about 60 cm for aviation.</li>
 <li><strong>VHF range:</strong> it is line of sight. You hear the plane from far away; the tower, only near the airport.</li>
 <li><strong>On 40 meters, leave the grid:</strong> the radio’s band grid stops at 7199 kHz, the European limit. In Brazil the band goes up to 7300: tune by hand.</li>
 <li><strong>What the law allows:</strong> listening to amateur radio is free. Aviation has limits; read <a href="#brasil--listening">Listening</a> first.</li>
@@ -334,7 +334,7 @@
 <ul>
 <li><strong>Case:</strong> six panels made of black circuit board, with the labels printed on them: front, back, top, bottom and the two sides. Black screws and brass standoffs hold them together.</li>
 <li><strong>Back:</strong> this panel carries the battery and the speaker, which sits in a closed box. Both reach the board through 2-pin connectors (J1 and J5).</li>
-<li><strong>Main board:</strong> one side holds the ESP32 module and the tuner, under a metal shield; the other holds the screen and the front buttons. The encoder and the volume control come out through the right side, held by nuts, and the knobs just push onto the shafts.</li>
+<li><strong>Main board:</strong> one side holds the ESP32 module and the tuner, under a metal shield; the other holds the screen and the front buttons. The <a class="gl" href="#glossario--encoder">encoder</a> and the volume control come out through the right side, held by nuts, and the knobs just push onto the shafts.</li>
 <li><strong>Antennas:</strong> the <a class="gl" href="#glossario--sma">SMA</a>, on top, reaches the board through a short coaxial cable. The ESP32 is the WROOM-32U version, which has no antenna of its own: Wi-Fi and Bluetooth use an antenna linked to the module by another short cable.</li>
 <li><strong>Battery:</strong> a lithium-polymer cell coded 105565 (about 10 × 55 × 65 mm), 3.7 V and 5000 mAh, with a 2-pin PH-type plug. When replacing it, check the polarity before plugging it in: batteries with the same plug can come with the wires swapped.</li>
 </ul>
@@ -567,7 +567,7 @@
 <li><strong>Enter:</strong> confirms. Outside of entry, it acts like the knob button.</li>
 <li><strong>DX while typing:</strong> deletes the last digit; a long press clears everything.</li>
 <li><strong>DX:</strong> switches between entering a frequency and saving a memory channel.</li>
-<li><strong>Long DX:</strong> starts the DX scan, only on the main screen. Any key cancels.</li>
+<li><strong>Long DX:</strong> starts the <a class="gl" href="#glossario--dx-scan">DX scan</a>, only on the main screen. Any key cancels.</li>
 <li><strong>Short 0, outside of entry:</strong> toggles mute.</li>
 </ul>
 <h2 id="uso--screen-and-touch">Screen and touch</h2>
@@ -589,11 +589,11 @@
 <h2 id="uso--tuning">Tuning</h2>
 <ul>
 <li><strong>Steps:</strong> FM accepts 50, 100 or 200 kHz. The bar above the frequency shows the active step; fully off means the default step. In the base code, the knob cycles through the default step, 10 kHz, 100 kHz, 1 MHz and 10 MHz.</li>
-<li><strong>AUTO:</strong> in the base code, the search stops on a signal with little noise and little multipath, an offset of up to ±8 kHz and above the squelch. Higher sensitivity makes the search more permissive.</li>
+<li><strong>AUTO:</strong> in the base code, the search stops on a signal with little noise and little <a class="gl" href="#glossario--multipercurso">multipath</a>, an offset of up to ±8 kHz and above the squelch. Higher sensitivity makes the search more permissive.</li>
 <li><strong>Bandwidth on FM:</strong> AUTO, 56, 64, 72, 84, 97, 114, 133, 151, 168, 184, 200, 217, 236, 254, 287 and 311 kHz. On AM: 3, 4, 6 and 8 kHz.</li>
 <li><strong>iMS and EQ:</strong> FM multipath suppression and channel equalization.</li>
 <li><strong>Squelch (Use squelch):</strong> On, Off or Auto. On On <span class="nw"><span class="src">base code</span>,</span> the minimum is OFF and the maximum becomes "ST", which only opens with a stereo signal. Auto is Megatron’s own algorithm. For weak signals, use Off.</li>
-<li><strong>MPX output:</strong> Audio output set to MPX delivers the raw multiplex signal, for external decoders. It is not for listening.</li>
+<li><strong>MPX output:</strong> Audio output set to <a class="gl" href="#glossario--mpx">MPX</a> delivers the raw multiplex signal, for external decoders. It is not for listening.</li>
 </ul>
 <h2 id="uso--memory-channels">Memory channels</h2>
 <ul>
@@ -1023,7 +1023,7 @@
 <li><strong>Group:</strong> each RDS data packet. Each group type carries one type of information.</li>
 </ul>
 </li>
-<li><strong>Spectrum and scan:</strong> the spectrum is a graph of the whole band, with the signal strength at each frequency; each peak is a station. The scan is the radio going frequency by frequency to draw that graph.</li>
+<li><strong>Spectrum and scan:</strong> the <a class="gl" href="#glossario--espectro">spectrum</a> is a graph of the whole band, with the signal strength at each frequency; each peak is a station. The scan is the radio going frequency by frequency to draw that graph.</li>
 <li><strong>Multipath:</strong> the signal arrives by two paths at the same time, direct and reflected off buildings or hills, and gets scrambled. It causes hiss and distortion.</li>
 <li><strong>Filter (bandwidth):</strong> how wide the radio opens around the tuned frequency. A narrow filter separates neighboring stations; a wide one gives better sound.</li>
 <li><strong>Antenna pattern:</strong> the map of how much a directional antenna picks up in each direction.</li>
@@ -1129,8 +1129,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>The radio also sends the signal, stereo, multipath, C/N and all the RDS in real time.</p>
-<p><strong>On the official firmware v3.0:</strong> from the computer, you can change the frequency, including in VHF, if the radio is already on that band. The mode (<a class="gl" href="#glossario--ssb">SSB</a>, <a class="gl" href="#glossario--cw">CW</a>, <a class="gl" href="#glossario--nfm">NFM</a>) only changes on the radio itself: the XDR-GTK protocol has no command for it in the v3.0.0 code. If you change station with the knob, the programs now follow.</p>
+<p>The radio also sends the signal, stereo, <a class="gl" href="#glossario--multipercurso">multipath</a>, C/N and all the RDS in real time.</p>
+<p><strong>On the official firmware v3.0:</strong> from the computer, you can change the frequency, including in <a class="gl" href="#glossario--vhf">VHF</a>, if the radio is already on that band. The mode (<a class="gl" href="#glossario--ssb">SSB</a>, <a class="gl" href="#glossario--cw">CW</a>, <a class="gl" href="#glossario--nfm">NFM</a>) only changes on the radio itself: the XDR-GTK protocol has no command for it in the v3.0.0 code. If you change station with the knob, the programs now follow.</p>
 <h2 id="computador--xdr-gtk">XDR-GTK</h2>
 <p><strong>What it is for:</strong> it is the radio’s control panel on the computer, made for DXers. You tune with the mouse and the keyboard, change the reception settings (filter, AGC, deemphasis, stereo and softmute) and follow the signal strength, multipath and RDS on a graph. The spectrum scan draws the whole band and shows the occupied frequencies at a glance. It also measures the pattern of a directional antenna. It runs on Windows and Linux and is free.</p>
 <p><strong>Works with:</strong> both firmwares. What you can and can’t control is in <a href="#computador--what-you-can-control-remotely">What you can control remotely</a>.</p>
@@ -1190,7 +1190,7 @@
 </ol>
 <p>We didn’t find an official StationList page. The data above comes from the firmware code.</p>
 <h2 id="computador--logbook-memory-channels-and-time">Logbook, memory channels and time</h2>
-<p><strong>Official firmware over Wi-Fi:</strong> with the radio on the network, open the radio’s IP address in a browser, such as http://192.168.0.31, or http://tef.local. The page shows the logbook, with the stations you logged by holding the encoder (see <a href="#oficial--logbook">Using the official firmware</a>), and has a download button that saves everything to a CSV file you can open in any spreadsheet. In v3.0, the CSV gained the Long PS column, with the station’s long name, and the radio also introduces itself to the router as <code>tef</code>: if http://tef.local doesn’t open, try http://tef.</p>
+<p><strong>Official firmware over Wi-Fi:</strong> with the radio on the network, open the radio’s IP address in a browser, such as http://192.168.0.31, or http://tef.local. The page shows the <a class="gl" href="#glossario--logbook">logbook</a>, with the stations you logged by holding the <a class="gl" href="#glossario--encoder">encoder</a> (see <a href="#oficial--logbook">Using the official firmware</a>), and has a download button that saves everything to a CSV file you can open in any spreadsheet. In v3.0, the CSV gained the Long PS column, with the station’s long name, and the radio also introduces itself to the router as <code>tef</code>: if http://tef.local doesn’t open, try http://tef.</p>
 <p><strong>Over the cable, in a terminal:</strong> the terminal is a program that sends and receives text through the radio’s port. On Windows, use PuTTY: choose Serial, the radio’s COM port and the speed of the USB mode (115200 in XDRGTK, 19200 in RDS Spy). On Mac and Linux, the command <code>screen /dev/ttyUSB0 115200</code> does the same; replace it with your port’s name. Then type the command:</p>
 <ul>
 <li><strong>Official firmware:</strong> <code>L</code> (or <code>l</code>) returns the logbook as CSV. <code>s</code> lists the 99 memory channels, and <code>S</code> saves a memory channel (position, frequency, filter, mono/stereo, PI and PS) and answers with an error code, in the format of <a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/docs/Memory%20channel%20protocol.pdf" target="_blank" rel="noopener noreferrer">PE5PVB’s memory protocol</a>. These commands only work over the cable.</li>
@@ -1261,14 +1261,14 @@
 <li data-fw="mod17"><strong>Radio in Chinese or without the advanced options:</strong> change the language in 显示设置 → 语言 → English. For advanced mode, with the language set to Chinese, turn on 高级模式 in 主要设置 → 系统使用模式 and switch back to English.</li>
 <li data-fw="oficial"><strong>Upside-down screen, swapped colors or reversed knob after flashing:</strong> the firmware was compiled without the DP-66X defaults. Turn the radio off and on while holding MODE, to rotate the screen; BW + BAND, for the colors; BW, for the knob direction; or BW + MODE, to calibrate touch. Do one at a time and check that the model is Portable touch.</li>
 <li data-fw="oficial"><strong>Stuck at startup or misbehaving after moving to v3.0:</strong> the memory map changed, and the author warns that flashing only the firmware file isn’t enough. Flash the complete package, with bootloader, partitions and firmware (see <a href="#backup">Backup and flashing</a>).</li>
-<li><strong>Occasional encoder error at startup:</strong> in one reported case, the encoder’s solder joints were touching the contacts on the back of the screen. The owner fixed it with a small piece of insulating plastic between them (<a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">report with photos</a>); opening the case takes a 0.7 mm hex key. Under warranty, talk to the seller or DEEPELEC first.</li>
+<li><strong>Occasional encoder error at startup:</strong> in one reported case, the <a class="gl" href="#glossario--encoder">encoder</a>’s solder joints were touching the contacts on the back of the screen. The owner fixed it with a small piece of insulating plastic between them (<a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">report with photos</a>); opening the case takes a 0.7 mm hex key. Under warranty, talk to the seller or DEEPELEC first.</li>
 </ul>
 <h2 id="problemas--audio">Audio</h2>
 <ul>
 <li><strong>Speaker silent after using headphones:</strong> in some batches, the internal contact of the headphone jack (PJ-3270) that reconnects the speaker fails. DEEPELEC suggests opening the radio and cleaning contacts PIN6 and PIN2 (<a href="#hardware--sound-path">why those two</a>). Under warranty, prefer contacting support. If the headphones work and the speaker doesn’t, this is the likely cause.</li>
 <li><strong>No sound even with a signal:</strong> check the <a class="gl" href="#glossario--squelch">squelch</a> (Use squelch at Off to test), mute (the icon on the screen and, on Megatron, key 0), VOLUME and Set volume at 0 dB.</li>
 <li data-fw="mod17"><strong>Mute with key 0 failing on Mod17:</strong> the owner of a SPARKELEC clone reported it and went back to Mod16 because of it (<a href="https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/" target="_blank" rel="noopener noreferrer">Blog or Die, Sep 7, 2025</a>). The guide found no other case.</li>
-<li><strong>High-pitched hiss instead of audio:</strong> Audio output is set to MPX, which delivers the raw multiplex signal. Switch back to Stereo.</li>
+<li><strong>High-pitched hiss instead of audio:</strong> Audio output is set to <a class="gl" href="#glossario--mpx">MPX</a>, which delivers the raw multiplex signal. Switch back to Stereo.</li>
 </ul>
 <h2 id="problemas--squelch">Squelch</h2>
 <ul>
@@ -1302,7 +1302,7 @@
 <ul>
 <li><strong>Settings don’t stay saved:</strong> leave the menu with MODE ("PRESS MODE TO EXIT AND STORE") and, if Save/Discard appears, choose Save.</li>
 <li><strong>Memory channels erased all at once:</strong> Delete stations empties the whole band and Auto search in Overwrite overwrites it. Only restoring a backup gets them back.</li>
-<li data-fw="oficial"><strong>Factory reset on the official firmware:</strong> powering on the radio with BW + encoder restores the settings and also empties the 99 memory channels and the logbook.</li>
+<li data-fw="oficial"><strong>Factory reset on the official firmware:</strong> powering on the radio with BW + encoder restores the settings and also empties the 99 memory channels and the <a class="gl" href="#glossario--logbook">logbook</a>.</li>
 <li><strong>The radio turns off on its own:</strong> check Power Off timer, Low battery protect, an active receive plan or BAND held for 3 s with the Power off action.</li>
 <li data-fw="mod17"><strong>The radio turns on on its own:</strong> check Power on timer and Using receive plan. mod14 fixed an automatic power-on that happened with no plan set up.</li>
 </ul>
@@ -1406,7 +1406,7 @@
 </tr>
 <tr id="codigos--main-screen-ims">
 <td>iMS</td>
-<td>Lit: FM multipath suppression is on.</td>
+<td>Lit: FM <a class="gl" href="#glossario--multipercurso">multipath</a> suppression is on.</td>
 </tr>
 <tr id="codigos--main-screen-eq">
 <td>EQ</td>
@@ -1665,7 +1665,7 @@
 </tr>
 <tr id="codigos--messages-on-both-firmwares-encoder-set-to-optical">
 <td>Encoder set to optical<br>Encoder set to standard<br><em>Codificador definido como óptico</em><br><em>Codificador definido como padrão</em></td>
-<td>You powered on holding the knob, and the encoder type changed. If the knob starts skipping or failing, repeat to go back.</td>
+<td>You powered on holding the knob, and the <a class="gl" href="#glossario--encoder">encoder</a> type changed. If the knob starts skipping or failing, repeat to go back.</td>
 </tr>
 <tr id="codigos--messages-on-both-firmwares-please-release-button">
 <td>Please release button<br><em>Solte o botão, por favor</em></td>
@@ -1825,7 +1825,7 @@
 </tr>
 <tr id="codigos--messages-only-on-the-official-firmware-abort-the-start-channel-is-marked-as-skipped">
 <td>Abort! The start channel is marked as skipped.<br><em>Abortar! O canal inicial é ignorado.</em></td>
-<td>The DX scanner over memory channels doesn't start on a channel marked to skip. Pick another one to start.</td>
+<td>The <a class="gl" href="#glossario--dx-scan">DX scanner</a> over memory channels doesn't start on a channel marked to skip. Pick another one to start.</td>
 </tr>
 <tr id="codigos--messages-only-on-the-official-firmware-abort-out-of-memorychannels">
 <td>Abort! Out of memorychannels<br><em>Abortar! Sem canais de memória disponíveis</em></td>
@@ -1845,7 +1845,7 @@
 </tr>
 <tr id="codigos--messages-only-on-the-official-firmware-error-adding-entry-to-the-logbook">
 <td>Error adding entry to the logbook<br><em>Falha na atualização!</em></td>
-<td>The station couldn't be added to the logbook.</td>
+<td>The station couldn't be added to the <a class="gl" href="#glossario--logbook">logbook</a>.</td>
 </tr>
 <tr id="codigos--messages-only-on-the-official-firmware-can-t-add-entry-logbook-is-full">
 <td>Can't add entry! Logbook is full!<br><em>Não é possível adicionar! O livro está cheio!</em></td>
@@ -1923,8 +1923,8 @@
 <p>Whichever you pick, make a <a href="#backup">full backup</a> first. With it, going back takes a few minutes.</p>
 <h2 id="firmwares--what-v30-brought">What v3.0 brought</h2>
 <ul>
-<li><strong>SSB, CW, SAM and narrow FM:</strong> the radio now receives amateur radio and other services, with Morse, RTTY and PSK31 as text on the screen. No version did this before.</li>
-<li><strong>VHF from 108 to 327 MHz:</strong> aviation, amateur radio and VHF services.</li>
+<li><strong>SSB, CW, SAM and narrow FM:</strong> the radio now receives amateur radio and other services, with Morse, <a class="gl" href="#glossario--rtty-psk">RTTY</a> and PSK31 as text on the screen. No version did this before.</li>
+<li><strong>VHF from 108 to 327 MHz:</strong> aviation, amateur radio and <a class="gl" href="#glossario--vhf">VHF</a> services.</li>
 <li><strong>Spectrum on the screen:</strong> of the whole band or of an FM station’s signal.</li>
 <li><strong>AM with 14 filters,</strong> from 1.8 to 17 kHz, and noise reduction. v2.20 has four filters.</li>
 <li><strong>FMSI on the DP-666:</strong> the stereo improvement that used to exist only on other chips.</li>
@@ -1949,7 +1949,7 @@
 <ul>
 <li><strong>Open source and active development,</strong> with menus in 23 languages.</li>
 <li><strong>DP-666 support:</strong> the firmware detects the keypad on its own at power-on, package v2.20.8 brought the RTC, several keypad fixes arrived in November 2026 and v3.0 has its own build for the DP-66X.</li>
-<li><strong>Features Megatron doesn’t have:</strong> SSB, VHF and spectrum (v3.0), a station log (logbook), saving memory channels from a PC and declared support for XDR-GTK and fm-dx-webserver.</li>
+<li><strong>Features Megatron doesn’t have:</strong> SSB, VHF and <a class="gl" href="#glossario--espectro">spectrum</a> (v3.0), a station log (<a class="gl" href="#glossario--logbook">logbook</a>), saving memory channels from a PC and declared support for XDR-GTK and fm-dx-webserver.</li>
 <li><strong>Recovery for a stuck tuner:</strong> in the code since Nov 13, 2026, so v3.0 has it.</li>
 </ul>
 <h3 id="firmwares--cons_1">Cons</h3>
@@ -1961,7 +1961,7 @@
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Compiling for the DP-666</p>
-<p>In the official code, the DP-666 defaults (Portable touch model, rotated screen, encoder direction and colors) only come if the build defines the <code>DEEPELEC_DP_66X</code> option. The DP-66X build of v3.0 already defines it. Without it, those items have to be set by hand after flashing: see <a href="#problemas--startup-and-firmware">Upside-down screen</a>. The step-by-step is in <a href="#backup">Backup and flashing</a>, and everyday use in <a href="#oficial">Using the official firmware</a>.</p>
+<p>In the official code, the DP-666 defaults (Portable touch model, rotated screen, <a class="gl" href="#glossario--encoder">encoder</a> direction and colors) only come if the build defines the <code>DEEPELEC_DP_66X</code> option. The DP-66X build of v3.0 already defines it. Without it, those items have to be set by hand after flashing: see <a href="#problemas--startup-and-firmware">Upside-down screen</a>. The step-by-step is in <a href="#backup">Backup and flashing</a>, and everyday use in <a href="#oficial">Using the official firmware</a>.</p>
 </div>
 <h2 id="firmwares--how-to-test-without-risk">How to test without risk</h2>
 <ol>
@@ -1996,7 +1996,7 @@
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commit/9fadf460892f28f15f4c542a1d6129735b5f1d0d" target="_blank" rel="noopener noreferrer">PE5PVB — sturdier DP-666 keypad (Nov 11, 2026)</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commit/6d90a22cefae3f7c9a248cad9f77dc0592b3555d" target="_blank" rel="noopener noreferrer">PE5PVB — tuner detection fix (Nov 13, 2026)</a></li>
 <li class="so-link"><a href="https://newreleases.io/project/github/PE5PVB/TEF6686_ESP32/release/v2.10" target="_blank" rel="noopener noreferrer">PE5PVB v2.10 — fm-dx-webserver compatibility</a></li>
-</ul></div></section><section class="gc-secao" id="oficial" aria-labelledby="oficial-t"><p class="kicker">Firmware</p><h1 id="oficial-t">Using the official firmware</h1><div class="prose"><p>Buttons, keypad, reception modes, spectrum, memory channels, the <a class="gl" href="#glossario--dx">DX</a> scanner and the logbook of PE5PVB’s <a class="gl" href="#glossario--linha-oficial">official firmware</a>. The full menu is in <a href="#ajustes--oficial">Radio settings</a>. It is based on the code of v3.0.0, released on December 23, 2026, and on the <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>. Where the two differ, the guide follows the code and says so. For <a class="gl" href="#glossario--megatron">Megatron</a>, see <a href="#uso">Using the radio</a>.</p>
+</ul></div></section><section class="gc-secao" id="oficial" aria-labelledby="oficial-t"><p class="kicker">Firmware</p><h1 id="oficial-t">Using the official firmware</h1><div class="prose"><p>Buttons, keypad, reception modes, <a class="gl" href="#glossario--espectro">spectrum</a>, memory channels, the <a class="gl" href="#glossario--dx">DX</a> scanner and the <a class="gl" href="#glossario--logbook">logbook</a> of PE5PVB’s <a class="gl" href="#glossario--linha-oficial">official firmware</a>. The full menu is in <a href="#ajustes--oficial">Radio settings</a>. It is based on the code of v3.0.0, released on December 23, 2026, and on the <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>. Where the two differ, the guide follows the code and says so. For <a class="gl" href="#glossario--megatron">Megatron</a>, see <a href="#uso">Using the radio</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">v3.0 or v2.20?</p>
 <p>The package on DEEPELEC’s site is still v2.20.8, and many radios run it. v3.0 comes from PE5PVB’s releases page, with a ready-made build for the DP-66X. What only exists from it on carries <strong>v3.0</strong> in its name or text. To find out your version, look at the startup screen or at the About item in the menu. How to flash it is in <a href="#firmwares">Firmware</a>.</p>
@@ -2005,15 +2005,15 @@
 <h2 id="oficial--what-the-official-firmware-does">What the official firmware does</h2>
 <ul>
 <li><strong>Bands in v2.20:</strong> FM from 65 to 108 MHz and AM from 144 kHz to 27 MHz.</li>
-<li><strong>Bands in v3.0:</strong> the same, plus VHF from 108 to 327 MHz, and AM from 5 kHz to 32.7 MHz. NXP only specifies the tuner from 144 kHz to 27 MHz, so expect less sensitivity outside that range.</li>
-<li><strong>Modes in v3.0:</strong> besides AM and FM, <a class="gl" href="#glossario--ssb">SSB</a> (USB and LSB), <a class="gl" href="#glossario--cw">CW</a>, synchronous AM (<a class="gl" href="#glossario--sam">SAM</a>) and narrow FM, with decoders for Morse, RTTY and PSK31.</li>
+<li><strong>Bands in v3.0:</strong> the same, plus <a class="gl" href="#glossario--vhf">VHF</a> from 108 to 327 MHz, and AM from 5 kHz to 32.7 MHz. NXP only specifies the tuner from 144 kHz to 27 MHz, so expect less sensitivity outside that range.</li>
+<li><strong>Modes in v3.0:</strong> besides AM and FM, <a class="gl" href="#glossario--ssb">SSB</a> (USB and LSB), <a class="gl" href="#glossario--cw">CW</a>, synchronous AM (<a class="gl" href="#glossario--sam">SAM</a>) and narrow FM, with decoders for Morse, <a class="gl" href="#glossario--rtty-psk">RTTY</a> and PSK31.</li>
 <li><strong>Connections:</strong> RDS Spy, <a class="gl" href="#glossario--xdr-gtk">XDR-GTK</a>, <a class="gl" href="#glossario--fm-dx-webserver">fm-dx-webserver</a> and StationList over Wi-Fi (see <a href="#computador">Computer and connectivity</a>).</li>
 <li><strong>Features:</strong> almost all of <a class="gl" href="#glossario--rds">RDS</a>, with an advanced RDS screen; automatic and manual search; <a class="gl" href="#glossario--squelch">squelch</a>; battery, S-meter and modulation meter on the screen; themes; 23 languages; automatic switching to the alternative frequency (<a class="gl" href="#glossario--af">AF</a>); 99 memory channels; and a station log (logbook).</li>
 <li><strong>FMSI stereo improvement:</strong> up to v2.20, it only existed on the TEF6687 and TEF6689 chips. v3.0 turns it on in all of them, including the DP-666’s <a class="gl" href="#glossario--tef6686">TEF6686</a>.</li>
 <li><strong>Not on the DP-666:</strong> the full RDS search (FullSearch RDS), which needs a version 205 tuner. The DP-666 has a V102.</li>
 </ul>
 <h2 id="oficial--buttons">Buttons</h2>
-<p>A long press means holding for 1 second. The encoder is the TUNING knob.</p>
+<p>A long press means holding for 1 second. The <a class="gl" href="#glossario--encoder">encoder</a> is the TUNING knob.</p>
 <div class="table-wrap tb-pilha"><table role="table">
 <thead role="rowgroup">
 <tr role="row">
@@ -2073,7 +2073,7 @@
 <tr role="row">
 <td role="cell">BW + BAND</td>
 <td role="cell" data-l="Where"><div class="tb-v">FM</div></td>
-<td role="cell" data-l="Effect"><div class="tb-v">opens the spectrum of the station’s MPX signal</div></td>
+<td role="cell" data-l="Effect"><div class="tb-v">opens the spectrum of the station’s <a class="gl" href="#glossario--mpx">MPX</a> signal</div></td>
 </tr>
 <tr role="row">
 <td role="cell">BW + BAND</td>
@@ -2121,7 +2121,7 @@
 </tr>
 <tr role="row">
 <td role="cell">SAM</td>
-<td role="cell" data-l="To hear"><div class="tb-v">AM stations with fading; it locks on the carrier and lets you pick the cleaner side of the signal</div></td>
+<td role="cell" data-l="To hear"><div class="tb-v">AM stations with fading; it locks on the <a class="gl" href="#glossario--portadora">carrier</a> and lets you pick the cleaner side of the signal</div></td>
 <td role="cell" data-l="Where"><div class="tb-v">all but FM</div></td>
 </tr>
 <tr role="row">
@@ -2377,7 +2377,7 @@
 <li><strong>Band keypad</strong> <span class="nw"><span class="st st-maybe">likely</span>:</span> a keypad to pick the band directly.</li>
 <li><strong>Select FM/AM bandwidth filter</strong> <span class="nw"><span class="st st-maybe">likely</span>:</span> a list-style <a class="gl" href="#glossario--largura-de-banda">bandwidth</a> selector.</li>
 <li><strong>Select SW meter band</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> SW meter band selector.</li>
-<li><strong>Setup wizard</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> runs after a factory reset. Steps: language, radio model, rotating the screen, whether the screen has touch, touch type, encoder direction, inverting colors, calibration and usage mode. Models listed: Unknown, Original DIY, Hong6686 V1, V2 Basic, V2 Touch, V3 Mini, TabbyCat6686 Basic and Touch, and DEEP DP-666.</li>
+<li><strong>Setup wizard</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> runs after a factory reset. Steps: language, radio model, rotating the screen, whether the screen has touch, touch type, <a class="gl" href="#glossario--encoder">encoder</a> direction, inverting colors, calibration and usage mode. Models listed: Unknown, Original DIY, Hong6686 V1, V2 Basic, V2 Touch, V3 Mini, TabbyCat6686 Basic and Touch, and DEEP DP-666.</li>
 <li><strong>Advanced RDS</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> <a class="gl" href="#glossario--pi">PI</a>, PS and Long PS, <a class="gl" href="#glossario--pty">PTY</a>, RT and eRT, RT+, <a class="gl" href="#glossario--af">AF</a>, EON, ECC, LIC, PIN, DI flags, TP, TMC, DAB reference, ODA applications and errors per block.</li>
 <li><strong>Credits</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> "Main code: PE5PVB" and a list of contributors.</li>
 </ul>
@@ -2417,7 +2417,7 @@
 <h2 id="mod17--connectivity-and-protocols">Connectivity and protocols</h2>
 <ul>
 <li><strong>Wi-Fi</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> stores up to 3 networks. Configure Wi-Fi accepts the on-screen keypad or a browser, through the portal at http://192.168.4.1 after joining the radio’s network. The manual describes Wi-Fi as "under development".</li>
-<li><strong>XDR-GTK over Wi-Fi</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> TCP port 7373, with a password of up to 8 characters. It includes commands that reached the <a class="gl" href="#glossario--linha-oficial">official firmware</a> after v2.00, such as automatic <a class="gl" href="#glossario--squelch">squelch</a>, stereo/mono and starting or stopping the DX scan <span class="nw"><span class="st st-maybe">likely</span>.</span></li>
+<li><strong>XDR-GTK over Wi-Fi</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> TCP port 7373, with a password of up to 8 characters. It includes commands that reached the <a class="gl" href="#glossario--linha-oficial">official firmware</a> after v2.00, such as automatic <a class="gl" href="#glossario--squelch">squelch</a>, stereo/mono and starting or stopping the <a class="gl" href="#glossario--dx-scan">DX scan</a> <span class="nw"><span class="st st-maybe">likely</span>.</span></li>
 <li><strong>RDS Spy over TCP and Stationlist (UDP 9030/9031)</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> inherited from the base code.</li>
 <li><strong>Reading memory channels over USB</strong> <span class="nw"><span class="st st-maybe">likely</span>:</span> the firmware contains the answers to the <code>s</code> command of the official memory protocol. There is no sign of the <code>S</code> save command.</li>
 <li><strong>Manage my data</strong> <span class="nw"><span class="st st-ok">confirmed</span>:</span> a mode in which the radio waits for commands from a PC ("Waiting for manage command..."). In mod16, it was used to transfer schemes, names, plans and scan schemes. There is no public tool.</li>
@@ -2561,9 +2561,9 @@
 </table></div>
 <ol>
 <li>Make the <a href="#backup--making-the-full-backup">full backup</a>: it undoes any surprise.</li>
-<li>Download the logbook as CSV and save the list of memory channels with the <code>s</code> command (see <a href="#computador--logbook-memory-channels-and-time">Computer</a>).</li>
+<li>Download the <a class="gl" href="#glossario--logbook">logbook</a> as CSV and save the list of memory channels with the <code>s</code> command (see <a href="#computador--logbook-memory-channels-and-time">Computer</a>).</li>
 <li>Flash the complete v3.0 package.</li>
-<li>Check a few memory channels and the settings in <a href="#brasil">Setup for Brazil</a>. If something misbehaves, go back to the factory defaults with BW + encoder while powering on. That erases the memory channels.</li>
+<li>Check a few memory channels and the settings in <a href="#brasil">Setup for Brazil</a>. If something misbehaves, go back to the factory defaults with BW + <a class="gl" href="#glossario--encoder">encoder</a> while powering on. That erases the memory channels.</li>
 </ol>
 <h3 id="backup--compiling-the-code">Compiling the code</h3>
 <p>This is for those who want to change the firmware or get the fixes released after v3.0. If you just want to use the radio, stay with the ready-made package.</p>
@@ -2611,7 +2611,7 @@
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/commits/main/partitions.csv" target="_blank" rel="noopener noreferrer">PE5PVB — partitions.csv history</a></li>
 <li class="so-link"><a href="https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/" target="_blank" rel="noopener noreferrer">Random Nerd Tutorials — ESP32 in the Arduino IDE</a></li>
 <li class="so-link"><a href="https://www.youtube.com/watch?v=cXZ5rHwfRz4" target="_blank" rel="noopener noreferrer">Video recommended by the wiki: installing and updating the firmware</a></li>
-</ul></div></section><section class="gc-secao" id="comparacao" aria-labelledby="comparacao-t"><p class="kicker">More</p><h1 id="comparacao-t">Comparison with other TEF radios</h1><div class="prose"><p>The DP-666 is not the best at everything. For FM and <a class="gl" href="#glossario--rds">RDS</a>, it is among the best portables with the <a class="gl" href="#glossario--tef6686">TEF6686</a> and has the best <a class="gl" href="#glossario--firmware">firmware</a> support: the <a class="gl" href="#glossario--linha-oficial">official firmware</a> supports the DP-666 keys and, since December 2026, receives <a class="gl" href="#glossario--ssb">SSB</a> and VHF; and there is <a class="gl" href="#glossario--megatron">Megatron</a>, a keypad, touch, Wi-Fi and an <a class="gl" href="#glossario--rtc">RTC</a>. Its weak spot is AM. With no internal antenna for <a class="gl" href="#glossario--lw">LW</a> and <a class="gl" href="#glossario--mw">MW</a>, it does well with an external wire, but falls well behind with the telescopic antenna.</p>
+</ul></div></section><section class="gc-secao" id="comparacao" aria-labelledby="comparacao-t"><p class="kicker">More</p><h1 id="comparacao-t">Comparison with other TEF radios</h1><div class="prose"><p>The DP-666 is not the best at everything. For FM and <a class="gl" href="#glossario--rds">RDS</a>, it is among the best portables with the <a class="gl" href="#glossario--tef6686">TEF6686</a> and has the best <a class="gl" href="#glossario--firmware">firmware</a> support: the <a class="gl" href="#glossario--linha-oficial">official firmware</a> supports the DP-666 keys and, since December 2026, receives <a class="gl" href="#glossario--ssb">SSB</a> and <a class="gl" href="#glossario--vhf">VHF</a>; and there is <a class="gl" href="#glossario--megatron">Megatron</a>, a keypad, touch, Wi-Fi and an <a class="gl" href="#glossario--rtc">RTC</a>. Its weak spot is AM. With no internal antenna for <a class="gl" href="#glossario--lw">LW</a> and <a class="gl" href="#glossario--mw">MW</a>, it does well with an external wire, but falls well behind with the telescopic antenna.</p>
 <h2 id="comparacao--alternatives">Alternatives</h2>
 <div class="table-wrap tb-pilha"><table role="table">
 <thead role="rowgroup">
@@ -2830,7 +2830,7 @@
 <p><strong>Limits:</strong> the DP-666 tunes one station at a time; for several at once, you need more radios or an SDR. Many stations also stream online, which is simpler for news. The DP-666 doesn’t receive police, fire or rescue radio, only FM, AM and shortwave stations.</p>
 <h2 id="laboratorio--emulating-the-interface-on-a-computer">Emulating the interface on a computer</h2>
 <ul>
-<li><strong>Official firmware:</strong> feasible on Wokwi, an <a class="gl" href="#glossario--esp32">ESP32</a> simulator that is free for personal use, with an ESP32, an ILI9341 screen, an encoder and buttons. Without the tuner, the <a class="gl" href="#glossario--firmware">firmware</a> would stop at "Tuner: !None!", but the open code lets you swap the <a class="gl" href="#glossario--tef6686">TEF6686</a> for a fake one or create a virtual chip with Wokwi’s I²C chips API. Touch wouldn’t work, because Wokwi’s touchscreen is capacitive (FT6206), not resistive like the DP-666’s.</li>
+<li><strong>Official firmware:</strong> feasible on Wokwi, an <a class="gl" href="#glossario--esp32">ESP32</a> simulator that is free for personal use, with an ESP32, an ILI9341 screen, an <a class="gl" href="#glossario--encoder">encoder</a> and buttons. Without the tuner, the <a class="gl" href="#glossario--firmware">firmware</a> would stop at "Tuner: !None!", but the open code lets you swap the <a class="gl" href="#glossario--tef6686">TEF6686</a> for a fake one or create a virtual chip with Wokwi’s I²C chips API. Touch wouldn’t work, because Wokwi’s touchscreen is capacitive (FT6206), not resistive like the DP-666’s.</li>
 <li><strong>Megatron:</strong> only in theory. You would need to run the binary as it is and create virtual versions of the tuner, the keypad and touch that give the expected answers. Espressif’s QEMU isn’t practical for this, because SPI devices, such as the screen, don’t work well in it.</li>
 <li><strong>Mirroring the radio’s screen on a PC:</strong> neither firmware sends the screen image.</li>
 </ul>
@@ -2954,12 +2954,16 @@
 <dt id="glossario--af">AF</dt><dd>Alternative frequencies: the list, sent over RDS, of the other frequencies of the same network. With AF on, the radio may switch by itself to the one that comes in best.</dd>
 <dt id="glossario--agc">AGC</dt><dd>Automatic gain control: reduces the input amplification when the signal is strong, so the radio doesn't overload. A higher value makes the radio more sensitive.</dd>
 <dt id="glossario--largura-de-banda">Bandwidth (BW)</dt><dd>How much of the signal around the frequency the radio lets through. Narrower cuts interference from neighbouring stations; wider gives better quality. The BW button changes it.</dd>
+<dt id="glossario--portadora">Carrier</dt><dd>The radio wave that carries the station’s sound. In ordinary AM it is on the air even when nobody speaks; in SSB it is not transmitted, so the radio has to recreate it for the voice to sound natural.</dd>
 <dt id="glossario--ch340">CH340</dt><dd>The chip that turns the USB-C port into a serial port: the computer uses it to flash the firmware and talk to the radio. See <a href="#computador">Computer and connectivity</a>.</dd>
+<dt id="glossario--px">Citizens band (PX)</dt><dd>Voice radio on shortwave, from 26.960 to 27.860 MHz in Brazil, where it is called PX. Channel 19, used on the roads, is at 27.185 MHz. The DP-666 only gets there with the official firmware v3.0. See <a href="#brasil--shortwave-aviation-and-amateur-radio">Setup for Brazil</a>.</dd>
 <dt id="glossario--cw">CW</dt><dd>Morse code on the radio: the carrier turns on and off. It is one of the amateur radio modes.</dd>
 <dt id="glossario--dbuv">dBµV</dt><dd>Unit of the signal level at the antenna, in decibels above 1 microvolt. It is the unit of the signal meter and of several settings.</dd>
 <dt id="glossario--desenfase">De-emphasis</dt><dd>The treble cut the receiver applies to undo the treble boost of the FM transmission and reduce hiss. Brazil uses 50 µs.</dd>
 <dt id="glossario--dx">DX</dt><dd>Listening to distant or weak stations. FM-DX is DX on the FM band, often with the radio connected to a computer. Not to be confused with the DX key on the radio's keypad.</dd>
+<dt id="glossario--dx-scan">DX scan</dt><dd>The radio goes through the band or the memory channels on its own, looking for distant stations on frequencies that are usually empty. See <a href="#uso--dx-scan-frequency-scanning">Using the radio</a>, on Megatron, and <a href="#oficial--dx-scanner">Using the official firmware</a>.</dd>
 <dt id="glossario--eibi">EiBi</dt><dd>A public schedule of longwave, medium wave and shortwave stations, kept by Eike Bierwirth. The official firmware v3.0 downloads it and shows who is on the air.</dd>
+<dt id="glossario--encoder">Encoder</dt><dd>The TUNING knob, which turns endlessly and can also be pressed. Turning tunes; pressing and holding have their own functions in each firmware.</dd>
 <dt id="glossario--esp32">ESP32</dt><dd>Espressif's processor that handles the screen, buttons, Wi-Fi and the link to the computer. Receiving and processing the signal is the TEF6686's job.</dd>
 <dt id="glossario--esptool">esptool</dt><dd>Espressif's tool that reads and writes the ESP32's flash: used for the full backup and for flashing firmware. See <a href="#backup">Backup and flashing</a>.</dd>
 <dt id="glossario--fm-estendido">Extended FM (eFM)</dt><dd>The 76.1 to 87.3 MHz band, with stations in Brazil since 2021. To hear it, the low edge of the FM band must go down to 76.1 MHz. See <a href="#brasil">Setup for Brazil</a>.</dd>
@@ -2967,8 +2971,11 @@
 <dt id="glossario--fm-dx-webserver">FM-DX Webserver</dt><dd>A server that puts the radio in a web browser: other people tune and listen over the internet. See <a href="#computador">Computer and connectivity</a>.</dd>
 <dt id="glossario--fmsi">FMSI</dt><dd>A tuner feature that reduces stereo in parts of the sound when the signal weakens, instead of turning everything to mono. On the DP-666, it works from the official firmware v3.0 on.</dd>
 <dt id="glossario--lna">LNA</dt><dd>Low-noise amplifier, right after the antenna. On TEF6686 radios in metal cases, reports say the LNA version is not worth the extra cost.</dd>
+<dt id="glossario--logbook">Logbook</dt><dd>The record of stations received, with date, time, frequency and RDS. On the official firmware, hold the encoder to log the FM station you are on. See <a href="#oficial--logbook">Logbook</a>.</dd>
 <dt id="glossario--lw">LW (long wave)</dt><dd>Long wave: on the DP-666, 144 to 513 kHz.</dd>
 <dt id="glossario--megatron">Megatron</dt><dd>Third-party, closed-source firmware focused on the touch screen, built on the PE5PVB code from the v2.00 era. Mod17, from April 5, 2025, is the version this guide covers.</dd>
+<dt id="glossario--mpx">MPX</dt><dd>The full signal an FM station transmits: sound, stereo and RDS together. It is for decoders and analysis, not for listening.</dd>
+<dt id="glossario--multipercurso">Multipath</dt><dd>The signal arrives by two paths at once, direct and reflected off buildings or hills, and gets scrambled. It causes hiss and distortion.</dd>
 <dt id="glossario--mw">MW (medium wave)</dt><dd>Medium wave, the AM band: on the DP-666, 522 to 1791 kHz in 9 kHz steps, or 520 to 1720 kHz in 10 kHz steps, the grid used in Brazil.</dd>
 <dt id="glossario--nfm">NFM (narrow FM)</dt><dd>FM with a narrow channel, for voice: amateur radio on VHF, services and part of the citizens band. Broadcast stations use wide FM.</dd>
 <dt id="glossario--ntp">NTP</dt><dd>The protocol that sets the time over the internet. In Brazil, NTP.br runs servers such as a.st1.ntp.br.</dd>
@@ -2982,13 +2989,16 @@
 <dt id="glossario--rds2">RDS2</dt><dd>The evolution of RDS, with more data. It can carry the station’s logo, which the official firmware v3.0 shows on the screen.</dd>
 <dt id="glossario--rt">RT (RadioText)</dt><dd>The station's free text in RDS, up to 64 characters, such as the song title.</dd>
 <dt id="glossario--rtc">RTC</dt><dd>Real-time clock: a chip that keeps the time while the radio is off. Units shipped since April 1, 2025 have one. See <a href="#hardware">Hardware</a>.</dd>
+<dt id="glossario--rtty-psk">RTTY and PSK</dt><dd>Digital text from amateur radio. From the speaker it is only tones; the official firmware v3.0 shows the letters on the screen. See <a href="#oficial--modes-and-filters">Modes and filters</a>.</dd>
 <dt id="glossario--sam">SAM (synchronous AM)</dt><dd>AM reception in which the radio follows the station’s carrier. It distorts less when the signal rises and falls, which is common at night on shortwave.</dd>
 <dt id="glossario--sma">SMA</dt><dd>The screw-on antenna connector on top of the radio (female on the radio).</dd>
+<dt id="glossario--espectro">Spectrum</dt><dd>A graph of the whole band, with the signal strength at each frequency: each peak is a station. It shows where there is a signal without turning the knob. The official firmware v3.0 draws it on the radio’s screen; XDR-GTK, on the computer. See <a href="#oficial--spectrum-v30">Spectrum</a>.</dd>
 <dt id="glossario--squelch">Squelch (SQ)</dt><dd>Mutes the audio when the signal drops below a level, so you don't hear hiss between stations. On the radio, the SQL wheel sets that level.</dd>
 <dt id="glossario--ssb">SSB (USB and LSB)</dt><dd>An economical way to transmit voice, used by amateur radio, ships and aircraft on shortwave: only one side of the signal is sent. USB is the upper side, LSB the lower one. On an ordinary radio the voice comes out garbled. On the DP-666, it needs the official firmware v3.0.</dd>
 <dt id="glossario--sw">SW (shortwave)</dt><dd>Shortwave: on the DP-666, 1700 to 27000 kHz, in 5 kHz steps.</dd>
 <dt id="glossario--tef6686">TEF6686</dt><dd>NXP's tuner chip, made for car radios, that receives and processes the signal in the DP-666. See <a href="#hardware">Hardware</a>.</dd>
 <dt id="glossario--u-fl">U.FL (IPEX)</dt><dd>A very small push-on antenna connector. On the DP-666, the short cable from the SMA connector reaches the board at a U.FL, which lasts about 30 matings. See <a href="#hardware">Hardware</a>.</dd>
+<dt id="glossario--vhf">VHF</dt><dd>The part of the radio spectrum from 30 to 300 MHz, where ordinary FM already sits. On the DP-666, the name means the band that the official firmware v3.0 added, from 108 to 327 MHz, with aviation, amateur radio and other services. See <a href="#oficial--vhf-v30">VHF</a>.</dd>
 <dt id="glossario--xdr-gtk">XDR-GTK</dt><dd>A computer program that controls the radio and shows signal and RDS, over the cable or the network (TCP port 7373). See <a href="#computador">Computer and connectivity</a>.</dd>
 </dl>
 
@@ -2996,6 +3006,7 @@
 <ul>
 <li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">DP-666 Megatron Mod17 manual</a></li>
 <li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2022/1687-ato-8104" target="_blank" rel="noopener noreferrer">Anatel — Act No. 8,104/2022, FM technical requirements</a></li>
+<li class="so-link"><a href="https://www.itu.int/dms_pubrec/itu-r/rec/v/R-REC-V.431-9-202510-I!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">ITU — Recommendation V.431-9, frequency band names</a></li>
 <li class="so-link"><a href="https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">ITU — Recommendation BS.450-3</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" rel="noopener noreferrer">PE5PVB/TEF6686_ESP32</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, release notes (Dec 23, 2026)</a></li>
@@ -3004,7 +3015,7 @@
 <li class="so-link"><a href="https://github.com/NoobishSVK/fm-dx-webserver" target="_blank" rel="noopener noreferrer">FM-DX Webserver</a></li>
 <li class="so-link"><a href="https://www.deepelec.com/en/2025/04/09/dp-666-add-rtc/" target="_blank" rel="noopener noreferrer">DEEPELEC — RTC on the DP-666</a></li>
 <li class="so-link"><a href="https://ntp.br/" target="_blank" rel="noopener noreferrer">NTP.br</a></li>
-</ul></div></section><section class="gc-secao" id="fontes" aria-labelledby="fontes-t"><p class="kicker">More</p><h1 id="fontes-t">Sources</h1><div class="prose"><p>Every source cited in the guide, without repeats (154 in total). Each page also lists its own at the end.</p>
+</ul></div></section><section class="gc-secao" id="fontes" aria-labelledby="fontes-t"><p class="kicker">More</p><h1 id="fontes-t">Sources</h1><div class="prose"><p>Every source cited in the guide, without repeats (155 in total). Each page also lists its own at the end.</p>
 <h2 id="fontes--component-datasheets">Component datasheets</h2>
 <ul>
 <li class="so-link"><a href="https://www.lcsc.com/datasheet/lcsc_datasheet_2202231130_WCH-Jiangsu-Qin-Heng-CH340N_C2977777.pdf" target="_blank" rel="noopener noreferrer">CH340N: English CH340 datasheet (PDF, LCSC mirror)</a></li>
@@ -3121,6 +3132,7 @@
 <li class="so-link"><a href="https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/" target="_blank" rel="noopener noreferrer">Direto Legaliza — Citizens band: channels and rules at Anatel</a></li>
 <li class="so-link"><a href="https://en.wikipedia.org/wiki/FM_extended_band_in_Brazil" target="_blank" rel="noopener noreferrer">FM extended band in Brazil (Wikipedia)</a></li>
 <li class="so-link"><a href="https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">ITU — Recommendation BS.450-3</a></li>
+<li class="so-link"><a href="https://www.itu.int/dms_pubrec/itu-r/rec/v/R-REC-V.431-9-202510-I!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">ITU — Recommendation V.431-9, frequency band names</a></li>
 <li class="so-link"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm" target="_blank" rel="noopener noreferrer">Law No. 12,876/2013 — time zones</a></li>
 <li class="so-link"><a href="https://www.planalto.gov.br/ccivil_03/LEIS/L4117.htm" target="_blank" rel="noopener noreferrer">Law No. 4,117/1962 — Brazilian Telecommunications Code</a></li>
 <li class="so-link"><a href="https://www.planalto.gov.br/ccivil_03/leis/l9472.htm" target="_blank" rel="noopener noreferrer">Law No. 9,472/1997 — General Telecommunications Law</a></li>
@@ -3281,7 +3293,7 @@
 <tr role="row">
 <td role="cell" class="so-link"><a href="#oficial">Using the official firmware</a></td>
 <td role="cell" data-l="Checked"><div class="tb-v">December 24, 2026</div></td>
-<td role="cell" data-l="What changed"><div class="tb-v">Rewritten for v3.0.0: <a class="gl" href="#glossario--ssb">SSB</a>, VHF, spectrum, physical keypad, two-button shortcuts and the new menu. <a class="gl" href="#glossario--fmsi">FMSI</a> now applies to the DP-666.</div></td>
+<td role="cell" data-l="What changed"><div class="tb-v">Rewritten for v3.0.0: <a class="gl" href="#glossario--ssb">SSB</a>, <a class="gl" href="#glossario--vhf">VHF</a>, <a class="gl" href="#glossario--espectro">spectrum</a>, physical keypad, two-button shortcuts and the new menu. <a class="gl" href="#glossario--fmsi">FMSI</a> now applies to the DP-666.</div></td>
 </tr>
 <tr role="row">
 <td role="cell" class="so-link"><a href="#mod17">Hidden features of Mod17</a></td>
@@ -3335,7 +3347,7 @@
 <h3 id="atualizacoes--reopened-on-december-7-2026">Reopened on December 7, 2026</h3>
 <ul>
 <li><strong>DX-286 and indoor interference:</strong> confirmed by user reports. In a comment on the SWLing Post, an owner of three units says that on <a class="gl" href="#glossario--mw">MW</a> the telescopic antenna picks up a lot of noise from household devices, and that the display itself makes a whine that goes away when it is turned off. The antenna switch had already been confirmed in the Newegg listing.</li>
-<li><strong>Teardown photos (wijnants.info):</strong> Guido Schotmans, August 4, 2025, updated August 12, 2025; four photos of the opened radio. The encoder error and the fix, a small plastic piece between the encoder solder joints and the contacts behind the display, match what the guide says.</li>
+<li><strong>Teardown photos (wijnants.info):</strong> Guido Schotmans, August 4, 2025, updated August 12, 2025; four photos of the opened radio. The <a class="gl" href="#glossario--encoder">encoder</a> error and the fix, a small plastic piece between the encoder solder joints and the contacts behind the display, match what the guide says.</li>
 <li><strong>Headless TEF Lite:</strong> the FMDX.org launch article (May 21, 2025) expected about €50, plus shipping, varying by seller. The July and August 2025 newsletter confirms sales through DXC.cz, with EU VAT already in the price.</li>
 </ul>
 <h2 id="atualizacoes--source-links">Source links</h2>
@@ -3348,7 +3360,7 @@
 <p>Every week, an automatic check opens the links again and flags any new firmware version.</p>
 <h2 id="atualizacoes--history">History</h2>
 <ul>
-<li><strong>December 24, 2026:</strong> the guide now covers v3.0 of the official firmware, released the day before: SSB, VHF, spectrum, physical keypad, new shortcuts, menus and settings, with the "New in 3.0" tag. New section on Brazil, with amateur radio, citizens band and aviation. Table of which firmware to choose. Step-by-step for a first SSB session and a list of Brazilian shortwave stations. An index on every reading page and a proper page for addresses that don’t exist. A search that understands everyday questions, "The radio won’t turn on" in Common problems and what to expect when moving from v2.20 to v3.0. The automatic check went from monthly to weekly.</li>
+<li><strong>December 24, 2026:</strong> the guide now covers v3.0 of the official firmware, released the day before: SSB, VHF, spectrum, physical keypad, new shortcuts, menus and settings, with the "New in 3.0" tag. New section on Brazil, with amateur radio, <a class="gl" href="#glossario--px">citizens band</a> and aviation. Table of which firmware to choose. Step-by-step for a first SSB session and a list of Brazilian shortwave stations. An index on every reading page and a proper page for addresses that don’t exist. A search that understands everyday questions, "The radio won’t turn on" in Common problems and what to expect when moving from v2.20 to v3.0. The automatic check went from monthly to weekly. 17 new terms in the Glossary, among them SSB, VHF and spectrum.</li>
 <li><strong>December 7, 2026:</strong> photos of the Megatron Mod17 screen in Using the radio and Megatron vs. official, with the station name and text blurred; open verification points reopened: the DX-286 and indoor interference, the expected price of the Headless TEF Lite and the teardown photos on wijnants.info; link to the Raddy manual in Common problems.</li>
 <li><strong>December 6, 2026:</strong> the radios side by side in Comparison, with the prices seen in listings that day; videos by other people in Using the radio; CI now fails a pull request with a broken link that has no notice, and runs a smoke test before the rest. Apple's design guidelines revisited: 44 × 44 simulator keys, the top safe area in the interactive guide, text up to 310% without clipping and visual feedback on touch. The "Your radio" filter on Screen messages and codes, Common problems and Radio settings, which shows only what applies to your radio's firmware; "Found a mistake?" at the end of every page; a tested badge on the backup and flashing sections; a print button and the <a href="./">complete guide as a PDF</a>. First steps, with a shortcut at the top of the Home page; a glossary of 32 terms, linked from the first time each one appears on the other pages; still images in place of the 3D views when the browser has no WebGL. Pages checked against their sources; this page. Titles, descriptions and search engine data on every page. Site inventory. One top bar, the same on every page.</li>
 <li><strong>December 4 and 5, 2026:</strong> Apple's design guidelines (touch targets, text, safe area), adjustments for Mac and iPad and the radio's themes in the guide.</li>
@@ -3366,7 +3378,7 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 154 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
+      <p>18 pages · 155 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>(function () { var b = document.querySelector(".le-imprimir"); if (b) b.addEventListener("click", function () { print(); }); if (/[?&]imprimir/.test(location.search)) addEventListener("load", function () { setTimeout(print, 300); }); })();</script>

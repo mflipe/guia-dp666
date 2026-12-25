@@ -62,7 +62,7 @@
 <div class="app"><div class="main">
 <main id="main">
 <article class="page" id="page-glossario">
-<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Mais</p><h1>Glossário</h1><p class="meta"><a href="../atualizacoes/">Verificado em 06/12/2026</a>, atualizado em 24/12/2026 · <span class="nw">10 fontes</span></p></header>
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Mais</p><h1>Glossário</h1><p class="meta"><a href="../atualizacoes/">Verificado em 06/12/2026</a>, atualizado em 24/12/2026 · <span class="nw">11 fontes</span></p></header>
 <p class="le-aviso">Versão para leitura desta página. A busca, as ferramentas e o rádio virtual ficam no guia interativo.</p>
 <div class="le-util"><p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Imprimir ou salvar em PDF</button></p></div><script>(function () { var d = document.querySelector(".le-indice details"); if (d && matchMedia("(min-width: 1180px)").matches) d.open = true; })();</script>
 <div class="prose"><p>Os termos de rádio e de informática que aparecem no guia, em poucas palavras. Nas outras páginas, a primeira vez que um destes termos aparece vira um link para cá.</p>
@@ -74,8 +74,11 @@
 <dt id="glossario--dbuv">dBµV</dt><dd>Unidade do nível de sinal na antena, em decibéis acima de 1 microvolt. É a unidade do medidor de sinal e de vários ajustes.</dd>
 <dt id="glossario--desenfase">Desênfase (deemphasis)</dt><dd>O corte de agudos que o receptor faz para desfazer o reforço de agudos da transmissão de FM e reduzir o chiado. O Brasil usa 50 µs.</dd>
 <dt id="glossario--dx">DX</dt><dd>Ouvir emissoras distantes ou fracas. FM-DX é o DX na faixa de FM, muitas vezes com o rádio ligado ao computador. Não confunda com a tecla DX do teclado do rádio.</dd>
+<dt id="glossario--dx-scan">DX scan (varredura de DX)</dt><dd>O rádio percorre sozinho a faixa ou as memórias, à procura de emissoras distantes em frequências que costumam ficar vazias. Veja <a href="../uso/#uso--dx-scan-frequency-scanning">Uso do rádio</a>, no Megatron, e <a href="../oficial/#oficial--scanner-de-dx">Uso da linha oficial</a>.</dd>
 <dt id="glossario--eibi">EiBi</dt><dd>Tabela pública de horários das emissoras de ondas longas, médias e curtas, mantida por Eike Bierwirth. A linha oficial v3.0 baixa essa tabela e mostra quem está no ar.</dd>
+<dt id="glossario--encoder">Encoder</dt><dd>O knob TUNING, que gira sem fim e também aperta. Girar sintoniza; apertar e segurar têm funções próprias em cada firmware.</dd>
 <dt id="glossario--esp32">ESP32</dt><dd>O processador da Espressif que cuida da tela, dos botões, do Wi-Fi e da conversa com o computador. Quem recebe e processa o sinal é o TEF6686.</dd>
+<dt id="glossario--espectro">Espectro</dt><dd>Um gráfico da faixa inteira, com a força do sinal em cada frequência: cada pico é uma emissora. Mostra onde há sinal sem girar o knob. A linha oficial v3.0 desenha na tela do rádio; o XDR-GTK, no computador. Veja <a href="../oficial/#oficial--espectro-v30">Espectro</a>.</dd>
 <dt id="glossario--esptool">esptool</dt><dd>A ferramenta da Espressif que lê e grava o flash do ESP32: serve para o backup completo e para gravar firmware. Veja <a href="../backup/">Backup e gravação</a>.</dd>
 <dt id="glossario--firmware">Firmware</dt><dd>O programa gravado no ESP32. O DP-666 tem duas linhas: o Megatron e a linha oficial. Veja <a href="../firmwares/">Megatron × oficial</a>.</dd>
 <dt id="glossario--fm-estendido">FM estendido (eFM)</dt><dd>A faixa de 76,1 a 87,3 MHz, com emissoras no Brasil desde 2021. Para ouvi-la, a borda baixa da faixa de FM precisa ir a 76,1 MHz. Veja <a href="../brasil/">Configuração para o Brasil</a>.</dd>
@@ -84,20 +87,26 @@
 <dt id="glossario--largura-de-banda">Largura de banda (BW)</dt><dd>Quanto do sinal em volta da frequência o rádio deixa passar. Mais estreita corta a interferência de emissoras vizinhas; mais larga dá mais qualidade. O botão BW troca a largura.</dd>
 <dt id="glossario--linha-oficial">Linha oficial (PE5PVB)</dt><dd>O firmware de código aberto TEF6686_ESP32, de Sjef Verhoeven (PE5PVB), sob a licença GPLv3, com suporte ao DP-666 e menus em português. Veja <a href="../oficial/">Uso da linha oficial</a>.</dd>
 <dt id="glossario--lna">LNA</dt><dd>Amplificador de baixo ruído, logo depois da antena. Nos rádios com TEF6686 em caixa metálica, os relatos dizem que a versão com LNA não compensa o preço extra.</dd>
+<dt id="glossario--logbook">Logbook</dt><dd>O registro das emissoras captadas, com data, hora, frequência e RDS. Na linha oficial, segure o encoder para registrar a emissora de FM em que você está. Veja <a href="../oficial/#oficial--logbook">Logbook</a>.</dd>
 <dt id="glossario--lw">LW (ondas longas)</dt><dd>Ondas longas: no DP-666, de 144 a 513 kHz.</dd>
 <dt id="glossario--megatron">Megatron</dt><dd>Firmware de terceiros, de código fechado, focado no toque na tela, construído sobre o código do PE5PVB da época da v2.00. O Mod17, de 05/04/2025, é a versão que o guia cobre.</dd>
+<dt id="glossario--mpx">MPX</dt><dd>O sinal completo que a emissora de FM transmite: o som, o estéreo e o RDS juntos. Serve para decodificadores e para análise, não para ouvir.</dd>
+<dt id="glossario--multipercurso">Multipercurso</dt><dd>O sinal chega por dois caminhos ao mesmo tempo, direto e refletido em prédios ou morros, e se embaralha. Causa chiado e distorção.</dd>
 <dt id="glossario--mw">MW (ondas médias)</dt><dd>Ondas médias, a faixa do AM: no DP-666, de 522 a 1791 kHz em passos de 9 kHz, ou de 520 a 1720 kHz em passos de 10 kHz, a grade usada no Brasil.</dd>
 <dt id="glossario--nfm">NFM (FM estreito)</dt><dd>FM com canal estreito, para voz: radioamadores em VHF, serviços e parte da faixa do cidadão. O FM das emissoras é o largo.</dd>
 <dt id="glossario--ntp">NTP</dt><dd>O protocolo que acerta a hora pela internet. No Brasil, o NTP.br tem servidores como a.st1.ntp.br.</dd>
 <dt id="glossario--oirt">OIRT (FML)</dt><dd>A faixa de FM baixa usada no Leste Europeu, que o rádio sintoniza em passos de 30 kHz.</dd>
 <dt id="glossario--pi">PI</dt><dd>O código de identificação da emissora no RDS, com 16 bits. No Brasil, é distribuído pela Anatel ou por entidade credenciada. <a href="../codigos/">Códigos da tela</a> reconhece um código PI.</dd>
+<dt id="glossario--portadora">Portadora</dt><dd>A onda de rádio que leva o som da emissora. No AM comum, ela está no ar mesmo quando ninguém fala; no SSB, não é transmitida, e por isso o rádio precisa refazê-la para a voz ficar natural.</dd>
 <dt id="glossario--ps">PS</dt><dd>O nome da emissora no RDS, com até 8 caracteres.</dd>
 <dt id="glossario--pty">PTY</dt><dd>O tipo de programa no RDS (notícias, esporte, música), escolhido numa tabela de até 31 tipos.</dd>
+<dt id="glossario--px">PX (faixa do cidadão)</dt><dd>Rádio de voz em ondas curtas, de 26,960 a 27,860 MHz. O canal 19, das estradas, fica em 27,185 MHz. O DP-666 só chega lá com a linha oficial v3.0. Veja <a href="../brasil/#brasil--ondas-curtas-aviação-e-radioamadores">Configuração para o Brasil</a>.</dd>
 <dt id="glossario--rbds">RBDS</dt><dd>A versão americana do RDS, com outra tabela de tipos de programa. No rádio, é a opção Region USA.</dd>
 <dt id="glossario--rds">RDS</dt><dd>Radio Data System: dados digitais que a emissora de FM manda junto com o áudio, como o nome, um texto, o tipo de programa, a hora e outras frequências da mesma rede. No Brasil, segue o modelo europeu. Veja <a href="../brasil/">Configuração para o Brasil</a>.</dd>
 <dt id="glossario--rds2">RDS2</dt><dd>A evolução do RDS, com mais dados. Permite mandar o logo da emissora, que a linha oficial v3.0 mostra na tela.</dd>
 <dt id="glossario--rt">RT (RadioText)</dt><dd>O texto livre da emissora no RDS, com até 64 caracteres, como o nome da música.</dd>
 <dt id="glossario--rtc">RTC</dt><dd>Relógio de tempo real: um chip que guarda a hora com o rádio desligado. As unidades enviadas desde 01/04/2025 têm um. Veja <a href="../hardware/">Hardware</a>.</dd>
+<dt id="glossario--rtty-psk">RTTY e PSK</dt><dd>Textos digitais de radioamadores. No alto-falante são só tons; a linha oficial v3.0 mostra as letras na tela. Veja <a href="../oficial/#oficial--modos-e-filtros">Modos e filtros</a>.</dd>
 <dt id="glossario--sam">SAM (AM síncrono)</dt><dd>Recepção de AM em que o rádio acompanha a portadora da emissora. Distorce menos quando o sinal sobe e desce, comum à noite em ondas curtas.</dd>
 <dt id="glossario--sma">SMA</dt><dd>O conector rosqueado da antena, no topo do rádio (fêmea no rádio).</dd>
 <dt id="glossario--squelch">Squelch (SQ)</dt><dd>Silencia o áudio quando o sinal fica abaixo de um nível, para não ouvir chiado entre emissoras. No rádio, a roda SQL ajusta esse nível.</dd>
@@ -105,6 +114,7 @@
 <dt id="glossario--sw">SW (ondas curtas)</dt><dd>Ondas curtas: no DP-666, de 1700 a 27000 kHz, em passos de 5 kHz.</dd>
 <dt id="glossario--tef6686">TEF6686</dt><dd>O sintonizador da NXP, feito para rádios de carro, que recebe e processa o sinal no DP-666. Veja <a href="../hardware/">Hardware</a>.</dd>
 <dt id="glossario--u-fl">U.FL (IPEX)</dt><dd>Um conector de antena bem pequeno, de encaixe. No DP-666, o cabinho que vem do conector SMA chega à placa num U.FL, que aguenta cerca de 30 encaixes. Veja <a href="../hardware/">Hardware</a>.</dd>
+<dt id="glossario--vhf">VHF</dt><dd>A parte do rádio de 30 a 300 MHz, onde já fica o FM comum. No DP-666, o nome indica a faixa que a linha oficial v3.0 acrescentou, de 108 a 327 MHz, com aviação, radioamadores e outros serviços. Veja <a href="../oficial/#oficial--vhf-v30">VHF</a>.</dd>
 <dt id="glossario--xdr-gtk">XDR-GTK</dt><dd>Programa de computador que controla o rádio e mostra sinal e RDS, pelo cabo ou pela rede (porta TCP 7373). Veja <a href="../computador/">Computador e conectividade</a>.</dd>
 </dl>
 
@@ -112,6 +122,7 @@
 <ul>
 <li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">Manual DP-666 Megatron Mod17</a></li>
 <li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2022/1687-ato-8104" target="_blank" rel="noopener noreferrer">Anatel — Ato nº 8.104/2022, requisitos técnicos do FM</a></li>
+<li class="so-link"><a href="https://www.itu.int/dms_pubrec/itu-r/rec/v/R-REC-V.431-9-202510-I!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">UIT — Recomendação V.431-9, nomes das faixas de frequência</a></li>
 <li class="so-link"><a href="https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">UIT — Recomendação BS.450-3</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" rel="noopener noreferrer">PE5PVB/TEF6686_ESP32</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, notas do lançamento (23/12/2026)</a></li>
@@ -129,7 +140,7 @@
       <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
       <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
       <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
-      <p>18 páginas · 154 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
+      <p>18 páginas · 155 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>

@@ -92,14 +92,14 @@
 <li data-fw="mod17"><strong>Radio in Chinese or without the advanced options:</strong> change the language in 显示设置 → 语言 → English. For advanced mode, with the language set to Chinese, turn on 高级模式 in 主要设置 → 系统使用模式 and switch back to English.</li>
 <li data-fw="oficial"><strong>Upside-down screen, swapped colors or reversed knob after flashing:</strong> the firmware was compiled without the DP-66X defaults. Turn the radio off and on while holding MODE, to rotate the screen; BW + BAND, for the colors; BW, for the knob direction; or BW + MODE, to calibrate touch. Do one at a time and check that the model is Portable touch.</li>
 <li data-fw="oficial"><strong>Stuck at startup or misbehaving after moving to v3.0:</strong> the memory map changed, and the author warns that flashing only the firmware file isn’t enough. Flash the complete package, with bootloader, partitions and firmware (see <a href="../backup/">Backup and flashing</a>).</li>
-<li><strong>Occasional encoder error at startup:</strong> in one reported case, the encoder’s solder joints were touching the contacts on the back of the screen. The owner fixed it with a small piece of insulating plastic between them (<a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">report with photos</a>); opening the case takes a 0.7 mm hex key. Under warranty, talk to the seller or DEEPELEC first.</li>
+<li><strong>Occasional encoder error at startup:</strong> in one reported case, the <a class="gl" href="../glossario/#glossario--encoder">encoder</a>’s solder joints were touching the contacts on the back of the screen. The owner fixed it with a small piece of insulating plastic between them (<a href="https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/" target="_blank" rel="noopener noreferrer">report with photos</a>); opening the case takes a 0.7 mm hex key. Under warranty, talk to the seller or DEEPELEC first.</li>
 </ul>
 <h2 id="problemas--audio">Audio</h2>
 <ul>
 <li><strong>Speaker silent after using headphones:</strong> in some batches, the internal contact of the headphone jack (PJ-3270) that reconnects the speaker fails. DEEPELEC suggests opening the radio and cleaning contacts PIN6 and PIN2 (<a href="../hardware/#hardware--sound-path">why those two</a>). Under warranty, prefer contacting support. If the headphones work and the speaker doesn’t, this is the likely cause.</li>
 <li><strong>No sound even with a signal:</strong> check the <a class="gl" href="../glossario/#glossario--squelch">squelch</a> (Use squelch at Off to test), mute (the icon on the screen and, on Megatron, key 0), VOLUME and Set volume at 0 dB.</li>
 <li data-fw="mod17"><strong>Mute with key 0 failing on Mod17:</strong> the owner of a SPARKELEC clone reported it and went back to Mod16 because of it (<a href="https://www.blogordie.com/2025/09/upgrading-the-sparkelec-dp-666-firmware/" target="_blank" rel="noopener noreferrer">Blog or Die, Sep 7, 2025</a>). The guide found no other case.</li>
-<li><strong>High-pitched hiss instead of audio:</strong> Audio output is set to MPX, which delivers the raw multiplex signal. Switch back to Stereo.</li>
+<li><strong>High-pitched hiss instead of audio:</strong> Audio output is set to <a class="gl" href="../glossario/#glossario--mpx">MPX</a>, which delivers the raw multiplex signal. Switch back to Stereo.</li>
 </ul>
 <h2 id="problemas--squelch">Squelch</h2>
 <ul>
@@ -133,7 +133,7 @@
 <ul>
 <li><strong>Settings don’t stay saved:</strong> leave the menu with MODE ("PRESS MODE TO EXIT AND STORE") and, if Save/Discard appears, choose Save.</li>
 <li><strong>Memory channels erased all at once:</strong> Delete stations empties the whole band and Auto search in Overwrite overwrites it. Only restoring a backup gets them back.</li>
-<li data-fw="oficial"><strong>Factory reset on the official firmware:</strong> powering on the radio with BW + encoder restores the settings and also empties the 99 memory channels and the logbook.</li>
+<li data-fw="oficial"><strong>Factory reset on the official firmware:</strong> powering on the radio with BW + encoder restores the settings and also empties the 99 memory channels and the <a class="gl" href="../glossario/#glossario--logbook">logbook</a>.</li>
 <li><strong>The radio turns off on its own:</strong> check Power Off timer, Low battery protect, an active receive plan or BAND held for 3 s with the Power off action.</li>
 <li data-fw="mod17"><strong>The radio turns on on its own:</strong> check Power on timer and Using receive plan. mod14 fixed an automatic power-on that happened with no plan set up.</li>
 </ul>
@@ -170,7 +170,7 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 154 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
+      <p>18 pages · 155 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>

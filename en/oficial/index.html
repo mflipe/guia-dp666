@@ -65,7 +65,7 @@
 <header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>Firmware</p><h1>Using the official firmware</h1><p class="meta"><a href="../atualizacoes/">Checked December 24, 2026</a> · <span class="nw">16 sources</span></p></header>
 <p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
 <div class="le-util"><nav class="le-indice" aria-label="On this page"><details><summary>On this page <span>16 sections</span></summary><ol><li><a href="#oficial--what-the-official-firmware-does">What the official firmware does</a></li><li><a href="#oficial--buttons">Buttons</a></li><li><a href="#oficial--physical-keypad">Physical keypad</a></li><li><a href="#oficial--modes-and-filters">Modes and filters</a></li><li><a href="#oficial--your-first-ssb-session-v30">Your first SSB session (v3.0)</a></li><li><a href="#oficial--shortwave-v30">Shortwave (v3.0)</a></li><li><a href="#oficial--vhf-v30">VHF (v3.0)</a></li><li><a href="#oficial--spectrum-v30">Spectrum (v3.0)</a></li><li><a href="#oficial--rds">RDS</a></li><li><a href="#oficial--powering-on-while-holding">Powering on while holding</a></li><li><a href="#oficial--memory-channels">Memory channels</a></li><li><a href="#oficial--dx-scanner">DX scanner</a></li><li><a href="#oficial--logbook">Logbook</a></li><li><a href="#oficial--full-menu">Full menu</a></li><li><a href="#oficial--homemade-builds">Homemade builds</a></li><li><a href="#oficial--sources">Sources</a></li></ol></details></nav><p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Print or save as PDF</button></p></div><script>(function () { var d = document.querySelector(".le-indice details"); if (d && matchMedia("(min-width: 1180px)").matches) d.open = true; })();</script>
-<div class="prose"><p>Buttons, keypad, reception modes, spectrum, memory channels, the <a class="gl" href="../glossario/#glossario--dx">DX</a> scanner and the logbook of PE5PVB’s <a class="gl" href="../glossario/#glossario--linha-oficial">official firmware</a>. The full menu is in <a href="../ajustes/#ajustes--oficial">Radio settings</a>. It is based on the code of v3.0.0, released on December 23, 2026, and on the <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>. Where the two differ, the guide follows the code and says so. For <a class="gl" href="../glossario/#glossario--megatron">Megatron</a>, see <a href="../uso/">Using the radio</a>.</p>
+<div class="prose"><p>Buttons, keypad, reception modes, <a class="gl" href="../glossario/#glossario--espectro">spectrum</a>, memory channels, the <a class="gl" href="../glossario/#glossario--dx">DX</a> scanner and the <a class="gl" href="../glossario/#glossario--logbook">logbook</a> of PE5PVB’s <a class="gl" href="../glossario/#glossario--linha-oficial">official firmware</a>. The full menu is in <a href="../ajustes/#ajustes--oficial">Radio settings</a>. It is based on the code of v3.0.0, released on December 23, 2026, and on the <a href="https://github.com/PE5PVB/TEF6686_ESP32/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>. Where the two differ, the guide follows the code and says so. For <a class="gl" href="../glossario/#glossario--megatron">Megatron</a>, see <a href="../uso/">Using the radio</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">v3.0 or v2.20?</p>
 <p>The package on DEEPELEC’s site is still v2.20.8, and many radios run it. v3.0 comes from PE5PVB’s releases page, with a ready-made build for the DP-66X. What only exists from it on carries <strong>v3.0</strong> in its name or text. To find out your version, look at the startup screen or at the About item in the menu. How to flash it is in <a href="../firmwares/">Firmware</a>.</p>
@@ -74,15 +74,15 @@
 <h2 id="oficial--what-the-official-firmware-does">What the official firmware does</h2>
 <ul>
 <li><strong>Bands in v2.20:</strong> FM from 65 to 108 MHz and AM from 144 kHz to 27 MHz.</li>
-<li><strong>Bands in v3.0:</strong> the same, plus VHF from 108 to 327 MHz, and AM from 5 kHz to 32.7 MHz. NXP only specifies the tuner from 144 kHz to 27 MHz, so expect less sensitivity outside that range.</li>
-<li><strong>Modes in v3.0:</strong> besides AM and FM, <a class="gl" href="../glossario/#glossario--ssb">SSB</a> (USB and LSB), <a class="gl" href="../glossario/#glossario--cw">CW</a>, synchronous AM (<a class="gl" href="../glossario/#glossario--sam">SAM</a>) and narrow FM, with decoders for Morse, RTTY and PSK31.</li>
+<li><strong>Bands in v3.0:</strong> the same, plus <a class="gl" href="../glossario/#glossario--vhf">VHF</a> from 108 to 327 MHz, and AM from 5 kHz to 32.7 MHz. NXP only specifies the tuner from 144 kHz to 27 MHz, so expect less sensitivity outside that range.</li>
+<li><strong>Modes in v3.0:</strong> besides AM and FM, <a class="gl" href="../glossario/#glossario--ssb">SSB</a> (USB and LSB), <a class="gl" href="../glossario/#glossario--cw">CW</a>, synchronous AM (<a class="gl" href="../glossario/#glossario--sam">SAM</a>) and narrow FM, with decoders for Morse, <a class="gl" href="../glossario/#glossario--rtty-psk">RTTY</a> and PSK31.</li>
 <li><strong>Connections:</strong> RDS Spy, <a class="gl" href="../glossario/#glossario--xdr-gtk">XDR-GTK</a>, <a class="gl" href="../glossario/#glossario--fm-dx-webserver">fm-dx-webserver</a> and StationList over Wi-Fi (see <a href="../computador/">Computer and connectivity</a>).</li>
 <li><strong>Features:</strong> almost all of <a class="gl" href="../glossario/#glossario--rds">RDS</a>, with an advanced RDS screen; automatic and manual search; <a class="gl" href="../glossario/#glossario--squelch">squelch</a>; battery, S-meter and modulation meter on the screen; themes; 23 languages; automatic switching to the alternative frequency (<a class="gl" href="../glossario/#glossario--af">AF</a>); 99 memory channels; and a station log (logbook).</li>
 <li><strong>FMSI stereo improvement:</strong> up to v2.20, it only existed on the TEF6687 and TEF6689 chips. v3.0 turns it on in all of them, including the DP-666’s <a class="gl" href="../glossario/#glossario--tef6686">TEF6686</a>.</li>
 <li><strong>Not on the DP-666:</strong> the full RDS search (FullSearch RDS), which needs a version 205 tuner. The DP-666 has a V102.</li>
 </ul>
 <h2 id="oficial--buttons">Buttons</h2>
-<p>A long press means holding for 1 second. The encoder is the TUNING knob.</p>
+<p>A long press means holding for 1 second. The <a class="gl" href="../glossario/#glossario--encoder">encoder</a> is the TUNING knob.</p>
 <div class="table-wrap tb-pilha"><table role="table">
 <thead role="rowgroup">
 <tr role="row">
@@ -142,7 +142,7 @@
 <tr role="row">
 <td role="cell">BW + BAND</td>
 <td role="cell" data-l="Where"><div class="tb-v">FM</div></td>
-<td role="cell" data-l="Effect"><div class="tb-v">opens the spectrum of the station’s MPX signal</div></td>
+<td role="cell" data-l="Effect"><div class="tb-v">opens the spectrum of the station’s <a class="gl" href="../glossario/#glossario--mpx">MPX</a> signal</div></td>
 </tr>
 <tr role="row">
 <td role="cell">BW + BAND</td>
@@ -190,7 +190,7 @@
 </tr>
 <tr role="row">
 <td role="cell">SAM</td>
-<td role="cell" data-l="To hear"><div class="tb-v">AM stations with fading; it locks on the carrier and lets you pick the cleaner side of the signal</div></td>
+<td role="cell" data-l="To hear"><div class="tb-v">AM stations with fading; it locks on the <a class="gl" href="../glossario/#glossario--portadora">carrier</a> and lets you pick the cleaner side of the signal</div></td>
 <td role="cell" data-l="Where"><div class="tb-v">all but FM</div></td>
 </tr>
 <tr role="row">
@@ -397,7 +397,7 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 154 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
+      <p>18 pages · 155 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>

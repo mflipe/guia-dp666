@@ -62,7 +62,7 @@
 <div class="app"><div class="main">
 <main id="main">
 <article class="page" id="page-glossario">
-<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>More</p><h1>Glossary</h1><p class="meta"><a href="../atualizacoes/">Checked December 6, 2026</a>, updated December 24, 2026 · <span class="nw">10 sources</span></p></header>
+<header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>More</p><h1>Glossary</h1><p class="meta"><a href="../atualizacoes/">Checked December 6, 2026</a>, updated December 24, 2026 · <span class="nw">11 sources</span></p></header>
 <p class="le-aviso">Reading version of this page. Search, the tools and the virtual radio are in the interactive guide.</p>
 <div class="le-util"><p class="le-imprimir-p"><button type="button" class="btn-ghost le-imprimir">Print or save as PDF</button></p></div><script>(function () { var d = document.querySelector(".le-indice details"); if (d && matchMedia("(min-width: 1180px)").matches) d.open = true; })();</script>
 <div class="prose"><p>The radio and computing terms used in the guide, in a few words. On the other pages, the first time one of these terms appears it links here.</p>
@@ -70,12 +70,16 @@
 <dt id="glossario--af">AF</dt><dd>Alternative frequencies: the list, sent over RDS, of the other frequencies of the same network. With AF on, the radio may switch by itself to the one that comes in best.</dd>
 <dt id="glossario--agc">AGC</dt><dd>Automatic gain control: reduces the input amplification when the signal is strong, so the radio doesn't overload. A higher value makes the radio more sensitive.</dd>
 <dt id="glossario--largura-de-banda">Bandwidth (BW)</dt><dd>How much of the signal around the frequency the radio lets through. Narrower cuts interference from neighbouring stations; wider gives better quality. The BW button changes it.</dd>
+<dt id="glossario--portadora">Carrier</dt><dd>The radio wave that carries the station’s sound. In ordinary AM it is on the air even when nobody speaks; in SSB it is not transmitted, so the radio has to recreate it for the voice to sound natural.</dd>
 <dt id="glossario--ch340">CH340</dt><dd>The chip that turns the USB-C port into a serial port: the computer uses it to flash the firmware and talk to the radio. See <a href="../computador/">Computer and connectivity</a>.</dd>
+<dt id="glossario--px">Citizens band (PX)</dt><dd>Voice radio on shortwave, from 26.960 to 27.860 MHz in Brazil, where it is called PX. Channel 19, used on the roads, is at 27.185 MHz. The DP-666 only gets there with the official firmware v3.0. See <a href="../brasil/#brasil--shortwave-aviation-and-amateur-radio">Setup for Brazil</a>.</dd>
 <dt id="glossario--cw">CW</dt><dd>Morse code on the radio: the carrier turns on and off. It is one of the amateur radio modes.</dd>
 <dt id="glossario--dbuv">dBµV</dt><dd>Unit of the signal level at the antenna, in decibels above 1 microvolt. It is the unit of the signal meter and of several settings.</dd>
 <dt id="glossario--desenfase">De-emphasis</dt><dd>The treble cut the receiver applies to undo the treble boost of the FM transmission and reduce hiss. Brazil uses 50 µs.</dd>
 <dt id="glossario--dx">DX</dt><dd>Listening to distant or weak stations. FM-DX is DX on the FM band, often with the radio connected to a computer. Not to be confused with the DX key on the radio's keypad.</dd>
+<dt id="glossario--dx-scan">DX scan</dt><dd>The radio goes through the band or the memory channels on its own, looking for distant stations on frequencies that are usually empty. See <a href="../uso/#uso--dx-scan-frequency-scanning">Using the radio</a>, on Megatron, and <a href="../oficial/#oficial--dx-scanner">Using the official firmware</a>.</dd>
 <dt id="glossario--eibi">EiBi</dt><dd>A public schedule of longwave, medium wave and shortwave stations, kept by Eike Bierwirth. The official firmware v3.0 downloads it and shows who is on the air.</dd>
+<dt id="glossario--encoder">Encoder</dt><dd>The TUNING knob, which turns endlessly and can also be pressed. Turning tunes; pressing and holding have their own functions in each firmware.</dd>
 <dt id="glossario--esp32">ESP32</dt><dd>Espressif's processor that handles the screen, buttons, Wi-Fi and the link to the computer. Receiving and processing the signal is the TEF6686's job.</dd>
 <dt id="glossario--esptool">esptool</dt><dd>Espressif's tool that reads and writes the ESP32's flash: used for the full backup and for flashing firmware. See <a href="../backup/">Backup and flashing</a>.</dd>
 <dt id="glossario--fm-estendido">Extended FM (eFM)</dt><dd>The 76.1 to 87.3 MHz band, with stations in Brazil since 2021. To hear it, the low edge of the FM band must go down to 76.1 MHz. See <a href="../brasil/">Setup for Brazil</a>.</dd>
@@ -83,8 +87,11 @@
 <dt id="glossario--fm-dx-webserver">FM-DX Webserver</dt><dd>A server that puts the radio in a web browser: other people tune and listen over the internet. See <a href="../computador/">Computer and connectivity</a>.</dd>
 <dt id="glossario--fmsi">FMSI</dt><dd>A tuner feature that reduces stereo in parts of the sound when the signal weakens, instead of turning everything to mono. On the DP-666, it works from the official firmware v3.0 on.</dd>
 <dt id="glossario--lna">LNA</dt><dd>Low-noise amplifier, right after the antenna. On TEF6686 radios in metal cases, reports say the LNA version is not worth the extra cost.</dd>
+<dt id="glossario--logbook">Logbook</dt><dd>The record of stations received, with date, time, frequency and RDS. On the official firmware, hold the encoder to log the FM station you are on. See <a href="../oficial/#oficial--logbook">Logbook</a>.</dd>
 <dt id="glossario--lw">LW (long wave)</dt><dd>Long wave: on the DP-666, 144 to 513 kHz.</dd>
 <dt id="glossario--megatron">Megatron</dt><dd>Third-party, closed-source firmware focused on the touch screen, built on the PE5PVB code from the v2.00 era. Mod17, from April 5, 2025, is the version this guide covers.</dd>
+<dt id="glossario--mpx">MPX</dt><dd>The full signal an FM station transmits: sound, stereo and RDS together. It is for decoders and analysis, not for listening.</dd>
+<dt id="glossario--multipercurso">Multipath</dt><dd>The signal arrives by two paths at once, direct and reflected off buildings or hills, and gets scrambled. It causes hiss and distortion.</dd>
 <dt id="glossario--mw">MW (medium wave)</dt><dd>Medium wave, the AM band: on the DP-666, 522 to 1791 kHz in 9 kHz steps, or 520 to 1720 kHz in 10 kHz steps, the grid used in Brazil.</dd>
 <dt id="glossario--nfm">NFM (narrow FM)</dt><dd>FM with a narrow channel, for voice: amateur radio on VHF, services and part of the citizens band. Broadcast stations use wide FM.</dd>
 <dt id="glossario--ntp">NTP</dt><dd>The protocol that sets the time over the internet. In Brazil, NTP.br runs servers such as a.st1.ntp.br.</dd>
@@ -98,13 +105,16 @@
 <dt id="glossario--rds2">RDS2</dt><dd>The evolution of RDS, with more data. It can carry the station’s logo, which the official firmware v3.0 shows on the screen.</dd>
 <dt id="glossario--rt">RT (RadioText)</dt><dd>The station's free text in RDS, up to 64 characters, such as the song title.</dd>
 <dt id="glossario--rtc">RTC</dt><dd>Real-time clock: a chip that keeps the time while the radio is off. Units shipped since April 1, 2025 have one. See <a href="../hardware/">Hardware</a>.</dd>
+<dt id="glossario--rtty-psk">RTTY and PSK</dt><dd>Digital text from amateur radio. From the speaker it is only tones; the official firmware v3.0 shows the letters on the screen. See <a href="../oficial/#oficial--modes-and-filters">Modes and filters</a>.</dd>
 <dt id="glossario--sam">SAM (synchronous AM)</dt><dd>AM reception in which the radio follows the station’s carrier. It distorts less when the signal rises and falls, which is common at night on shortwave.</dd>
 <dt id="glossario--sma">SMA</dt><dd>The screw-on antenna connector on top of the radio (female on the radio).</dd>
+<dt id="glossario--espectro">Spectrum</dt><dd>A graph of the whole band, with the signal strength at each frequency: each peak is a station. It shows where there is a signal without turning the knob. The official firmware v3.0 draws it on the radio’s screen; XDR-GTK, on the computer. See <a href="../oficial/#oficial--spectrum-v30">Spectrum</a>.</dd>
 <dt id="glossario--squelch">Squelch (SQ)</dt><dd>Mutes the audio when the signal drops below a level, so you don't hear hiss between stations. On the radio, the SQL wheel sets that level.</dd>
 <dt id="glossario--ssb">SSB (USB and LSB)</dt><dd>An economical way to transmit voice, used by amateur radio, ships and aircraft on shortwave: only one side of the signal is sent. USB is the upper side, LSB the lower one. On an ordinary radio the voice comes out garbled. On the DP-666, it needs the official firmware v3.0.</dd>
 <dt id="glossario--sw">SW (shortwave)</dt><dd>Shortwave: on the DP-666, 1700 to 27000 kHz, in 5 kHz steps.</dd>
 <dt id="glossario--tef6686">TEF6686</dt><dd>NXP's tuner chip, made for car radios, that receives and processes the signal in the DP-666. See <a href="../hardware/">Hardware</a>.</dd>
 <dt id="glossario--u-fl">U.FL (IPEX)</dt><dd>A very small push-on antenna connector. On the DP-666, the short cable from the SMA connector reaches the board at a U.FL, which lasts about 30 matings. See <a href="../hardware/">Hardware</a>.</dd>
+<dt id="glossario--vhf">VHF</dt><dd>The part of the radio spectrum from 30 to 300 MHz, where ordinary FM already sits. On the DP-666, the name means the band that the official firmware v3.0 added, from 108 to 327 MHz, with aviation, amateur radio and other services. See <a href="../oficial/#oficial--vhf-v30">VHF</a>.</dd>
 <dt id="glossario--xdr-gtk">XDR-GTK</dt><dd>A computer program that controls the radio and shows signal and RDS, over the cable or the network (TCP port 7373). See <a href="../computador/">Computer and connectivity</a>.</dd>
 </dl>
 
@@ -112,6 +122,7 @@
 <ul>
 <li class="so-link"><a href="https://www.deepelec.com/files/dp-666/DP-666_UM_EN_Megatron_Mod17.pdf" target="_blank" rel="noopener noreferrer">DP-666 Megatron Mod17 manual</a></li>
 <li class="so-link"><a href="https://informacoes.anatel.gov.br/legislacao/atos-de-requisitos-tecnicos-de-gestao-do-espectro/2022/1687-ato-8104" target="_blank" rel="noopener noreferrer">Anatel — Act No. 8,104/2022, FM technical requirements</a></li>
+<li class="so-link"><a href="https://www.itu.int/dms_pubrec/itu-r/rec/v/R-REC-V.431-9-202510-I!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">ITU — Recommendation V.431-9, frequency band names</a></li>
 <li class="so-link"><a href="https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">ITU — Recommendation BS.450-3</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" rel="noopener noreferrer">PE5PVB/TEF6686_ESP32</a></li>
 <li class="so-link"><a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300" target="_blank" rel="noopener noreferrer">PE5PVB — v3.0, release notes (Dec 23, 2026)</a></li>
@@ -129,7 +140,7 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 154 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
+      <p>18 pages · 155 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>

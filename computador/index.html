@@ -139,7 +139,7 @@
 <li><strong>Grupo:</strong> cada pacote de dados do RDS. Cada tipo de grupo leva um tipo de informação.</li>
 </ul>
 </li>
-<li><strong>Espectro e varredura:</strong> o espectro é um gráfico da faixa inteira, com a força do sinal em cada frequência; cada pico é uma emissora. A varredura é o rádio passar frequência por frequência para desenhar esse gráfico.</li>
+<li><strong>Espectro e varredura:</strong> o <a class="gl" href="../glossario/#glossario--espectro">espectro</a> é um gráfico da faixa inteira, com a força do sinal em cada frequência; cada pico é uma emissora. A varredura é o rádio passar frequência por frequência para desenhar esse gráfico.</li>
 <li><strong>Multipercurso:</strong> o sinal chega por dois caminhos ao mesmo tempo, direto e refletido em prédios ou morros, e se embaralha. Causa chiado e distorção.</li>
 <li><strong>Filtro (largura de banda):</strong> quanto o rádio abre em volta da frequência sintonizada. O filtro estreito separa emissoras vizinhas; o largo dá som melhor.</li>
 <li><strong>Diagrama de antena:</strong> o mapa de quanto uma antena direcional capta em cada direção.</li>
@@ -245,8 +245,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>O rádio também envia em tempo real o sinal, o estéreo, o multipercurso, o C/N e todo o RDS.</p>
-<p><strong>Na linha oficial v3.0:</strong> pelo computador, dá para mudar a frequência, inclusive no VHF, se o rádio já estiver nessa faixa. O modo (<a class="gl" href="../glossario/#glossario--ssb">SSB</a>, <a class="gl" href="../glossario/#glossario--cw">CW</a>, <a class="gl" href="../glossario/#glossario--nfm">NFM</a>) só muda no próprio rádio: o protocolo do XDR-GTK não tem comando para isso no código da v3.0.0. Se você troca de emissora no knob, os programas agora acompanham.</p>
+<p>O rádio também envia em tempo real o sinal, o estéreo, o <a class="gl" href="../glossario/#glossario--multipercurso">multipercurso</a>, o C/N e todo o RDS.</p>
+<p><strong>Na linha oficial v3.0:</strong> pelo computador, dá para mudar a frequência, inclusive no <a class="gl" href="../glossario/#glossario--vhf">VHF</a>, se o rádio já estiver nessa faixa. O modo (<a class="gl" href="../glossario/#glossario--ssb">SSB</a>, <a class="gl" href="../glossario/#glossario--cw">CW</a>, <a class="gl" href="../glossario/#glossario--nfm">NFM</a>) só muda no próprio rádio: o protocolo do XDR-GTK não tem comando para isso no código da v3.0.0. Se você troca de emissora no knob, os programas agora acompanham.</p>
 <h2 id="computador--xdr-gtk">XDR-GTK</h2>
 <p><strong>Para que serve:</strong> é o painel de controle do rádio no computador, feito para quem pratica DX. Você sintoniza pelo mouse e pelo teclado, muda os ajustes de recepção (filtro, AGC, deênfase, estéreo e softmute) e acompanha num gráfico a força do sinal, o multipercurso e o RDS. A varredura de espectro desenha a faixa inteira e mostra de relance as frequências ocupadas. Também mede o diagrama de uma antena direcional. Roda no Windows e no Linux e é gratuito.</p>
 <p><strong>Funciona com:</strong> os dois firmwares. O que dá e o que não dá para controlar está em <a href="../computador/#computador--o-que-dá-para-controlar-à-distância">O que dá para controlar à distância</a>.</p>
@@ -306,7 +306,7 @@
 </ol>
 <p>Não encontramos uma página oficial do StationList. Os dados acima vêm do código do firmware.</p>
 <h2 id="computador--logbook-memórias-e-hora">Logbook, memórias e hora</h2>
-<p><strong>Linha oficial pelo Wi-Fi:</strong> com o rádio na rede, abra no navegador o IP do rádio, como http://192.168.0.31, ou http://tef.local. A página mostra o logbook, com as emissoras que você registrou segurando o encoder (veja <a href="../oficial/#oficial--logbook">Uso da linha oficial</a>), e tem o botão Baixar livro de registro, que salva tudo num arquivo CSV para abrir em qualquer planilha. Na v3.0, o CSV ganhou a coluna Long PS, com o nome longo da emissora, e o rádio também se apresenta ao roteador como <code>tef</code>: se http://tef.local não abrir, tente http://tef.</p>
+<p><strong>Linha oficial pelo Wi-Fi:</strong> com o rádio na rede, abra no navegador o IP do rádio, como http://192.168.0.31, ou http://tef.local. A página mostra o <a class="gl" href="../glossario/#glossario--logbook">logbook</a>, com as emissoras que você registrou segurando o <a class="gl" href="../glossario/#glossario--encoder">encoder</a> (veja <a href="../oficial/#oficial--logbook">Uso da linha oficial</a>), e tem o botão Baixar livro de registro, que salva tudo num arquivo CSV para abrir em qualquer planilha. Na v3.0, o CSV ganhou a coluna Long PS, com o nome longo da emissora, e o rádio também se apresenta ao roteador como <code>tef</code>: se http://tef.local não abrir, tente http://tef.</p>
 <p><strong>Pelo cabo, num terminal:</strong> o terminal é um programa que manda e recebe texto pela porta do rádio. No Windows, use o PuTTY: escolha Serial, a porta COM do rádio e a velocidade do modo USB (115200 em XDRGTK, 19200 em RDS Spy). No Mac e no Linux, o comando <code>screen /dev/ttyUSB0 115200</code> faz o mesmo; troque pelo nome da sua porta. Depois digite o comando:</p>
 <ul>
 <li><strong>Linha oficial:</strong> <code>L</code> (ou <code>l</code>) devolve o logbook em CSV. <code>s</code> lista as 99 memórias, e <code>S</code> grava uma memória (posição, frequência, filtro, mono/estéreo, PI e PS) e responde com um código de erro, no formato do <a href="https://github.com/PE5PVB/TEF6686_ESP32/blob/main/docs/Memory%20channel%20protocol.pdf" target="_blank" rel="noopener noreferrer">protocolo de memórias do PE5PVB</a>. Esses comandos só funcionam pelo cabo.</li>
@@ -359,7 +359,7 @@
       <p class="side-foot">Guia independente. Sem ligação com a DEEPELEC nem com o PE5PVB.</p>
       <p class="side-foot">Conteúdo sob licença CC BY 4.0: ao reproduzir ou adaptar, inclusive com IA, <a href="../fontes/#fontes--como-citar-este-guia">cite o guia</a> com o link.</p>
       <p>Gravar firmware e testar comandos não documentados é por sua conta e risco. Imagens de terceiros aparecem só como links.</p>
-      <p>18 páginas · 154 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
+      <p>18 páginas · 155 fontes citadas · última verificação em 24/12/2026 · <a href="../atualizacoes/">Atualizações</a> · <a href="../guia-completo/">O guia completo, para imprimir</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });</script>

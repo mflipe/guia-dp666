@@ -86,7 +86,7 @@
 <p><strong>Limits:</strong> the DP-666 tunes one station at a time; for several at once, you need more radios or an SDR. Many stations also stream online, which is simpler for news. The DP-666 doesn’t receive police, fire or rescue radio, only FM, AM and shortwave stations.</p>
 <h2 id="laboratorio--emulating-the-interface-on-a-computer">Emulating the interface on a computer</h2>
 <ul>
-<li><strong>Official firmware:</strong> feasible on Wokwi, an <a class="gl" href="../glossario/#glossario--esp32">ESP32</a> simulator that is free for personal use, with an ESP32, an ILI9341 screen, an encoder and buttons. Without the tuner, the <a class="gl" href="../glossario/#glossario--firmware">firmware</a> would stop at "Tuner: !None!", but the open code lets you swap the <a class="gl" href="../glossario/#glossario--tef6686">TEF6686</a> for a fake one or create a virtual chip with Wokwi’s I²C chips API. Touch wouldn’t work, because Wokwi’s touchscreen is capacitive (FT6206), not resistive like the DP-666’s.</li>
+<li><strong>Official firmware:</strong> feasible on Wokwi, an <a class="gl" href="../glossario/#glossario--esp32">ESP32</a> simulator that is free for personal use, with an ESP32, an ILI9341 screen, an <a class="gl" href="../glossario/#glossario--encoder">encoder</a> and buttons. Without the tuner, the <a class="gl" href="../glossario/#glossario--firmware">firmware</a> would stop at "Tuner: !None!", but the open code lets you swap the <a class="gl" href="../glossario/#glossario--tef6686">TEF6686</a> for a fake one or create a virtual chip with Wokwi’s I²C chips API. Touch wouldn’t work, because Wokwi’s touchscreen is capacitive (FT6206), not resistive like the DP-666’s.</li>
 <li><strong>Megatron:</strong> only in theory. You would need to run the binary as it is and create virtual versions of the tuner, the keypad and touch that give the expected answers. Espressif’s QEMU isn’t practical for this, because SPI devices, such as the screen, don’t work well in it.</li>
 <li><strong>Mirroring the radio’s screen on a PC:</strong> neither firmware sends the screen image.</li>
 </ul>
@@ -214,7 +214,7 @@
       <p class="side-foot">Independent guide. Not affiliated with DEEPELEC or PE5PVB.</p>
       <p class="side-foot">Content licensed under CC BY 4.0: when you reproduce or adapt it, including with AI, <a href="../fontes/#fontes--how-to-cite-this-guide">credit the guide</a> with a link.</p>
       <p>Flashing firmware and testing undocumented commands is at your own risk. Third-party images appear only as links.</p>
-      <p>18 pages · 154 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
+      <p>18 pages · 155 sources cited · last checked December 24, 2026 · <a href="../atualizacoes/">Updates</a> · <a href="../guia-completo/">The complete guide, to print</a></p>
     </footer>
 </div></div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });</script>
