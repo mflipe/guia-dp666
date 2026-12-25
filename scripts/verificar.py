@@ -19,7 +19,7 @@ Só usa a biblioteca padrão do Python. Uso:
   python3 scripts/verificar.py                       relatório na tela
   python3 scripts/verificar.py --relatorio r.md --problemas p.md
   python3 scripts/verificar.py --sem-rede            só lista os links (para conferir o script)
-O arquivo de problemas só é criado quando há algo a fazer; o fluxo mensal do GitHub abre um aviso com ele.
+O arquivo de problemas só é criado quando há algo a fazer; o fluxo semanal do GitHub abre um aviso com ele.
 """
 import argparse
 import concurrent.futures
@@ -191,7 +191,7 @@ def main():
         pathlib.Path(a.relatorio).write_text(relatorio, encoding="utf-8")
 
     if a.problemas and (quebrados or novos):
-        p = ["Encontrado pela verificação mensal do guia.", ""]
+        p = ["Encontrado pela verificação semanal do guia.", ""]
         if novos:
             p += ["## Versão nova de firmware", ""]
             p += [f"- **{o}:** saiu {achado}; o guia documenta {doc}. Confira menus, mensagens e a página de firmwares, "

@@ -30,7 +30,7 @@ Dá para instalar o guia no celular ou no computador, como um app, e ele abre se
 | `testes/` | Os testes: navegação, ferramentas, rádio virtual, app offline e páginas de leitura, acessibilidade (axe-core), as diretrizes de design da Apple e a regressão visual do catálogo. `medir.mjs` mede o peso e o tempo de carregamento das páginas; `gerar-imagens.mjs` refaz os PNGs dos ícones e das imagens de compartilhamento; `gerar-sem-3d.mjs` refaz as imagens fixas que entram no lugar do 3D quando o navegador não tem WebGL (`site/img/sem3d-*`); `fumaca.mjs` é o teste de fumaça, que roda primeiro e diz em segundos se o site quebrou; `gerar-pdf.mjs` faz o PDF do guia inteiro (`guia-dp666.pdf`, nos dois idiomas) a partir do guia completo (`guia-completo/`), e o CI roda depois do build, antes dos testes |
 | `viewer3d/` | Os visualizadores 3D do painel, da placa, do ESP32 e do rádio montado com as fotos, feitos com three.js |
 | `scripts/` | `publicar.sh` publica à mão; `copiar-para-pages.sh` copia o site para a branch `gh-pages` sem apagar as prévias; `verificar.py` confere os links das fontes e procura firmware nova (as versões que o guia documenta ficam em `versoes.json`); um link cujo texto já avisa "fora do ar" aparece à parte, sem contar como quebrado; com `--falhar`, como no CI de cada PR, um link quebrado de verdade (404, 410 ou DNS) e sem aviso reprova |
-| `.github/workflows/` | Os testes a cada envio, a conferência dos links em cada PR, a publicação a partir do `main` e a verificação mensal |
+| `.github/workflows/` | Os testes a cada envio, a conferência dos links em cada PR, a publicação a partir do `main` e a verificação semanal |
 | `docs/INVENTARIO.md` | Como o guia é feito: estrutura, geração das páginas, onde ficam o conteúdo e as traduções, publicação, testes, medições de peso e carregamento e links externos |
 | `docs/VERIFICACAO-2026-12.md` | O registro da conferência de 06/12/2026: para cada página, o que foi reaberto, o que conferiu, o que foi corrigido (com a fonte) e o que não deu para reabrir |
 
@@ -119,9 +119,9 @@ A publicação é automática: a cada envio, o GitHub Actions gera o guia e roda
 ./scripts/publicar.sh
 ```
 
-## Verificação mensal
+## Verificação semanal
 
-No dia 3 de cada mês, o GitHub Actions roda `scripts/verificar.py`: abre cada link das fontes e procura versão nova da linha oficial (no GitHub do PE5PVB) e do Megatron (na página do DP-666 da DEEPELEC). Se achar link quebrado ou firmware nova, abre um aviso (issue) no repositório, ou comenta no que já estiver aberto. A mesma conferência roda em cada PR, com o relatório no resumo da execução, sem impedir a publicação. Para rodar à mão: `python3 scripts/verificar.py`. Quando o guia passar a documentar uma versão nova, atualize `scripts/versoes.json`.
+Toda segunda-feira, o GitHub Actions roda `scripts/verificar.py`: abre cada link das fontes e procura versão nova da linha oficial (no GitHub do PE5PVB) e do Megatron (na página do DP-666 da DEEPELEC). Se achar link quebrado ou firmware nova, abre um aviso (issue) no repositório, ou comenta no que já estiver aberto, só quando há algo diferente do último aviso. A mesma conferência roda em cada PR, com o relatório no resumo da execução, sem impedir a publicação. Para rodar à mão: `python3 scripts/verificar.py`. Quando o guia passar a documentar uma versão nova, atualize `scripts/versoes.json`.
 
 ## Tradução
 

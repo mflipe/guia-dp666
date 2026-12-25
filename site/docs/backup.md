@@ -67,6 +67,22 @@ O guia ainda não gravou a v3.0 num DP-666. Os passos abaixo são os da v2.20 e 
 3. Informe a porta COM. Se o script não listar as portas, abra o Gerenciador de Dispositivos (Win+R e `devmgmt.msc`) e veja em Portas.
 4. Espere a mensagem "Leaving... Hard resetting via RTS pin...". Desligue o rádio, tire o cabo e ligue de novo.
 
+### Trocar a v2.20 pela v3.0
+
+O que esperar, pelo código das duas versões. Ninguém confirmou ainda num DP-666.
+
+| O que | Depois da troca |
+| --- | --- |
+| Ajustes e as 99 memórias | devem continuar: ficam no mesmo endereço do flash, com o mesmo formato 🟡 |
+| Logbook | começa vazio, porque mudou de lugar (notas do lançamento) |
+| Senha e rede do Wi-Fi | devem continuar, na mesma área dos ajustes 🟡 |
+| Opções novas | começam no padrão de fábrica |
+
+1. Faça o [backup completo](#backup--fazer-o-backup-completo): ele desfaz qualquer surpresa.
+2. Baixe o logbook em CSV e salve a lista de memórias com o comando `s` (veja [Computador](#computador--logbook-memórias-e-hora)).
+3. Grave o pacote completo da v3.0.
+4. Confira algumas memórias e os ajustes da [Configuração para o Brasil](brasil.md). Se algo se comportar mal, volte ao padrão de fábrica com BW + encoder ao ligar. Isso apaga as memórias.
+
 ### Compilar o código
 
 É o caminho para quem quer mudar o firmware ou ter as correções que saírem depois da v3.0. Quem só quer usar o rádio pode ficar com o pacote pronto.

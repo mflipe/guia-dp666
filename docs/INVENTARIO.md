@@ -55,7 +55,7 @@ O brief partiu de uma leitura do site que não bate com o código em alguns pont
 | `viewer3d/` | Visualizadores 3D (three.js 0.187, empacotados com esbuild em `site/preview/js/viewer3d.js` e `viewer3d.en.js`). |
 | `scripts/` | `publicar.sh` (publicar à mão), `copiar-para-pages.sh`, `verificar.py` (links e firmware), `versoes.json`, e geradores de dados: `fontes_freq.py`, `radio_virtual.py`, `temas.py`. |
 | `testes/` | Suítes de teste em Puppeteer, regressão visual (`referencia/`), `medir.mjs`. |
-| `.github/workflows/` | `testes-e-publicacao.yml` e `verificacao-mensal.yml`. |
+| `.github/workflows/` | `testes-e-publicacao.yml` e `verificacao-semanal.yml`. |
 | `LICENSE`, `LICENSE-CODE` | CC BY 4.0 para o conteúdo; MIT para o código. |
 
 `site/preview/` é a saída do build e não é versionada.
@@ -160,7 +160,7 @@ Além disso:
   `main`, se passar, `scripts/copiar-para-pages.sh` copia `site/preview` para a `gh-pages` sem apagar o que não é do
   guia (as prévias `prototipo-*` e o arquivo do Search Console). O arquivo `.publicado` lista o que a última
   publicação pôs lá. Em cada PR, o trabalho `links` roda `scripts/verificar.py`.
-- `.github/workflows/verificacao-mensal.yml`: dia 3 de cada mês, confere links e versões de firmware e abre (ou
+- `.github/workflows/verificacao-semanal.yml`: toda segunda-feira, confere links e versões de firmware e abre (ou
   comenta) um aviso no repositório se achar algo.
 - Antes e depois de cada publicação, o autor pede pontos de restauração: branches `checkpoint/antes-*` e
   `checkpoint/depois-*` (código) e `checkpoint/pages-antes-*` e `checkpoint/pages-depois-*` (site publicado).

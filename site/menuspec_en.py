@@ -35,6 +35,8 @@ def spec():
         am = oficial and it["en"] == "Select AM Band"
         if oficial:
             new["nome"], new["en"] = it["en"] or lab(it["nome"]), ""
+        else:   # no Megatron, o nome já é em inglês; só os que juntam duas opções têm o "e" do português
+            new["nome"] = txt(it["nome"])
         new["padrao"], new["br"], new["sub"] = lab(it["padrao"], am), lab(it["br"], am), lab(it["sub"])
         new["desc"] = txt(it["desc"])
         for k in ("antes", "v220"):

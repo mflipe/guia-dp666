@@ -67,6 +67,22 @@ The guide hasn’t flashed v3.0 on a DP-666 yet. The steps below are those of v2
 3. Enter the COM port. If the script doesn’t list the ports, open Device Manager (Win+R and `devmgmt.msc`) and look under Ports.
 4. Wait for the message "Leaving... Hard resetting via RTS pin...". Turn the radio off, unplug the cable and turn it on again.
 
+### Moving from v2.20 to v3.0
+
+What to expect, from the code of both versions. Nobody has confirmed it on a DP-666 yet.
+
+| What | After the switch |
+| --- | --- |
+| Settings and the 99 memory channels | should stay: they are at the same flash address, in the same format 🟡 |
+| Logbook | starts empty, because it moved (release notes) |
+| Wi-Fi network and password | should stay, in the same area as the settings 🟡 |
+| New options | start at the factory default |
+
+1. Make the [full backup](#backup--making-the-full-backup): it undoes any surprise.
+2. Download the logbook as CSV and save the list of memory channels with the `s` command (see [Computer](#computador--logbook-memory-channels-and-time)).
+3. Flash the complete v3.0 package.
+4. Check a few memory channels and the settings in [Setup for Brazil](brasil.md). If something misbehaves, go back to the factory defaults with BW + encoder while powering on. That erases the memory channels.
+
 ### Compiling the code
 
 This is for those who want to change the firmware or get the fixes released after v3.0. If you just want to use the radio, stay with the ready-made package.
