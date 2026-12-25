@@ -1,6 +1,6 @@
 # Fontes
 
-Todas as fontes citadas no guia, sem repetição (170 no total). Cada página também lista as suas no fim.
+Todas as fontes citadas no guia, sem repetição (171 no total). Cada página também lista as suas no fim.
 
 ## Datasheets dos componentes
 
@@ -83,7 +83,6 @@ Todas as fontes citadas no guia, sem repetição (170 no total). Cada página ta
 - [FMDX.org — onde comprar o Headless TEF Lite](https://fmdx.org/articles/newsletter-jul-aug-2025.php)
 - [FMDX.org — XDR-GTK](https://fmdx.org/projects/xdr-gtk.php)
 - [FMDX.org — xdrd](https://fmdx.org/projects/xdrd.php)
-- [FMDX.org — Yagi de 9 elementos e o efeito da polarização](https://pl.fmdx.org/?p=7961)
 - [FMDX.pl — XDR-GTK e o RDS Spy Link](https://pl.fmdx.org/?p=100)
 - [FMDX.pl — XDR-I2C, a modificação do Sony XDR-F1HD](https://pl.fmdx.org/?p=93)
 - [Kanto Aalto — ligação direta pela porta COM no FM-DX Webserver](https://kantoaalto.blogspot.com/2024/03/new-control-system-for-fm-receivers-fm.html)
@@ -178,6 +177,8 @@ Todas as fontes citadas no guia, sem repetição (170 no total). Cada página ta
 - [Airspy — YouLoop](https://airspy.com/youloop)
 - [OneSDR — comprimento da antena de FM](https://www.onesdr.com/fm-antenna-length-calculator/)
 - [OneSDR — comprimento do dipolo](https://www.onesdr.com/dipole-antenna-length-calculator/)
+- [L. B. Cebik, W4RNL — antenas de FM: dipolo e Yagi, com os diagramas](https://antenna2.github.io/cebik/content/vhf/fm1.html)
+- [NeoTeo — dipolos de FM, em pé e deitados](https://www.neoteo.com/en/fm-dipole-antennas-88-108-mhz)
 - [Silicon Chip — Yagi de 5 elementos para FM (1998)](https://siliconchip.com.au/Issue/1998/March/Build+A+5-Element+FM+Antenna)
 - [WiMo — antenas de VHF: alcance e polarização](https://www.wimo.com/en/antennas/vhf-uhf-shf-antennas?p=7)
 - [RadioReference — comprimento seguro de fio para rádio portátil](https://forums.radioreference.com/threads/diy-safe-antenna-wire-length-for-clip-on-to-portable-sw-receiver-c-crane-cc-skywave.437578/)
