@@ -26,6 +26,21 @@ Ajustes que fazem diferença para quem usa o DP-666 no Brasil, com as normas que
 - **MW default stepsize em 10 kHz**, a grade de ondas médias do Brasil e das Américas.
 - **AIR band Conversion (Megatron):** a opção existe, mas a faixa aérea só funciona com um conversor externo vendido à parte. Na linha oficial, a v3.0 recebe a faixa aérea sem conversor.
 
+## Emissoras brasileiras em ondas curtas
+
+Restam poucas, e elas se ouvem em AM com qualquer firmware do DP-666. Estas foram ouvidas em 2025, segundo o SWLing Post:
+
+| Emissora | Frequência (kHz) |
+| --- | --- |
+| Rádio Nacional da Amazônia | 6180 e 11780 |
+| Rádio Inconfidência, Belo Horizonte | 6010 e 15190 |
+| Rádio Voz Missionária, Camboriú | 5940 e 9665 |
+| Rádio Âncora, Bahia | 6200 |
+| Rádio Casa, Amparo | 5900 |
+| Observatório Nacional, Rio, com a hora certa | 10000 |
+
+De noite, procure as frequências abaixo de 10000 kHz; de dia, as de cima. Todas continuam na tabela B-26, que vale até março de 2027, mas emissora em ondas curtas sai do ar sem aviso: se uma não aparece, tente as outras antes de culpar o rádio.
+
 ## RDS
 
 - **Region em Europe.** O RDS brasileiro segue o modelo europeu, com o código PI distribuído pela Anatel. A opção USA usa a tabela americana (RBDS).
@@ -64,6 +79,8 @@ A linha oficial v3.0 abriu faixas que nenhum firmware do DP-666 recebia. Este é
 | Aviação | 118 a 136,975 MHz, de 25 em 25 kHz; emergência em 121,5 | AM |
 | Radioamadores, 2 metros | 144 a 148 MHz | NFM |
 
+- **Por onde começar:** siga o passo a passo da [primeira escuta em SSB](#oficial--sua-primeira-escuta-em-ssb-v30).
+- **Que horas:** 80 e 40 metros rendem mais à noite; 20 e 15, de dia; 10 metros, de dia e quando o Sol está ativo.
 - **Antena:** nas ondas curtas, um fio de alguns metros longe de eletrônicos rende muito mais que a telescópica. No VHF, a telescópica serve, com cerca de 60 cm para a aviação.
 - **Alcance do VHF:** é de linha de visada. O avião se ouve de longe; a torre, só perto do aeroporto.
 - **Em 40 metros, saia da grade:** a grade de bandas do rádio para em 7199 kHz, limite da Europa. No Brasil, a faixa vai até 7300: sintonize à mão.
@@ -96,7 +113,7 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 
 ### Radioamador e faixa do cidadão
 
-- **Radioamador.** A Resolução Anatel nº 697/2018 destina ao serviço, entre outras, as faixas de 1800 a 2000, 3500 a 4000, 7000 a 7300, 14000 a 14350, 18068 a 18168, 21000 a 21450, 24890 a 24990 e 28000 a 29700 kHz, e as de 50 a 54, 144 a 148 e 220 a 225 MHz.
+- **Radioamador.** As faixas são destinadas no PDFF, e os limites de cada classe estão no Ato Anatel nº 926/2024. Elas repetem as da Resolução nº 697/2018, revogada em 2023 pela Resolução nº 759. Entre outras: de 1800 a 2000, 3500 a 4000, 7000 a 7300, 14000 a 14350, 18068 a 18168, 21000 a 21450, 24890 a 24990 e 28000 a 29700 kHz, e de 50 a 54, 144 a 148 e 220 a 225 MHz. O Ato nº 3.448/2026 trata das provas e da operação das estações. Sobre só ouvir, veja [Escuta](#brasil--escuta).
 - **Faixa do cidadão.** A canalização da antiga Resolução nº 444/2006, já revogada, ia de 26,960 a 27,860 MHz, com 80 canais. Os números de canal continuam em uso.
 
 ### Escuta
@@ -142,7 +159,12 @@ As regras brasileiras que mexem com o uso do rádio, com o documento oficial de 
 - [Anatel — Resolução nº 680/2017, radiação restrita](https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680)
 - [Anatel — Ato nº 14.448/2017, requisitos de radiação restrita](https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448)
 - [Teletime — PDFF publicado pela Anatel em 13/07/2026](https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/)
-- [Anatel — Resolução nº 697/2018, faixas de radioamador (cópia no radioamador.com)](https://www.radioamador.com/anatel/resolucao697.pdf)
+- [Anatel — Resolução nº 697/2018, faixas de radioamador, revogada em 2023](https://informacoes.anatel.gov.br/legislacao/index.php/component/content/article?id=1157)
+- [Antena Ativa — as faixas do Ato nº 926/2024 e o que mudou em 2025 e 2026](https://antenaativa.com.br/resolucao-777-radioamador/)
+- [Anatel — o Ato nº 3.448/2026 e o serviço de radioamador](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-simplifica-regras-e-fortalece-o-radioamadorismo-no-brasil)
+- [SWLing Post — Good listening from Brazil on shortwave in 2025](https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/)
+- [ShortwaveHQ — emissoras da tabela B-26](https://hqshortwaveradio.com/stations/)
+- [4X4XM — as faixas de HF dos radioamadores, de dia e de noite](https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [Direto Legaliza — Rádio do Cidadão: canais e regras na Anatel](https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/)
 - [Airband (Wikipedia) — faixa aérea, canais e modulação](https://en.wikipedia.org/wiki/Airband)
 - [PE5PVB — v3.0, notas do lançamento](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)

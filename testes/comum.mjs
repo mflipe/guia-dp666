@@ -42,7 +42,12 @@ export function servir(pasta = SITE) {
         if (!u.endsWith('/')) { res.writeHead(301, { location: u + '/' }); res.end(); return; }
         f = path.join(f, 'index.html');
       }
-      if (!f.startsWith(pasta) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404); res.end('não achei'); return; }
+      if (!f.startsWith(pasta) || !fs.existsSync(f) || !fs.statSync(f).isFile()) {   // como no GitHub Pages: a página de erro do site, com o código 404
+        const erro = path.join(pasta, '404.html');
+        res.writeHead(404, { 'content-type': TIPOS['.html'] });
+        res.end(fs.existsSync(erro) ? fs.readFileSync(erro) : 'não achei');
+        return;
+      }
       res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-cache' });
       fs.createReadStream(f).pipe(res);
     });

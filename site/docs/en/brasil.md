@@ -26,6 +26,21 @@ Settings that make a difference when you use the DP-666 in Brazil, with the rule
 - **MW default stepsize at 10 kHz**, the medium wave grid of Brazil and the Americas.
 - **AIR band Conversion (Megatron):** the option exists, but the air band only works with an external converter sold separately. On the official firmware, v3.0 receives the air band without a converter.
 
+## Brazilian stations on shortwave
+
+Few remain, and you hear them in AM with any DP-666 firmware. These were heard in 2025, according to the SWLing Post:
+
+| Station | Frequency (kHz) |
+| --- | --- |
+| Rádio Nacional da Amazônia | 6180 and 11780 |
+| Rádio Inconfidência, Belo Horizonte | 6010 and 15190 |
+| Rádio Voz Missionária, Camboriú | 5940 and 9665 |
+| Rádio Âncora, Bahia | 6200 |
+| Rádio Casa, Amparo | 5900 |
+| National Observatory, Rio, with the time | 10000 |
+
+At night, look for the frequencies below 10000 kHz; by day, for the ones above. They are all still in the B-26 schedule, valid until March 2027, but shortwave stations go off the air without notice: if one doesn’t show up, try the others before blaming the radio.
+
 ## RDS
 
 - **Region at Europe.** Brazilian RDS follows the European model, with the PI code assigned by Anatel. The USA option uses the American table (RBDS).
@@ -64,6 +79,8 @@ The official firmware v3.0 opened bands that no DP-666 firmware used to receive.
 | Aviation | 118 to 136.975 MHz, every 25 kHz; emergency at 121.5 | AM |
 | Amateur radio, 2 meters | 144 to 148 MHz | NFM |
 
+- **Where to start:** follow the step-by-step of [your first SSB session](#oficial--your-first-ssb-session-v30).
+- **What time:** 80 and 40 meters work better at night; 20 and 15, by day; 10 meters, by day and when the Sun is active.
 - **Antenna:** on shortwave, a few meters of wire away from electronics works far better than the telescopic one. On VHF the telescopic antenna is fine, at about 60 cm for aviation.
 - **VHF range:** it is line of sight. You hear the plane from far away; the tower, only near the airport.
 - **On 40 meters, leave the grid:** the radio’s band grid stops at 7199 kHz, the European limit. In Brazil the band goes up to 7300: tune by hand.
@@ -96,7 +113,7 @@ The Brazilian rules that affect how you use the radio, with the official documen
 
 ### Amateur radio and citizens band
 
-- **Amateur radio.** Anatel Resolution No. 697/2018 allocates to the service, among others, the bands from 1800 to 2000, 3500 to 4000, 7000 to 7300, 14000 to 14350, 18068 to 18168, 21000 to 21450, 24890 to 24990 and 28000 to 29700 kHz, and those from 50 to 54, 144 to 148 and 220 to 225 MHz.
+- **Amateur radio.** The bands are allocated in the PDFF, and the limits of each license class are in Anatel Act No. 926/2024. They repeat those of Resolution No. 697/2018, repealed in 2023 by Resolution No. 759. Among others: from 1800 to 2000, 3500 to 4000, 7000 to 7300, 14000 to 14350, 18068 to 18168, 21000 to 21450, 24890 to 24990 and 28000 to 29700 kHz, and from 50 to 54, 144 to 148 and 220 to 225 MHz. Act No. 3,448/2026 covers the exams and the operation of stations. On just listening, see [Listening](#brasil--listening).
 - **Citizens band.** The channel plan of the old Resolution No. 444/2006, now repealed, went from 26.960 to 27.860 MHz, with 80 channels. The channel numbers are still in use.
 
 ### Listening
@@ -142,7 +159,12 @@ The Brazilian rules that affect how you use the radio, with the official documen
 - [Anatel — Resolution No. 680/2017, restricted radiation](https://www.anatel.gov.br/legislacao/resolucoes/2017/936-resolucao-680)
 - [Anatel — Act No. 14,448/2017, restricted radiation requirements](https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448)
 - [Teletime — PDFF published by Anatel on July 13, 2026](https://teletime.com.br/13/07/2026/pdff-e-pdff-militar-sao-publicados-pela-anatel/)
-- [Anatel — Resolution No. 697/2018, amateur radio bands (copy at radioamador.com)](https://www.radioamador.com/anatel/resolucao697.pdf)
+- [Anatel — Resolution No. 697/2018, amateur radio bands, repealed in 2023](https://informacoes.anatel.gov.br/legislacao/index.php/component/content/article?id=1157)
+- [Antena Ativa — the bands of Act No. 926/2024 and what changed in 2025 and 2026](https://antenaativa.com.br/resolucao-777-radioamador/)
+- [Anatel — Act No. 3,448/2026 and the amateur radio service](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-simplifica-regras-e-fortalece-o-radioamadorismo-no-brasil)
+- [SWLing Post — Good listening from Brazil on shortwave in 2025](https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/)
+- [ShortwaveHQ — stations in the B-26 schedule](https://hqshortwaveradio.com/stations/)
+- [4X4XM — the amateur HF bands, by day and by night](https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [Direto Legaliza — Citizens band: channels and rules at Anatel](https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/)
 - [Airband (Wikipedia) — air band, channels and modulation](https://en.wikipedia.org/wiki/Airband)
 - [PE5PVB — v3.0, release notes](https://github.com/PE5PVB/TEF6686_ESP32/releases/tag/v300)

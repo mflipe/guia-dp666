@@ -15,8 +15,10 @@ import hashlib
 import html
 import json
 import pathlib
+import re
 
 import barra
+import i18n
 import vidro
 
 URL = "https://mflipe.github.io/guia-dp666/"
@@ -185,6 +187,23 @@ def sitemap(rotas, data_iso, datas=None):
     return "\n".join(linhas) + "\n"
 
 
+def indice(L, corpo, com_h3=False):
+    """O índice "Nesta página" das páginas de leitura: os títulos h2 (e h3, quando são eles que dividem a página). Fechado
+    no celular; aberto e ao lado do texto na tela larga (ui/css/layout/leitura.css e ABRIR_INDICE_JS)."""
+    itens = re.findall(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', corpo, re.S)
+    itens = [(n, i, re.sub(r"<[^>]+>", "", t).strip()) for n, i, t in itens if n == "2" or com_h3]
+    if len(itens) < 3:
+        return ""
+    lis = "".join(f'<li{" class=\"le-sub\"" if n == "3" else ""}><a href="#{i}">{t}</a></li>' for n, i, t in itens)
+    return (f'<nav class="le-indice" aria-label="{esc(L["le_indice"])}"><details><summary>{esc(L["le_indice"])} '
+            f'<span>{L["le_secoes"].format(n=len(itens))}</span></summary><ol>{lis}</ol></details></nav>')
+
+
+# na tela larga, o índice já vem aberto; no celular, a pessoa abre
+ABRIR_INDICE_JS = ('<script>(function () { var d = document.querySelector(".le-indice details"); '
+                   'if (d && matchMedia("(min-width: 1180px)").matches) d.open = true; })();</script>')
+
+
 def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proximo, paginas, rodape, tema_cabeca, dados=""):
     """Uma página de leitura: o texto da página, sem o menu nem as ferramentas, com o link para o guia interativo."""
     raiz = "../../" if lang == "en" else "../"
@@ -221,7 +240,7 @@ def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proxim
 <article class="page" id="page-{route}">
 <header class="page-head"><p class="kicker"><a class="kicker-raiz" href="../">DP-666</a><span aria-hidden="true"> › </span>{esc(grupo)}</p><h1>{esc(titulo)}</h1><p class="meta">{meta}</p></header>
 <p class="le-aviso">{esc(L["le_aviso"])}</p>
-{botao_imprimir(L)}
+<div class="le-util">{indice(L, corpo, com_h3=route == "ajustes")}{botao_imprimir(L)}</div>{ABRIR_INDICE_JS}
 <div class="prose">{corpo}</div>
 {proximo}
 </article>
@@ -241,6 +260,52 @@ def pagina_leitura(L, lang, route, titulo, grupo, descricao, meta, corpo, proxim
 IMPRIMIR_JS = ('<script>(function () { var b = document.querySelector(".le-imprimir"); '
                'if (b) b.addEventListener("click", function () { print(); }); '
                'if (/[?&]imprimir/.test(location.search)) addEventListener("load", function () { setTimeout(print, 300); }); })();</script>')
+
+
+def pagina_404(rotas, tema_cabeca):
+    """A página de erro do site (404.html, que o GitHub Pages serve para qualquer endereço que não existe), nos dois
+    idiomas. Como ela aparece em qualquer pasta, todos os endereços são completos. O script sugere a página do guia mais
+    parecida com o que foi digitado. rotas: {idioma: [(rota, título)]}."""
+    base = i18n.SITE
+    blocos = []
+    for lang, L in (("pt", i18n.UI["pt"]), ("en", i18n.UI["en"])):
+        lista = "".join(f'<li><a href="{endereco(lang, r)}">{esc(t)}</a></li>' for r, t in rotas[lang])
+        blocos.append(f'''<section class="e4" lang="{L["html_lang"]}"><h1>{esc(L["e404_titulo"])}</h1>
+<p>{esc(L["e404_texto"])}</p><p class="e4-talvez" data-lingua="{lang}" hidden>{esc(L["e404_talvez"])} <a></a></p>
+<p><a class="btn-solid" href="{endereco(lang)}">{esc(L["e404_inicio"])}</a></p>
+<nav aria-label="{esc(L["le_paginas"])}"><ul>{lista}</ul></nav></section>''')
+    nomes = json.dumps({lang: {r: t for r, t in rotas[lang]} for lang in rotas}, ensure_ascii=False).replace("</", "<\\/")
+    antigas = json.dumps({"placa": "hardware", "botoes": "uso", "ajuda": "problemas", "menus": "ajustes", "conectividade": "computador",
+                          "firmware": "firmwares", "erros": "problemas", "menu": "ajustes"})
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{tema_cabeca}<title>{esc(i18n.UI["pt"]["e404_titulo"])} — {esc(i18n.UI["pt"]["app_nome"])}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="{base}icones/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{base}estilo.css">
+</head>
+<body class="leitura erro-404">
+<div class="app"><div class="main"><main id="main">
+{blocos[0]}
+{blocos[1]}
+</main></div></div>
+<script>(function () {{
+  var nomes = {nomes}, antigas = {antigas};
+  var partes = location.pathname.toLowerCase().replace(/\\.html?$/, "").split("/").filter(Boolean);
+  var en = partes.indexOf("en") >= 0 || !/^pt/i.test(navigator.language || "pt"), ult = partes[partes.length - 1] || "";
+  var rota = nomes.pt[ult] ? ult : antigas[ult] || Object.keys(nomes.pt).filter(function (r) {{ return ult.length > 3 && (r.indexOf(ult) >= 0 || ult.indexOf(r) >= 0); }})[0];
+  if (en) {{ document.documentElement.lang = "en"; var m = document.getElementById("main"); m.insertBefore(m.lastElementChild, m.firstElementChild); }}
+  if (rota) document.querySelectorAll(".e4-talvez").forEach(function (p) {{
+    var l = p.dataset.lingua, a = p.querySelector("a");
+    a.href = "{base}" + (l === "en" ? "en/" : "") + rota + "/"; a.textContent = nomes[l][rota]; p.hidden = false;
+  }});
+}})();</script>
+</body>
+</html>
+"""
 
 
 def botao_imprimir(L):

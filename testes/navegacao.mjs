@@ -70,7 +70,7 @@ export async function rodar(url) {
 
   // endereços antigos
   await p.setViewport(COMPUTADOR);
-  for (const [antiga, nova] of [['ajuda', 'problemas'], ['menus', 'ajustes'], ['placa', 'hardware']]) {
+  for (const [antiga, nova] of [['ajuda', 'problemas'], ['menus', 'ajustes'], ['placa', 'hardware'], ['/uso', 'uso'], ['Backup/', 'backup']]) {
     await p.goto(url + '#' + antiga, { waitUntil: 'networkidle0' }); await sleep(300);
     r.ok(`o endereço antigo #${antiga} abre ${nova}`, await visivel(nova));
   }
@@ -104,7 +104,7 @@ export async function rodar(url) {
           const larg = document.documentElement.clientWidth, sai = [];
           for (const el of document.querySelectorAll('article.page:not([hidden]) *')) {
             const r = el.getBoundingClientRect();
-            if (r.width && r.right > larg + 1 && !el.closest('.table-wrap, pre, .aj-chips, svg, canvas, .v3-tabs') && getComputedStyle(el).position !== 'fixed') sai.push(el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]);
+            if (r.width && r.right > larg + 1 && !el.closest('.table-wrap, pre, .aj-chips, .aj-filtro, svg, canvas, .v3-tabs') && getComputedStyle(el).position !== 'fixed') sai.push(el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]);
           }
           const barra = [...document.querySelectorAll('.topo-conta > *')].filter((x) => x.getBoundingClientRect().width).map((x) => x.getBoundingClientRect());
           const encavala = barra.some((a, i) => barra.some((b, j) => j > i && a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1));

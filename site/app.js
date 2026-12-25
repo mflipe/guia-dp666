@@ -562,10 +562,10 @@
       "diz para quem ela importa: Vale ajustar e Para DX são as que costumam fazer diferença.";
     function introHtml() {
       var g = D.glossario || [];
-      return '<div class="aj-intro"><p>' + COMO + "</p><p>" + INTRO[st.fw] + "</p>" +
-        (g.length ? '<details class="aj-gloss"><summary>O que significam os termos</summary><dl>' + g.map(function (x) {
+      return '<div class="aj-intro"><details class="aj-gloss"><summary>Como ler esta lista e o que significam os termos</summary><p>' +
+        COMO + "</p><p>" + INTRO[st.fw] + "</p>" + (g.length ? "<dl>" + g.map(function (x) {
           return "<div><dt>" + esc(x[0]) + "</dt><dd>" + x[1] + "</dd></div>";
-        }).join("") + "</dl></details>" : "") + "</div>";
+        }).join("") + "</dl>" : "") + "</details></div>";
     }
     function didHtml(it) {
       var d = it.did || {}, h = "";

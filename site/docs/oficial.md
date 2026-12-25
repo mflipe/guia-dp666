@@ -5,8 +5,7 @@ Botões, teclado, modos de recepção, espectro, memórias, scanner de DX e logb
 !!! note "v3.0 ou v2.20?"
     O pacote do site da DEEPELEC ainda é o v2.20.8, e muitos rádios estão nele. A v3.0 sai na página de releases do PE5PVB, com uma versão pronta para o DP-66X. O que só existe a partir dela traz **v3.0** no nome ou no texto. Para saber a sua versão, olhe a tela de abertura ou o item Sobre, no menu. Como gravar está em [Firmwares](firmwares.md).
 
-!!! note "Wiki incompleta, firmware sem garantia"
-    O próprio autor avisa que a wiki ainda está em construção e pode não cobrir tudo. O firmware é distribuído sem garantia de nenhum tipo, e quem grava assume o risco. Este guia leu o código da v3.0; ninguém daqui testou cada função num DP-666.
+Este guia leu o código da v3.0, mas ninguém daqui testou cada função num DP-666. O firmware vem sem garantia, a wiki ainda está incompleta, segundo o próprio autor, e quem grava assume o risco.
 
 ## O que a linha oficial faz
 
@@ -74,13 +73,25 @@ Na v3.0, o BW curto abre uma tela com os filtros, os modos e as opções de cada
 | USB e LSB | radioamadores e serviços em SSB | SW e VHF |
 | CW | código Morse, com o texto na tela | SW e VHF |
 | RTTY e PSK | textos digitais de radioamadores; o PSK31 só no SW | SW e VHF |
-| NFM | FM estreito: PX, radioamadores e serviços de VHF | SW e VHF |
+| NFM | FM estreito: radioamadores e serviços em VHF | SW e VHF |
 
 - **Filtros de AM:** 14 larguras, de 1,8 a 17 kHz. Na v2.20 são quatro: 3, 4, 6 e 8 kHz.
 - **Filtros de FM:** as larguras da v2.20, de 56 a 311 kHz, mais cinco estreitas, de 28 a 48 kHz, para separar emissoras coladas.
-- **Sintonia fina:** em SSB e CW, o toque curto no encoder alterna os passos de 10 Hz, 100 Hz e 1 kHz.
+- **Sintonia fina:** em SSB e CW, o toque curto no encoder passa por 100 Hz, 10 Hz, 1 kHz e os passos maiores. No FM, a v3.0 ganhou o passo de 1 kHz.
 - **Qual lado usar:** por convenção dos radioamadores, LSB abaixo de 10 MHz e USB acima. A aviação e os serviços usam USB em qualquer frequência.
 - **AGC slow e AGC fast:** aparecem no SSB, mas o código só os aplica aos sintonizadores V205. O do DP-666 é V102.
+
+## Sua primeira escuta em SSB (v3.0)
+
+1. **Antena.** Estique a telescópica e, se puder, prenda nela alguns metros de fio, perto de uma janela e longe de carregadores e lâmpadas LED.
+2. **Teste a antena em 10 MHz.** Com o BAND em SW, digite 10000 e aperte Enter, no modo AM. O Observatório Nacional, no Rio, transmite a hora nessa frequência: voz e bipes. Se ele chega, mesmo fraco, a antena serve.
+3. **Escolha a faixa pela hora.** De noite e no começo da manhã, comece em 7100 kHz (40 metros). De dia, em 14200 kHz (20 metros).
+4. **Mude o modo.** Aperte BW e escolha LSB em 40 e 80 metros, ou USB de 20 metros para cima. Marque o filtro de 2,7 kHz e vá até OK.
+5. **Procure uma voz.** Gire de 1 em 1 kHz. Voz em SSB fora do ponto soa embolada, como a de um pato: é o sinal de que você achou alguém.
+6. **Afine.** Aperte o encoder até o passo de 100 Hz e gire devagar até a voz ficar natural. Termine com o passo de 10 Hz.
+7. **Guarde.** Em MEM, a v3.0 grava a frequência e o modo.
+
+As faixas do Brasil e o que mais há para ouvir estão em [Configuração para o Brasil](#brasil--ondas-curtas-aviação-e-radioamadores).
 
 ## Ondas curtas (v3.0)
 
@@ -90,10 +101,10 @@ Na v3.0, o BW curto abre uma tela com os filtros, os modos e as opções de cada
 
 ## VHF (v3.0)
 
-De 108 a 327 MHz, entre a faixa de FM e o UHF. Se ela não aparece no BAND, inclua VHF em Configurações principais → Selecionar faixa AM.
+De 108 a 327 MHz, logo acima da faixa de FM. Se ela não aparece no BAND, inclua VHF em Configurações principais → Selecionar faixa AM.
 
-- **Aviação:** de 108 a 137 MHz, o rádio muda sozinho para AM. O toque longo no encoder escolhe entre canais de 25 kHz, usados na maior parte do mundo, e de 8,33 kHz, os da Europa. Essa troca só existe com a Região em Europa.
-- **Acima de 137 MHz:** o rádio usa NFM. Acima de 210,3 MHz, o código avisa que há falhas na cobertura do sintonizador.
+- **Aviação:** de 108,1 a 137 MHz, o rádio muda sozinho para AM, em canais de 8,33 kHz. O toque longo no encoder escolhe entre canais de 25 kHz, usados na maior parte do mundo, e de 8,33 kHz, os da Europa. Essa troca só existe com a Região em Europa.
+- **Acima de 137 MHz:** o rádio passa para NFM. Nos dois trechos, dá para trocar o modo no BW. Acima de 210,3 MHz, o código avisa que há falhas na cobertura do sintonizador.
 - **O que esperar:** o chip foi feito para FM de radiodifusão, e a entrada do DP-666 não tem filtros para essas faixas. Faltam testes publicados de sensibilidade no DP-666.
 
 O que há para ouvir no Brasil, e o que a lei diz, está em [Configuração para o Brasil](#brasil--ondas-curtas-aviação-e-radioamadores).
@@ -288,6 +299,9 @@ Não se aplica ao DP-666, mas está na wiki para quem monta o próprio receptor:
 
 - [PE5PVB — releases do TEF6686_ESP32, com a v3.0 e as notas](https://github.com/PE5PVB/TEF6686_ESP32/releases)
 - [Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (23/12/2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
+- [PPE, Observatório Nacional em 10 MHz (Shortwave DXer, 2014)](https://shortwavedxer.blogspot.com/2014/03/ppe-observatorio-nacional.html)
+- [ShortwaveHQ — emissoras da tabela B-26, com a PPE](https://hqshortwaveradio.com/stations/)
+- [4X4XM — as faixas de HF dos radioamadores, de dia e de noite](https://www.qsl.net/4x4xm/HF-Bands/Radio-Amateurs-HF-Bands-Charactaristics.htm)
 - [SWLing Post — Major firmware update for DP-666 radios (dezembro de 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
 - [Wiki do TEF6686_ESP32 — página inicial](https://github.com/PE5PVB/TEF6686_ESP32/wiki)
 - [Wiki — Menu options explained](https://github.com/PE5PVB/TEF6686_ESP32/wiki/Menu-options-explained)
