@@ -297,6 +297,66 @@ TERMOS = [
         "en": ("FMSI", r"(?<![\w-])FMSI(?![\w-])",
                "A tuner feature that reduces stereo in parts of the sound when the signal weakens, instead of turning everything to mono. On the DP-666, it works from the official firmware v3.0 on."),
     }),
+    ("vhf", {
+        "pt": ("VHF", r"(?<![\w-])VHF(?![\w-])",
+               "A parte do rádio de 30 a 300 MHz, onde já fica o FM comum. No DP-666, o nome indica a faixa que a linha oficial v3.0 acrescentou, de 108 a 327 MHz, com aviação, radioamadores e outros serviços. Veja [VHF](#oficial--vhf-v30)."),
+        "en": ("VHF", r"(?<![\w-])VHF(?![\w-])",
+               "The part of the radio spectrum from 30 to 300 MHz, where ordinary FM already sits. On the DP-666, the name means the band that the official firmware v3.0 added, from 108 to 327 MHz, with aviation, amateur radio and other services. See [VHF](#oficial--vhf-v30)."),
+    }),
+    ("espectro", {
+        "pt": ("Espectro", r"(?<![\w-])[Ee]spectro(?![\w-])",
+               "Um gráfico da faixa inteira, com a força do sinal em cada frequência: cada pico é uma emissora. Mostra onde há sinal sem girar o knob. A linha oficial v3.0 desenha na tela do rádio; o XDR-GTK, no computador. Veja [Espectro](#oficial--espectro-v30)."),
+        "en": ("Spectrum", r"(?<![\w-])[Ss]pectrum(?![\w-])",
+               "A graph of the whole band, with the signal strength at each frequency: each peak is a station. It shows where there is a signal without turning the knob. The official firmware v3.0 draws it on the radio’s screen; XDR-GTK, on the computer. See [Spectrum](#oficial--spectrum-v30)."),
+    }),
+    ("portadora", {
+        "pt": ("Portadora", r"(?<![\w-])portadora(?![\w-])",
+               "A onda de rádio que leva o som da emissora. No AM comum, ela está no ar mesmo quando ninguém fala; no SSB, não é transmitida, e por isso o rádio precisa refazê-la para a voz ficar natural."),
+        "en": ("Carrier", r"(?<![\w-])carrier(?![\w-])",
+               "The radio wave that carries the station’s sound. In ordinary AM it is on the air even when nobody speaks; in SSB it is not transmitted, so the radio has to recreate it for the voice to sound natural."),
+    }),
+    ("rtty-psk", {
+        "pt": ("RTTY e PSK", r"(?<![\w-])(?:RTTY|PSK31|PSK)(?![\w-])",
+               "Textos digitais de radioamadores. No alto-falante são só tons; a linha oficial v3.0 mostra as letras na tela. Veja [Modos e filtros](#oficial--modos-e-filtros)."),
+        "en": ("RTTY and PSK", r"(?<![\w-])(?:RTTY|PSK31|PSK)(?![\w-])",
+               "Digital text from amateur radio. From the speaker it is only tones; the official firmware v3.0 shows the letters on the screen. See [Modes and filters](#oficial--modes-and-filters)."),
+    }),
+    ("px", {
+        "pt": ("PX (faixa do cidadão)", r"(?<![\w-])(?:PX|[Ff]aixa do cidadão)(?![\w-])",
+               "Rádio de voz em ondas curtas, de 26,960 a 27,860 MHz. O canal 19, das estradas, fica em 27,185 MHz. O DP-666 só chega lá com a linha oficial v3.0. Veja [Configuração para o Brasil](#brasil--ondas-curtas-aviação-e-radioamadores)."),
+        "en": ("Citizens band (PX)", r"(?<![\w-])(?:PX|[Cc]itizens band)(?![\w-])",
+               "Voice radio on shortwave, from 26.960 to 27.860 MHz in Brazil, where it is called PX. Channel 19, used on the roads, is at 27.185 MHz. The DP-666 only gets there with the official firmware v3.0. See [Setup for Brazil](#brasil--shortwave-aviation-and-amateur-radio)."),
+    }),
+    ("logbook", {
+        "pt": ("Logbook", r"(?<![\w-])[Ll]ogbook(?![\w-])",
+               "O registro das emissoras captadas, com data, hora, frequência e RDS. Na linha oficial, segure o encoder para registrar a emissora de FM em que você está. Veja [Logbook](#oficial--logbook)."),
+        "en": ("Logbook", r"(?<![\w-])[Ll]ogbook(?![\w-])",
+               "The record of stations received, with date, time, frequency and RDS. On the official firmware, hold the encoder to log the FM station you are on. See [Logbook](#oficial--logbook)."),
+    }),
+    ("dx-scan", {
+        "pt": ("DX scan (varredura de DX)", r"(?<![\w-])(?:DX scan|[Ss]canner de DX|[Vv]arredura de DX)(?![\w-])",
+               "O rádio percorre sozinho a faixa ou as memórias, à procura de emissoras distantes em frequências que costumam ficar vazias. Veja [Uso do rádio](#uso--dx-scan-frequency-scanning), no Megatron, e [Uso da linha oficial](#oficial--scanner-de-dx)."),
+        "en": ("DX scan", r"(?<![\w-])DX (?:scan|scanner)(?![\w-])",
+               "The radio goes through the band or the memory channels on its own, looking for distant stations on frequencies that are usually empty. See [Using the radio](#uso--dx-scan-frequency-scanning), on Megatron, and [Using the official firmware](#oficial--dx-scanner)."),
+    }),
+    ("mpx", {
+        "pt": ("MPX", r"(?<![\w-])MPX(?![\w-])",
+               "O sinal completo que a emissora de FM transmite: o som, o estéreo e o RDS juntos. Serve para decodificadores e para análise, não para ouvir."),
+        "en": ("MPX", r"(?<![\w-])MPX(?![\w-])",
+               "The full signal an FM station transmits: sound, stereo and RDS together. It is for decoders and analysis, not for listening."),
+    }),
+    ("multipercurso", {
+        "pt": ("Multipercurso", r"(?<![\w-])[Mm]ultipercurso(?![\w-])",
+               "O sinal chega por dois caminhos ao mesmo tempo, direto e refletido em prédios ou morros, e se embaralha. Causa chiado e distorção."),
+        "en": ("Multipath", r"(?<![\w-])[Mm]ultipath(?![\w-])",
+               "The signal arrives by two paths at once, direct and reflected off buildings or hills, and gets scrambled. It causes hiss and distortion."),
+    }),
+    ("encoder", {
+        "pt": ("Encoder", r"(?<![\w-])[Ee]ncoder(?![\w-])",
+               "O knob TUNING, que gira sem fim e também aperta. Girar sintoniza; apertar e segurar têm funções próprias em cada firmware."),
+        "en": ("Encoder", r"(?<![\w-])[Ee]ncoder(?![\w-])",
+               "The TUNING knob, which turns endlessly and can also be pressed. Turning tunes; pressing and holding have their own functions in each firmware."),
+    }),
 ]
 
 ROTA = "glossario"

@@ -160,6 +160,7 @@ Fonte: manual Megatron Mod17 V1.1 (o PDF é uma imagem; o texto foi lido por OCR
 
 ## glossario (Glossário, página nova da Fase 3)
 - Cada definição repete o que outra página do guia já diz, com as mesmas fontes (já conferidas acima): RDS, PI, PS, RT e PTY (Ato 8.104 e Códigos da tela), faixas (manual Mod17), desênfase (BS.450-3), U.FL (Hardware), LNA (MediaSpy), Megatron e linha oficial (Megatron × oficial), XDR-GTK e FM-DX Webserver (Computador), RTC (DEEPELEC), NTP (NTP.br).
+- 24/12/2026, com a v3.0, 17 termos novos. SSB, SAM, CW, NFM, RDS2, EiBi e FMSI na volta 1; VHF, espectro, portadora, RTTY e PSK, PX, logbook, DX scan, MPX, multipercurso e encoder depois. Repetem Uso da linha oficial, Computador e Brasil, menos dois pontos com fonte própria: VHF de 30 a 300 MHz (UIT V.431-9, 10/2025) e a portadora suprimida no SSB (classe J do Apêndice 1 do Regulamento de Radiocomunicações da UIT; a UIT BS.640-3 descreve o receptor que a refaz).
 
 ## Fase 5 (Comparação e Uso do rádio, 06/12/2026)
 - Tabela lado a lado: DP-666 (manual Mod17 e SWLing Post, que diz que ele não faz SSB); DX-286 (Blog or Die, SWLing Post, Newegg e Desertcart: TEF6686, LCD, 18650, antena interna de MW, chave de antena, atenuador e chave de amplificador); ATS125 (Fruugo: ESP32-WROOM-32U, 2,4" resistiva, 2500 mAh, antena telescópica e entrada de 3,5 mm, Bluetooth nos dois sentidos); NXP-NANO (Passion Radio: 2,4" IPS de toque, 2000 mAh); Headless TEF Lite (GitHub do FMDX.org: STM32F072, TEF668X versão 205, uma entrada AM/FM, sintonizador USB).

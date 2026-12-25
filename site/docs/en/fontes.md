@@ -1,6 +1,6 @@
 # Sources
 
-Every source cited in the guide, without repeats (154 in total). Each page also lists its own at the end.
+Every source cited in the guide, without repeats (155 in total). Each page also lists its own at the end.
 
 ## Component datasheets
 
@@ -118,6 +118,7 @@ Every source cited in the guide, without repeats (154 in total). Each page also 
 - [Direto Legaliza — Citizens band: channels and rules at Anatel](https://diretolegaliza.com/radio-cidadao-regras-cadastro-anatel/)
 - [FM extended band in Brazil (Wikipedia)](https://en.wikipedia.org/wiki/FM_extended_band_in_Brazil)
 - [ITU — Recommendation BS.450-3](https://itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-3-200111-S!!PDF-E.pdf)
+- [ITU — Recommendation V.431-9, frequency band names](https://www.itu.int/dms_pubrec/itu-r/rec/v/R-REC-V.431-9-202510-I!!PDF-E.pdf)
 - [Law No. 12,876/2013 — time zones](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12876.htm)
 - [Law No. 4,117/1962 — Brazilian Telecommunications Code](https://www.planalto.gov.br/ccivil_03/LEIS/L4117.htm)
 - [Law No. 9,472/1997 — General Telecommunications Law](https://www.planalto.gov.br/ccivil_03/leis/l9472.htm)
