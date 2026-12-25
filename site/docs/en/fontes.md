@@ -1,6 +1,6 @@
 # Sources
 
-Every source cited in the guide, without repeats (155 in total). Each page also lists its own at the end.
+Every source cited in the guide, without repeats (170 in total). Each page also lists its own at the end.
 
 ## Component datasheets
 
@@ -103,10 +103,13 @@ Every source cited in the guide, without repeats (155 in total). Each page also 
 - [MediaSpy — The TEF Gang, on the LNA version](https://forums.mediaspy.org/t/the-tef-gang/24674?page=8)
 - [Qodosen DX-286](https://thewearify.com/?p=166272)
 - [Radiomuseum — DEEPELEC DP-666](https://radiomuseum.org/r/unknownprc_deepelec_dp_666.html)
+- [SWLing Post — Don Moore compares the PA0RDT mini-whip and the MLA-30+, part 1](https://swling.com/blog/2025/12/portable-antennas-for-serious-dxing-dons-field-tests-from-parks-to-the-open-road-part-1/)
+- [SWLing Post — Don Moore, part 2: loop size and overload](https://swling.com/blog/2025/12/don-pushes-portable-antennas-further-loop-size-performance-and-real-world-limits-part-2/)
 - [SWLing Post — first impressions of the Qodosen DX-286 (18650 battery)](https://swling.com/blog/tag/qodosen-dx-286/)
 - [SWLing Post — Good listening from Brazil on shortwave in 2025](https://swling.com/blog/2025/11/good-listening-from-brazil-on-shortwave-in-2025/)
 - [SWLing Post — Major firmware update for DP-666 radios (December 2026)](https://swling.com/blog/2026/12/major-firmware-update-for-dp-666-radios/)
-- [SWLing Post — The Deepelec DP-666](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
+- [SWLing Post — The Deepelec DP-666, with the antennas used on it (March 2026)](https://swling.com/blog/2026/03/the-deepelec-dp-666-a-very-interesting-radio/)
+- [SWLing Post — the difference a 14 m indoor wire makes, with the DX-286 (October 2025)](https://swling.com/blog/2025/10/a-huge-difference/)
 - [SWLing Post — the DX-286 with talk radio; in the comments, a user reports noise from household devices on the telescopic antenna on MW and the display whine](https://swling.com/blog/2025/03/jeff-finds-that-the-qodosen-dx-286-struggles-with-talk-radio)
 
 ## Standards and references in Brazil
@@ -170,6 +173,18 @@ Every source cited in the guide, without repeats (155 in total). Each page also 
 - [Guido Schotmans — the DP-666 taken apart and the encoder error (wijnants.info, August 4, 2025)](https://wijnants.info/fmdx/august-4-2025-deepelec-dp-666-novice-hurdles-part-2/)
 - [Espressif — ESP32 schematic checklist (CHIP_PU delay)](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html)
 - [Hirose U.FL — 30 mating cycles (DigiKey)](https://www.digikey.co.nz/en/ptm/h/hirose-electric/u_fl-and-w_fl-series-connectors/tutorial?slide=8)
+- [Airspy — YouLoop](https://airspy.com/youloop)
+- [OneSDR — FM antenna length](https://www.onesdr.com/fm-antenna-length-calculator/)
+- [OneSDR — dipole length](https://www.onesdr.com/dipole-antenna-length-calculator/)
+- [L. B. Cebik, W4RNL — FM antennas: dipole and Yagi, with patterns](https://antenna2.github.io/cebik/content/vhf/fm1.html)
+- [NeoTeo — FM dipoles, vertical and horizontal](https://www.neoteo.com/en/fm-dipole-antennas-88-108-mhz)
+- [Silicon Chip — 5-element FM Yagi (1998)](https://siliconchip.com.au/Issue/1998/March/Build+A+5-Element+FM+Antenna)
+- [WiMo — VHF antennas: range and polarization](https://www.wimo.com/en/antennas/vhf-uhf-shf-antennas?p=7)
+- [RadioReference — safe wire length for a portable radio](https://forums.radioreference.com/threads/diy-safe-antenna-wire-length-for-clip-on-to-portable-sw-receiver-c-crane-cc-skywave.437578/)
+- [Cipher Machines and Cryptology — shortwave listening and static on the wire](https://www.ciphermachinesandcryptology.com/en/swl.htm)
+- [Oscar Liang — SMA and RP-SMA](https://oscarliang.com/fpv-antenna-connectors/)
+- [Agência Minas — Cemig: safety when installing an outdoor antenna (in Portuguese)](https://www.agenciaminas.mg.gov.br/noticia/cemig-da-dicas-de-seguranca-para-quem-vai-instalar-antena-externa-2015)
+- [Canal Rural — why to disconnect the antenna before a storm (in Portuguese)](https://www.canalrural.com.br/alem-do-agro/?p=5203)
 - [SBrT 2017 — Radio Data System em Rádio Definido por Software, with Anatel's RDS specification (in Portuguese)](https://biblioteca.sbrt.org.br/articlefile/573.pdf)
 - [Radio World — FMDX.org releases firmware 3.0 for TEF6686 receivers (Dec 23, 2026)](https://www.radioworld.com/tech-and-gear/products/fmdx-org-releases-firmware-3-0-for-tef6686-receivers)
 - [PPE, National Observatory on 10 MHz (Shortwave DXer, 2014)](https://shortwavedxer.blogspot.com/2014/03/ppe-observatorio-nacional.html)

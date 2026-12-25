@@ -154,12 +154,6 @@ TERMOS = [
                "Unit of the signal level at the antenna, in decibels above 1 microvolt. It is the unit of the signal "
                "meter and of several settings."),
     }),
-    ("sma", {
-        "pt": ("SMA", r"(?<![\w-])SMA(?![\w-])",
-               "O conector rosqueado da antena, no topo do rádio (fêmea no rádio)."),
-        "en": ("SMA", r"(?<![\w-])SMA(?![\w-])",
-               "The screw-on antenna connector on top of the radio (female on the radio)."),
-    }),
     ("u-fl", {
         "pt": ("U.FL (IPEX)", r"(?<![\w-])(?:U\.FL|IPEX)(?![\w-])",
                "Um conector de antena bem pequeno, de encaixe. No DP-666, o cabinho que vem do conector SMA chega à "
@@ -356,6 +350,24 @@ TERMOS = [
                "O knob TUNING, que gira sem fim e também aperta. Girar sintoniza; apertar e segurar têm funções próprias em cada firmware."),
         "en": ("Encoder", r"(?<![\w-])[Ee]ncoder(?![\w-])",
                "The TUNING knob, which turns endlessly and can also be pressed. Turning tunes; pressing and holding have their own functions in each firmware."),
+    }),
+    ("sma", {
+        "pt": ("SMA", r"(?<![\w-])SMA(?![\w-])",
+               "O conector de rosca da antena, no topo do rádio. O do DP-666 é fêmea, então a antena precisa ser SMA macho, com um pino no meio. Veja [Como ligar no SMA](#antenas--como-ligar-no-sma)."),
+        "en": ("SMA", r"(?<![\w-])SMA(?![\w-])",
+               "The threaded antenna connector on top of the radio. The DP-666’s is female, so the antenna must be SMA male, with a pin in the middle. See [How to connect to the SMA](#antenas--how-to-connect-to-the-sma)."),
+    }),
+    ("loop", {
+        "pt": ("Loop", r"(?<![\w-])[Ll]oop(?![\w-])",
+               "Antena em forma de aro. Capta menos ruído elétrico que um fio e tem direção: girar o aro enfraquece a interferência. Pode ser passivo ou ter amplificador. Veja [Antenas](antenas.md)."),
+        "en": ("Loop", r"(?<![\w-])[Ll]oop(?![\w-])",
+               "A ring-shaped antenna. It picks up less electrical noise than a wire and is directional: turning it weakens interference. It can be passive or have an amplifier. See [Antennas](antenas.md)."),
+    }),
+    ("dipolo", {
+        "pt": ("Dipolo", r"(?<![\w-])[Dd]ipolo(?![\w-])",
+               "Antena de duas hastes em linha, com o cabo no meio. O tamanho depende da frequência: para o FM, 1,46 m de ponta a ponta. Veja [Dipolo de FM](#antenas--dipolo-de-fm)."),
+        "en": ("Dipole", r"(?<![\w-])[Dd]ipole(?![\w-])",
+               "An antenna made of two rods in line, with the cable in the middle. Its size depends on the frequency: for FM, 1.46 m from tip to tip. See [FM dipole](#antenas--fm-dipole)."),
     }),
 ]
 

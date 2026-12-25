@@ -21,7 +21,7 @@ export async function rodar(url) {
       const ok = await esperar(p, (x) => { const a = document.getElementById('page-' + x); return a && !a.hidden && a.querySelector('h1'); }, rota, 15000);
       if (!ok) fechadas.push(rota);
     }
-    r.ok(`${lingua || 'pt'}: as ${rotas.length} páginas do guia interativo abrem pelo endereço`, rotas.length >= 18 && !fechadas.length, fechadas);
+    r.ok(`${lingua || 'pt'}: as ${rotas.length} páginas do guia interativo abrem pelo endereço`, rotas.length >= 19 && !fechadas.length, fechadas);
     const sem = [];
     for (const rota of rotas.filter((x) => x !== 'inicio')) {
       const status = await p.evaluate((u) => fetch(u, { cache: 'no-store' }).then((x) => x.status), url + lingua + rota + '/');

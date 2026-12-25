@@ -46,7 +46,7 @@ To prevent it, set Wi-Fi auto disconnect to After time sync or leave Wi-Fi off w
 ## Reception
 
 - **Sudden loss of signal and audio:** the internal antenna cable may have come loose from the SMA connector. The fix is to replace the IPEX1-SMA adapter or resolder the center wire.
-- **Weak AM or only hiss on MW and LW:** the DP-666 has no internal antenna for these bands. Use an external wire or a loop on the SMA and test at night, away from electronics and chargers.
+- **Weak AM or only hiss on MW and LW:** the DP-666 has no internal antenna for these bands. Use an external wire or a loop on the SMA and test at night, away from electronics and chargers. The types that work are in [Antennas](antenas.md).
 - **Whistles or noise on some FM frequencies:** interference from the screen. Use Dynamic SPI speed on Auto, still screen, screen off during searches and lower brightness. The official firmware once fixed SPI at 27 MHz to reduce this noise. On it, turning off the Audio level meter also helps with weak signals, and if you compile it yourself you can lower `SPI_FREQUENCY` if the noise shows up around 90 MHz.
 - **Ghost stations near strong stations:** lower FM AGC to 87 or 84 dBµV. On AM, use AM ATT.
 - **The radio jumps to another frequency on its own:** that is AF. Turn Use AF off for DX and scanning.

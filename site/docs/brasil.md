@@ -81,7 +81,7 @@ A linha oficial v3.0 abriu faixas que nenhum firmware do DP-666 recebia. Este é
 
 - **Por onde começar:** siga o passo a passo da [primeira escuta em SSB](#oficial--sua-primeira-escuta-em-ssb-v30).
 - **Que horas:** 80 e 40 metros rendem mais à noite; 20 e 15, de dia; 10 metros, de dia e quando o Sol está ativo.
-- **Antena:** nas ondas curtas, um fio de alguns metros longe de eletrônicos rende muito mais que a telescópica. No VHF, a telescópica serve, com cerca de 60 cm para a aviação.
+- **Antena:** nas ondas curtas, um fio de alguns metros longe de eletrônicos rende muito mais que a telescópica. No VHF, a telescópica serve, com cerca de 60 cm para a aviação. Veja [Antenas](antenas.md).
 - **Alcance do VHF:** é de linha de visada. O avião se ouve de longe; a torre, só perto do aeroporto.
 - **Em 40 metros, saia da grade:** a grade de bandas do rádio para em 7199 kHz, limite da Europa. No Brasil, a faixa vai até 7300: sintonize à mão.
 - **O que a lei permite:** ouvir radioamadores é livre. Com a aviação há limites; leia [Escuta](#brasil--escuta) antes.

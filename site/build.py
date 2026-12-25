@@ -29,6 +29,7 @@ import tema  # noqa: E402
 import vidro  # noqa: E402
 import barra  # noqa: E402
 import datas  # noqa: E402
+import antenas  # noqa: E402
 import glossario  # noqa: E402
 import radio_guia  # noqa: E402
 import web  # noqa: E402
@@ -596,6 +597,7 @@ def render(md_text, route):
 
     body = re.sub(r"<!--DIAL-->", lambda m: numbered(diagram("fm_dial")), body)
     body = re.sub(r"<!--DIAGRAM:(\w+)-->", lambda m: numbered(diagram(m.group(1))), body)
+    body = re.sub(r"<!--ANTENA:(\w+)-->", lambda m: numbered(antenas.desenho(m.group(1), LANG)), body)
     body = re.sub(r"<!--VIEWER3D-->", lambda m: numbered(viewer3d_html()), body)
     body = re.sub(r"<!--FOTOS3D-->", lambda m: numbered(fotos3d_html()), body)
     body = body.replace("<!--HOME-->", home_html())

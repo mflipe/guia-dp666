@@ -83,7 +83,7 @@ In v3.0, a short BW press opens a screen with the filters, the modes and the opt
 
 ## Your first SSB session (v3.0)
 
-1. **Antenna.** Extend the telescopic one and, if you can, clip a few meters of wire to it, near a window and away from chargers and LED lamps.
+1. **Antenna.** Extend the telescopic one and, if you can, clip a few meters of wire to it, near a window and away from chargers and LED lamps. How to set up the wire is in [Antennas](#antenas--plain-wire).
 2. **Test the antenna on a time signal.** With BAND on SW, type the frequency and press Enter, in AM mode. In Brazil, use 10000 kHz: the National Observatory, in Rio, transmits the time there, with voice and beeps. Elsewhere, look for your nearest time station. If it comes through, even weak, the antenna will do.
 3. **Choose the band by the clock.** At night and early in the morning, start at 7100 kHz (40 meters). By day, at 14200 kHz (20 meters).
 4. **Change the mode.** Press BW and choose LSB on 40 and 80 meters, or USB from 20 meters up. Select the 2.7 kHz filter and go to OK.

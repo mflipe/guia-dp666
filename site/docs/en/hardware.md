@@ -70,7 +70,7 @@ This explains the [speaker that stays silent after using headphones](#ajuda--aud
 
 ## Antenna
 
-The specifications only mention the external antenna on the SMA connector. There is no internal ferrite antenna, so AM depends on an external wire or loop.
+The specifications only mention the external antenna on the SMA connector. There is no internal ferrite antenna, so AM depends on an external wire or loop. Which one to use on each band is in [Antennas](antenas.md).
 
 On the board, the SMA’s short cable reaches a U.FL connector (J7). Right at the input, a diode (D4) protects the tuner from electrostatic discharge, and the signal splits into an FM input and an AM input. If the signal suddenly disappears, this cable may have come loose.
 

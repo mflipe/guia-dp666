@@ -70,7 +70,7 @@ Isso explica o [alto-falante mudo depois de usar fone](#ajuda--audio-alto-falant
 
 ## Antena
 
-As especificações citam só a antena externa no SMA. Não há antena de ferrite interna, por isso o AM depende de fio externo ou loop.
+As especificações citam só a antena externa no SMA. Não há antena de ferrite interna, por isso o AM depende de fio externo ou loop. Qual usar em cada faixa está em [Antenas](antenas.md).
 
 Na placa, o cabinho do SMA chega a um conector U.FL (J7). Logo na entrada, um diodo (D4) protege o sintonizador contra descargas de eletricidade estática, e o sinal se divide entre uma entrada de FM e outra de AM. Se o sinal sumir de repente, esse cabinho pode ter se soltado.
 

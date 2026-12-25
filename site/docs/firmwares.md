@@ -28,6 +28,21 @@ Em qualquer troca, faça antes o [backup completo](backup.md). Com ele, voltar a
 
 **O que pesar:** a versão tem poucos dias, e ainda não há testes publicados de SSB e VHF num DP-666. O primeiro relato de um dono do rádio, no SWLing Post, elogia os novos filtros de AM e diz que o resto ainda seria testado. Os controles novos estão em [Uso da linha oficial](oficial.md).
 
+## Preciso modificar o rádio?
+
+Não. Tudo o que a v3.0 trouxe é programa: não precisa abrir o rádio, soldar nem comprar módulo. A gravação é pelo cabo USB. O código da v3.0.0 tem suporte ao V102, o sintonizador do DP-666, em SSB, SAM, CW, RTTY, PSK31, FM estreito, VHF e espectro. Essas funções são carregadas no sintonizador cada vez que o rádio liga, então nada muda nele de forma permanente.
+
+| Recurso | No DP-666 |
+| --- | --- |
+| SSB, SAM, CW, RTTY, PSK31 e FM estreito | funciona sem modificação |
+| VHF e espectro | funciona sem modificação; acima de 210,3 MHz, o código avisa que há falhas |
+| Nome das emissoras de ondas curtas (EiBi) | precisa de Wi-Fi uma vez, para baixar a tabela, e da hora certa |
+| Logo da emissora | depende de a emissora transmitir RDS2 |
+| AGC rápido e lento no SSB | a opção aparece, mas só tem efeito no sintonizador V205 |
+| Busca completa de RDS (FullSearch RDS) | não existe: pede o V205 |
+
+Trocar o sintonizador por causa dos dois últimos não compensa. O que melhora a recepção de verdade é a antena: veja [Antenas](antenas.md). "Funciona" quer dizer que o código tem suporte; a qualidade de SSB e VHF no DP-666 ainda não tem teste publicado.
+
 ## Megatron Mod17
 
 ### Prós
